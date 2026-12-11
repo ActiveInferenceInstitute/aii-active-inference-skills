@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "manuscript"
 CATALOGUE = ROOT / "src" / "aii_skills" / "data" / "repositories.json"
 EVIDENCE = ROOT / "evidence" / "runs.json"
+ROUTES = ROOT / "src/aii_skills/data/routes.json"
 PROJECT = ROOT / "pyproject.toml"
 OUTPUT = ROOT / "dist" / "manuscript"
 TEMPLATE_VERSION = "5.0.0"
@@ -134,11 +135,16 @@ def run_table(runs: list[dict]) -> str:
 
 
 def load_manuscript() -> Manuscript:
-    inputs = {file: file.read_bytes() for file in (PROJECT, CATALOGUE, EVIDENCE)}
+    inputs = {file: file.read_bytes() for file in (PROJECT, CATALOGUE, EVIDENCE, ROUTES)}
     version = tomllib.loads(inputs[PROJECT].decode())["project"]["version"]
     repositories = read_records(inputs[CATALOGUE], "aii-repositories/v1", "repositories", "name")
     runs = read_records(inputs[EVIDENCE], "aii-evidence/v1", "runs", "id")
     verify_runs(runs)
+    routes = read_records(inputs[ROUTES], "aii-routes/v1", "routes", "id")
+    passed = {run["id"] for run in runs if run["status"] == "pass"}
+    qualified = sum(
+        bool(route["evidence"]) and set(route["evidence"]) <= passed for route in routes
+    )
     language_trace(runs)
     for record in repositories:
         if record.get("category") not in REPO_CATEGORIES or record.get("status") not in REPO_STATES:
@@ -152,6 +158,8 @@ def load_manuscript() -> Manuscript:
         "ARCHIVED_COUNT": str(states["archived"]),
         "SELF_COUNT": str(states["self"]),
         "RUN_COUNT": str(len(runs)),
+        "TASK_ROUTE_COUNT": str(len(routes)),
+        "QUALIFIED_ROUTE_COUNT": str(qualified),
         "PASS_COUNT": str(sum(run["status"] in {"pass", "passed"} for run in runs)),
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_TABLE": run_table(runs),

@@ -1,0 +1,19 @@
+{
+  "assertion_id": "llm_doi:10.1109/LRA.2025.3636032_FEP_UNIVERSALITY",
+  "balanced_count": 2,
+  "balanced_score": 0.0,
+  "empty_count": 0,
+  "empty_score": 0.0,
+  "expected_weighted_score": 0.22336711705247547,
+  "extraction_attribution": "pipeline_2.0.6:v2.0.6",
+  "named_graphs": [
+    "assertion",
+    "head",
+    "provenance",
+    "pubinfo"
+  ],
+  "nanopub_id": "nanopub:39807e325794",
+  "primary_source_link": true,
+  "source_id": "doi:10.1109/LRA.2025.3636032",
+  "weighted_score": 0.22336711705247547
+}

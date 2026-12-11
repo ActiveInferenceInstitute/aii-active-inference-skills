@@ -1,0 +1,140 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "gnn-transition-axis-parity",
+      "skill_id": "aii-compare-inference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "fixture": "input/gnn_files/discrete/two_state_bistable.md",
+      "fixture_sha256": "a184fed13b7a446e8193549c206ade9f485cd99034097c3e67277a03fc3cab3d",
+      "command": "PYTHONPATH=\"$GNN/src\" \"$GNN/.venv/bin/python\" \"$SKILLS/evidence/model-v02/verify_axis.py\" \"$GNN\" axis-pymdp.json && julia --compiled-modules=existing --pkgimages=existing --startup-file=no --project=\"$GNN/src/gnn/execute/rxinfer\" \"$SKILLS/evidence/model-v02/verify_axis.jl\" axis-pymdp.json",
+      "runtime": "Linux x86_64, CPython 3.14.10, PyMDP 1.0.5, CPU JAX 0.12.1, Julia 1.13.3, GNN's pinned RxInfer 6.1.0",
+      "expected": "After strict extraction and canonical axis permutation, both native filters match the exact three-step trajectory within 1e-6. Swapping the two action slices preserves normalization but changes the inferred trajectory by more than 0.1.",
+      "observed": "Analytic left-state posteriors 0.800000, 0.368421, 0.865065. Maximum absolute backend difference 7.4e-08. Both backend trajectories detect the action swap with error above 0.2255.",
+      "metrics": {
+        "observations": [
+          0,
+          1,
+          0
+        ],
+        "actions": [
+          0,
+          1
+        ],
+        "source_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ],
+        "canonical_order": [
+          "next_state",
+          "previous_state",
+          "action"
+        ],
+        "absolute_tolerance": 1e-06,
+        "expected": [
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.3684210526315789,
+            0.631578947368421
+          ],
+          [
+            0.8650646950092421,
+            0.13493530499075784
+          ]
+        ],
+        "pymdp": [
+          [
+            0.800000011920929,
+            0.20000000298023224
+          ],
+          [
+            0.3684210777282715,
+            0.6315789222717285
+          ],
+          [
+            0.8650646209716797,
+            0.13493530452251434
+          ]
+        ],
+        "rxinfer": [
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.368421052631579,
+            0.631578947368421
+          ],
+          [
+            0.8650646950092422,
+            0.13493530499075787
+          ]
+        ],
+        "pymdp_max_abs_error": 7.403756241419757e-08,
+        "rxinfer_max_abs_error": 1.1102230246251565e-16,
+        "backend_max_abs_error": 7.403756252521987e-08,
+        "pymdp_swapped_max_abs_error": 0.22556393319054652,
+        "rxinfer_swapped_max_abs_error": 0.22556390977443605
+      }
+    },
+    {
+      "id": "gnn-model-record-installed-wheel",
+      "skill_id": "aii-validate-gnn-model-record",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "677207b09f88e02ec843f9927ffb5e037b0b1eaf",
+      "review_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/pull/592",
+      "fixture": "input/gnn_files/discrete/simple_mdp.md",
+      "fixture_sha256": "e0d5c9850aca787b8fd8345e0b6f095e625ec2e49fa189afe806e93c5b66dc26",
+      "command": "python \"$SKILLS/evidence/model-v02/verify_record.py\" \"$GNN\" \"$INSTALLED_WHEEL_PREFIX\"",
+      "runtime": "Linux x86_64, CPython 3.14.10, uv 0.13.9, GNN 6.0.0 candidate wheel installed from the built artifact",
+      "expected": "Installed capability and schema IDs match. A compliant fixture exits 0, a readable incomplete fixture exits 1, and a missing input exits 1 with a separate error. Both readable records carry independently verified byte identities.",
+      "observed": "Installed wheel exits 0, 1, and 1 for the three fixtures. The schema accepted the two readable records. The missing path reported FileNotFoundError with no source or model record. The archive installation reported a null VCS commit.",
+      "metrics": {
+        "wheel_sha256": "aab49c9bc75cedb5e5ba27edbe559677aaaa47a5b3aa7bd130d6b5760a88477d",
+        "schema_id": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/schemas/gnn-model-record-v1.json",
+        "cases": [
+          {
+            "file": "input/gnn_files/discrete/simple_mdp.md",
+            "exit": 0,
+            "sha256": "e0d5c9850aca787b8fd8345e0b6f095e625ec2e49fa189afe806e93c5b66dc26",
+            "parse": true,
+            "compliant": true,
+            "typecheck": true,
+            "schema": "gnn-model-record/v1",
+            "reader": {
+              "commit": null,
+              "version": "6.0.0"
+            }
+          },
+          {
+            "file": "examples/model_records/incomplete.md",
+            "exit": 1,
+            "sha256": "bb4fa66f993841ed25eab7cacb9aaf12dbc62a698e4d1f04ba0139d401d5c927",
+            "parse": true,
+            "compliant": false,
+            "typecheck": true,
+            "schema": "gnn-model-record/v1",
+            "reader": {
+              "commit": null,
+              "version": "6.0.0"
+            }
+          },
+          {
+            "kind": "missing",
+            "exit": 1,
+            "error_type": "FileNotFoundError"
+          }
+        ]
+      },
+      "published_main_revision": "f6e09960b6ff855437989a323b17f25b74f4d0d9",
+      "source_tree": "53574c068341d43a77f2d40fc9f4532f89eb5353"
+    }
+  ]
+}

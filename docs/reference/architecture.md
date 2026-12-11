@@ -4,9 +4,11 @@
 
 ## Catalog records
 
-Repository entries live in `src/aii_skills/data/repositories.json`. A public upstream row has an immutable GitHub repository ID, full name, default branch, reviewed commit, status, category, path, task, prerequisites, expected output, qualification, and related skills. The self row represents this catalog. For a full inventory refresh, paginate the organization’s public repository API, compare IDs, review changes with the default-branch trees, and regenerate the index. The local verifier checks record consistency and the packaged content digests.
+Repository entries live in `src/aii_skills/data/repositories.json`. A public upstream row has an immutable GitHub repository ID, full name, default branch, reviewed commit, status, category, path, task, prerequisites, expected output, qualification, and related skills. The self row represents this catalog. For a full inventory refresh, paginate the organization’s public repository API, compare IDs, review changes with the default-branch trees, and regenerate the index. The local verifier checks record consistency and packaged content digests. Run `aii-skills repositories plan --online` to preview additions, renames, archival changes, and unavailable repository IDs without changing the reviewed inventory.
 
-Skill manifests carry an ID, title, description, category, keyword list, prerequisites, inputs, outputs, and sources. The package contains core and optional CogSec Evidence packs. The CLI uses these terms for offline ranking.
+The task profiles in `definitions/routing.json` add specific workflows alongside each repository’s general entry. Each profile declares its access requirements and estimated duration when known. A qualified profile identifies the run, exact upstream revision, and observable check. For example, the AILM offline profile links its CPU G2P run and the connected profile links its own entry point.
+
+Skill manifests carry an ID, title, description, category, keyword list, prerequisites, inputs, outputs, and sources. The core pack covers learning and common workflows. CogSec Evidence, applications, and research audit are optional packs. The CLI uses these terms for offline ranking.
 
 ## Modular intake
 
@@ -18,7 +20,7 @@ Skill manifests carry an ID, title, description, category, keyword list, prerequ
 | Vendor | Include approved upstream material and its original terms |
 | Adapt | Retain the approved source snapshot, describe the changes, and publish the adapted skill with attribution |
 
-Run `aii-skills sources plan --online` to compare public GitHub metadata with the lock. Inspect proposed changes and review both text and terms before refreshing a pin. During review, read upstream files as source material. Use the user’s invocation and the local project’s policy to authorize operations. If a source disappears or stops being public, mark the affected route unavailable in the next revision and review any packaged copy.
+Run `aii-skills sources plan --online --strict` to compare public GitHub metadata with the lock. Strict mode reports a failing exit when a source has drifted, is rejected, or cannot be checked. The lock follows stable GitHub repository IDs and pins the specific rights evidence used in each source decision. Inspect proposed changes and review both text and terms before refreshing a pin. During review, read upstream files as source material. Use the user’s invocation and the local project’s policy to authorize operations. If a source disappears or stops being public, mark the affected route unavailable in the next revision and review any packaged copy.
 
 ## Evidence
 

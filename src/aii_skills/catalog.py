@@ -11,12 +11,14 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from aii_skills.routing import AUDIENCES, RUNTIMES, RouteFilters, relevance
+
 DATA = Path(__file__).with_name("data")
 SKILL_ID = re.compile(r"aii-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 REPOSITORY = re.compile(r"ActiveInferenceInstitute/[A-Za-z0-9_.-]+\Z")
 REVISION = re.compile(r"[a-f0-9]{40}\Z")
 DIGEST = re.compile(r"[a-f0-9]{64}\Z")
-WORDS = re.compile(r"[a-z0-9]+")
+TASK_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 CATEGORIES = ("learn", "model", "apply", "audit", "maintain")
 
 
@@ -55,6 +57,8 @@ def validate_skill(skill: dict) -> None:
     slug = _string(skill, "id")
     description = _string(skill, "description")
     _string(skill, "title")
+    if skill.get("draft"):
+        raise ValueError(f"{slug}: finish draft before generation")
     if not SKILL_ID.fullmatch(slug) or len(slug) > 64:
         raise ValueError(f"Invalid Agent Skills identifier: {slug}")
     if len(description) > 1024 or "\n" in description or "\r" in description:
@@ -79,12 +83,17 @@ def repository_url(row: dict) -> str:
     return f"https://github.com/{name}"
 
 
-def _keywords(value: str) -> set[str]:
-    return set(WORDS.findall(value.lower()))
-
-
-def _normalized(value: str) -> str:
-    return " ".join(WORDS.findall(value.lower()))
+def evidence_repository(run: dict) -> str:
+    source = urlsplit(_string(run, "source"))
+    if source.scheme == "https" and source.netloc == "github.com":
+        repository = "/".join(source.path.split("/")[1:3])
+    elif source.scheme == "https" and source.netloc == "doi.org" and source.path.startswith("/10."):
+        repository = _string(run, "repository")
+    else:
+        raise ValueError(f"{run['id']}: invalid evidence source URL")
+    if not REPOSITORY.fullmatch(repository):
+        raise ValueError(f"{run['id']}: invalid evidence repository identity")
+    return repository
 
 
 class Catalog:
@@ -98,6 +107,9 @@ class Catalog:
         self.runs = rows(data_dir, "runs.json", "aii-evidence/v1", "runs")
         self.by_id = {skill["id"]: skill for skill in self.skills}
         self.packs: dict[str, list[str]] = manifest["packs"]
+        self.repo_by_name = {row["name"].casefold(): row for row in self.repositories}
+        self.task_profiles = rows(data_dir, "routes.json", "aii-routes/v1", "routes")
+        self.profiles_by_id = {profile["id"]: profile for profile in self.task_profiles}
 
     def skill_path(self, skill_id: str) -> Path:
         if skill_id not in self.by_id:
@@ -122,57 +134,99 @@ class Catalog:
             pending.extend(missing)
         return [self.by_id[slug] for slug in sorted(selected_ids)]
 
+    def task(self, profile: dict) -> dict:
+        row = self.repo_by_name[profile["repository"].casefold()]
+        runs = {run["id"]: run for run in self.runs}
+        selected = [runs[run_id] for run_id in profile["evidence"]]
+        outcomes = {run["status"] for run in selected}
+        status = next(
+            (value for value in ("fail", "unavailable", "pass") if value in outcomes), "reference"
+        )
+        return {
+            **row,
+            **{key: value for key, value in profile.items() if key != "id"},
+            "route_id": profile["id"],
+            "qualification": status,
+            "runs": selected,
+            "url": repository_url({**row, **profile}),
+        }
+
     def show(self, name: str) -> dict:
         if name in self.by_id:
             skill = self.by_id[name]
             return {**skill, "runs": [run for run in self.runs if run["skill_id"] == name]}
-        for row in self.repositories:
-            if name.casefold() in {row["name"].casefold(), row["name"].split("/", 1)[1].casefold()}:
-                return {**row, "url": repository_url(row)}
+        if name in self.profiles_by_id:
+            return self.task(self.profiles_by_id[name])
+        full_name = name if "/" in name else f"ActiveInferenceInstitute/{name}"
+        if row := self.repo_by_name.get(full_name.casefold()):
+            return {
+                **row,
+                "url": repository_url(row),
+                "routes": [
+                    self.task(profile)
+                    for profile in self.task_profiles
+                    if profile["repository"] == row["name"]
+                ],
+            }
         raise ValueError(f"No skill or repository named {name!r}")
 
-    def route(self, task: str, category: str | None, limit: int) -> list[dict]:
-        query = _keywords(task)
-        if not query:
+    def route(
+        self,
+        task: str,
+        category: str | None,
+        limit: int,
+        *,
+        filters: RouteFilters | None = None,
+        explain: bool = False,
+    ) -> list[dict]:
+        filters = filters or RouteFilters()
+        if not task.strip():
             raise ValueError("Provide a task with a repository name or a few keywords")
-        phrase = f" {_normalized(task)} "
+        if filters.pack not in {"all", *self.packs}:
+            raise ValueError(f"Unknown pack: {filters.pack}")
         matches = []
-        skip = {"a", "an", "and", "for", "i", "in", "of", "the", "to", "want", "with"}
-        intent = query - skip
+        profiles = [
+            profile
+            for profile in self.task_profiles
+            if filters.allows(profile)
+            and any(filters.pack in {"all", self.by_id[slug]["pack"]} for slug in profile["skills"])
+        ]
         for skill in self.skills:
-            if category and skill["category"] != category:
+            if filters.kind == "repositories" or (category and skill["category"] != category):
                 continue
-            words = set().union(*(_keywords(word) for word in skill["keywords"]))
-            literal = sum(
-                len(_keywords(word))
-                for word in skill["keywords"]
-                if len(_keywords(word)) > 1 and f" {_normalized(word)} " in phrase
-            )
-            score = 4 * len(intent & words) + 4 * literal
-            score += len(intent & _keywords(skill["description"]))
-            score += 2 * len(intent & _keywords(skill["title"]))
-            if _normalized(task).split()[0] == _normalized(skill["title"]).split()[0]:
-                score += 5
-            if _normalized(skill["id"]) == phrase.strip():
-                score += 100
+            if filters.pack not in {"all", skill["pack"]}:
+                continue
+            associated = [profile for profile in profiles if skill["id"] in profile["skills"]]
+            if filters.uses_profile and not associated:
+                continue
+            aliases = skill["keywords"] + skill.get("aliases", [])
+            score, why = relevance(task, skill["id"], aliases, skill["title"])
             if score:
-                matches.append((score, "skill", skill["id"], self.show(skill["id"])))
-        for row in self.repositories:
-            if row["status"] == "archived" or (category and row["category"] != category):
-                continue
-            short_name = row["name"].split("/", 1)[1]
-            name_words = _keywords(short_name)
-            exact = f" {_normalized(short_name)} " in phrase
-            if exact and (len(name_words) > 1 or short_name.lower() not in {"start", "courses"}):
-                score = 30
-            elif exact and len(query) == 1:
-                score = 30
-            else:
-                score = 3 * len(intent & name_words) + len(intent & _keywords(row["task"]))
-            if score >= 3:
-                matches.append((score, "repository", row["name"], self.show(row["name"])))
-        matches.sort(key=lambda match: (-match[0], match[1], match[2].casefold()))
-        return [{"type": kind, "match": item} for _, kind, _, item in matches[:limit]]
+                match = self.show(skill["id"])
+                if filters.uses_profile:
+                    match["routes"] = [self.task(profile) for profile in associated]
+                matches.append((score, "skill", skill["id"], match, why))
+        if filters.kind != "skills":
+            for profile in profiles:
+                if category and profile["category"] != category:
+                    continue
+                score, why = relevance(task, profile["id"], profile["aliases"], profile["task"])
+                short = profile["repository"].rsplit("/", 1)[-1]
+                if profile["id"].startswith("repo-") and task.casefold() in {
+                    short.casefold(),
+                    profile["repository"].casefold(),
+                }:
+                    score, why = 120, [profile["repository"]]
+                if score:
+                    matches.append((score, "repository", profile["id"], self.task(profile), why))
+        matches.sort(key=lambda match: (-match[0], match[1] != "skill", match[2].casefold()))
+        results = []
+        for score, kind, _, match, why in matches[:limit]:
+            row = {"type": kind, "match": match}
+            if explain:
+                row["explanation"] = {"score": score, "terms": why}
+            results.append(row)
+        return results
 
     def verify(self) -> dict:
         if len(self.by_id) != len(self.skills):
@@ -212,11 +266,13 @@ class Catalog:
                 raise ValueError(f"{pack}: mismatched skill membership")
         self._verify_repositories()
         self._verify_runs()
+        self._verify_tasks()
         return {
             "skills": len(self.skills),
             "packs": {pack: len(members) for pack, members in self.packs.items()},
             "repositories": dict(Counter(row["status"] for row in self.repositories)),
             "runs": dict(Counter(run["status"] for run in self.runs)),
+            "task_routes": len(self.task_profiles),
         }
 
     def _verify_repositories(self) -> None:
@@ -269,11 +325,60 @@ class Catalog:
                 _string(run, field)
             if not REVISION.fullmatch(_string(run, "revision")):
                 raise ValueError(f"{key}: invalid evidence revision")
-            source = urlsplit(_string(run, "source"))
-            if source.scheme != "https" or source.netloc != "github.com":
-                raise ValueError(f"{key}: invalid evidence repository URL")
+            repository = self.repo_by_name.get(evidence_repository(run).casefold())
+            if repository is None or repository["status"] == "archived":
+                raise ValueError(f"{key}: evidence must identify an active public repository")
             if run["status"] == "pass" and not DIGEST.fullmatch(_string(run, "fixture_sha256")):
                 raise ValueError(f"{key}: missing valid input digest")
+
+    def _verify_tasks(self) -> None:
+        if len(self.profiles_by_id) != len(self.task_profiles):
+            raise ValueError("Duplicate task route IDs")
+        runs = {run["id"]: run for run in self.runs}
+        covered = set()
+        for profile in self.task_profiles:
+            route_id = _string(profile, "id")
+            if not TASK_ID.fullmatch(route_id):
+                raise ValueError(f"Invalid task route ID: {route_id}")
+            repository = _string(profile, "repository")
+            row = self.repo_by_name.get(repository.casefold())
+            if row is None or row["name"] != repository or row["status"] == "archived":
+                raise ValueError(f"{route_id}: route requires an active public repository")
+            covered.add(repository)
+            if profile.get("category") not in CATEGORIES:
+                raise ValueError(f"{route_id}: bad category")
+            for key in ("aliases", "prerequisites", "skills", "evidence", "audiences"):
+                _strings(profile, key)
+            if not profile["skills"] or set(profile["skills"]) - self.by_id.keys():
+                raise ValueError(f"{route_id}: bad skill references")
+            if set(profile["audiences"]) - set(AUDIENCES):
+                raise ValueError(f"{route_id}: unknown audience")
+            minutes = profile.get("minutes")
+            if minutes is not None and (type(minutes) is not int or minutes < 1):
+                raise ValueError(f"{route_id}: expected positive minutes")
+            if profile.get("runtime") is not None and profile["runtime"] not in RUNTIMES:
+                raise ValueError(f"{route_id}: unknown runtime")
+            if row["status"] != "self" and not REVISION.fullmatch(_string(profile, "revision")):
+                raise ValueError(f"{route_id}: expected full revision")
+            for key in ("task", "expected", "path"):
+                _string(profile, key)
+            path = profile["path"]
+            if "\\" in path or set(path.split("/")) & {"", ".", ".."}:
+                raise ValueError(f"{route_id}: unsafe source path")
+            for run_id in profile["evidence"]:
+                run = runs.get(run_id)
+                run_repo = evidence_repository(run) if run else ""
+                if (
+                    not run
+                    or run_repo.casefold() != repository.casefold()
+                    or run["revision"] != profile["revision"]
+                    or run["skill_id"] not in profile["skills"]
+                ):
+                    raise ValueError(
+                        f"{route_id}: evidence does not bind this source, revision and skill: {run_id}"
+                    )
+        if covered != {row["name"] for row in self.repositories if row["status"] != "archived"}:
+            raise ValueError("Every active repository needs a task route")
 
 
 def compare_generated(path: Path, content: str) -> str:

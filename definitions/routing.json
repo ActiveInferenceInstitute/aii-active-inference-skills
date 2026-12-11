@@ -1,0 +1,805 @@
+{
+  "schema": "aii-routing-definitions/v1",
+  "skill_aliases": {
+    "aii-choose-learning-path": [
+      "start learning",
+      "first lesson",
+      "where to begin",
+      "new to active inference",
+      "learning path",
+      "learn without installing",
+      "beginner",
+      "twenty minutes"
+    ],
+    "aii-gaussian-perception": [
+      "sensory precision",
+      "continuous posterior",
+      "gaussian belief",
+      "noisy sensor",
+      "gaussian posterior mean",
+      "change the observation precision"
+    ],
+    "aii-discrete-perception": [
+      "shaded disc",
+      "convex concave",
+      "categorical sensor",
+      "discrete bayes"
+    ],
+    "aii-validate-gnn": [
+      "validate gnn",
+      "parser syntax",
+      "strict parser",
+      "check a gnn specification"
+    ],
+    "aii-compare-inference": [
+      "beta bernoulli",
+      "coin toss",
+      "coin flip",
+      "julia",
+      "analytic posterior",
+      "pymdp parity",
+      "transition tensor",
+      "action axis",
+      "rxinfer"
+    ],
+    "aii-run-computeference": [
+      "computeference",
+      "host-only model",
+      "verified bundle",
+      "hmm binding"
+    ],
+    "aii-run-spatial-inference": [
+      "h3 cell",
+      "spatial free energy",
+      "geographic inference",
+      "geo-infer"
+    ],
+    "aii-inspect-language-trace": [
+      "phoneme prediction",
+      "grapheme to phoneme",
+      "ailm",
+      "shared prefix",
+      "g2p",
+      "offline language demo"
+    ],
+    "aii-trace-research-claim": [
+      "claim support",
+      "audit a result",
+      "figure claim",
+      "what did the result prove"
+    ],
+    "aii-reproduce-artifact": [
+      "rebuild manuscript",
+      "replay a result",
+      "research artifact",
+      "power analysis"
+    ],
+    "aii-check-readiness": [
+      "aii sidecar",
+      "repository readiness",
+      "missing hosted checks",
+      "readiness audit"
+    ],
+    "aii-check-release-compatibility": [
+      "consumer pin",
+      "dependency upgrade",
+      "parser version",
+      "release compatibility"
+    ],
+    "aii-cogsec-citation-integrity": [
+      "misquoted citation",
+      "check a quotation",
+      "citation scope"
+    ],
+    "aii-cogsec-claim-provenance": [
+      "earliest source",
+      "citation chain",
+      "shared origin"
+    ],
+    "aii-cogsec-source-credibility": [
+      "evaluate reliability",
+      "conflicting sources",
+      "source credibility"
+    ],
+    "aii-explain-policy-selection": [
+      "expected free energy",
+      "exploration exploitation",
+      "policy precision",
+      "college 101 action",
+      "value of information",
+      "explore versus exploit",
+      "teach policy selection"
+    ],
+    "aii-author-skill": [
+      "write a skill",
+      "installable skill",
+      "skill authoring",
+      "upstream workflow",
+      "skill manifest"
+    ],
+    "aii-validate-gnn-model-record": [
+      "model-record schema",
+      "gnn model record",
+      "packaged schema",
+      "source digest",
+      "model record provenance"
+    ]
+  },
+  "routes": [
+    {
+      "id": "start-gaussian-lab",
+      "repository": "ActiveInferenceInstitute/Start",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-gaussian-perception"
+      ],
+      "path": "docs/guides/gaussian_perception_lab.md",
+      "task": "Open the Gaussian perception lab, predict a belief update, and compare the displayed posterior.",
+      "minutes": 20,
+      "runtime": "no-install",
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "aliases": [
+        "START Gaussian lab",
+        "browser Gaussian",
+        "no install beginner",
+        "20 minute lesson"
+      ],
+      "evidence": [
+        "start-gaussian",
+        "learning-perception-transfer"
+      ],
+      "prerequisites": [
+        "A browser and the public or locally saved Gaussian lab"
+      ]
+    },
+    {
+      "id": "skillference-worked-bayes",
+      "repository": "ActiveInferenceInstitute/Active_Skillference",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "path": "docs/guides/quickstart.md",
+      "task": "Find the worked Bayes objective and identify the learner prerequisites it builds on.",
+      "minutes": 25,
+      "runtime": "no-install",
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "aliases": [
+        "worked Bayes",
+        "prerequisite graph",
+        "skillference"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "The public Skillference curriculum"
+      ],
+      "expected": "Identify the worked Bayes objective and its prerequisites using their upstream IDs."
+    },
+    {
+      "id": "step-by-step-shaded-disc",
+      "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "skills": [
+        "aii-discrete-perception"
+      ],
+      "path": "catalog/lessons.json",
+      "task": "Change a shaded-disc observation and compare the baseline and alternate posterior.",
+      "minutes": 40,
+      "runtime": "local",
+      "audiences": [
+        "beginner",
+        "intermediate",
+        "educator"
+      ],
+      "aliases": [
+        "shaded disc",
+        "asymmetric sensor"
+      ],
+      "evidence": [
+        "step-by-step-shaded-disc"
+      ],
+      "prerequisites": [
+        "The pinned Step-by-Step checkout and its declared uv environment"
+      ]
+    },
+    {
+      "id": "gnn-strict-parser",
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "skills": [
+        "aii-validate-gnn"
+      ],
+      "path": "docs/quickstart.md",
+      "task": "Run the installed strict validator on a discrete model and inspect its report.",
+      "minutes": 25,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "maintainer"
+      ],
+      "aliases": [
+        "strict gnn validation",
+        "validate a gnn file",
+        "gnn syntax"
+      ],
+      "evidence": [
+        "gnn-strict-validation"
+      ],
+      "prerequisites": [
+        "The pinned GNN checkout and its supported locked Python environment"
+      ]
+    },
+    {
+      "id": "pymdp-gnn-roundtrip",
+      "repository": "ActiveInferenceInstitute/pymdp",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "path": "docs-mkdocs/guides/gnn-interoperability.md",
+      "task": "Export a supported PyMDP model to GNN, validate the pinned parser, and compare four belief updates.",
+      "minutes": 40,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "advanced"
+      ],
+      "aliases": [
+        "pymdp gnn bridge",
+        "gnn round trip",
+        "pymdp parity"
+      ],
+      "evidence": [
+        "pymdp-gnn-publish",
+        "pymdp-gnn-belief-parity"
+      ],
+      "prerequisites": [
+        "The pinned PyMDP checkout, Python, and its declared GNN parser pin"
+      ]
+    },
+    {
+      "id": "rxinfer-coin-flip",
+      "repository": "ActiveInferenceInstitute/ActInf_RxInfer",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "path": "examples/coin_flip.jl",
+      "task": "Fit a coin-flip model in Julia and check the resulting Beta posterior against conjugate arithmetic.",
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "advanced"
+      ],
+      "aliases": [
+        "julia coin toss",
+        "coin flip in julia",
+        "rxinfer"
+      ],
+      "evidence": [
+        "rxinfer-coin-flip"
+      ],
+      "prerequisites": [
+        "The pinned ActInf RxInfer checkout and its documented Julia project"
+      ]
+    },
+    {
+      "id": "computeference-host-only",
+      "repository": "ActiveInferenceInstitute/active-computeference",
+      "skills": [
+        "aii-run-computeference"
+      ],
+      "path": "docs/tutorials/first-model.md",
+      "task": "Verify the public host-only model and reproduce the exact analytic posterior and bundle checks.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "maintainer"
+      ],
+      "aliases": [
+        "computeference",
+        "host only inference",
+        "verified bundle"
+      ],
+      "evidence": [
+        "computeference-public-quickstart"
+      ],
+      "prerequisites": [
+        "The pinned public Computeference build and its host-only runtime"
+      ]
+    },
+    {
+      "id": "geo-h3-free-energy",
+      "repository": "ActiveInferenceInstitute/GEO_INFER",
+      "skills": [
+        "aii-run-spatial-inference"
+      ],
+      "path": "GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
+      "task": "Run the public spatial example and check the H3 cell and free-energy decomposition.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "h3 spatial",
+        "spatial free energy",
+        "geospatial belief"
+      ],
+      "evidence": [
+        "geo-public-quickstart"
+      ],
+      "prerequisites": [
+        "The pinned GEO-INFER ACT and SPACE environment"
+      ]
+    },
+    {
+      "id": "geo-gnn-interoperability",
+      "repository": "ActiveInferenceInstitute/GEO_INFER",
+      "skills": [
+        "aii-run-spatial-inference",
+        "aii-validate-gnn"
+      ],
+      "path": "docs/guides/gnn-interoperability.md",
+      "task": "Review the GNN bridge and identify the model, spatial resolution, and target backend.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "aliases": [
+        "geo gnn bridge",
+        "spatial gnn interoperability"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "The public GEO-INFER guide and the documented module environment"
+      ],
+      "expected": "Name the model, selected spatial resolution, target backend, and applicable compatibility limits."
+    },
+    {
+      "id": "ailm-offline-g2p",
+      "repository": "ActiveInferenceInstitute/active_inference_language_model",
+      "skills": [
+        "aii-inspect-language-trace"
+      ],
+      "path": "docs/guides/quickstart.md",
+      "task": "Inspect the retained offline gate table and run a fresh CPU grapheme-to-phoneme prediction.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "ailm offline demo",
+        "phoneme prediction",
+        "g2p"
+      ],
+      "evidence": [
+        "ailm-public-quickstart"
+      ],
+      "prerequisites": [
+        "AILM's pinned public checkout, locked CPU environment, and bundled fixture"
+      ]
+    },
+    {
+      "id": "ailm-connected-trace",
+      "repository": "ActiveInferenceInstitute/active_inference_language_model",
+      "skills": [
+        "aii-inspect-language-trace"
+      ],
+      "path": "docs/guides/quickstart.md",
+      "task": "Trace the connected runtime at a pinned source and check its declared dependencies and evidence boundary.",
+      "minutes": 60,
+      "runtime": "connected",
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "aliases": [
+        "ailm connected",
+        "connected trace",
+        "shared prefix"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Pinned AILM checkout and its declared connected runtime and data"
+      ],
+      "expected": "Identify the pre-observation forecast, observation token, and event boundary in the trace."
+    },
+    {
+      "id": "fep-formal-catalogue",
+      "repository": "ActiveInferenceInstitute/fep_formal",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "path": "ISA.md",
+      "task": "Replay the FEP Formal catalogue and inspect current projections and the count of Lean topics processed.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "researcher",
+        "maintainer"
+      ],
+      "aliases": [
+        "fep formal catalogue",
+        "lean catalogue",
+        "formal topics"
+      ],
+      "evidence": [
+        "fep-formal-catalogue"
+      ],
+      "prerequisites": [
+        "The pinned FEP Formal checkout and uv"
+      ]
+    },
+    {
+      "id": "fep-formal-institute-audit",
+      "repository": "ActiveInferenceInstitute/fep_formal",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "path": "ISA.md",
+      "task": "Apply the Institute readiness checker to the pinned public FEP Formal snapshot and interpret the blocking findings.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "researcher",
+        "maintainer"
+      ],
+      "aliases": [
+        "fep readiness",
+        "readiness gate"
+      ],
+      "evidence": [
+        "fep-formal-institute-readiness"
+      ],
+      "prerequisites": [
+        "Public FEP Formal and Institute standards revisions and uv"
+      ]
+    },
+    {
+      "id": "courses-college-101-action",
+      "repository": "ActiveInferenceInstitute/courses",
+      "skills": [
+        "aii-explain-policy-selection"
+      ],
+      "path": "course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
+      "task": "Teach a College 101 action exercise on expected free energy and exploration.",
+      "expected": "Compare policy scores, normalize action probabilities, and explain policy precision.",
+      "minutes": 45,
+      "runtime": "no-install",
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "prerequisites": [
+        "The College 101 action worksheet and a way to do basic arithmetic"
+      ],
+      "aliases": [
+        "college 101 exercise",
+        "expected free energy",
+        "exploration versus exploitation",
+        "policy selection lesson"
+      ],
+      "evidence": [
+        "college101-worksheet-merged"
+      ]
+    },
+    {
+      "id": "skill-authoring-local",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-author-skill"
+      ],
+      "path": "CONTRIBUTING.md",
+      "task": "Turn a reviewed public workflow into a portable skill draft.",
+      "expected": "A new draft manifest and workflow that preserve the upstream pin and rights decision.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "maintainer",
+        "educator"
+      ],
+      "prerequisites": [
+        "A Skills checkout, the local CLI, and a reviewed public source"
+      ],
+      "aliases": [
+        "write a skill",
+        "scaffold a skill",
+        "turn an existing upstream workflow into an installable skill"
+      ]
+    },
+    {
+      "id": "step-by-step-policy-precision",
+      "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "skills": [
+        "aii-explain-policy-selection"
+      ],
+      "path": "catalog/lessons.json",
+      "task": "Replay the exploration and policy-precision scenarios and compare normalized action probabilities.",
+      "minutes": 45,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "educator"
+      ],
+      "prerequisites": [
+        "The pinned Step-by-Step checkout and its locked uv and GNN environment"
+      ],
+      "aliases": [
+        "policy precision",
+        "exploration exercise",
+        "explore exploit"
+      ],
+      "evidence": [
+        "step-by-step-policy-trace"
+      ]
+    },
+    {
+      "id": "gnn-native-transition-axes",
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "path": "input/gnn_files/discrete/two_state_bistable.md",
+      "task": "Compare PyMDP and RxInfer filtering on the same model and detect a swapped action axis.",
+      "minutes": 60,
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "prerequisites": [
+        "Pinned GNN, PyMDP, and native Julia environments listed in the replay"
+      ],
+      "aliases": [
+        "transition axis",
+        "canonical transition tensor",
+        "bistable model"
+      ],
+      "evidence": [
+        "gnn-transition-axis-parity"
+      ]
+    },
+    {
+      "id": "gnn-model-record-contract",
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "skills": [
+        "aii-validate-gnn-model-record"
+      ],
+      "path": "examples/model_records/incomplete.md",
+      "task": "Exercise the model-record schema and provenance using the recorded candidate wheel.",
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "maintainer"
+      ],
+      "prerequisites": [
+        "The exact candidate source or installed wheel identified in the receipt"
+      ],
+      "aliases": [
+        "gnn model record",
+        "model record schema",
+        "installed wheel provenance"
+      ],
+      "evidence": [
+        "gnn-model-record-installed-wheel"
+      ]
+    },
+    {
+      "id": "chess-fixed-fen",
+      "repository": "ActiveInferenceInstitute/Active_Chessference",
+      "path": "docs/theory.md",
+      "skills": [
+        "aii-audit-game-decisions"
+      ],
+      "evidence": [
+        "chess-decision"
+      ],
+      "task": "Check the legal move and expected free energy terms for a fixed Chessference FEN.",
+      "aliases": [
+        "chess efe",
+        "fixed fen",
+        "legal chess move"
+      ],
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "cardference-kuhn-replay",
+      "repository": "ActiveInferenceInstitute/Active_Cardference",
+      "path": "README.md",
+      "skills": [
+        "aii-audit-game-decisions"
+      ],
+      "evidence": [
+        "card-replay"
+      ],
+      "task": "Replay a seeded Kuhn episode and verify the terminal payout and legal decisions.",
+      "aliases": [
+        "kuhn poker",
+        "cardference episode",
+        "seeded card replay"
+      ],
+      "minutes": 25,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "fedference-local-boundaries",
+      "repository": "ActiveInferenceInstitute/Active_Fedference",
+      "path": "examples/03_federation_boundaries.py",
+      "skills": [
+        "aii-replay-federated-beliefs"
+      ],
+      "evidence": [
+        "fedference"
+      ],
+      "task": "Compare aggregation methods and replay the same public fixture across local transports.",
+      "aliases": [
+        "federated beliefs",
+        "loopback federation",
+        "aggregation methods"
+      ],
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "biofirm-synthetic-notebook",
+      "repository": "ActiveInferenceInstitute/Biofirm",
+      "path": "tests/test_notebook.py",
+      "skills": [
+        "aii-run-ecological-control"
+      ],
+      "evidence": [
+        "ecological-control"
+      ],
+      "task": "Run the seeded offline ecological-control example and examine the 10-step recorded trajectory.",
+      "aliases": [
+        "ecological control",
+        "biofirm notebook",
+        "synthetic control"
+      ],
+      "minutes": 40,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "fep-finite-population",
+      "repository": "ActiveInferenceInstitute/FEP_Evolution",
+      "path": "tests/test_synthesis_finite_population.py",
+      "skills": [
+        "aii-check-finite-evolution"
+      ],
+      "evidence": [
+        "finite-evolution"
+      ],
+      "task": "Check exact finite population transitions and the mean under selection and mutation.",
+      "aliases": [
+        "finite population",
+        "finite evolution",
+        "selection mutation"
+      ],
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "fieldshifter-public-matrix",
+      "repository": "ActiveInferenceInstitute/FieldShifter",
+      "path": "README.md",
+      "skills": [
+        "aii-audit-field-transfer"
+      ],
+      "evidence": [
+        "field-aggregate"
+      ],
+      "task": "Check the published matrix digest, ordered-pair counts, and stage summaries from the public deposit.",
+      "aliases": [
+        "fieldshifter matrix",
+        "field stage aggregates",
+        "published pair counts"
+      ],
+      "minutes": 40,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "metaanalysis-nanopublication",
+      "repository": "ActiveInferenceInstitute/act_inf_metaanalysis",
+      "path": "README.md",
+      "skills": [
+        "aii-audit-nanopublications"
+      ],
+      "evidence": [
+        "nanopublication"
+      ],
+      "task": "Trace a nanopublication to source attribution and reproduce the bounded evidence score.",
+      "aliases": [
+        "nanopublication provenance",
+        "rdf evidence",
+        "balance of assertions"
+      ],
+      "minutes": 35,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "power-reference-fast",
+      "repository": "ActiveInferenceInstitute/active_inference_power",
+      "path": "examples/01_reference_power.py",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "evidence": [
+        "power-reference-example"
+      ],
+      "task": "Replay the small seeded reference power example and inspect its policy and replication counts.",
+      "aliases": [
+        "power reference example",
+        "seeded power analysis"
+      ],
+      "minutes": 25,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    }
+  ]
+}

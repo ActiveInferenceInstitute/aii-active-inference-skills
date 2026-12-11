@@ -1,28 +1,235 @@
 {
   "packs": {
+    "applications": [
+      "aii-audit-game-decisions",
+      "aii-replay-federated-beliefs",
+      "aii-run-ecological-control"
+    ],
     "cogsec-evidence": [
       "aii-cogsec-citation-integrity",
       "aii-cogsec-claim-provenance",
       "aii-cogsec-source-credibility"
     ],
     "core": [
+      "aii-author-skill",
       "aii-check-readiness",
       "aii-check-release-compatibility",
       "aii-choose-learning-path",
       "aii-compare-inference",
       "aii-discrete-perception",
+      "aii-explain-policy-selection",
       "aii-gaussian-perception",
       "aii-inspect-language-trace",
       "aii-reproduce-artifact",
       "aii-run-computeference",
       "aii-run-spatial-inference",
       "aii-trace-research-claim",
-      "aii-validate-gnn"
+      "aii-validate-gnn",
+      "aii-validate-gnn-model-record"
+    ],
+    "research-audit": [
+      "aii-audit-field-transfer",
+      "aii-audit-nanopublications",
+      "aii-check-finite-evolution"
     ]
   },
   "schema": "aii-skills/v1",
   "skills": [
     {
+      "aliases": [],
+      "category": "audit",
+      "description": "Verify the FieldShifter Zenodo deposit and recalculate ordered-pair coverage, stage completion, or draft length summaries from the public numerical evidence.",
+      "id": "aii-audit-field-transfer",
+      "inputs": [
+        "Exact downloaded FieldShifter study archive from the versioned Zenodo record",
+        "Archive digest and declared matrix source revision"
+      ],
+      "keywords": [
+        "fieldshifter",
+        "field transfer",
+        "ordered pairs",
+        "zenodo",
+        "matrix digest",
+        "length correlations",
+        "deposit audit"
+      ],
+      "outputs": [
+        "Verified matrix binding and expected unique-pair counts",
+        "One recalculated aggregate with its analysis population and scope"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [
+        "aii-reproduce-artifact"
+      ],
+      "sha256": "91ef6c0527133a67dbe6f08548d78740c659d7788f0cac445cf5163b8d7c69de",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
+        "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md",
+        "https://doi.org/10.5281/zenodo.24878255"
+      ],
+      "title": "Audit FieldShifter’s public aggregate evidence"
+    },
+    {
+      "aliases": [],
+      "category": "apply",
+      "description": "Explain why a simulated chess or card agent chose a legal action. Inspect expected free energy, replay a seeded episode, or compare policies on matched deals.",
+      "id": "aii-audit-game-decisions",
+      "inputs": [
+        "Pinned public Chessference or Cardference source checkout",
+        "Offline FEN position or seeded Kuhn deal",
+        "The source project's locked Python environment"
+      ],
+      "keywords": [
+        "chess",
+        "chessference",
+        "cardference",
+        "kuhn poker",
+        "fen",
+        "policy posterior",
+        "matched deals",
+        "legal move",
+        "payout",
+        "expected free energy"
+      ],
+      "outputs": [
+        "Legal action trace, policy probabilities, and model-specific score terms",
+        "A replay-verified terminal state or a matched-deal comparison with scope"
+      ],
+      "pack": "applications",
+      "prerequisites": [
+        "aii-discrete-perception"
+      ],
+      "sha256": "d3c41e11f39578053227bf2d954094ee2b131cae9c19c57a76c912c9052ced29",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/README.md",
+        "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py",
+        "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/tests/test_efe.py",
+        "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/README.md",
+        "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/docs/benchmarks/reproduction.md"
+      ],
+      "title": "Audit a simulated game decision"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Trace Active Inference Meta-Analysis assertions to a scholarly identifier and attribution, inspect RDF provenance graphs, and reproduce citation-weighted hypothesis scores.",
+      "id": "aii-audit-nanopublications",
+      "inputs": [
+        "Pinned public meta-analysis source checkout and retained nanopublication ledger",
+        "A selected DOI-linked assertion and offline scoring fixtures"
+      ],
+      "keywords": [
+        "meta analysis",
+        "nanopublication",
+        "nanopub",
+        "rdf",
+        "trig",
+        "hypothesis score",
+        "citation weighting",
+        "doi provenance"
+      ],
+      "outputs": [
+        "Assertion identifier with source and extraction attribution",
+        "RDF graph inventory, assertion counts, and independently calculated score"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [
+        "aii-trace-research-claim"
+      ],
+      "sha256": "dc3cf2e99f3fd34f4f4a7b214fa7f94c2cbd78677e7a2e00f89865412063c8f1",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/src/knowledge_graph/README.md",
+        "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_hypothesis.py",
+        "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_nanopublication.py"
+      ],
+      "title": "Audit a nanopublication and its evidence score"
+    },
+    {
+      "aliases": [
+        "write a skill",
+        "installable skill",
+        "skill authoring",
+        "upstream workflow",
+        "skill manifest"
+      ],
+      "category": "maintain",
+      "description": "Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim.",
+      "id": "aii-author-skill",
+      "inputs": [
+        "One reusable task and observable output",
+        "Public source URL pinned to a reviewed revision",
+        "Existing workflow, prerequisites, and path-level permissions"
+      ],
+      "keywords": [
+        "author skill",
+        "write a skill",
+        "installable skill",
+        "contribute",
+        "upstream workflow",
+        "skill manifest",
+        "scaffold",
+        "licensing",
+        "attribution",
+        "source pin"
+      ],
+      "outputs": [
+        "Skill manifest and workflow draft for review",
+        "Source and licensing decision",
+        "Reproducible check or explicit reference qualification"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "sha256": "f486b32f4b07978adeada94e4eda10367e4e71baab636e3da9af8121d09596fe",
+      "sources": [
+        "https://agentskills.io/specification",
+        "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
+        "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md"
+      ],
+      "title": "Author a reusable Institute skill"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Independently check FEP Evolution’s finite-population transition probabilities and selection-mutation expectations. Trace the scope of the corresponding mathematical and Lean evidence.",
+      "id": "aii-check-finite-evolution",
+      "inputs": [
+        "Pinned FEP Evolution source checkout and lockfile",
+        "Population size, growth rates, type order, and mutation convention",
+        "Pinned Lean and Mathlib only for a separate formal run"
+      ],
+      "keywords": [
+        "fep evolution",
+        "finite population",
+        "evolution",
+        "replicator mutator",
+        "selection mutation",
+        "wright fisher",
+        "transition law",
+        "formal scope"
+      ],
+      "outputs": [
+        "Exact or tolerance-bounded probability and moment checks",
+        "Separate numerical and formal evidence with declared assumptions"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [
+        "aii-compare-inference"
+      ],
+      "sha256": "8e5987bbacf25a838783e6557b5606d8c49d1408a47355e5225d9f82c6a52d05",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
+        "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/formal-synthesis-crosswalk.md",
+        "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/current-reproduction.md"
+      ],
+      "title": "Check a finite evolutionary model"
+    },
+    {
+      "aliases": [
+        "aii sidecar",
+        "repository readiness",
+        "missing hosted checks",
+        "readiness audit"
+      ],
       "category": "audit",
       "description": "Measure documentation, agent, repository metadata, and local gate readiness for a public Institute repository using the organization standard.",
       "id": "aii-check-readiness",
@@ -57,6 +264,12 @@
       "title": "Check Institute repository readiness"
     },
     {
+      "aliases": [
+        "consumer pin",
+        "dependency upgrade",
+        "parser version",
+        "release compatibility"
+      ],
       "category": "maintain",
       "description": "Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update.",
       "id": "aii-check-release-compatibility",
@@ -94,8 +307,18 @@
       "title": "Check release and consumer compatibility"
     },
     {
+      "aliases": [
+        "start learning",
+        "first lesson",
+        "where to begin",
+        "new to active inference",
+        "learning path",
+        "learn without installing",
+        "beginner",
+        "twenty minutes"
+      ],
       "category": "learn",
-      "description": "Choose an Active Inference course level, plan a study sequence, or find the first lesson for a learner, class, or reading group.",
+      "description": "Choose an Active Inference course level, find a short beginner activity that needs no install, or plan a perception-to-action study sequence for a learner, class, or reading group.",
       "id": "aii-choose-learning-path",
       "inputs": [
         "Learning goal and available time",
@@ -107,6 +330,11 @@
         "course",
         "curriculum",
         "beginner",
+        "new to active inference",
+        "first lesson",
+        "twenty minutes",
+        "no install",
+        "without installing",
         "reading group",
         "learning path",
         "prerequisites"
@@ -117,16 +345,23 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "d331a483106f6a01346310596a3237a2d45bd65b64227123d68bd98ab0165338",
+      "sha256": "1dcccb9987311c954035cfea9cc756f9fc0df0e657cb5ab135b0183d04a3364c",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
         "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/data/course_material_sources.yaml",
-        "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/glossary.md"
+        "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/glossary.md",
+        "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/specs/education/gaussian-perception.json",
+        "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json"
       ],
       "title": "Choose a learning path"
     },
     {
+      "aliases": [
+        "misquoted citation",
+        "check a quotation",
+        "citation scope"
+      ],
       "category": "audit",
       "description": "Audit whether a citation supports a sentence by comparing its wording, quantities, scope, and attribution with supplied public excerpts. Use for manuscript edits, quote checking, and numerical citation review.",
       "id": "aii-cogsec-citation-integrity",
@@ -155,6 +390,11 @@
       "title": "Audit citation integrity"
     },
     {
+      "aliases": [
+        "earliest source",
+        "citation chain",
+        "shared origin"
+      ],
       "category": "audit",
       "description": "Trace a public claim through supplied dated excerpts and identify its earliest observed source, changes in wording, and independent or shared evidence. Use for repeated research findings and claims of replication.",
       "id": "aii-cogsec-claim-provenance",
@@ -183,6 +423,11 @@
       "title": "Trace claim provenance"
     },
     {
+      "aliases": [
+        "evaluate reliability",
+        "conflicting sources",
+        "source credibility"
+      ],
       "category": "audit",
       "description": "Assess a public source's reliability and the strength of its specific claim as separate judgments using supplied excerpts. Use when evaluating publication evidence, research claims, or apparently corroborating sources.",
       "id": "aii-cogsec-source-credibility",
@@ -211,6 +456,17 @@
       "title": "Assess source credibility"
     },
     {
+      "aliases": [
+        "beta bernoulli",
+        "coin toss",
+        "coin flip",
+        "julia",
+        "analytic posterior",
+        "pymdp parity",
+        "transition tensor",
+        "action axis",
+        "rxinfer"
+      ],
       "category": "model",
       "description": "Check whether a PyMDP round trip, RxInfer calculation, or another active inference implementation agrees with a reference on the same declared model and observations.",
       "id": "aii-compare-inference",
@@ -227,7 +483,12 @@
         "round trip",
         "numeric parity",
         "tolerance",
-        "tensor orientation"
+        "tensor orientation",
+        "transition axis",
+        "tensor axes",
+        "same observation action trace",
+        "filtered posterior",
+        "swap actions"
       ],
       "outputs": [
         "Comparison table with input identity and tolerances",
@@ -237,15 +498,22 @@
       "prerequisites": [
         "aii-validate-gnn"
       ],
-      "sha256": "08613d0c5510a5e69ba5fc8d7859c6af25a7dc5097f18146d52dc883884d6877",
+      "sha256": "10a08c881f3cad9fccd1c9d7b0c512c35fa31f38bb7b2c4a4361def9dbb0f75a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
         "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/a51bae85139ba1e2a60b56de5b4e2f48da03c422/README.md",
-        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md"
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md",
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/input/gnn_files/discrete/two_state_bistable.md"
       ],
       "title": "Compare inference results"
     },
     {
+      "aliases": [
+        "shaded disc",
+        "convex concave",
+        "categorical sensor",
+        "discrete bayes"
+      ],
       "category": "model",
       "description": "Use the Step-by-Step shaded-disc lesson to calculate a categorical Bayes update, change one observation in a model copy, and explain the trace difference.",
       "id": "aii-discrete-perception",
@@ -279,6 +547,60 @@
       "title": "Run a discrete perception model"
     },
     {
+      "aliases": [
+        "expected free energy",
+        "exploration exploitation",
+        "policy precision",
+        "college 101 action",
+        "value of information",
+        "explore versus exploit",
+        "teach policy selection"
+      ],
+      "category": "learn",
+      "description": "Teach or work a College 101 exercise on expected free energy, exploration versus exploitation, policy precision, or how posterior policy probabilities determine action probabilities.",
+      "id": "aii-explain-policy-selection",
+      "inputs": [
+        "A categorical belief update and familiarity with the exponential function",
+        "Outcome preferences and predictive distributions for each policy",
+        "A declared expected free-energy cost convention and precision"
+      ],
+      "keywords": [
+        "expected free energy",
+        "policy selection",
+        "exploration",
+        "exploitation",
+        "college 101",
+        "pragmatic value",
+        "epistemic value",
+        "policy precision",
+        "t-maze"
+      ],
+      "outputs": [
+        "Policy comparison with a scope and sign convention",
+        "Normalized action or policy probabilities",
+        "Explanation of the value of an informative observation"
+      ],
+      "pack": "core",
+      "prerequisites": [
+        "aii-discrete-perception"
+      ],
+      "sha256": "393273f211db340b67fae14c9eb69135f2861a47b13b560d82695aac7dcbb10b",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/courses/blob/e3876ad422df4d2c3be34d10a513cae2d5ac652a/course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
+        "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+        "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/manuscript/30_policy_inference.md"
+      ],
+      "title": "Explain policy selection and exploration"
+    },
+    {
+      "aliases": [
+        "sensory precision",
+        "continuous posterior",
+        "gaussian belief",
+        "noisy sensor",
+        "gaussian posterior mean",
+        "change the observation precision"
+      ],
       "category": "learn",
       "description": "Compute and explain a Gaussian Bayesian percept, compare prior and sensory precision, or distinguish surprisal from variational free energy in the START lab.",
       "id": "aii-gaussian-perception",
@@ -311,6 +633,14 @@
       "title": "Explain Gaussian perception and precision"
     },
     {
+      "aliases": [
+        "phoneme prediction",
+        "grapheme to phoneme",
+        "ailm",
+        "shared prefix",
+        "g2p",
+        "offline language demo"
+      ],
       "category": "apply",
       "description": "Run the offline AILM demo or connected language runtime and interpret trace events, local predictions, and out-of-vocabulary handling.",
       "id": "aii-inspect-language-trace",
@@ -343,6 +673,48 @@
       "title": "Inspect an active inference language-model trace"
     },
     {
+      "aliases": [],
+      "category": "apply",
+      "description": "Compare categorical belief aggregation in Active Fedference and verify agreement across direct, local process, and loopback round adapters with an offline replay receipt.",
+      "id": "aii-replay-federated-beliefs",
+      "inputs": [
+        "Pinned public Active Fedference source checkout and default locked environment",
+        "Categorical belief vectors with shared support",
+        "New local output directory"
+      ],
+      "keywords": [
+        "fedference",
+        "federated",
+        "federated belief",
+        "log linear pool",
+        "belief sharing",
+        "consensus",
+        "loopback",
+        "replay"
+      ],
+      "outputs": [
+        "Consensus vectors and effective weight diagnostics",
+        "Replay integrity result with solver status and transport scope"
+      ],
+      "pack": "applications",
+      "prerequisites": [
+        "aii-gaussian-perception"
+      ],
+      "sha256": "d8e92568b3b3ca9cf15150fcad49098c658eb2a5174ecb3195d236afdcc3bee7",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/README.md",
+        "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/02_compare_aggregation_methods.py",
+        "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/03_federation_boundaries.py"
+      ],
+      "title": "Replay federated belief aggregation"
+    },
+    {
+      "aliases": [
+        "rebuild manuscript",
+        "replay a result",
+        "research artifact",
+        "power analysis"
+      ],
       "category": "audit",
       "description": "Verify a public artifact against an archive or rerun a source-bound scientific build to reproduce a figure, manuscript, or numerical output.",
       "id": "aii-reproduce-artifact",
@@ -379,6 +751,12 @@
       "title": "Reproduce a research artifact"
     },
     {
+      "aliases": [
+        "computeference",
+        "host-only model",
+        "verified bundle",
+        "hmm binding"
+      ],
       "category": "apply",
       "description": "Install the public Active Computeference release, validate its bundled GNN models, or run its pure analytic Bayesian examples on offline inputs.",
       "id": "aii-run-computeference",
@@ -413,6 +791,47 @@
       "title": "Run public Active Computeference examples"
     },
     {
+      "aliases": [],
+      "category": "apply",
+      "description": "Execute Biofirm’s offline synthetic ecological control notebook and explain how observations, inferred state, and actions relate over a short trajectory.",
+      "id": "aii-run-ecological-control",
+      "inputs": [
+        "Pinned public Biofirm source, notebook, and locked development environment",
+        "Packaged configuration and declared deterministic seed"
+      ],
+      "keywords": [
+        "biofirm",
+        "biofirm notebook",
+        "synthetic ecology",
+        "ecological control",
+        "trajectory",
+        "bioregion",
+        "offline notebook"
+      ],
+      "outputs": [
+        "A short trajectory with simulation step and record counts",
+        "An explanation of the observed input, state estimate, and control action"
+      ],
+      "pack": "applications",
+      "prerequisites": [
+        "aii-discrete-perception"
+      ],
+      "sha256": "7b45496e506252fb457af52c78011df28879cca216b7dfaef5841a6dc10a410e",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
+        "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb",
+        "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py",
+        "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/gate.md"
+      ],
+      "title": "Run a seeded ecological control walkthrough"
+    },
+    {
+      "aliases": [
+        "h3 cell",
+        "spatial free energy",
+        "geographic inference",
+        "geo-infer"
+      ],
       "category": "apply",
       "description": "Index a public or synthetic location with H3, run a categorical GEO-INFER belief update, or inspect a spatial free-energy decomposition.",
       "id": "aii-run-spatial-inference",
@@ -448,6 +867,12 @@
       "title": "Run a spatial active inference example"
     },
     {
+      "aliases": [
+        "claim support",
+        "audit a result",
+        "figure claim",
+        "what did the result prove"
+      ],
       "category": "audit",
       "description": "Audit a quantitative claim, theorem, figure, or reported count by following it from a versioned paper to its supporting data, code, declaration, or primary source.",
       "id": "aii-trace-research-claim",
@@ -482,6 +907,12 @@
       "title": "Trace a research claim to its evidence"
     },
     {
+      "aliases": [
+        "validate gnn",
+        "parser syntax",
+        "strict parser",
+        "check a gnn specification"
+      ],
       "category": "model",
       "description": "Strictly validate or type-check a Generalized Notation Notation model, resolve model-kind and parser-version mismatches, or distinguish validation from backend execution.",
       "id": "aii-validate-gnn",
@@ -513,6 +944,49 @@
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/course_development/gnn/01_gnn_syntax/lab.md"
       ],
       "title": "Validate a GNN model"
+    },
+    {
+      "aliases": [
+        "model-record schema",
+        "gnn model record",
+        "packaged schema",
+        "source digest",
+        "model record provenance"
+      ],
+      "category": "model",
+      "description": "Check the GNN model-record JSON product at a pinned reader revision. Verify the source digest, packaged schema when advertised, readability, compliance, type checking, and extraction metadata.",
+      "id": "aii-validate-gnn-model-record",
+      "inputs": [
+        "A pinned GNN source checkout or installed distribution and its declared capabilities",
+        "The original model bytes and an intended downstream operation",
+        "A compliant fixture, an incomplete fixture, and a deliberately missing path for a qualification run"
+      ],
+      "keywords": [
+        "gnn model record",
+        "model record",
+        "gnn.model_record",
+        "packaged json schema",
+        "source digest",
+        "consumer contract",
+        "unreadable fixture",
+        "distribution provenance"
+      ],
+      "outputs": [
+        "JSON record or structured read error with the exact CLI exit status",
+        "Independent digest, parse and gate outcomes, and evidence for required extraction fields",
+        "Reader identity, source revision, and packaged schema availability"
+      ],
+      "pack": "core",
+      "prerequisites": [
+        "aii-validate-gnn"
+      ],
+      "sha256": "38a6fa068ed50fd63983bb4c00efe81c97d2d2c7774839ff1d36bdc60f118c8e",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/development/interop_api.md",
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/f6e09960b6ff855437989a323b17f25b74f4d0d9/examples/model_records/README.md",
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/pull/592"
+      ],
+      "title": "Validate a GNN model record"
     }
   ]
 }

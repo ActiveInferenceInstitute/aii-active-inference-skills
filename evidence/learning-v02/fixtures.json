@@ -1,0 +1,31 @@
+{
+  "gaussian": {
+    "observation": -1.5,
+    "prior_mean": -0.25,
+    "prior_precision": 2.0,
+    "sensory_precisions": [3.0, 6.0],
+    "expected_means": [-1.0, -1.1875],
+    "expected_variances": [0.2, 0.125]
+  },
+  "categorical": {
+    "prior": [0.25, 0.75],
+    "likelihood": [[0.9, 0.3], [0.1, 0.7]],
+    "expected_evidence": [0.45, 0.55],
+    "expected_posteriors": [[0.5, 0.5], [0.045454545454545456, 0.9545454545454546]]
+  },
+  "policy": {
+    "food_score": 3.0,
+    "no_food_score": -1.0,
+    "exploitation_food_probabilities": [1.0, 0.7, 0.5],
+    "exploration_food_probability": 0.5,
+    "revealed_context_prior": [0.5, 0.5],
+    "precision_exercise_costs": [-5.0, -3.0],
+    "policy_precisions": [0.1, 1.0, 10.0],
+    "expected_preferred_policies": ["exploit", "exploit", "explore"],
+    "expected_preferred_policy_probabilities": [
+      0.549833997312478,
+      0.8807970779778823,
+      0.9999999979388464
+    ]
+  }
+}

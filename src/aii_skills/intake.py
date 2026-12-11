@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+from collections import Counter
 from functools import cache
 from pathlib import Path, PurePosixPath
 from urllib.error import HTTPError, URLError
@@ -67,6 +68,9 @@ def _validate_source(row, data_dir):
     _require_string(row, "id", _IDENTIFIER)
     repository = _require_string(row, "repository", _REPOSITORY)
     _safe_path(repository)
+    repository_id = row.get("repository_id")
+    if repository_id is not None and (type(repository_id) is not int or repository_id < 1):
+        raise ValueError(f"Invalid GitHub repository ID: {repository_id!r}")
     _digest(row, "revision", 40)
     _safe_path(row.get("path"))
     _safe_path(row.get("license_path"))
@@ -77,6 +81,16 @@ def _validate_source(row, data_dir):
     license_id = _require_string(row, "license", _LICENSE)
     pack = _require_string(row, "pack", _IDENTIFIER)
     _require_string(row, "skill_id", _IDENTIFIER)
+    rights = row.get("rights", [])
+    if not isinstance(rights, list):
+        raise ValueError(f"Invalid rights records: {row['id']}")
+    paths = {row["path"], row["license_path"]}
+    for record in rights:
+        if not isinstance(record, dict) or _safe_path(record.get("path")).as_posix() in paths:
+            raise ValueError(f"Repeated or invalid rights path: {row['id']}")
+        paths.add(record["path"])
+        _digest(record, "sha256", 64)
+        _digest(record, "git_blob_sha1", 40)
     if not isinstance(row.get("review"), str) or not row["review"].strip():
         raise ValueError(f"Source review is missing: {row['id']}")
 
@@ -112,6 +126,8 @@ def validate_sources(data_dir: Path) -> dict:
 
     ids = set()
     pins = set()
+    repository_ids: dict[str, int] = {}
+    names: dict[int, str] = {}
     for row in sources:
         _validate_source(row, data_dir)
         pin = (row["repository"].casefold(), row["revision"], row["path"])
@@ -119,12 +135,26 @@ def validate_sources(data_dir: Path) -> dict:
             raise ValueError(f"Duplicate source ID or pinned path: {row['id']}")
         ids.add(row["id"])
         pins.add(pin)
+        repository_id = row.get("repository_id")
+        if repository_id is not None:
+            name = row["repository"].casefold()
+            if repository_ids.setdefault(name, repository_id) != repository_id:
+                raise ValueError(f"Conflicting IDs for repository {name}")
+            if names.setdefault(repository_id, name) != name:
+                raise ValueError(f"Conflicting names for repository ID {repository_id}")
     return lock
 
 
 class _NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+class _MetadataError(ValueError):
+    def __init__(self, message: str, *, reason: str, rejected: bool = False) -> None:
+        super().__init__(message)
+        self.reason = reason
+        self.rejected = rejected
 
 
 class _PublicMetadata:
@@ -134,7 +164,7 @@ class _PublicMetadata:
         self.opener = build_opener(_NoRedirect())
         self.get = cache(self._get)
 
-    def _get(self, path):
+    def _get(self, path, *, allow_list=False):
         request = Request(
             f"https://api.github.com/{path}",
             headers={
@@ -147,30 +177,63 @@ class _PublicMetadata:
             with self.opener.open(request, timeout=10) as response:
                 content = response.read(_MAX_RESPONSE_BYTES + 1)
         except HTTPError as error:
-            raise ValueError(f"GitHub metadata request failed (HTTP {error.code})") from error
+            reason = "http"
+            if error.code == 404:
+                reason = "not-found"
+            elif error.code == 429 or (
+                error.headers and error.headers.get("X-RateLimit-Remaining") == "0"
+            ):
+                reason = "rate-limit"
+            raise _MetadataError(
+                f"GitHub metadata request failed (HTTP {error.code})", reason=reason
+            ) from error
         except (OSError, URLError) as error:
-            raise ValueError("GitHub metadata request was unavailable") from error
+            raise _MetadataError(
+                "GitHub metadata request was unavailable", reason="network"
+            ) from error
         if len(content) > _MAX_RESPONSE_BYTES:
             raise ValueError("GitHub metadata response exceeded its size limit")
         data = json.loads(content)
-        if not isinstance(data, dict):
+        if not isinstance(data, list if allow_list else dict):
             raise ValueError("Invalid GitHub metadata response")
         return data
 
-    def public_head(self, repository):
-        metadata = self.get(f"repos/{repository}")
-        if (
-            metadata.get("private") is not False
-            or str(metadata.get("full_name", "")).casefold() != repository.casefold()
-            or metadata.get("visibility") != "public"
-        ):
-            raise ValueError("Repository visibility or identity could not be confirmed")
-        branch = _safe_path(metadata.get("default_branch"))
+    def _public_identity(self, repository, repository_id):
+        endpoint = f"repositories/{repository_id}" if repository_id else f"repos/{repository}"
+        metadata = self.get(endpoint)
+        if metadata.get("private") is not False or metadata.get("visibility") != "public":
+            raise _MetadataError(
+                "Repository visibility could not be confirmed", reason="visibility"
+            )
+        current = _require_string(metadata, "full_name", _REPOSITORY)
+        if repository_id:
+            same_owner = current.split("/")[0].casefold() == repository.split("/")[0].casefold()
+            same_identity = metadata.get("id") == repository_id and same_owner
+        else:
+            same_identity = current.casefold() == repository.casefold()
+        if not same_identity:
+            raise _MetadataError(
+                "Repository identity differs from the reviewed source",
+                reason="identity",
+                rejected=True,
+            )
+        _safe_path(current)
+        return current, _safe_path(metadata.get("default_branch"))
+
+    def _branch_commit(self, repository, branch):
         head = self.get(f"repos/{repository}/git/ref/heads/{quote(str(branch), safe='/')}")
         ref = head.get("object")
         if not isinstance(ref, dict) or ref.get("type") != "commit":
             raise ValueError("GitHub did not return a default-branch commit")
         return _digest(ref, "sha", 40)
+
+    def public_head(self, repository):
+        current, branch = self._public_identity(repository, None)
+        return self._branch_commit(current, branch)
+
+    def public_source(self, repository, repository_id):
+        current, branch = self._public_identity(repository, repository_id)
+        return current, self._branch_commit(current, branch)
 
     def _walk_tree(self, endpoint, path):
         parent = self.get(endpoint)
@@ -195,40 +258,54 @@ class _PublicMetadata:
         else:
             entry = next((item for item in tree["tree"] if item["path"] == path), None)
         if entry is None:
-            raise ValueError(f"Source path is unavailable at {revision}: {path}")
+            raise _MetadataError(
+                f"Source path is unavailable at {revision}: {path}", reason="path-missing"
+            )
         if entry.get("type") != "blob" or entry.get("mode") != "100644":
-            raise ValueError(f"Source path is not a regular, non-executable file: {path}")
+            raise _MetadataError(
+                f"Source path is not a regular, non-executable file: {path}",
+                reason="file-mode",
+                rejected=True,
+            )
         return _digest(entry, "sha", 40)
 
 
 def _compare_source(row, api):
-    repository = row["repository"]
-    head = api.public_head(repository)
+    reviewed_repository = row["repository"]
+    repository, head = api.public_source(reviewed_repository, row.get("repository_id"))
+    renamed = repository != reviewed_repository
     candidates = {}
     changed_paths = []
-    for path_key, digest_key in (
-        ("path", "git_blob_sha1"),
-        ("license_path", "license_git_blob_sha1"),
-    ):
-        path = row[path_key]
+    reviewed_paths = {
+        row["path"]: row["git_blob_sha1"],
+        row["license_path"]: row["license_git_blob_sha1"],
+    }
+    reviewed_paths.update({item["path"]: item["git_blob_sha1"] for item in row.get("rights", [])})
+    for path, expected in reviewed_paths.items():
         pinned = api.blob(repository, row["revision"], path)
-        if pinned != row[digest_key]:
-            return {"status": "rejected", "detail": f"Pinned Git object differs: {path}"}
+        if pinned != expected:
+            return {
+                "status": "rejected",
+                "reason": "pin-mismatch",
+                "detail": f"Pinned Git object differs: {path}",
+            }
         candidate = api.blob(repository, head, path)
-        candidates[path_key] = candidate
+        candidates[path] = candidate
         if candidate != pinned:
             changed_paths.append(path)
 
     status = "unchanged"
-    if changed_paths:
+    if changed_paths or renamed:
         status = "review-required"
     elif head != row["revision"]:
         status = "same-content"
     return {
         "status": status,
+        "candidate_repository": repository,
         "candidate_revision": head,
         "candidate_blobs": candidates,
         "changed_paths": changed_paths,
+        "renamed": renamed,
     }
 
 
@@ -242,11 +319,31 @@ def plan_sources(data_dir: Path, *, online: bool = False) -> dict:
             key: row[key]
             for key in ("id", "repository", "revision", "path", "license", "mode", "pack")
         }
+        entry["repository_id"] = row.get("repository_id")
         entry["status"] = "pinned"
         if api is not None:
             try:
                 entry.update(_compare_source(row, api))
+            except _MetadataError as error:
+                entry.update(
+                    status="rejected" if error.rejected else "unavailable",
+                    reason=error.reason,
+                    detail=str(error),
+                )
             except (KeyError, TypeError, ValueError) as error:
-                entry.update(status="unavailable", detail=str(error))
+                entry.update(status="unavailable", reason="invalid-data", detail=str(error))
         entries.append(entry)
-    return {"schema": "aii-source-plan/v1", "online": online, "sources": entries}
+    return {
+        "schema": "aii-source-plan/v1",
+        "online": online,
+        "summary": dict(sorted(Counter(entry["status"] for entry in entries).items())),
+        "sources": entries,
+    }
+
+
+def source_plan_failed(result: dict) -> bool:
+    """Whether an online source check needs maintainer review."""
+    return any(
+        entry["status"] in {"rejected", "review-required", "unavailable"}
+        for entry in result["sources"]
+    )

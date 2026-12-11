@@ -22,13 +22,14 @@ uv run aii-skills verify
 You can also install the release wheel locally and use the catalog offline.
 
 ```sh
-uv tool install ./aii_active_inference_skills-0.1.0-py3-none-any.whl
+uv tool install ./aii_active_inference_skills-0.2.0-py3-none-any.whl
 aii-skills list --kind repositories
+aii-skills route "beginner Gaussian lab" --runtime no-install --minutes 20 --explain
 aii-skills export --target codex --out ./my-project --dry-run
 aii-skills export --target codex --out ./my-project
 ```
 
-Use `--target claude` for Claude Code or `--target portable` for a plain skills directory. The default export includes the core skills. Add `--pack core --pack cogsec-evidence` to install both packs, or use `--skill aii-validate-gnn` for a single skill plus its prerequisites. Start a fresh agent session in the destination project after export.
+Use `--target claude` for Claude Code or `--target portable` for a plain skills directory. The default export includes the core skills. Add `--pack core --pack cogsec-evidence` to install the core and evidence packs, or use `--skill aii-validate-gnn` for a single skill plus its prerequisites. Start a fresh agent session in the destination project after export.
 
 See the [installation guide](docs/guides/installation.md) for discovery and the [contributor guide](CONTRIBUTING.md) for new routes or skills. Original material uses Apache-2.0. The [third-party notices](NOTICE) document source terms.
 

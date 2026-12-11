@@ -41,7 +41,7 @@ def markdown_skill(skill: dict, workflow: str) -> str:
     return "\n\n".join(fields) + "\n"
 
 
-def markdown_catalog(repositories: list[dict]) -> str:
+def markdown_catalog(repositories: list[dict], profiles: list[dict]) -> str:
     sections = [
         "# Public repository routes\n",
         "Each route names a task and points to a source at a reviewed revision. "
@@ -66,7 +66,17 @@ def markdown_catalog(repositories: list[dict]) -> str:
                 f"Skills {links}. [Source]({repository_url(row)})"
             )
         sections.append("")
-    sections.append("## Historical repositories\n")
+    sections.append("## Specific task profiles\n")
+    for profile in profiles:
+        if profile["id"].startswith("repo-"):
+            continue
+        entry = {**profile, "name": profile["repository"]}
+        linked_runs = ", ".join(f"`{run}`" for run in profile["evidence"])
+        evidence = f" Recorded evidence {linked_runs}." if linked_runs else ""
+        sections.append(
+            f"- **{profile['id']}**. {profile['task']}{evidence} [Source]({repository_url(entry)})"
+        )
+    sections.append("\n## Historical repositories\n")
     for row in repositories:
         if row["status"] == "archived":
             migration = f" [Successor]({row['migration_url']})" if row.get("migration_url") else ""
@@ -74,6 +84,55 @@ def markdown_catalog(repositories: list[dict]) -> str:
                 f"- {row['name'].split('/', 1)[1]}. [Archived source]({repository_url(row)}){migration}"
             )
     return "\n".join(sections) + "\n"
+
+
+def build_profiles(repositories: list[dict], authored: list[dict], runs: list[dict]) -> list[dict]:
+    public = {row["name"]: row for row in repositories if row["status"] != "archived"}
+    receipts = {run["id"]: run for run in runs}
+    profiles = []
+    for row in public.values():
+        short = row["name"].rsplit("/", 1)[-1]
+        aliases = [row["name"]]
+        if short.casefold() not in {"start", "courses"}:
+            aliases.append(short)
+        profiles.append(
+            {
+                **{
+                    key: row[key]
+                    for key in (
+                        "category",
+                        "task",
+                        "expected",
+                        "path",
+                        "revision",
+                        "prerequisites",
+                        "skills",
+                    )
+                },
+                "id": f"repo-{row['id']}" if row["id"] else "repo-self",
+                "repository": row["name"],
+                "aliases": aliases,
+                "audiences": [],
+                "evidence": [],
+            }
+        )
+    for profile in authored:
+        row = public[profile["repository"]]
+        linked = [receipts[key] for key in profile.get("evidence", [])]
+        revision = linked[0]["revision"] if linked else row["revision"]
+        profiles.append(
+            {
+                "category": row["category"],
+                "expected": " ".join(dict.fromkeys(run["expected"] for run in linked))
+                if linked
+                else row["expected"],
+                "prerequisites": row["prerequisites"],
+                "evidence": [],
+                "revision": revision,
+                **profile,
+            }
+        )
+    return sorted(profiles, key=lambda profile: profile["id"])
 
 
 def build(root: Path, *, check: bool) -> None:
@@ -85,6 +144,9 @@ def build(root: Path, *, check: bool) -> None:
     for pack in packs:
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", pack) or pack == "all":
             raise ValueError(f"Invalid pack name: {pack}")
+    routing = json.loads((root / "definitions/routing.json").read_text(encoding="utf-8"))
+    if routing.get("schema") != "aii-routing-definitions/v1":
+        raise ValueError("Unsupported routing definitions")
     skills = []
     for pack, members in packs.items():
         for manifest in sorted((root / "definitions" / pack).glob("*/skill.json")):
@@ -105,6 +167,7 @@ def build(root: Path, *, check: bool) -> None:
                 {
                     **skill,
                     "pack": pack,
+                    "aliases": routing["skill_aliases"].get(skill["id"], []),
                     "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
                 }
             )
@@ -125,7 +188,12 @@ def build(root: Path, *, check: bool) -> None:
     outputs[evidence / "runs.json"] = run_data
     outputs[data / "runs.json"] = run_data
     repositories = rows(data, "repositories.json", "aii-repositories/v1", "repositories")
-    outputs[root / "docs/reference/repository-routes.md"] = markdown_catalog(repositories)
+    unknown = routing["skill_aliases"].keys() - {skill["id"] for skill in skills}
+    if unknown:
+        raise ValueError(f"Routing aliases name unknown skills: {sorted(unknown)}")
+    profiles = build_profiles(repositories, routing["routes"], runs)
+    outputs[data / "routes.json"] = json_document({"schema": "aii-routes/v1", "routes": profiles})
+    outputs[root / "docs/reference/repository-routes.md"] = markdown_catalog(repositories, profiles)
     outputs[data / "LICENSE"] = (root / "LICENSE").read_text(encoding="utf-8")
     for path, content in outputs.items():
         if check:

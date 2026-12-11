@@ -11,6 +11,7 @@ from pathlib import Path
 from aii_skills.catalog import CATEGORIES, Catalog, repository_url
 from aii_skills.export import TARGETS, export_skills
 from aii_skills.intake import plan_sources, validate_sources
+from aii_skills.routing import AUDIENCES, KINDS, RUNTIMES, RouteFilters
 
 RELEASE_RUNS = {
     "start-gaussian": "aii-gaussian-perception",
@@ -22,6 +23,19 @@ RELEASE_RUNS = {
     "computeference-public-quickstart": "aii-run-computeference",
     "geo-public-quickstart": "aii-run-spatial-inference",
     "ailm-public-quickstart": "aii-inspect-language-trace",
+    "learning-perception-transfer": "aii-choose-learning-path",
+    "college101-policy-selection": "aii-explain-policy-selection",
+    "college101-worksheet-merged": "aii-explain-policy-selection",
+    "step-by-step-policy-trace": "aii-explain-policy-selection",
+    "gnn-transition-axis-parity": "aii-compare-inference",
+    "gnn-model-record-installed-wheel": "aii-validate-gnn-model-record",
+    "chess-decision": "aii-audit-game-decisions",
+    "card-replay": "aii-audit-game-decisions",
+    "fedference": "aii-replay-federated-beliefs",
+    "ecological-control": "aii-run-ecological-control",
+    "finite-evolution": "aii-check-finite-evolution",
+    "field-aggregate": "aii-audit-field-transfer",
+    "nanopublication": "aii-audit-nanopublications",
 }
 
 
@@ -30,6 +44,13 @@ def _version() -> str:
         return version("aii-active-inference-skills")
     except PackageNotFoundError:
         return "source checkout"
+
+
+def positive_int(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("expected a positive number of minutes")
+    return number
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -46,6 +67,12 @@ def build_parser() -> argparse.ArgumentParser:
     routing.add_argument("task", nargs="+")
     routing.add_argument("--category", choices=CATEGORIES)
     routing.add_argument("--limit", type=int, choices=range(1, 21), default=5)
+    routing.add_argument("--kind", choices=KINDS)
+    routing.add_argument("--pack", default="all")
+    routing.add_argument("--audience", choices=AUDIENCES)
+    routing.add_argument("--minutes", type=positive_int)
+    routing.add_argument("--runtime", choices=RUNTIMES)
+    routing.add_argument("--explain", action="store_true")
     routing.add_argument("--json", action="store_true")
     showing = commands.add_parser("show", help="Show a skill or repository route")
     showing.add_argument("name")
@@ -57,12 +84,28 @@ def build_parser() -> argparse.ArgumentParser:
     source_commands = source.add_subparsers(dest="source_action", required=True)
     plan = source_commands.add_parser("plan", help="Report locked sources and reviewable updates")
     plan.add_argument("--online", action="store_true", help="check public GitHub metadata")
+    plan.add_argument("--strict", action="store_true", help="fail on pins that require review")
+    repositories = commands.add_parser("repositories", help="Inspect public repository inventory")
+    repository_commands = repositories.add_subparsers(dest="repository_action", required=True)
+    inventory = repository_commands.add_parser("plan", help="Preview public inventory changes")
+    inventory.add_argument("--online", required=True, action="store_true")
+    author = commands.add_parser("author", help="Scaffold a reviewed skill draft")
+    author.add_argument("skill_id")
+    author.add_argument("--project", type=Path, default=Path.cwd())
+    author.add_argument("--pack", default="core")
+    author.add_argument("--title", required=True)
+    author.add_argument("--category", required=True, choices=CATEGORIES)
+    author.add_argument("--source", required=True)
+    author.add_argument("--dry-run", action="store_true")
     exporting = commands.add_parser("export", help="Stage skills in a project directory")
     exporting.add_argument("--target", choices=TARGETS, required=True)
     exporting.add_argument("--out", type=Path, required=True)
     exporting.add_argument("--pack", action="append", default=[])
     exporting.add_argument("--skill", action="append", default=[])
-    exporting.add_argument("--dry-run", action="store_true")
+    export_mode = exporting.add_mutually_exclusive_group()
+    export_mode.add_argument("--dry-run", action="store_true")
+    export_mode.add_argument("--status", action="store_true")
+    exporting.add_argument("--upgrade", action="store_true")
     exporting.add_argument("--json", action="store_true")
     return parser
 
@@ -101,7 +144,16 @@ def _listing(catalog: Catalog, args: argparse.Namespace) -> None:
 
 
 def _route(catalog: Catalog, args: argparse.Namespace) -> None:
-    matches = catalog.route(" ".join(args.task), args.category, args.limit)
+    filters = RouteFilters(
+        kind=args.kind,
+        pack=args.pack,
+        audience=args.audience,
+        minutes=args.minutes,
+        runtime=args.runtime,
+    )
+    matches = catalog.route(
+        " ".join(args.task), args.category, args.limit, filters=filters, explain=args.explain
+    )
     if args.json:
         _json(matches)
         return
@@ -119,7 +171,10 @@ def _route(catalog: Catalog, args: argparse.Namespace) -> None:
         else:
             print(f"{match['name']} [{match['qualification']}]  {match['task']}")
             print(f"  Prerequisites: {', '.join(match['prerequisites']) or 'none'}")
-            print(f"  {match['url']}")
+            print(f"  {match['route_id']} | {match['url']}")
+        if args.explain:
+            terms = ", ".join(entry["explanation"]["terms"])
+            print(f"  Matched {terms} ({entry['explanation']['score']})")
 
 
 def _verify(catalog: Catalog, *, release: bool) -> dict:
@@ -141,6 +196,21 @@ def _verify(catalog: Catalog, *, release: bool) -> dict:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.action == "author":
+            from aii_skills.author import scaffold_skill
+
+            _json(
+                scaffold_skill(
+                    args.project,
+                    pack=args.pack,
+                    skill_id=args.skill_id,
+                    title=args.title,
+                    category=args.category,
+                    source=args.source,
+                    dry_run=args.dry_run,
+                )
+            )
+            return 0
         catalog = Catalog()
         if args.action == "list":
             _listing(catalog, args)
@@ -156,22 +226,40 @@ def main(argv: list[str] | None = None) -> int:
             result = _verify(catalog, release=args.release)
             _json(result)
         elif args.action == "sources":
-            _json(plan_sources(catalog.data_dir, online=args.online))
+            if args.strict and not args.online:
+                raise ValueError("--strict requires --online")
+            result = plan_sources(catalog.data_dir, online=args.online)
+            _json(result)
+            if args.strict:
+                from aii_skills.intake import source_plan_failed
+
+                return int(source_plan_failed(result))
+        elif args.action == "repositories":
+            from aii_skills.inventory import plan_inventory
+
+            _json(plan_inventory(catalog.data_dir))
         elif args.action == "export":
             sources = validate_sources(catalog.data_dir)
-            result = export_skills(
-                catalog,
-                args.target,
-                args.out,
-                catalog.selected(args.pack, args.skill),
-                sources,
-                dry_run=args.dry_run,
-            )
+            selected = catalog.selected(args.pack, args.skill)
+            if args.status:
+                from aii_skills.export import export_status
+
+                _json(export_status(catalog, args.target, args.out, selected, sources))
+                return 0
+            options = {"dry_run": args.dry_run}
+            if args.upgrade:
+                options["upgrade"] = True
+            result = export_skills(catalog, args.target, args.out, selected, sources, **options)
             if args.json:
                 _json(result)
             else:
                 verb = "Would stage" if args.dry_run else "Staged"
+                updated = result.get("updated", 0)
                 print(f"{verb} {result['new']} skills in {args.out} for {args.target}.")
+                if updated:
+                    print(
+                        f"{'Would update' if args.dry_run else 'Updated'} {updated} managed skills."
+                    )
     except (OSError, ValueError, KeyError) as error:
         print(f"aii-skills: {error}", file=sys.stderr)
         return 1

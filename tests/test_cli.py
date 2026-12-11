@@ -28,7 +28,13 @@ def test_catalog_order_and_pack_selection(capsys):
         "aii-cogsec-claim-provenance",
         "aii-cogsec-source-credibility",
     }
-    assert len(core) + len(evidence) == len(skills)
+    assert set(row["pack"] for row in skills) >= {
+        "applications",
+        "cogsec-evidence",
+        "core",
+        "research-audit",
+    }
+    assert len(core) == len(Catalog().packs["core"])
 
     active = _json_command(capsys, "list", "--kind", "repositories")
     historical = _json_command(capsys, "list", "--kind", "repositories", "--include-archived")
@@ -105,7 +111,7 @@ def test_optional_export_preserves_license_and_attribution(capsys, tmp_path):
     assert staged["new"] == 3
     root = tmp_path / ".claude/skills"
     upstream_license = (Catalog().data_dir / "upstream/cogsec-evidence/LICENSE").read_bytes()
-    for directory in root.iterdir():
+    for directory in sorted(path for path in root.iterdir() if path.is_dir()):
         assert directory.name.startswith("aii-cogsec-")
         assert (directory / "UPSTREAM-LICENSE").read_bytes() == upstream_license
         assert "CogSecSkills contributors" in (directory / "SKILL.md").read_text(encoding="utf-8")
@@ -134,25 +140,13 @@ def test_core_adaptation_exports_its_mit_license(capsys, tmp_path):
 
 def test_release_gate_requires_passing_runs_for_each_launch_skill(capsys, monkeypatch):
     catalog = Catalog()
-    baseline = {
-        "status": "pass",
-        "source": "https://github.com/ActiveInferenceInstitute/Start",
-        "revision": "1" * 40,
-        "command": "test fixture",
-        "runtime": "test fixture",
-        "fixture_sha256": "2" * 64,
-        "expected": "test fixture",
-        "observed": "test fixture",
-    }
-    catalog.runs = [
-        {**baseline, "id": run_id, "skill_id": slug} for run_id, slug in cli.RELEASE_RUNS.items()
-    ]
     monkeypatch.setattr(cli, "Catalog", lambda: catalog)
     result = _json_command(capsys, "verify", "--release")
-    assert result["runs"]["pass"] == len(cli.RELEASE_RUNS)
+    assert result["runs"]["pass"] >= len(cli.RELEASE_RUNS)
+    prior_unavailable = result["runs"].get("unavailable", 0)
 
     target = next(run for run in catalog.runs if run["id"] == "rxinfer-coin-flip")
     target["status"] = "unavailable"
     assert cli.main(["verify", "--release"]) == 1
     assert "Release requires passing evidence for rxinfer-coin-flip" in capsys.readouterr().err
-    assert _json_command(capsys, "verify")["runs"]["unavailable"] == 1
+    assert _json_command(capsys, "verify")["runs"]["unavailable"] == prior_unavailable + 1

@@ -10,10 +10,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKS = ("core", "cogsec-evidence")
 TIMEOUT = 15
 
 
@@ -128,7 +128,23 @@ async def discover(
             await process.wait()
 
 
-def check_client(client: str, binary: str, project: Path) -> dict:
+def extract_bundles(archives: tuple[Path, ...], project: Path) -> None:
+    """Combine independently staged skill archives, allowing identical prerequisites."""
+    for archive in archives:
+        with zipfile.ZipFile(archive) as package:
+            for member in package.infolist():
+                path = Path(member.filename)
+                if path.is_absolute() or ".." in path.parts or member.is_dir():
+                    raise ValueError(f"Unexpected skill archive member: {member.filename}")
+                destination = project / path
+                contents = package.read(member)
+                if destination.is_file() and destination.read_bytes() != contents:
+                    raise ValueError(f"Release archives disagree on {member.filename}")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(contents)
+
+
+def check_client(client: str, binary: str, project: Path, archives: tuple[Path, ...] = ()) -> dict:
     project.mkdir()
     environment = {"PATH": os.environ["PATH"]}
     subprocess.run(["git", "init", "-q", str(project)], env=environment, check=True)
@@ -150,16 +166,20 @@ def check_client(client: str, binary: str, project: Path) -> dict:
             [*cli, "list", "--json"], cwd=ROOT, env=source_environment, text=True, timeout=TIMEOUT
         )
     )
-    expected = {row["id"]: row["description"] for row in rows if row["pack"] in PACKS}
-    pack_flags = [part for pack in PACKS for part in ("--pack", pack)]
-    subprocess.run(
-        [*cli, "export", "--target", client, "--out", str(project), *pack_flags],
-        cwd=ROOT,
-        env=source_environment,
-        stdout=subprocess.DEVNULL,
-        check=True,
-        timeout=TIMEOUT,
-    )
+    expected = {row["id"]: row["description"] for row in rows}
+    if archives:
+        extract_bundles(archives, project)
+    else:
+        packs = sorted({row["pack"] for row in rows})
+        pack_flags = [part for pack in packs for part in ("--pack", pack)]
+        subprocess.run(
+            [*cli, "export", "--target", client, "--out", str(project), *pack_flags],
+            cwd=ROOT,
+            env=source_environment,
+            stdout=subprocess.DEVNULL,
+            check=True,
+            timeout=TIMEOUT,
+        )
     folder = ".agents" if client == "codex" else ".claude"
     exported = {path.parent.name for path in (project / folder / "skills").glob("*/SKILL.md")}
     if exported != expected.keys():

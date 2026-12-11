@@ -17,7 +17,15 @@
       "skill_id": "aii-cogsec-citation-integrity",
       "review": "Package-scoped Apache-2.0 in CogSec Evidence README and LICENSE. Reviewed for supplied public evidence only. Adapted for active inference research examples.",
       "payload": "upstream/cogsec-evidence/cogsec-citation-integrity.md",
-      "license_file": "upstream/cogsec-evidence/LICENSE"
+      "license_file": "upstream/cogsec-evidence/LICENSE",
+      "repository_id": 1273843058,
+      "rights": [
+        {
+          "path": "plugins/cogsec-evidence/README.md",
+          "sha256": "cf19f89f3308fcb83cc7cc23c287d3d24dccd8ccc6c56a011f5714e38171ad80",
+          "git_blob_sha1": "91a5ddb0c1ac9da895edf4808bc2a22c3a544170"
+        }
+      ]
     },
     {
       "id": "cogsec-claim-provenance",
@@ -35,7 +43,15 @@
       "skill_id": "aii-cogsec-claim-provenance",
       "review": "Package-scoped Apache-2.0 in CogSec Evidence README and LICENSE. Reviewed for supplied public evidence only. Adapted for active inference research examples.",
       "payload": "upstream/cogsec-evidence/cogsec-claim-provenance.md",
-      "license_file": "upstream/cogsec-evidence/LICENSE"
+      "license_file": "upstream/cogsec-evidence/LICENSE",
+      "repository_id": 1273843058,
+      "rights": [
+        {
+          "path": "plugins/cogsec-evidence/README.md",
+          "sha256": "cf19f89f3308fcb83cc7cc23c287d3d24dccd8ccc6c56a011f5714e38171ad80",
+          "git_blob_sha1": "91a5ddb0c1ac9da895edf4808bc2a22c3a544170"
+        }
+      ]
     },
     {
       "id": "cogsec-source-credibility",
@@ -53,7 +69,15 @@
       "skill_id": "aii-cogsec-source-credibility",
       "review": "Package-scoped Apache-2.0 in CogSec Evidence README and LICENSE. Reviewed for supplied public evidence only. Adapted for active inference research examples.",
       "payload": "upstream/cogsec-evidence/cogsec-source-credibility.md",
-      "license_file": "upstream/cogsec-evidence/LICENSE"
+      "license_file": "upstream/cogsec-evidence/LICENSE",
+      "repository_id": 1273843058,
+      "rights": [
+        {
+          "path": "plugins/cogsec-evidence/README.md",
+          "sha256": "cf19f89f3308fcb83cc7cc23c287d3d24dccd8ccc6c56a011f5714e38171ad80",
+          "git_blob_sha1": "91a5ddb0c1ac9da895edf4808bc2a22c3a544170"
+        }
+      ]
     },
     {
       "id": "gnn-parsing",
@@ -69,7 +93,20 @@
       "mode": "reference",
       "pack": "core",
       "skill_id": "aii-validate-gnn",
-      "review": "The pinned REUSE.toml and NOTICE identify src/gnn as Apache-2.0 tooling. Consult the public GNN quick start for CLI contract and the local skill for source navigation."
+      "review": "The pinned REUSE.toml and NOTICE identify src/gnn as Apache-2.0 tooling. Consult the public GNN quick start for CLI contract and the local skill for source navigation.",
+      "repository_id": 622673569,
+      "rights": [
+        {
+          "path": "NOTICE",
+          "sha256": "ee300e03795c8ba31e6aba494bd036fe078097512193d77bc654c7170ed4903d",
+          "git_blob_sha1": "cc0f5f3d4e8df4e646d5cf28c835d3bbfa90f2fa"
+        },
+        {
+          "path": "REUSE.toml",
+          "sha256": "843d59a9b05df6eea290af089a75f065d9a746964a3a68f8e03c13701c85b1c9",
+          "git_blob_sha1": "77eda2573272911045d01905ec65e340af094385"
+        }
+      ]
     },
     {
       "id": "courses-learning",
@@ -85,7 +122,15 @@
       "mode": "reference",
       "pack": "core",
       "skill_id": "aii-choose-learning-path",
-      "review": "The pinned README and LICENSE declare CC BY 4.0. The Institute skill supplies repository context. Course sources and catalog retain ownership."
+      "review": "The pinned README and LICENSE declare CC BY 4.0. The Institute skill supplies repository context. Course sources and catalog retain ownership.",
+      "repository_id": 1153031275,
+      "rights": [
+        {
+          "path": "README.md",
+          "sha256": "201e7519bd1f3cbca63332a76ce9727a3e70ebf045396cdde68f36797dd35d5b",
+          "git_blob_sha1": "763ad8e33dc94fde84b343baf577ae21c74b8746"
+        }
+      ]
     },
     {
       "id": "power-analysis",
@@ -103,7 +148,15 @@
       "skill_id": "aii-reproduce-artifact",
       "review": "The pinned skill frontmatter declares MIT, consistent with the repository LICENSE. The adaptation narrows its fresh-output-root, quality, hydration, audit, and render sequence to artifact reproduction. Benchmark fixtures and renderer infrastructure have separate rights and availability.",
       "payload": "upstream/core/power-analysis.md",
-      "license_file": "upstream/core/active-inference-power.LICENSE"
+      "license_file": "upstream/core/active-inference-power.LICENSE",
+      "repository_id": 1316699637,
+      "rights": [
+        {
+          "path": "README.md",
+          "sha256": "08667eadb608eb1e10dbda69fef90a8fad26465b77f1038feea6174f5710eab6",
+          "git_blob_sha1": "680fb59cd3f127d3e00746bed6a22e6c1a1a8898"
+        }
+      ]
     }
   ]
 }

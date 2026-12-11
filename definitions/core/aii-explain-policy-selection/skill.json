@@ -1,0 +1,15 @@
+{
+  "id": "aii-explain-policy-selection",
+  "title": "Explain policy selection and exploration",
+  "description": "Teach or work a College 101 exercise on expected free energy, exploration versus exploitation, policy precision, or how posterior policy probabilities determine action probabilities.",
+  "category": "learn",
+  "keywords": ["expected free energy", "policy selection", "exploration", "exploitation", "college 101", "pragmatic value", "epistemic value", "policy precision", "t-maze"],
+  "prerequisites": ["aii-discrete-perception"],
+  "inputs": ["A categorical belief update and familiarity with the exponential function", "Outcome preferences and predictive distributions for each policy", "A declared expected free-energy cost convention and precision"],
+  "outputs": ["Policy comparison with a scope and sign convention", "Normalized action or policy probabilities", "Explanation of the value of an informative observation"],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/courses/blob/e3876ad422df4d2c3be34d10a513cae2d5ac652a/course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
+    "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
+    "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/manuscript/30_policy_inference.md"
+  ]
+}

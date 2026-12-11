@@ -1,0 +1,32 @@
+{
+  "id": "aii-audit-nanopublications",
+  "title": "Audit a nanopublication and its evidence score",
+  "description": "Trace Active Inference Meta-Analysis assertions to a scholarly identifier and attribution, inspect RDF provenance graphs, and reproduce citation-weighted hypothesis scores.",
+  "category": "audit",
+  "keywords": [
+    "meta analysis",
+    "nanopublication",
+    "nanopub",
+    "rdf",
+    "trig",
+    "hypothesis score",
+    "citation weighting",
+    "doi provenance"
+  ],
+  "prerequisites": [
+    "aii-trace-research-claim"
+  ],
+  "inputs": [
+    "Pinned public meta-analysis source checkout and retained nanopublication ledger",
+    "A selected DOI-linked assertion and offline scoring fixtures"
+  ],
+  "outputs": [
+    "Assertion identifier with source and extraction attribution",
+    "RDF graph inventory, assertion counts, and independently calculated score"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/src/knowledge_graph/README.md",
+    "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_hypothesis.py",
+    "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_nanopublication.py"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "initial_values": {
+    "biodiversity": 50.0,
+    "soil_moisture": 50.0,
+    "water_quality": 50.0
+  },
+  "records": 11,
+  "seed": 7,
+  "steps": 10.0,
+  "terminal_controls": {
+    "biodiversity": 0.0,
+    "soil_moisture": 0.0,
+    "water_quality": 0.0
+  },
+  "terminal_values": {
+    "biodiversity": 46.963769669008094,
+    "soil_moisture": 48.303516672411746,
+    "water_quality": 47.069053545979656
+  }
+}

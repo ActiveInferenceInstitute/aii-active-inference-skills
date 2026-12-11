@@ -1,0 +1,36 @@
+{
+  "schema_id": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/schemas/gnn-model-record-v1.json",
+  "cases": [
+    {
+      "file": "input/gnn_files/discrete/simple_mdp.md",
+      "exit": 0,
+      "sha256": "e0d5c9850aca787b8fd8345e0b6f095e625ec2e49fa189afe806e93c5b66dc26",
+      "parse": true,
+      "compliant": true,
+      "typecheck": true,
+      "schema": "gnn-model-record/v1",
+      "reader": {
+        "commit": null,
+        "version": "6.0.0"
+      }
+    },
+    {
+      "file": "examples/model_records/incomplete.md",
+      "exit": 1,
+      "sha256": "bb4fa66f993841ed25eab7cacb9aaf12dbc62a698e4d1f04ba0139d401d5c927",
+      "parse": true,
+      "compliant": false,
+      "typecheck": true,
+      "schema": "gnn-model-record/v1",
+      "reader": {
+        "commit": null,
+        "version": "6.0.0"
+      }
+    },
+    {
+      "kind": "missing",
+      "exit": 1,
+      "error_type": "FileNotFoundError"
+    }
+  ]
+}

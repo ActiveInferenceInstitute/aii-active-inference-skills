@@ -1,0 +1,15 @@
+{
+  "id": "aii-author-skill",
+  "title": "Author a reusable Institute skill",
+  "description": "Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim.",
+  "category": "maintain",
+  "keywords": ["author skill", "write a skill", "installable skill", "contribute", "upstream workflow", "skill manifest", "scaffold", "licensing", "attribution", "source pin"],
+  "prerequisites": [],
+  "inputs": ["One reusable task and observable output", "Public source URL pinned to a reviewed revision", "Existing workflow, prerequisites, and path-level permissions"],
+  "outputs": ["Skill manifest and workflow draft for review", "Source and licensing decision", "Reproducible check or explicit reference qualification"],
+  "sources": [
+    "https://agentskills.io/specification",
+    "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
+    "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md"
+  ]
+}

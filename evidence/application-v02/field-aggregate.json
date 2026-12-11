@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "e0fae7352ee3923bc27340c1ecdcd1b6764e59ada800a0c6d624bf5fe9a66c48",
+  "diagonal_pairs": 31,
+  "dissertation_grant_words_pearson_r": 0.24090223421677023,
+  "doi": "10.5281/zenodo.24878255",
+  "field_count": 31,
+  "matrix_sha256": "e3bec1f33048122a586e23b2a6e5cdaaaf39c4c16bb20a1a8ec1a002bfe0907d",
+  "retained_study_revision": "1002160ce911755df15454f6954036d460bc80ed",
+  "stage_completions": {
+    "dissertation": 961,
+    "grant": 961,
+    "outline": 961,
+    "shift": 961
+  },
+  "unique_pairs": 961
+}

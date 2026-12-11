@@ -1,0 +1,26 @@
+{
+  "repository": "ActiveInferenceInstitute/courses",
+  "pull_request": "https://github.com/ActiveInferenceInstitute/courses/pull/60",
+  "checked_head": "9eef4722a42c58085b34dcc44c5ae9a6083f3a14",
+  "merged_commit": "e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+  "identical_checked_and_merged_tree": "34cd4828ee69b641890e02bdfda1f46d5135d864",
+  "worksheet_path": "course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
+  "worksheet_git_blob": "e8e468d63ee54bc16eefd4cfb6b6683688078021",
+  "worksheet_sha256": "dd02bf6065ceb5ebd9cd14fa4b74c8ecc55ed3f8630229be5952f612ed709731",
+  "worksheet_comparison": {
+    "passed": true,
+    "rows": 3,
+    "exploration_cost": -1.6931471805599454,
+    "preferred_policies": ["exploit", "exploit", "explore"]
+  },
+  "native_contract": {
+    "command": "./run.sh contract specs/education/active-inference.json specs/education/examples/reference.json",
+    "runtime": "CPython 3.14.10 on Linux x86_64",
+    "exit": 0,
+    "output": [
+      "specs/education/active-inference.json: OK -- 32 unit(s), 0 edge(s), 69 term(s)",
+      "specs/education/examples/reference.json: OK -- 4 unit(s), 3 edge(s), 2 term(s)",
+      "specs/education/active-inference.json is current"
+    ]
+  }
+}

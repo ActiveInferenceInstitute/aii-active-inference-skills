@@ -1,0 +1,38 @@
+{
+  "final_gamma_after": 1.241122253321414,
+  "fixture_sha256": "afe40a3e95119897120b5b95d201f2ff7824abd1b52fe55d55d4d8b42af155c8",
+  "initial_gamma_after": 1.217071541620137,
+  "precision_updates": 16,
+  "runtime": {
+    "generalized-notation-notation": "6.0.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.10",
+    "scipy": "1.18.1"
+  },
+  "source_hashes": {
+    "catalog/lessons.json": "9f4ce1840d4085de4350bda88d89a7e739a4ab7eb54f3e688b8529001c7fc106",
+    "models/explore_exploit.md": "be0442f9a9616469e1a781bee06aad062f586f9f7efbb73cf620ea4170723d5f",
+    "models/paper_hint_precision.md": "8c6f8dc7ca9daa3d56c7d4cbee135591104f3e22359e154b7702a61ec06abf8a"
+  },
+  "source_revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+  "traces": {
+    "explore-averse": {
+      "actions": [
+        "hint",
+        "left"
+      ],
+      "first_action_probability": 0.9999914388945446,
+      "trace_records": 2
+    },
+    "explore-seeking": {
+      "actions": [
+        "right",
+        "start"
+      ],
+      "first_action_probability": 0.4999999992603674,
+      "trace_records": 2
+    }
+  }
+}

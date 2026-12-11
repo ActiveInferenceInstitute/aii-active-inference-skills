@@ -1,0 +1,1783 @@
+{
+  "routes": [
+    {
+      "aliases": [
+        "ailm connected",
+        "connected trace",
+        "shared prefix"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Identify the pre-observation forecast, observation token, and event boundary in the trace.",
+      "id": "ailm-connected-trace",
+      "minutes": 60,
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Pinned AILM checkout and its declared connected runtime and data"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_language_model",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "runtime": "connected",
+      "skills": [
+        "aii-inspect-language-trace"
+      ],
+      "task": "Trace the connected runtime at a pinned source and check its declared dependencies and evidence boundary."
+    },
+    {
+      "aliases": [
+        "ailm offline demo",
+        "phoneme prediction",
+        "g2p"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "ailm-public-quickstart"
+      ],
+      "expected": "Read eight retained gate rows, cross-check the Stage 1 baseline against its ledger, and perform live CPU inference for all seven letter positions of 'science'.",
+      "id": "ailm-offline-g2p",
+      "minutes": 30,
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "AILM's pinned public checkout, locked CPU environment, and bundled fixture"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_language_model",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "runtime": "local",
+      "skills": [
+        "aii-inspect-language-trace"
+      ],
+      "task": "Inspect the retained offline gate table and run a fresh CPU grapheme-to-phoneme prediction."
+    },
+    {
+      "aliases": [
+        "ecological control",
+        "biofirm notebook",
+        "synthetic control"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "ecological-control"
+      ],
+      "expected": "Execute the checked-in notebook test and the same packaged seed-7 simulation. Record 10 steps and 11 records, including timestep zero.",
+      "id": "biofirm-synthetic-notebook",
+      "minutes": 40,
+      "path": "tests/test_notebook.py",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/Biofirm",
+      "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
+      "runtime": "local",
+      "skills": [
+        "aii-run-ecological-control"
+      ],
+      "task": "Run the seeded offline ecological-control example and examine the 10-step recorded trajectory."
+    },
+    {
+      "aliases": [
+        "kuhn poker",
+        "cardference episode",
+        "seeded card replay"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "card-replay"
+      ],
+      "expected": "Run Kuhn deal zero at seed 7. The GNN agent makes legal decisions with normalized policy and state posteriors. Replay matches its terminal digest and zero-sum payoff.",
+      "id": "cardference-kuhn-replay",
+      "minutes": 25,
+      "path": "README.md",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Cardference",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-game-decisions"
+      ],
+      "task": "Replay a seeded Kuhn episode and verify the terminal payout and legal decisions."
+    },
+    {
+      "aliases": [
+        "chess efe",
+        "fixed fen",
+        "legal chess move"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "chess-decision"
+      ],
+      "expected": "Check every policy from a public FEN against its model-specific expected-free-energy terms. The selected move is legal and the opponent belief and outcome distributions are normalized.",
+      "id": "chess-fixed-fen",
+      "minutes": 35,
+      "path": "docs/theory.md",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Chessference",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-game-decisions"
+      ],
+      "task": "Check the legal move and expected free energy terms for a fixed Chessference FEN."
+    },
+    {
+      "aliases": [
+        "computeference",
+        "host only inference",
+        "verified bundle"
+      ],
+      "audiences": [
+        "intermediate",
+        "maintainer"
+      ],
+      "category": "model",
+      "evidence": [
+        "computeference-public-quickstart"
+      ],
+      "expected": "HMM source binding verifies, and the exact Beta(2,3) update for 1,0,1 is Beta(4,4). The resource-control policy is a proposal and its exported bundle verifies offline.",
+      "id": "computeference-host-only",
+      "minutes": 30,
+      "path": "docs/tutorials/first-model.md",
+      "prerequisites": [
+        "The pinned public Computeference build and its host-only runtime"
+      ],
+      "repository": "ActiveInferenceInstitute/active-computeference",
+      "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
+      "runtime": "local",
+      "skills": [
+        "aii-run-computeference"
+      ],
+      "task": "Verify the public host-only model and reproduce the exact analytic posterior and bundle checks."
+    },
+    {
+      "aliases": [
+        "college 101 exercise",
+        "expected free energy",
+        "exploration versus exploitation",
+        "policy selection lesson"
+      ],
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "category": "learn",
+      "evidence": [
+        "college101-worksheet-merged"
+      ],
+      "expected": "Compare policy scores, normalize action probabilities, and explain policy precision.",
+      "id": "courses-college-101-action",
+      "minutes": 45,
+      "path": "course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
+      "prerequisites": [
+        "The College 101 action worksheet and a way to do basic arithmetic"
+      ],
+      "repository": "ActiveInferenceInstitute/courses",
+      "revision": "e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+      "runtime": "no-install",
+      "skills": [
+        "aii-explain-policy-selection"
+      ],
+      "task": "Teach a College 101 action exercise on expected free energy and exploration."
+    },
+    {
+      "aliases": [
+        "federated beliefs",
+        "loopback federation",
+        "aggregation methods"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "fedference"
+      ],
+      "expected": "Demonstrate zero-robustness recovery and bitwise parity of direct, spawned-process and loopback adapters. Verify nominal solver replay with no findings.",
+      "id": "fedference-local-boundaries",
+      "minutes": 35,
+      "path": "examples/03_federation_boundaries.py",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Fedference",
+      "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+      "runtime": "local",
+      "skills": [
+        "aii-replay-federated-beliefs"
+      ],
+      "task": "Compare aggregation methods and replay the same public fixture across local transports."
+    },
+    {
+      "aliases": [
+        "finite population",
+        "finite evolution",
+        "selection mutation"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "finite-evolution"
+      ],
+      "expected": "Check the neutral mixed row [0.25, 0.5, 0.25], selected mutation mean [0.52, 0.48], and row sums to 1e-15 absolute tolerance.",
+      "id": "fep-finite-population",
+      "minutes": 35,
+      "path": "tests/test_synthesis_finite_population.py",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/FEP_Evolution",
+      "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+      "runtime": "local",
+      "skills": [
+        "aii-check-finite-evolution"
+      ],
+      "task": "Check exact finite population transitions and the mean under selection and mutation."
+    },
+    {
+      "aliases": [
+        "fep formal catalogue",
+        "lean catalogue",
+        "formal topics"
+      ],
+      "audiences": [
+        "researcher",
+        "maintainer"
+      ],
+      "category": "model",
+      "evidence": [
+        "fep-formal-catalogue"
+      ],
+      "expected": "Complete the upstream catalogue-only setup and check atlas and dashboard projections. The catalogue arm reports zero Lean-verified topics.",
+      "id": "fep-formal-catalogue",
+      "minutes": 30,
+      "path": "ISA.md",
+      "prerequisites": [
+        "The pinned FEP Formal checkout and uv"
+      ],
+      "repository": "ActiveInferenceInstitute/fep_formal",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "runtime": "local",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Replay the FEP Formal catalogue and inspect current projections and the count of Lean topics processed."
+    },
+    {
+      "aliases": [
+        "fep readiness",
+        "readiness gate"
+      ],
+      "audiences": [
+        "researcher",
+        "maintainer"
+      ],
+      "category": "model",
+      "evidence": [
+        "fep-formal-institute-readiness"
+      ],
+      "expected": "Produce a deterministic per-criterion report for the exact checkout, preserving unavailable checks and distinguishing an executed audit from a passing target gate.",
+      "id": "fep-formal-institute-audit",
+      "minutes": 30,
+      "path": "ISA.md",
+      "prerequisites": [
+        "Public FEP Formal and Institute standards revisions and uv"
+      ],
+      "repository": "ActiveInferenceInstitute/fep_formal",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "runtime": "local",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Apply the Institute readiness checker to the pinned public FEP Formal snapshot and interpret the blocking findings."
+    },
+    {
+      "aliases": [
+        "fieldshifter matrix",
+        "field stage aggregates",
+        "published pair counts"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "field-aggregate"
+      ],
+      "expected": "Verify the public deposit hash and matrix binding, 961 unique ordered pairs including 31 diagonal pairs, four complete stages, and the rounded matched length correlation.",
+      "id": "fieldshifter-public-matrix",
+      "minutes": 40,
+      "path": "README.md",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/FieldShifter",
+      "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-field-transfer"
+      ],
+      "task": "Check the published matrix digest, ordered-pair counts, and stage summaries from the public deposit."
+    },
+    {
+      "aliases": [
+        "geo gnn bridge",
+        "spatial gnn interoperability"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Name the model, selected spatial resolution, target backend, and applicable compatibility limits.",
+      "id": "geo-gnn-interoperability",
+      "minutes": 30,
+      "path": "docs/guides/gnn-interoperability.md",
+      "prerequisites": [
+        "The public GEO-INFER guide and the documented module environment"
+      ],
+      "repository": "ActiveInferenceInstitute/GEO_INFER",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "runtime": "local",
+      "skills": [
+        "aii-run-spatial-inference",
+        "aii-validate-gnn"
+      ],
+      "task": "Review the GNN bridge and identify the model, spatial resolution, and target backend."
+    },
+    {
+      "aliases": [
+        "h3 spatial",
+        "spatial free energy",
+        "geospatial belief"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [
+        "geo-public-quickstart"
+      ],
+      "expected": "Resolve the documented WGS84 point to H3 cell 89283082803ffff, check normalized categorical beliefs, and verify finite F = complexity - accuracy within 1e-12.",
+      "id": "geo-h3-free-energy",
+      "minutes": 30,
+      "path": "GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
+      "prerequisites": [
+        "The pinned GEO-INFER ACT and SPACE environment"
+      ],
+      "repository": "ActiveInferenceInstitute/GEO_INFER",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "runtime": "local",
+      "skills": [
+        "aii-run-spatial-inference"
+      ],
+      "task": "Run the public spatial example and check the H3 cell and free-energy decomposition."
+    },
+    {
+      "aliases": [
+        "gnn model record",
+        "model record schema",
+        "installed wheel provenance"
+      ],
+      "audiences": [
+        "advanced",
+        "maintainer"
+      ],
+      "category": "model",
+      "evidence": [
+        "gnn-model-record-installed-wheel"
+      ],
+      "expected": "Installed capability and schema IDs match. A compliant fixture exits 0, a readable incomplete fixture exits 1, and a missing input exits 1 with a separate error. Both readable records carry independently verified byte identities.",
+      "id": "gnn-model-record-contract",
+      "minutes": 35,
+      "path": "examples/model_records/incomplete.md",
+      "prerequisites": [
+        "The exact candidate source or installed wheel identified in the receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "677207b09f88e02ec843f9927ffb5e037b0b1eaf",
+      "runtime": "local",
+      "skills": [
+        "aii-validate-gnn-model-record"
+      ],
+      "task": "Exercise the model-record schema and provenance using the recorded candidate wheel."
+    },
+    {
+      "aliases": [
+        "transition axis",
+        "canonical transition tensor",
+        "bistable model"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [
+        "gnn-transition-axis-parity"
+      ],
+      "expected": "After strict extraction and canonical axis permutation, both native filters match the exact three-step trajectory within 1e-6. Swapping the two action slices preserves normalization but changes the inferred trajectory by more than 0.1.",
+      "id": "gnn-native-transition-axes",
+      "minutes": 60,
+      "path": "input/gnn_files/discrete/two_state_bistable.md",
+      "prerequisites": [
+        "Pinned GNN, PyMDP, and native Julia environments listed in the replay"
+      ],
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "runtime": "local",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "task": "Compare PyMDP and RxInfer filtering on the same model and detect a swapped action axis."
+    },
+    {
+      "aliases": [
+        "strict gnn validation",
+        "validate a gnn file",
+        "gnn syntax"
+      ],
+      "audiences": [
+        "intermediate",
+        "maintainer"
+      ],
+      "category": "model",
+      "evidence": [
+        "gnn-strict-validation"
+      ],
+      "expected": "Strict parser exits zero and reports a valid maintained discrete-POMDP model.",
+      "id": "gnn-strict-parser",
+      "minutes": 25,
+      "path": "docs/quickstart.md",
+      "prerequisites": [
+        "The pinned GNN checkout and its supported locked Python environment"
+      ],
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "ea5132424026d2d3659acff06abbc2eba990fb67",
+      "runtime": "local",
+      "skills": [
+        "aii-validate-gnn"
+      ],
+      "task": "Run the installed strict validator on a discrete model and inspect its report."
+    },
+    {
+      "aliases": [
+        "nanopublication provenance",
+        "rdf evidence",
+        "balance of assertions"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [
+        "nanopublication"
+      ],
+      "expected": "Trace a retained DOI to the exact RDF primary-source link and four named graphs. Compare the citation-weighted score with independent arithmetic and distinguish balanced from empty zero scores.",
+      "id": "metaanalysis-nanopublication",
+      "minutes": 35,
+      "path": "README.md",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/act_inf_metaanalysis",
+      "revision": "65088ea45924297694ff65d5e838540fdd381d27",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-nanopublications"
+      ],
+      "task": "Trace a nanopublication to source attribution and reproduce the bounded evidence score."
+    },
+    {
+      "aliases": [
+        "power reference example",
+        "seeded power analysis"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [
+        "power-reference-example"
+      ],
+      "expected": "The standalone fast reference example generates operating-characteristic rows for seven policies, each with eight seeded replications.",
+      "id": "power-reference-fast",
+      "minutes": 25,
+      "path": "examples/01_reference_power.py",
+      "prerequisites": [
+        "The public fixture and exact runtime listed in the linked replay receipt"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_power",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "runtime": "local",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Replay the small seeded reference power example and inspect its policy and replication counts."
+    },
+    {
+      "aliases": [
+        "pymdp gnn bridge",
+        "gnn round trip",
+        "pymdp parity"
+      ],
+      "audiences": [
+        "intermediate",
+        "advanced"
+      ],
+      "category": "model",
+      "evidence": [
+        "pymdp-gnn-publish",
+        "pymdp-gnn-belief-parity"
+      ],
+      "expected": "The pinned GNN parser accepts emitted sections, tensor shapes, numerical values, and axis declaration. The GNN-native PyMDP rollout and direct PyMDP replay agree for the same observation/action sequence at each of four timesteps (NumPy assert_allclose with atol=1e-6).",
+      "id": "pymdp-gnn-roundtrip",
+      "minutes": 40,
+      "path": "docs-mkdocs/guides/gnn-interoperability.md",
+      "prerequisites": [
+        "The pinned PyMDP checkout, Python, and its declared GNN parser pin"
+      ],
+      "repository": "ActiveInferenceInstitute/pymdp",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "runtime": "local",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "task": "Export a supported PyMDP model to GNN, validate the pinned parser, and compare four belief updates."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/courses"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A named course and learning activity with its level and upstream location.",
+      "id": "repo-1153031275",
+      "path": "software/docs/COURSE_CATALOG.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/courses",
+      "revision": "86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Choose a course by audience level and locate a lesson, activity or lab."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-org",
+        "aii-org"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A simulation entry point, its basic runtime requirements and a concept to explore.",
+      "id": "repo-1184581029",
+      "path": "simulations/README.md",
+      "prerequisites": [
+        "Browser"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-org",
+      "revision": "0b4c95836a452f14140acf58bc77682bf90e36ee",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Choose one companion simulation and describe the Active Inference concept it illustrates."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/fundamentals",
+        "fundamentals"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A chapter path and a concrete model or example matched to a learning objective.",
+      "id": "repo-1186502930",
+      "path": "chapters/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/fundamentals",
+      "revision": "e409b2e30bcf0a4f3530489fd50a6b91c089e0ec",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Pick a chapter companion and identify the concept and baseline example to study."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/act_inf_metaanalysis",
+        "act_inf_metaanalysis"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A cited assertion and its source trail that distinguish extraction from evidence of consensus.",
+      "id": "repo-1204226043",
+      "path": "src/knowledge_graph/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/act_inf_metaanalysis",
+      "revision": "65088ea45924297694ff65d5e838540fdd381d27",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Trace one knowledge graph assertion back to a source document."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/fep_formal",
+        "fep_formal"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A theorem identifier, explicit assumptions and distinct catalog and proof verification states.",
+      "id": "repo-1210503162",
+      "path": "docs/guides/getting-started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/fep_formal",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-compare-inference"
+      ],
+      "task": "Inspect the variational free energy bound and identify the route for native theorem verification."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/policy_entanglement",
+        "policy_entanglement"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A named decomposition with an assumption or special case to check.",
+      "id": "repo-1251738367",
+      "path": "docs/CONCEPTS.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/policy_entanglement",
+      "revision": "8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee",
+      "skills": [
+        "aii-compare-inference",
+        "aii-trace-research-claim"
+      ],
+      "task": "Identify how a policy ensemble decomposition separates baseline terms from coupling."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/institute_website",
+        "institute_website"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "The source content location and review checks for a public site change.",
+      "id": "repo-1263332613",
+      "path": "docs/authoring/GETTING_STARTED.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/institute_website",
+      "revision": "6980adacad68ac57279d9f107784bd2f58cdee46",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Find the supported way to update and validate a public project page."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/COGANT",
+        "COGANT"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A conversion path with input language, output representation and documented validation boundary.",
+      "id": "repo-1270308046",
+      "path": "docs/guides/gnn_interoperability.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/COGANT",
+      "revision": "d798ea2699523eedb398b389853c949cdf0a6329",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-check-release-compatibility"
+      ],
+      "task": "Inspect the GNN interoperability guide and identify the artifacts to check after a conversion."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/on_policy_distillation",
+        "on_policy_distillation"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A named result, its student sampling assumptions and the relevant evidence outputs.",
+      "id": "repo-1273321413",
+      "path": "docs/reproducibility/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/on_policy_distillation",
+      "revision": "8fe4ca0c85b5347dbb4a7f45ccf696a06e1fe431",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-trace-research-claim"
+      ],
+      "task": "Locate the reproduction path for a classroom simulation or analytic result."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/active_fractal_rabbit",
+        "active_fractal_rabbit"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "The simulator and agent inputs, validation target, and recorded output path.",
+      "id": "repo-1298742934",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/active_fractal_rabbit",
+      "revision": "66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Trace a waypoint run from its synthetic inputs to the recorded action-loop evidence."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/active_inference_power",
+        "active_inference_power"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A named statistical procedure, simulation design and planned comparison metric.",
+      "id": "repo-1316699637",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_power",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Choose a power simulation and locate the stated assumptions and evidence output."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_Fedference",
+        "Active_Fedference"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A named experiment with aggregation assumptions and output locations.",
+      "id": "repo-1329108882",
+      "path": "docs/development/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Fedference",
+      "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+      "skills": [
+        "aii-compare-inference",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Find a small federated belief-sharing example and identify which beliefs are shared."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_Skillference",
+        "Active_Skillference"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A named curriculum starting point and a sequence of upstream learning resources.",
+      "id": "repo-1329128138",
+      "path": "src/curriculum/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Skillference",
+      "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Use the curriculum guide to locate the prerequisite graph and choose a foundation-to-application route."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Working_Groups",
+        "Working_Groups"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A cited procedure with its role, artifact or decision process.",
+      "id": "repo-1388140643",
+      "path": "docs/governance/operating_procedures.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Working_Groups",
+      "revision": "5672c5f698e2a1e33cf6ca14c8ea64fcdc77f374",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Locate the relevant operating procedure for a Working Group contribution."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/active_inference_language_model",
+        "active_inference_language_model"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "The trace's model level, provenance and recorded result, without initiating a new provider run.",
+      "id": "repo-1391521066",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_language_model",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "skills": [
+        "aii-inspect-language-trace",
+        "aii-trace-research-claim"
+      ],
+      "task": "Choose a language inference trace and identify the documented local inspection route."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/active_inference_battleship",
+        "active_inference_battleship"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A specified board state, decision surface and referenced model inputs.",
+      "id": "repo-1431251537",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_battleship",
+      "revision": "21128179912a7d7c8718a51e42c582c5833bd18d",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Find the playable model and trace a shot choice to the documented decision display."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/.github",
+        ".github"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A criterion ID and disposition with its evidence, including unavailable when evidence cannot be obtained.",
+      "id": "repo-1447254859",
+      "path": "standards/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/.github",
+      "revision": "4c20bcb63022cff16614cc6568ce71f4a2b8f4a6",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Read the readiness criteria and find the disposition for one public repository."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/FEP_Evolution",
+        "FEP_Evolution"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A source-backed route that distinguishes model derivation, computation and empirical inputs.",
+      "id": "repo-1476952512",
+      "path": "docs/reproduction/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/FEP_Evolution",
+      "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Locate the reproduction route for a selected evolutionary ecology result."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+        "Step_By_Step_Active_Inference"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A stable lesson and scenario ID with an explicit numerical or conceptual check.",
+      "id": "repo-1477370021",
+      "path": "catalog/lessons.json",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-validate-gnn"
+      ],
+      "task": "Select a lesson and match its objective to one runnable scenario."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_Cardference",
+        "Active_Cardference"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A documented benchmark input and output trail for the result being inspected.",
+      "id": "repo-1483750852",
+      "path": "docs/benchmarks/reproduction.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Cardference",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Locate the card benchmark configuration and corresponding report for a published result."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_Chessference",
+        "Active_Chessference"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A chosen evaluation with configuration, reference outputs and known limits.",
+      "id": "repo-1483820696",
+      "path": "docs/reproduction.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Chessference",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Identify the reproduction target and experimental setup for a reported chess result."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/FieldShifter",
+        "FieldShifter"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A citation, artifact location and a summary of the evidence that can be recalculated from the public companion.",
+      "id": "repo-1485214840",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser and access to the linked public deposit"
+      ],
+      "repository": "ActiveInferenceInstitute/FieldShifter",
+      "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Find the deposited study companion and identify the aggregate measurements available for reproduction."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/active-computeference",
+        "active-computeference"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "Model validation or an offline-verifiable bundle with the backend and execution scope identified.",
+      "id": "repo-1492649195",
+      "path": "docs/tutorials/first-model.md",
+      "prerequisites": [
+        "Git checkout with uv and the locked project environment"
+      ],
+      "repository": "ActiveInferenceInstitute/active-computeference",
+      "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
+      "skills": [
+        "aii-run-computeference",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Validate the checked-in HMM or trace the host-only resource model to a verified evidence bundle."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_Inference_Ontology",
+        "Active_Inference_Ontology"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A stable term identifier, definition and available source or version provenance.",
+      "id": "repo-343477486",
+      "path": "docs/curation/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Inference_Ontology",
+      "revision": "3f05b8f09cca594818e43220bad021f5382e3fec",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Look up a term and trace its definition and curation source."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/pymdp",
+        "pymdp"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "An example location and an explicit model tensor interpretation with upstream API context.",
+      "id": "repo-401134746",
+      "path": "examples/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/pymdp",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-check-release-compatibility"
+      ],
+      "task": "Choose a maintained discrete example and map the observation and transition arrays to their documented axes."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ants",
+        "ants"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A named model or experiment, its source citation and the documented run context.",
+      "id": "repo-401134882",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ants",
+      "revision": "a835afff060fde25827f9a03846e05eaed71cc43",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Locate the original T-maze model and relate the selected run to the paper's experiment."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Knowledge-Engineering",
+        "Knowledge-Engineering"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A source-namespaced collection and its documented method or coverage limit.",
+      "id": "repo-457362490",
+      "path": "Literature_Analysis/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Knowledge-Engineering",
+      "revision": "755a593bbd74b08b9c48d0755a3da09c9d2a923c",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Identify the origin and retrieval method of one archived literature collection."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ActiveBlockference",
+        "ActiveBlockference"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A tutorial and a description of its state, observations, policy inputs and outputs.",
+      "id": "repo-460953286",
+      "path": "docs/tutorials/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ActiveBlockference",
+      "revision": "8bdac0318dbef9ebde3a70c436c036cd23076042",
+      "skills": [
+        "aii-discrete-perception"
+      ],
+      "task": "Find a deterministic grid-world tutorial and identify the model variables and actions."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/AEOS",
+        "AEOS"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "An entity ID or record type with its relationship fields and schema reference.",
+      "id": "repo-464689438",
+      "path": "docs/data-contract.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/AEOS",
+      "revision": "69d254a14685f3934b64a2a9127667ec3c1e95b7",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Inspect the data contract and identify the schema fields for one ontology entity."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+        "Parr_et_al_2022_ActInf_Textbook"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A chapter citation and a scoped study activity using the publisher and Institute materials.",
+      "id": "repo-486987976",
+      "path": "docs/guides/reading-plan.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+      "revision": "b7b2d3fdbb130598dd3cc106bea59f4de3258239",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Select a chapter and identify the recommended companion discussion or computational note."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Journal_Utilities",
+        "Journal_Utilities"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A documented input, output and relevant pipeline validation step.",
+      "id": "repo-562914273",
+      "path": "docs/pipeline/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Journal_Utilities",
+      "revision": "58c4c88007365ac2607a8689e87551089506479e",
+      "skills": [
+        "aii-check-readiness",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Locate the supported pipeline route for a journal content update."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ActiveInferenceJournal",
+        "ActiveInferenceJournal"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A transcript provenance checklist covering video identity, language and source metadata.",
+      "id": "repo-562916661",
+      "path": "docs/SCHEMA.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ActiveInferenceJournal",
+      "revision": "95c514edf71f46a4610a71b4338aaf6496ffd2e6",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Inspect the data schema and locate the source attribution fields for a transcript."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ActiveInferenceImplementations",
+        "ActiveInferenceImplementations"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A notebook entry point and the prior, observations and posterior quantities to compare.",
+      "id": "repo-563844753",
+      "path": "RxInfer.jl/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ActiveInferenceImplementations",
+      "revision": "98e83b36d605f3252088a32b5db29baccebc3c0e",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-compare-inference"
+      ],
+      "task": "Choose the Beta-Bernoulli learning example and describe its analytic baseline."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Generalized_Notation_Notation",
+        "Generalized_Notation_Notation"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A validation result, state and observation dimensions, and source path at the recorded revision.",
+      "id": "repo-622673569",
+      "path": "docs/quickstart.md",
+      "prerequisites": [
+        "Git checkout with uv and the Python version pinned in the quickstart"
+      ],
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "ea5132424026d2d3659acff06abbc2eba990fb67",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-check-release-compatibility"
+      ],
+      "task": "Run strict validation on the maintained discrete example and inspect model dimensions."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Garden-of-Iris",
+        "Garden-of-Iris"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A map from contribution categories to the documented stages.",
+      "id": "repo-628355911",
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Garden-of-Iris",
+      "revision": "3eaf35d7b5b1e78fde92dd844c40e6855349b145",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Read the architecture overview to identify the FourThought data flow."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+        "ActiveInferenceCategoryTheory"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A named reading and exercise with a brief justification for starting there.",
+      "id": "repo-639962850",
+      "path": "IntroAdventureSyllabus.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+      "revision": "305130700b3fa027e343b84def943dfaf4b0f2ea",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Select an entry exercise from the adventure syllabus and identify its prerequisites."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ActInf_RxInfer",
+        "ActInf_RxInfer"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "Posterior mean and spread compared with the analytic result under the documented data and model.",
+      "id": "repo-758042641",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Julia and the repository's project environment"
+      ],
+      "repository": "ActiveInferenceInstitute/ActInf_RxInfer",
+      "revision": "a51bae85139ba1e2a60b56de5b4e2f48da03c422",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "task": "Follow the Beta-Bernoulli coin example and compare the message-passing posterior with the conjugate reference."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Active_InferAnts",
+        "Active_InferAnts"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A documented runnable entry point with its model and expected output scope.",
+      "id": "repo-782172228",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_InferAnts",
+      "revision": "cb27e2226b528fc64bbadabc71d214c29eefa67f",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-reproduce-artifact"
+      ],
+      "task": "Select the maintained simulation path and identify the language runtime and model input."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/ATLAS",
+        "ATLAS"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A named query or example with its input entities and expected output shape.",
+      "id": "repo-845734639",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/ATLAS",
+      "revision": "5b8d968c7909ee363ad66eb92a0c4e83fb277d79",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Locate the introductory query workflow and identify the modeled entity type."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Biofirm",
+        "Biofirm"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A named notebook with simulation inputs, model assumptions and controller outputs to inspect.",
+      "id": "repo-881414123",
+      "path": "docs/guides/notebooks/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Biofirm",
+      "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-run-spatial-inference"
+      ],
+      "task": "Choose a notebook and identify the ecological state, observation and control variables."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Symposium",
+        "Symposium"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A documented public publishing path and the relevant verification step.",
+      "id": "repo-883910219",
+      "path": "docs/guides/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Symposium",
+      "revision": "fed947059b807a11e273d84ba184cf8ed462e199",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Find the guide for validating a planned public program update."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/Start"
+      ],
+      "audiences": [],
+      "category": "learn",
+      "evidence": [],
+      "expected": "A documented learning route or example with provider requirements marked separately.",
+      "id": "repo-903921695",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/Start",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Identify an education example and distinguish its authored inputs from optional provider-backed generation."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/cognitive",
+        "cognitive"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A reasoned model choice and a list of states, observations and inference outputs to track.",
+      "id": "repo-934362023",
+      "path": "docs/guides/agent_development.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/cognitive",
+      "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
+      "skills": [
+        "aii-gaussian-perception",
+        "aii-discrete-perception"
+      ],
+      "task": "Read the agent development guide and choose an inference formulation for a given illustrative model."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/CEREBRUM",
+        "CEREBRUM"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A named model with inputs and a description of its inference target.",
+      "id": "repo-962267666",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/CEREBRUM",
+      "revision": "ee4a8170dc7ba4f062e3cf23979298dc9f5a5022",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "task": "Choose an introductory example and identify the modeled cases and inference output."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/NoOrg",
+        "NoOrg"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A project-documented local verification route with its prerequisites.",
+      "id": "repo-970712065",
+      "path": "docs/development/gate.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/NoOrg",
+      "revision": "981e8e3636d0465d0140c7578ed6fc4d310daf7d",
+      "skills": [
+        "aii-check-readiness"
+      ],
+      "task": "Inspect the local gate and identify the check for a runtime change."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/pymcp",
+        "pymcp"
+      ],
+      "audiences": [],
+      "category": "model",
+      "evidence": [],
+      "expected": "A documented local model request and expected result shape.",
+      "id": "repo-982213757",
+      "path": "docs/guides/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/pymcp",
+      "revision": "a64875475881f0a486bcdc466e48735e58b91569",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-check-release-compatibility"
+      ],
+      "task": "Find the local state-inference example and identify the request and response fields."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/GEO_INFER",
+        "GEO_INFER"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "A documented model route with spatial boundary, inputs and assumptions to check.",
+      "id": "repo-982865943",
+      "path": "docs/guides/gnn-interoperability.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/GEO_INFER",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "skills": [
+        "aii-run-spatial-inference",
+        "aii-validate-gnn"
+      ],
+      "task": "Locate a GNN interoperability example and identify its spatial resolution and module inputs."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-active-inference-skills",
+        "aii-active-inference-skills"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A selected skill and a documented way to install it or use its source references.",
+      "id": "repo-self",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "revision": null,
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-check-readiness"
+      ],
+      "task": "Use the local repository guide to discover a skill or trace a repository entry to its upstream source."
+    },
+    {
+      "aliases": [
+        "julia coin toss",
+        "coin flip in julia",
+        "rxinfer"
+      ],
+      "audiences": [
+        "intermediate",
+        "advanced"
+      ],
+      "category": "model",
+      "evidence": [
+        "rxinfer-coin-flip"
+      ],
+      "expected": "Message-passing posterior agrees with the Beta-Bernoulli conjugate mean and SD to 1e-12, and its 95% credible interval contains the fixed true bias 0.75.",
+      "id": "rxinfer-coin-flip",
+      "minutes": 35,
+      "path": "examples/coin_flip.jl",
+      "prerequisites": [
+        "The pinned ActInf RxInfer checkout and its documented Julia project"
+      ],
+      "repository": "ActiveInferenceInstitute/ActInf_RxInfer",
+      "revision": "a51bae85139ba1e2a60b56de5b4e2f48da03c422",
+      "runtime": "local",
+      "skills": [
+        "aii-compare-inference"
+      ],
+      "task": "Fit a coin-flip model in Julia and check the resulting Beta posterior against conjugate arithmetic."
+    },
+    {
+      "aliases": [
+        "write a skill",
+        "scaffold a skill",
+        "turn an existing upstream workflow into an installable skill"
+      ],
+      "audiences": [
+        "maintainer",
+        "educator"
+      ],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "A new draft manifest and workflow that preserve the upstream pin and rights decision.",
+      "id": "skill-authoring-local",
+      "minutes": 30,
+      "path": "CONTRIBUTING.md",
+      "prerequisites": [
+        "A Skills checkout, the local CLI, and a reviewed public source"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "revision": null,
+      "runtime": "local",
+      "skills": [
+        "aii-author-skill"
+      ],
+      "task": "Turn a reviewed public workflow into a portable skill draft."
+    },
+    {
+      "aliases": [
+        "worked Bayes",
+        "prerequisite graph",
+        "skillference"
+      ],
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "category": "learn",
+      "evidence": [],
+      "expected": "Identify the worked Bayes objective and its prerequisites using their upstream IDs.",
+      "id": "skillference-worked-bayes",
+      "minutes": 25,
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "The public Skillference curriculum"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Skillference",
+      "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
+      "runtime": "no-install",
+      "skills": [
+        "aii-choose-learning-path"
+      ],
+      "task": "Find the worked Bayes objective and identify the learner prerequisites it builds on."
+    },
+    {
+      "aliases": [
+        "START Gaussian lab",
+        "browser Gaussian",
+        "no install beginner",
+        "20 minute lesson"
+      ],
+      "audiences": [
+        "beginner",
+        "educator"
+      ],
+      "category": "learn",
+      "evidence": [
+        "start-gaussian",
+        "learning-perception-transfer"
+      ],
+      "expected": "Baseline mean 4/3 and SD 1/sqrt(3); at precision 4 mean 8/5 and SD 1/sqrt(5). Manual mean 1 preserves baseline surprise and adds 1/6 to free energy, within 0.0001 of displayed values. An alternate Gaussian observation yields means -1 and -1.1875. A held-out asymmetric sensor yields normalized posteriors (0.5, 0.5) and (1/22, 21/22).",
+      "id": "start-gaussian-lab",
+      "minutes": 20,
+      "path": "docs/guides/gaussian_perception_lab.md",
+      "prerequisites": [
+        "A browser and the public or locally saved Gaussian lab"
+      ],
+      "repository": "ActiveInferenceInstitute/Start",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "runtime": "no-install",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-gaussian-perception"
+      ],
+      "task": "Open the Gaussian perception lab, predict a belief update, and compare the displayed posterior."
+    },
+    {
+      "aliases": [
+        "policy precision",
+        "exploration exercise",
+        "explore exploit"
+      ],
+      "audiences": [
+        "intermediate",
+        "educator"
+      ],
+      "category": "learn",
+      "evidence": [
+        "step-by-step-policy-trace"
+      ],
+      "expected": "Verify the native artifact manifest, two conditioned action sequences, normalized action and policy distributions, and 16 normalized policy precision updates.",
+      "id": "step-by-step-policy-precision",
+      "minutes": 45,
+      "path": "catalog/lessons.json",
+      "prerequisites": [
+        "The pinned Step-by-Step checkout and its locked uv and GNN environment"
+      ],
+      "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "runtime": "local",
+      "skills": [
+        "aii-explain-policy-selection"
+      ],
+      "task": "Replay the exploration and policy-precision scenarios and compare normalized action probabilities."
+    },
+    {
+      "aliases": [
+        "shaded disc",
+        "asymmetric sensor"
+      ],
+      "audiences": [
+        "beginner",
+        "intermediate",
+        "educator"
+      ],
+      "category": "learn",
+      "evidence": [
+        "step-by-step-shaded-disc"
+      ],
+      "expected": "Changing observation 0 to 1 moves the concave posterior from (0.45 × 0.9) / 0.46 to (0.45 × 0.1) / 0.54 within 1e-12. Posterior rows sum to one.",
+      "id": "step-by-step-shaded-disc",
+      "minutes": 40,
+      "path": "catalog/lessons.json",
+      "prerequisites": [
+        "The pinned Step-by-Step checkout and its declared uv environment"
+      ],
+      "repository": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "runtime": "local",
+      "skills": [
+        "aii-discrete-perception"
+      ],
+      "task": "Change a shaded-disc observation and compare the baseline and alternate posterior."
+    }
+  ],
+  "schema": "aii-routes/v1"
+}

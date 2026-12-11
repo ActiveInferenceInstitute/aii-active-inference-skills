@@ -1,0 +1,80 @@
+{
+  "absolute_tolerance": 1e-12,
+  "categorical": [
+    {
+      "evidence": 0.44999999999999996,
+      "observation": 0,
+      "posterior": [
+        0.5000000000000001,
+        0.5
+      ]
+    },
+    {
+      "evidence": 0.5499999999999999,
+      "observation": 1,
+      "posterior": [
+        0.04545454545454546,
+        0.9545454545454545
+      ]
+    }
+  ],
+  "gaussian": [
+    {
+      "mean": -1.0,
+      "precision": 3.0,
+      "standard_deviation": 0.4472135954999579
+    },
+    {
+      "mean": -1.1875,
+      "precision": 6.0,
+      "standard_deviation": 0.3535533905932738
+    }
+  ],
+  "policy": {
+    "comparisons": [
+      {
+        "exploitation_cost": -3.0,
+        "exploitation_food_probability": 1.0,
+        "exploration_cost": -1.6931471805599454,
+        "preferred": "exploit"
+      },
+      {
+        "exploitation_cost": -1.7999999999999996,
+        "exploitation_food_probability": 0.7,
+        "exploration_cost": -1.6931471805599454,
+        "preferred": "exploit"
+      },
+      {
+        "exploitation_cost": -1.0,
+        "exploitation_food_probability": 0.5,
+        "exploration_cost": -1.6931471805599454,
+        "preferred": "explore"
+      }
+    ],
+    "exploration_information_gain_nats": 0.6931471805599453,
+    "precision_sweep": [
+      {
+        "policy_precision": 0.1,
+        "probabilities": [
+          0.5498339973124778,
+          0.4501660026875221
+        ]
+      },
+      {
+        "policy_precision": 1.0,
+        "probabilities": [
+          0.8807970779778823,
+          0.11920292202211755
+        ]
+      },
+      {
+        "policy_precision": 10.0,
+        "probabilities": [
+          0.9999999979388463,
+          2.0611536181902033e-09
+        ]
+      }
+    ]
+  },
+  "schema": "aii-learning-exercise-observation/v1"
+}

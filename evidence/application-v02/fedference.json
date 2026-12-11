@@ -1,0 +1,29 @@
+{
+  "consensus_vectors": {
+    "naive": [
+      0.75,
+      0.107143,
+      0.142857
+    ],
+    "robust": [
+      0.818356,
+      0.147523,
+      0.034121
+    ],
+    "variational": [
+      0.416799,
+      0.309848,
+      0.273353
+    ]
+  },
+  "transport_parity": {
+    "direct_bit_identical_to_reference": true,
+    "process_bit_identical_to_reference": true,
+    "socket_bit_identical_to_reference": true,
+    "socket_reference_bit_identical": true
+  },
+  "integrity_valid": true,
+  "nominal_solver": true,
+  "findings": [],
+  "configuration_sha256": "2433e6c7dcef9b2ad01e72d7e61a835edba1531392d06b877a54afc9c4c0aefc"
+}

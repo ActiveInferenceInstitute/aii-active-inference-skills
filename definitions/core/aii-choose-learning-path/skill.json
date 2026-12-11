@@ -1,13 +1,18 @@
 {
   "id": "aii-choose-learning-path",
   "title": "Choose a learning path",
-  "description": "Choose an Active Inference course level, plan a study sequence, or find the first lesson for a learner, class, or reading group.",
+  "description": "Choose an Active Inference course level, find a short beginner activity that needs no install, or plan a perception-to-action study sequence for a learner, class, or reading group.",
   "category": "learn",
   "keywords": [
     "learn",
     "course",
     "curriculum",
     "beginner",
+    "new to active inference",
+    "first lesson",
+    "twenty minutes",
+    "no install",
+    "without installing",
     "reading group",
     "learning path",
     "prerequisites"
@@ -26,6 +31,8 @@
     "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
     "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
     "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/data/course_material_sources.yaml",
-    "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/glossary.md"
+    "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/glossary.md",
+    "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/specs/education/gaussian-perception.json",
+    "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json"
   ]
 }

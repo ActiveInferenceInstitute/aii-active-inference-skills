@@ -1,0 +1,33 @@
+{
+  "id": "aii-check-finite-evolution",
+  "title": "Check a finite evolutionary model",
+  "description": "Independently check FEP Evolution’s finite-population transition probabilities and selection-mutation expectations. Trace the scope of the corresponding mathematical and Lean evidence.",
+  "category": "audit",
+  "keywords": [
+    "fep evolution",
+    "finite population",
+    "evolution",
+    "replicator mutator",
+    "selection mutation",
+    "wright fisher",
+    "transition law",
+    "formal scope"
+  ],
+  "prerequisites": [
+    "aii-compare-inference"
+  ],
+  "inputs": [
+    "Pinned FEP Evolution source checkout and lockfile",
+    "Population size, growth rates, type order, and mutation convention",
+    "Pinned Lean and Mathlib only for a separate formal run"
+  ],
+  "outputs": [
+    "Exact or tolerance-bounded probability and moment checks",
+    "Separate numerical and formal evidence with declared assumptions"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
+    "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/formal-synthesis-crosswalk.md",
+    "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/current-reproduction.md"
+  ]
+}

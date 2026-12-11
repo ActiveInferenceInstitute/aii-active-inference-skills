@@ -4,6 +4,6 @@ type: software
 title: "Active Inference Skills"
 authors:
   - name: "Active Inference Institute"
-version: 0.1.0
+version: 0.2.0
 license: Apache-2.0
 repository-code: https://github.com/ActiveInferenceInstitute/aii-active-inference-skills

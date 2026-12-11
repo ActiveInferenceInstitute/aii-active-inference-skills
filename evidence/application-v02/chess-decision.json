@@ -1,0 +1,15 @@
+{
+  "epistemic": 0.0,
+  "evaluated_moves": 20,
+  "expected_cost": 1.9715181794422119,
+  "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+  "future": 0.0,
+  "legal_moves": 20,
+  "max_decomposition_residual": 0.0,
+  "model_sha256": "4360ec6cb25e90cde9c8473e40f98c2c7e9e777b1d643daf0777357e371a3336",
+  "opponent_belief_sum": 1.0,
+  "selected_G": 1.9715181794422119,
+  "selected_move": "a1a8",
+  "use_parameter_information": true,
+  "use_state_information": false
+}

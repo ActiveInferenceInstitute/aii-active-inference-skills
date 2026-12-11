@@ -1,0 +1,77 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "learning-perception-transfer",
+      "skill_id": "aii-choose-learning-path",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Start/tree/01c1af532416a4519daa5186b1f609bdba87f33e",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "command": "python evidence/learning-v02/check_exercises.py --check",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "expected": "An alternate Gaussian observation yields means -1 and -1.1875. A held-out asymmetric sensor yields normalized posteriors (0.5, 0.5) and (1/22, 21/22).",
+      "fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f",
+      "observed": "Alternate Gaussian means, uncertainties, categorical evidence, and both posterior vectors agreed with the independent fixture within 1e-12.",
+      "metrics": {
+        "gaussian_conditions": 2,
+        "categorical_observations": 2,
+        "absolute_tolerance": 1e-12
+      }
+    },
+    {
+      "id": "college101-policy-selection",
+      "skill_id": "aii-explain-policy-selection",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/courses/tree/86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "revision": "86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "command": "python evidence/learning-v02/check_exercises.py --check",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "expected": "Use both preference and information terms, compare three finite predictions, and normalize policy probabilities at three policy precisions.",
+      "fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f",
+      "observed": "Independent toy fixture returned exploit, exploit, explore. Softmax preferred-policy probabilities increased from about 0.5498 through 0.8808 to 0.999999998 and each distribution summed to one.",
+      "metrics": {
+        "comparison_cases": 3,
+        "precision_levels": 3,
+        "exploration_information_gain_nats": 0.6931471805599453
+      }
+    },
+    {
+      "id": "step-by-step-policy-trace",
+      "skill_id": "aii-explain-policy-selection",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/tree/30c25a2a730e639c97858b286b447e9e711d46cd",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "command": "uv run --locked --no-sync step-by-step lesson explore-exploit --output OUTPUT_DIR; python evidence/learning-v02/check_native_policy.py OUTPUT_DIR",
+      "runtime": "CPython 3.14.10, Linux x86_64, Step by Step GNN 1.0.0, GNN 6.0.0, NumPy 2.5.5, SciPy 1.18.1",
+      "expected": "Verify the native artifact manifest, two conditioned action sequences, normalized action and policy distributions, and 16 normalized policy precision updates.",
+      "fixture_sha256": "afe40a3e95119897120b5b95d201f2ff7824abd1b52fe55d55d4d8b42af155c8",
+      "observed": "The controlled traces contained hint then left and right then start. Four decision rows passed normalized-policy and normalized-action checks, and the precision exercise returned 16 valid updates.",
+      "metrics": {
+        "conditioned_decision_rows": 4,
+        "precision_updates": 16,
+        "first_action_probability_averse": 0.9999914388945446,
+        "first_action_probability_seeking": 0.4999999992603674
+      }
+    },
+    {
+      "id": "college101-worksheet-merged",
+      "skill_id": "aii-explain-policy-selection",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/courses/tree/e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+      "revision": "e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+      "command": "Courses: ./run.sh contract specs/education/active-inference.json specs/education/examples/reference.json. Skills: python evidence/learning-v02/check_exercises.py --check --worksheet COURSE_LAB_PATH.",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "expected": "Match the merged worksheet bytes and its three rows to the independent fixture. Pass the native Courses education schema and authored export freshness check on the exact proposed tree.",
+      "fixture_sha256": "dd02bf6065ceb5ebd9cd14fa4b74c8ecc55ed3f8630229be5952f612ed709731",
+      "observed": "All three worksheet rows matched. Exploration cost was -1.6931471805599454. The native check passed both bundles and reported the authored export current. The reviewed PR head and merged commit have the same Git tree.",
+      "metrics": {
+        "worksheet_rows": 3,
+        "exploration_cost": -1.6931471805599454,
+        "native_education_contract_exit": 0,
+        "verified_git_tree": "34cd4828ee69b641890e02bdfda1f46d5135d864",
+        "worksheet_git_blob": "e8e468d63ee54bc16eefd4cfb6b6683688078021",
+        "exercise_fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f"
+      }
+    }
+  ]
+}

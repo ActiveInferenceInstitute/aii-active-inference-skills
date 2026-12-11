@@ -1,0 +1,33 @@
+{
+  "id": "aii-replay-federated-beliefs",
+  "title": "Replay federated belief aggregation",
+  "description": "Compare categorical belief aggregation in Active Fedference and verify agreement across direct, local process, and loopback round adapters with an offline replay receipt.",
+  "category": "apply",
+  "keywords": [
+    "fedference",
+    "federated",
+    "federated belief",
+    "log linear pool",
+    "belief sharing",
+    "consensus",
+    "loopback",
+    "replay"
+  ],
+  "prerequisites": [
+    "aii-gaussian-perception"
+  ],
+  "inputs": [
+    "Pinned public Active Fedference source checkout and default locked environment",
+    "Categorical belief vectors with shared support",
+    "New local output directory"
+  ],
+  "outputs": [
+    "Consensus vectors and effective weight diagnostics",
+    "Replay integrity result with solver status and transport scope"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/README.md",
+    "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/02_compare_aggregation_methods.py",
+    "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/03_federation_boundaries.py"
+  ]
+}

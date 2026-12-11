@@ -1,0 +1,32 @@
+{
+  "id": "aii-run-ecological-control",
+  "title": "Run a seeded ecological control walkthrough",
+  "description": "Execute Biofirm’s offline synthetic ecological control notebook and explain how observations, inferred state, and actions relate over a short trajectory.",
+  "category": "apply",
+  "keywords": [
+    "biofirm",
+    "biofirm notebook",
+    "synthetic ecology",
+    "ecological control",
+    "trajectory",
+    "bioregion",
+    "offline notebook"
+  ],
+  "prerequisites": [
+    "aii-discrete-perception"
+  ],
+  "inputs": [
+    "Pinned public Biofirm source, notebook, and locked development environment",
+    "Packaged configuration and declared deterministic seed"
+  ],
+  "outputs": [
+    "A short trajectory with simulation step and record counts",
+    "An explanation of the observed input, state estimate, and control action"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
+    "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb",
+    "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py",
+    "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/gate.md"
+  ]
+}

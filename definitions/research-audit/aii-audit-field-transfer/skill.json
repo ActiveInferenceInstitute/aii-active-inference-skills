@@ -1,0 +1,31 @@
+{
+  "id": "aii-audit-field-transfer",
+  "title": "Audit FieldShifter’s public aggregate evidence",
+  "description": "Verify the FieldShifter Zenodo deposit and recalculate ordered-pair coverage, stage completion, or draft length summaries from the public numerical evidence.",
+  "category": "audit",
+  "keywords": [
+    "fieldshifter",
+    "field transfer",
+    "ordered pairs",
+    "zenodo",
+    "matrix digest",
+    "length correlations",
+    "deposit audit"
+  ],
+  "prerequisites": [
+    "aii-reproduce-artifact"
+  ],
+  "inputs": [
+    "Exact downloaded FieldShifter study archive from the versioned Zenodo record",
+    "Archive digest and declared matrix source revision"
+  ],
+  "outputs": [
+    "Verified matrix binding and expected unique-pair counts",
+    "One recalculated aggregate with its analysis population and scope"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
+    "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md",
+    "https://doi.org/10.5281/zenodo.24878255"
+  ]
+}

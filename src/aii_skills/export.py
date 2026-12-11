@@ -1,17 +1,25 @@
-"""Stage portable skills in a project's requested discovery layout."""
+"""Stage and upgrade portable skills in a project's requested discovery layout."""
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
+import re
+import tempfile
 from pathlib import Path
 
-from aii_skills.catalog import Catalog
+from aii_skills.catalog import DIGEST, SKILL_ID, Catalog
 
 TARGETS = {
     "portable": Path("skills"),
     "codex": Path(".agents/skills"),
     "claude": Path(".claude/skills"),
 }
+_MANIFEST = ".aii-skills-install.json"
+_PENDING = ".aii-skills-transaction"
+_SCHEMA = "aii-skills-install/v1"
+_EXPORT_FILE = re.compile(r"SKILL\.md|LICENSE|UPSTREAM-LICENSE(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?")
 
 
 def _reject_symlinks(path: Path) -> None:
@@ -20,16 +28,262 @@ def _reject_symlinks(path: Path) -> None:
             raise ValueError(f"Export path contains a symbolic link: {parent}")
 
 
-def _compatible(path: Path, files: dict[str, bytes]) -> bool:
+def _json_bytes(value: dict) -> bytes:
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+def _read_json(path: Path) -> dict:
+    _reject_symlinks(path)
+    if not path.is_file():
+        raise ValueError(f"Invalid install record: {path}")
+    value = json.loads(path.read_bytes())
+    if not isinstance(value, dict):
+        raise ValueError(f"Invalid install record: {path}")
+    return value
+
+
+def _valid_files(files: object) -> bool:
+    return (
+        isinstance(files, dict)
+        and {"SKILL.md", "LICENSE"} <= files.keys()
+        and all(
+            isinstance(name, str)
+            and _EXPORT_FILE.fullmatch(name)
+            and isinstance(digest, str)
+            and DIGEST.fullmatch(digest)
+            for name, digest in files.items()
+        )
+    )
+
+
+def _validate_manifest(manifest: dict, target: str) -> dict:
+    skills = manifest.get("skills")
+    if (
+        manifest.get("schema") != _SCHEMA
+        or manifest.get("target") != target
+        or not isinstance(skills, dict)
+        or any(
+            not SKILL_ID.fullmatch(slug) or len(slug) > 64 or not _valid_files(files)
+            for slug, files in skills.items()
+        )
+    ):
+        raise ValueError(f"Invalid managed install manifest for {target}")
+    return manifest
+
+
+def _manifest(root: Path, target: str) -> dict | None:
+    path = root / _MANIFEST
+    _reject_symlinks(path)
     if not path.exists():
+        return None
+    return _validate_manifest(_read_json(path), target)
+
+
+def _file_digest(path: Path) -> str:
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def _matches(path: Path, files: dict[str, str]) -> bool:
+    if path.is_symlink() or not path.is_dir():
         return False
-    if not path.is_dir() or set(item.name for item in path.iterdir()) != files.keys():
-        raise ValueError(f"Export collision at {path}")
-    for name, content in files.items():
+    if {item.name for item in path.iterdir()} != files.keys():
+        return False
+    for name, digest in files.items():
         current = path / name
-        if current.is_symlink() or not current.is_file() or current.read_bytes() != content:
-            raise ValueError(f"Export collision at {current}")
+        if current.is_symlink() or not current.is_file() or _file_digest(current) != digest:
+            return False
     return True
+
+
+def _bundle(catalog: Catalog, skills: list[dict], sources: dict) -> dict[str, dict[str, bytes]]:
+    catalog.verify()
+    selected = {skill["id"] for skill in skills}
+    licenses: dict[str, dict[str, bytes]] = {}
+    for row in sources["sources"]:
+        if row["mode"] in {"adapt", "vendor"} and row["skill_id"] in selected:
+            parts = licenses.setdefault(row["skill_id"], {})
+            parts[row["id"]] = (catalog.data_dir / row["license_file"]).read_bytes()
+    own_license = (catalog.data_dir / "LICENSE").read_bytes()
+    content = {}
+    for slug in sorted(selected):
+        files = {"SKILL.md": catalog.skill_path(slug).read_bytes(), "LICENSE": own_license}
+        upstream = licenses.get(slug, {})
+        if len(upstream) == 1:
+            files["UPSTREAM-LICENSE"] = next(iter(upstream.values()))
+        else:
+            files.update({f"UPSTREAM-LICENSE-{key}": value for key, value in upstream.items()})
+        content[slug] = files
+    return content
+
+
+def _prepare(
+    root: Path, target: str, content: dict, before: dict | None
+) -> tuple[dict, dict, dict]:
+    managed = before["skills"] if before else {}
+    after: dict = {"schema": _SCHEMA, "target": target, "skills": dict(managed)}
+    entries = {}
+    changes = {}
+    for slug, files in content.items():
+        path = root / slug
+        old = managed.get(slug)
+        wanted = {name: hashlib.sha256(value).hexdigest() for name, value in files.items()}
+        if path.is_symlink():
+            status = "conflict"
+        elif old is not None:
+            if not _matches(path, old):
+                status = "modified" if path.exists() else "missing"
+            else:
+                status = "unchanged" if old == wanted else "upgradable"
+        elif not path.exists():
+            status = "new"
+        else:
+            status = "legacy" if _matches(path, wanted) else "conflict"
+        entries[slug] = status
+        if status in {"new", "upgradable"}:
+            after["skills"][slug] = wanted
+            changes[slug] = files
+    return entries, changes, after
+
+
+def _inspect_pending(root: Path, target: str) -> dict | None:
+    pending = root / _PENDING
+    _reject_symlinks(pending)
+    if not pending.exists():
+        return None
+    journal = _read_json(pending / "journal.json")
+    before = journal.get("before")
+    after = journal.get("after")
+    changes = journal.get("changes")
+    if (
+        journal.get("schema") != "aii-skills-transaction/v1"
+        or (before is not None and not isinstance(before, dict))
+        or not isinstance(after, dict)
+        or not isinstance(changes, list)
+        or not changes
+    ):
+        raise ValueError(f"Invalid pending export: {pending}")
+    if before is not None:
+        _validate_manifest(before, target)
+    _validate_manifest(after, target)
+    old_skills = before["skills"] if before else {}
+    changed = {slug for slug, files in after["skills"].items() if old_skills.get(slug) != files}
+    if (
+        any(not isinstance(slug, str) for slug in changes)
+        or sorted(changed) != changes
+        or not old_skills.keys() <= after["skills"].keys()
+    ):
+        raise ValueError(f"Invalid pending export changes: {pending}")
+    return journal
+
+
+def _recover(root: Path, target: str, journal: dict) -> None:
+    """Finish an interrupted install after checking both old and staged bytes."""
+    pending = root / _PENDING
+    before = journal["before"]
+    after = journal["after"]
+    old_skills = before["skills"] if before else {}
+    if _manifest(root, target) not in (before, after):
+        raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
+    remaining = []
+    for slug in journal["changes"]:
+        path = root / slug
+        backup = pending / "previous" / slug
+        staged = pending / "next" / slug
+        for candidate in (path, backup, staged):
+            _reject_symlinks(candidate)
+        wanted = after["skills"][slug]
+        old = old_skills.get(slug)
+        if _matches(path, wanted):
+            if backup.exists() and (not old or not _matches(backup, old)):
+                raise ValueError(f"Previous export changed during recovery: {backup}")
+            continue
+        if not _matches(staged, wanted):
+            raise ValueError(f"Staged export differs from its recorded hashes: {staged}")
+        if path.exists():
+            if not old or backup.exists() or not _matches(path, old):
+                raise ValueError(f"Export collision during recovery at {path}")
+        elif old and not _matches(backup, old):
+            raise ValueError(f"Previous export differs from its recorded hashes: {backup}")
+        remaining.append((path, backup, staged, old))
+    for path, backup, staged, old in remaining:
+        if path.exists() or path.is_symlink():
+            if not old or not _matches(path, old):
+                raise ValueError(f"Export collision during recovery at {path}")
+            path.replace(backup)
+            if not _matches(backup, old):
+                if not path.exists() and not path.is_symlink():
+                    backup.rename(path)
+                raise ValueError(f"Previous export changed during recovery: {backup}")
+        if path.exists() or path.is_symlink():
+            raise ValueError(f"Export collision during recovery at {path}")
+        staged.rename(path)
+    for slug in journal["changes"]:
+        backup = pending / "previous" / slug
+        old = old_skills.get(slug)
+        if backup.exists() and (not old or not _matches(backup, old)):
+            raise ValueError(f"Previous export changed during recovery: {backup}")
+    if _manifest(root, target) not in (before, after):
+        raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
+    with tempfile.TemporaryDirectory(prefix=".aii-skills-manifest-", dir=root) as directory:
+        receipt = Path(directory) / "manifest.json"
+        receipt.write_bytes(_json_bytes(after))
+        receipt.replace(root / _MANIFEST)
+    with tempfile.TemporaryDirectory(prefix=".aii-skills-complete-", dir=root) as directory:
+        pending.replace(Path(directory) / "transaction")
+
+
+def _commit(root: Path, target: str, before: dict | None, after: dict, changes: dict) -> None:
+    root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".aii-skills-stage-", dir=root) as directory:
+        stage = Path(directory) / "transaction"
+        (stage / "previous").mkdir(parents=True)
+        (stage / "next").mkdir()
+        for slug, files in changes.items():
+            skill = stage / "next" / slug
+            skill.mkdir()
+            for name, content in files.items():
+                (skill / name).write_bytes(content)
+        journal = {
+            "schema": "aii-skills-transaction/v1",
+            "before": before,
+            "after": after,
+            "changes": sorted(changes),
+        }
+        (stage / "journal.json").write_bytes(_json_bytes(journal))
+        stage.rename(root / _PENDING)
+    _recover(root, target, journal)
+
+
+def _destination(target: str, out: Path) -> Path:
+    if target not in TARGETS:
+        raise ValueError(f"Unknown export target: {target}")
+    root = Path(os.path.abspath(out)) / TARGETS[target]
+    _reject_symlinks(root)
+    return root
+
+
+def _report(root: Path, target: str, entries: dict, *, dry_run: bool, pending: bool) -> dict:
+    return {
+        "target": target,
+        "paths": [str(root / slug) for slug in entries],
+        "new": sum(status == "new" for status in entries.values()),
+        "updated": sum(status == "upgradable" for status in entries.values()),
+        "dry_run": dry_run,
+        "pending_recovery": pending,
+        "entries": [{"skill_id": slug, "status": status} for slug, status in entries.items()],
+    }
+
+
+def export_status(
+    catalog: Catalog, target: str, out: Path, skills: list[dict], sources: dict
+) -> dict:
+    """Inspect selected skill installations without changing the destination."""
+    root = _destination(target, out)
+    pending = _inspect_pending(root, target) is not None
+    before = _manifest(root, target)
+    entries, _, _ = _prepare(root, target, _bundle(catalog, skills, sources), before)
+    return _report(root, target, entries, dry_run=True, pending=pending)
 
 
 def export_skills(
@@ -40,54 +294,22 @@ def export_skills(
     sources: dict,
     *,
     dry_run: bool = False,
+    upgrade: bool = False,
 ) -> dict:
-    if target not in TARGETS:
-        raise ValueError(f"Unknown export target: {target}")
-    root = Path(os.path.abspath(out)) / TARGETS[target]
-    _reject_symlinks(root)
-    catalog.verify()
-    licenses: dict[str, dict[str, bytes]] = {}
-    for row in sources["sources"]:
-        if row["mode"] in {"adapt", "vendor"}:
-            parts = licenses.setdefault(row["skill_id"], {})
-            parts[row["id"]] = (catalog.data_dir / row["license_file"]).read_bytes()
-    own_license = catalog.data_dir / "LICENSE"
-    paths = []
-    new_files = {}
-    for skill in skills:
-        slug = skill["id"]
-        destination = root / slug
-        _reject_symlinks(destination)
-        files = {
-            "SKILL.md": catalog.skill_path(slug).read_bytes(),
-            "LICENSE": own_license.read_bytes(),
-        }
-        upstream = licenses.get(slug, {})
-        if len(upstream) == 1:
-            files["UPSTREAM-LICENSE"] = next(iter(upstream.values()))
-        else:
-            files.update({f"UPSTREAM-LICENSE-{key}": value for key, value in upstream.items()})
-        if not _compatible(destination, files):
-            new_files[destination] = files
-        paths.append(str(destination))
-    created: list[tuple[Path, list[Path]]] = []
-    if not dry_run and new_files:
-        root.mkdir(parents=True, exist_ok=True)
-        try:
-            for destination, files in new_files.items():
-                destination.mkdir()
-                written: list[Path] = []
-                created.append((destination, written))
-                for name, content in files.items():
-                    path = destination / name
-                    with path.open("xb") as stream:
-                        written.append(path)
-                        stream.write(content)
-        except OSError:
-            for destination, written in reversed(created):
-                for path in written:
-                    path.unlink(missing_ok=True)
-                if not any(destination.iterdir()):
-                    destination.rmdir()
-            raise
-    return {"target": target, "paths": paths, "new": len(new_files), "dry_run": dry_run}
+    root = _destination(target, out)
+    content = _bundle(catalog, skills, sources)
+    journal = _inspect_pending(root, target)
+    if journal is not None:
+        if dry_run:
+            return export_status(catalog, target, out, skills, sources)
+        _recover(root, target, journal)
+    before = _manifest(root, target)
+    entries, changes, after = _prepare(root, target, content, before)
+    for slug, state in entries.items():
+        if state in {"conflict", "modified", "missing"}:
+            raise ValueError(f"Export collision at {root / slug}: {state}")
+        if state == "upgradable" and not upgrade:
+            raise ValueError(f"Export collision at {root / slug}: use --upgrade for managed files")
+    if not dry_run and changes:
+        _commit(root, target, before, after, changes)
+    return _report(root, target, entries, dry_run=dry_run, pending=False)

@@ -1,0 +1,13 @@
+{
+  "lean_status": "not_run",
+  "max_normalization_residual": 4.440892098500626e-16,
+  "neutral_mixed_row": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "selection_mutation_mean": [
+    0.5200000000000004,
+    0.4800000000000002
+  ]
+}

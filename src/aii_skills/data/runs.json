@@ -37,6 +37,128 @@
       "status": "pass"
     },
     {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" cards",
+      "expected": "Run Kuhn deal zero at seed 7. The GNN agent makes legal decisions with normalized policy and state posteriors. Replay matches its terminal digest and zero-sum payoff.",
+      "fixture_sha256": "6e4ede647cd85095b7b3f2815ddfe21cf2798316d87c20e9bc0dd3c32dac6e15",
+      "id": "card-replay",
+      "metrics": {
+        "deal_id": 0,
+        "first_action": "pass",
+        "first_policy_posterior": [
+          0.027063866850318134,
+          0.0734546382696682,
+          0.17876145506974236,
+          0.024482303643748166,
+          0.06555707429891254,
+          0.16500491246314639,
+          0.020246277804759107,
+          0.05215209831710698,
+          0.13823308287679123,
+          0.024482303643748166,
+          0.06555707429891254,
+          0.16500491246314639
+        ],
+        "fixture": {
+          "gnn_wheel_sha256": "54dd67a4fe648f6d706c8e269aba1119e096eee34c0740c00c3d81eab87e31c8",
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "README.md": "2b0e9d4b90686b9665ccf452723d846f893adf425e34ff5e1ce9aaec965e09fa",
+            "specs/gnn-pin.json": "68d6b22533c650b3f8cf79228ce7424c4fd5848fa920d583e862f38fa22decba",
+            "src/gnn_cards/engine/replay.py": "1b30af8888c4bd5f5ff7199a34bb32443e5455ed9f819b79f13fa531dc28f629",
+            "uv.lock": "aa53d82e2d2d1f1696ac9e8d9f784bae42608c9331365fe0afca25f520a65d59"
+          }
+        },
+        "gnn_decisions": 2,
+        "payoffs": {
+          "0": -1.0,
+          "1": 1.0
+        },
+        "seed": 7,
+        "state_digest": "996ef500e64f01dd037a262d8302d55a68fdc53c7b18518dfdbf5387f8dec539",
+        "terminal": true
+      },
+      "observed": "Recorded two legal GNN decisions, starting with pass. Terminal replay matched its state digest and reproduced payoffs -1 and +1.",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "runtime": "CPython 3.14.10 on Linux x86_64, gnn-cards 0.2.0 source, numpy 2.5.5, hash-pinned GNN 6.0.0 parser wheel",
+      "skill_id": "aii-audit-game-decisions",
+      "source": "https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/193612180aa939c694251c421fde23404876d015",
+      "status": "pass"
+    },
+    {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" chess",
+      "expected": "Check every policy from a public FEN against its model-specific expected-free-energy terms. The selected move is legal and the opponent belief and outcome distributions are normalized.",
+      "fixture_sha256": "fe0b06d085849a99777bfa326af0971a226e04bd08bbec941ac7210dbb1cc56e",
+      "id": "chess-decision",
+      "metrics": {
+        "epistemic": 0.0,
+        "evaluated_moves": 20,
+        "expected_cost": 1.9715181794422119,
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "fixture": {
+          "gnn_wheel_sha256": "54dd67a4fe648f6d706c8e269aba1119e096eee34c0740c00c3d81eab87e31c8",
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "README.md": "6f3a19ac63805febf4f0b7a3dbb158a0298e526cc62ceb6f6e5141aa2eb4b52c",
+            "src/gnn_chess/aif/agent.py": "20d5ae7144ca32c4a021f1a8d89faea1317eeec55c448436c9b268aa76456726",
+            "src/gnn_chess/aif/efe.py": "42b3610ed3498249cb3c1b0c532113f71b857d0569c554de1be339f445bcfa49",
+            "uv.lock": "c0a692b69ed587b25730d8069b42bd77d4b33455f201f901a3f9bb96e8b875c1"
+          }
+        },
+        "future": 0.0,
+        "legal_moves": 20,
+        "max_decomposition_residual": 0.0,
+        "model_sha256": "4360ec6cb25e90cde9c8473e40f98c2c7e9e777b1d643daf0777357e371a3336",
+        "opponent_belief_sum": 1.0,
+        "selected_G": 1.9715181794422119,
+        "selected_move": "a1a8",
+        "use_parameter_information": true,
+        "use_state_information": false
+      },
+      "observed": "Evaluated all 20 legal moves. The selected move was a1a8 with G=1.9715181794422119. Opponent belief sums to 1 with zero decomposition residual.",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "runtime": "CPython 3.14.10 on Linux x86_64, gnn-chess 0.2.0 source, numpy 2.5.5, hash-pinned GNN 6.0.0 parser wheel",
+      "skill_id": "aii-audit-game-decisions",
+      "source": "https://github.com/ActiveInferenceInstitute/Active_Chessference/tree/3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "status": "pass"
+    },
+    {
+      "command": "python evidence/learning-v02/check_exercises.py --check",
+      "expected": "Use both preference and information terms, compare three finite predictions, and normalize policy probabilities at three policy precisions.",
+      "fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f",
+      "id": "college101-policy-selection",
+      "metrics": {
+        "comparison_cases": 3,
+        "exploration_information_gain_nats": 0.6931471805599453,
+        "precision_levels": 3
+      },
+      "observed": "Independent toy fixture returned exploit, exploit, explore. Softmax preferred-policy probabilities increased from about 0.5498 through 0.8808 to 0.999999998 and each distribution summed to one.",
+      "revision": "86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "skill_id": "aii-explain-policy-selection",
+      "source": "https://github.com/ActiveInferenceInstitute/courses/tree/86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "status": "pass"
+    },
+    {
+      "command": "Courses: ./run.sh contract specs/education/active-inference.json specs/education/examples/reference.json. Skills: python evidence/learning-v02/check_exercises.py --check --worksheet COURSE_LAB_PATH.",
+      "expected": "Match the merged worksheet bytes and its three rows to the independent fixture. Pass the native Courses education schema and authored export freshness check on the exact proposed tree.",
+      "fixture_sha256": "dd02bf6065ceb5ebd9cd14fa4b74c8ecc55ed3f8630229be5952f612ed709731",
+      "id": "college101-worksheet-merged",
+      "metrics": {
+        "exercise_fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f",
+        "exploration_cost": -1.6931471805599454,
+        "native_education_contract_exit": 0,
+        "verified_git_tree": "34cd4828ee69b641890e02bdfda1f46d5135d864",
+        "worksheet_git_blob": "e8e468d63ee54bc16eefd4cfb6b6683688078021",
+        "worksheet_rows": 3
+      },
+      "observed": "All three worksheet rows matched. Exploration cost was -1.6931471805599454. The native check passed both bundles and reported the authored export current. The reviewed PR head and merged commit have the same Git tree.",
+      "revision": "e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "skill_id": "aii-explain-policy-selection",
+      "source": "https://github.com/ActiveInferenceInstitute/courses/tree/e3876ad422df4d2c3be34d10a513cae2d5ac652a",
+      "status": "pass"
+    },
+    {
       "command": "python scripts/qualify_applications.py --computeference CHECKOUT",
       "expected": "HMM source binding verifies, and the exact Beta(2,3) update for 1,0,1 is Beta(4,4). The resource-control policy is a proposal and its exported bundle verifies offline.",
       "fixture_sha256": "867c0a8bfd38f90d25fb10469338baa73f3a8604292d20fd9ff3a634bfe1033c",
@@ -56,6 +178,97 @@
       "runtime": "CPython 3.14.10, Linux x86_64, active-computeference 1.0.0, numpy 2.5.5, scipy 1.18.1",
       "skill_id": "aii-run-computeference",
       "source": "https://github.com/ActiveInferenceInstitute/active-computeference/tree/9d9b017c8b035f0936f1922228960639e1ae249a",
+      "status": "pass"
+    },
+    {
+      "command": "python -B -m pytest -q tests/test_notebook.py && python -B \"$SKILLS/scripts/qualify_applications_v02.py\" bio",
+      "expected": "Execute the checked-in notebook test and the same packaged seed-7 simulation. Record 10 steps and 11 records, including timestep zero.",
+      "fixture_sha256": "e5c472e46b4fcff03fbd862cab99d13e189e6e15cf06dbe0d8ce498113f54478",
+      "id": "ecological-control",
+      "metrics": {
+        "fixture": {
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb": "651a7c161f9c70f6d7a057ad3ba366eef6b013727ff6fe6f1d433af2ec5c7281",
+            "src/biofirm/simulation.py": "c46faa326f769f1a020e16b65cac97fd7fa43ec18c41c4dc6a6c163540a05a0a",
+            "tests/test_notebook.py": "f1992f8c100a06b4b334af6e4006517090841e07f27d298f629c0665d676cff0",
+            "uv.lock": "2ef4762468ead059e800caf7f45e86437eb9270617512f442dce6fcaf7f8e419"
+          }
+        },
+        "initial_values": {
+          "biodiversity": 50.0,
+          "soil_moisture": 50.0,
+          "water_quality": 50.0
+        },
+        "notebook_tests_passed": 1,
+        "records": 11,
+        "seed": 7,
+        "steps": 10.0,
+        "terminal_controls": {
+          "biodiversity": 0.0,
+          "soil_moisture": 0.0,
+          "water_quality": 0.0
+        },
+        "terminal_values": {
+          "biodiversity": 46.963769669008094,
+          "soil_moisture": 48.303516672411746,
+          "water_quality": 47.069053545979656
+        }
+      },
+      "observed": "Notebook test passed (1 test). Live CPU inference produced 10 steps and 11 records. Terminal biodiversity, soil moisture and water quality were 46.9638, 48.3035 and 47.0691 in the model’s configured units.",
+      "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
+      "runtime": "CPython 3.14.10 on Linux x86_64, CPU JAX and jaxlib 0.12.1, inferactively-pymdp 1.0.5, numpy 2.5.5, scipy 1.18.1",
+      "skill_id": "aii-run-ecological-control",
+      "source": "https://github.com/ActiveInferenceInstitute/Biofirm/tree/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
+      "status": "pass"
+    },
+    {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" fed",
+      "expected": "Demonstrate zero-robustness recovery and bitwise parity of direct, spawned-process and loopback adapters. Verify nominal solver replay with no findings.",
+      "fixture_sha256": "e67fbf5a8d1b48f78f1c83a271cec94412f59f33210f1d2c73a6fd41f1c1edfe",
+      "id": "fedference",
+      "metrics": {
+        "configuration_sha256": "2433e6c7dcef9b2ad01e72d7e61a835edba1531392d06b877a54afc9c4c0aefc",
+        "consensus_vectors": {
+          "naive": [
+            0.75,
+            0.107143,
+            0.142857
+          ],
+          "robust": [
+            0.818356,
+            0.147523,
+            0.034121
+          ],
+          "variational": [
+            0.416799,
+            0.309848,
+            0.273353
+          ]
+        },
+        "findings": [],
+        "fixture": {
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "examples/02_compare_aggregation_methods.py": "63d5bce20e12b623f3fa7aa38f5d4e1418ab88981e86c388a2a6283696774047",
+            "examples/03_federation_boundaries.py": "b129db64d022bdd50c70af8b0c6742283aa3a1688e71dbdadad1045cf54da647",
+            "uv.lock": "d7d99ac3dc61b5c49dbdf8bac72b84dbba2f579e7af09fd14bde1b9065e25107"
+          }
+        },
+        "integrity_valid": true,
+        "nominal_solver": true,
+        "transport_parity": {
+          "direct_bit_identical_to_reference": true,
+          "process_bit_identical_to_reference": true,
+          "socket_bit_identical_to_reference": true,
+          "socket_reference_bit_identical": true
+        }
+      },
+      "observed": "All three local adapters were bit-identical to the reference. The installed replay reported valid integrity, a nominal solver, and no findings.",
+      "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+      "runtime": "CPython 3.14.10 on Linux x86_64, active-fedference 1.1.0, numpy 2.4.6, scipy 1.18.0",
+      "skill_id": "aii-replay-federated-beliefs",
+      "source": "https://github.com/ActiveInferenceInstitute/Active_Fedference/tree/9480527e5b412264bfb84281f1cca21a0defe376",
       "status": "pass"
     },
     {
@@ -128,6 +341,68 @@
       "status": "pass"
     },
     {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" field --archive FieldShifter-study.zip",
+      "expected": "Verify the public deposit hash and matrix binding, 961 unique ordered pairs including 31 diagonal pairs, four complete stages, and the rounded matched length correlation.",
+      "fixture_sha256": "e0fae7352ee3923bc27340c1ecdcd1b6764e59ada800a0c6d624bf5fe9a66c48",
+      "id": "field-aggregate",
+      "metrics": {
+        "archive_sha256": "e0fae7352ee3923bc27340c1ecdcd1b6764e59ada800a0c6d624bf5fe9a66c48",
+        "diagonal_pairs": 31,
+        "dissertation_grant_words_pearson_r": 0.24090223421677023,
+        "doi": "10.5281/zenodo.24878255",
+        "field_count": 31,
+        "matrix_sha256": "e3bec1f33048122a586e23b2a6e5cdaaaf39c4c16bb20a1a8ec1a002bfe0907d",
+        "retained_study_revision": "1002160ce911755df15454f6954036d460bc80ed",
+        "stage_completions": {
+          "dissertation": 961,
+          "grant": 961,
+          "outline": 961,
+          "shift": 961
+        },
+        "unique_pairs": 961
+      },
+      "observed": "Archive and matrix digests verified. All 961 ordered pairs and all four completed stages close. Independently recomputed Pearson r=0.24090223421677023, which rounds to the deposited 0.24.",
+      "repository": "ActiveInferenceInstitute/FieldShifter",
+      "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
+      "runtime": "CPython 3.14.10 standard library on Linux x86_64, public versioned Zenodo archive",
+      "skill_id": "aii-audit-field-transfer",
+      "source": "https://doi.org/10.5281/zenodo.24878255",
+      "status": "pass"
+    },
+    {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" evolution",
+      "expected": "Check the neutral mixed row [0.25, 0.5, 0.25], selected mutation mean [0.52, 0.48], and row sums to 1e-15 absolute tolerance.",
+      "fixture_sha256": "85303c8c4ec3e015faf991fedf8e2a0fc785b2610cfd3ccddf26e7346b69bdd5",
+      "id": "finite-evolution",
+      "metrics": {
+        "fixture": {
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "src/synthesis/finite_population.py": "423ef29f88b73fdd55a3b3644551c0cfd8be88c3b072f23b784f7b0f5a492f89",
+            "tests/test_synthesis_finite_population.py": "78893c6cf88783ba7f51523ec8757e61b4cd6c406d346454f9a4926b3cec26f7",
+            "uv.lock": "599d4bbede8a44b21aef94ef3ccab2d01c04fd58a13c94abfea567fa5689ca73"
+          }
+        },
+        "lean_status": "not_run",
+        "max_normalization_residual": 4.440892098500626e-16,
+        "neutral_mixed_row": [
+          0.25,
+          0.5,
+          0.25
+        ],
+        "selection_mutation_mean": [
+          0.5200000000000004,
+          0.4800000000000002
+        ]
+      },
+      "observed": "Generated the neutral row and independently checked the selected mean. Largest row-sum residual was 4.44e-16. This receipt covers the finite numerical case.",
+      "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+      "runtime": "CPython 3.15.2 on Linux x86_64, source checkout with locked numpy 2.5.4 and scipy 1.18.1",
+      "skill_id": "aii-check-finite-evolution",
+      "source": "https://github.com/ActiveInferenceInstitute/FEP_Evolution/tree/d17fa377da6127a43fcd21a81638bbfe37209493",
+      "status": "pass"
+    },
+    {
       "command": "python scripts/qualify_applications.py --geo CHECKOUT",
       "expected": "Resolve the documented WGS84 point to H3 cell 89283082803ffff, check normalized categorical beliefs, and verify finite F = complexity - accuracy within 1e-12.",
       "fixture_sha256": "935f5d8cc9ac826d108390994b21abca2365d5c7c082ad428be0d471aba4e011",
@@ -158,6 +433,59 @@
       "status": "pass"
     },
     {
+      "command": "python \"$SKILLS/evidence/model-v02/verify_record.py\" \"$GNN\" \"$INSTALLED_WHEEL_PREFIX\"",
+      "expected": "Installed capability and schema IDs match. A compliant fixture exits 0, a readable incomplete fixture exits 1, and a missing input exits 1 with a separate error. Both readable records carry independently verified byte identities.",
+      "fixture": "input/gnn_files/discrete/simple_mdp.md",
+      "fixture_sha256": "e0d5c9850aca787b8fd8345e0b6f095e625ec2e49fa189afe806e93c5b66dc26",
+      "id": "gnn-model-record-installed-wheel",
+      "metrics": {
+        "cases": [
+          {
+            "compliant": true,
+            "exit": 0,
+            "file": "input/gnn_files/discrete/simple_mdp.md",
+            "parse": true,
+            "reader": {
+              "commit": null,
+              "version": "6.0.0"
+            },
+            "schema": "gnn-model-record/v1",
+            "sha256": "e0d5c9850aca787b8fd8345e0b6f095e625ec2e49fa189afe806e93c5b66dc26",
+            "typecheck": true
+          },
+          {
+            "compliant": false,
+            "exit": 1,
+            "file": "examples/model_records/incomplete.md",
+            "parse": true,
+            "reader": {
+              "commit": null,
+              "version": "6.0.0"
+            },
+            "schema": "gnn-model-record/v1",
+            "sha256": "bb4fa66f993841ed25eab7cacb9aaf12dbc62a698e4d1f04ba0139d401d5c927",
+            "typecheck": true
+          },
+          {
+            "error_type": "FileNotFoundError",
+            "exit": 1,
+            "kind": "missing"
+          }
+        ],
+        "schema_id": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/schemas/gnn-model-record-v1.json",
+        "wheel_sha256": "aab49c9bc75cedb5e5ba27edbe559677aaaa47a5b3aa7bd130d6b5760a88477d"
+      },
+      "observed": "Installed wheel exits 0, 1, and 1 for the three fixtures. The schema accepted the two readable records. The missing path reported FileNotFoundError with no source or model record. The archive installation reported a null VCS commit.",
+      "published_main_revision": "f6e09960b6ff855437989a323b17f25b74f4d0d9",
+      "review_url": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/pull/592",
+      "revision": "677207b09f88e02ec843f9927ffb5e037b0b1eaf",
+      "runtime": "Linux x86_64, CPython 3.14.10, uv 0.13.9, GNN 6.0.0 candidate wheel installed from the built artifact",
+      "skill_id": "aii-validate-gnn-model-record",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "source_tree": "53574c068341d43a77f2d40fc9f4532f89eb5353",
+      "status": "pass"
+    },
+    {
       "command": "uv run --frozen --no-sync gnn validate input/gnn_files/discrete/actinf_pomdp_agent.md --strict",
       "expected": "Strict parser exits zero and reports a valid maintained discrete-POMDP model.",
       "fixture": "input/gnn_files/discrete/actinf_pomdp_agent.md",
@@ -172,6 +500,145 @@
       "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, GNN 6.0.0 from checkout",
       "skill_id": "aii-validate-gnn",
       "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "status": "pass"
+    },
+    {
+      "command": "PYTHONPATH=\"$GNN/src\" \"$GNN/.venv/bin/python\" \"$SKILLS/evidence/model-v02/verify_axis.py\" \"$GNN\" axis-pymdp.json && julia --compiled-modules=existing --pkgimages=existing --startup-file=no --project=\"$GNN/src/gnn/execute/rxinfer\" \"$SKILLS/evidence/model-v02/verify_axis.jl\" axis-pymdp.json",
+      "expected": "After strict extraction and canonical axis permutation, both native filters match the exact three-step trajectory within 1e-6. Swapping the two action slices preserves normalization but changes the inferred trajectory by more than 0.1.",
+      "fixture": "input/gnn_files/discrete/two_state_bistable.md",
+      "fixture_sha256": "a184fed13b7a446e8193549c206ade9f485cd99034097c3e67277a03fc3cab3d",
+      "id": "gnn-transition-axis-parity",
+      "metrics": {
+        "absolute_tolerance": 1e-06,
+        "actions": [
+          0,
+          1
+        ],
+        "backend_max_abs_error": 7.403756252521987e-08,
+        "canonical_order": [
+          "next_state",
+          "previous_state",
+          "action"
+        ],
+        "expected": [
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.3684210526315789,
+            0.631578947368421
+          ],
+          [
+            0.8650646950092421,
+            0.13493530499075784
+          ]
+        ],
+        "observations": [
+          0,
+          1,
+          0
+        ],
+        "pymdp": [
+          [
+            0.800000011920929,
+            0.20000000298023224
+          ],
+          [
+            0.3684210777282715,
+            0.6315789222717285
+          ],
+          [
+            0.8650646209716797,
+            0.13493530452251434
+          ]
+        ],
+        "pymdp_max_abs_error": 7.403756241419757e-08,
+        "pymdp_swapped_max_abs_error": 0.22556393319054652,
+        "rxinfer": [
+          [
+            0.8,
+            0.2
+          ],
+          [
+            0.368421052631579,
+            0.631578947368421
+          ],
+          [
+            0.8650646950092422,
+            0.13493530499075787
+          ]
+        ],
+        "rxinfer_max_abs_error": 1.1102230246251565e-16,
+        "rxinfer_swapped_max_abs_error": 0.22556390977443605,
+        "source_order": [
+          "action",
+          "next_state",
+          "previous_state"
+        ]
+      },
+      "observed": "Analytic left-state posteriors 0.800000, 0.368421, 0.865065. Maximum absolute backend difference 7.4e-08. Both backend trajectories detect the action swap with error above 0.2255.",
+      "revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "runtime": "Linux x86_64, CPython 3.14.10, PyMDP 1.0.5, CPU JAX 0.12.1, Julia 1.13.3, GNN's pinned RxInfer 6.1.0",
+      "skill_id": "aii-compare-inference",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "status": "pass"
+    },
+    {
+      "command": "python evidence/learning-v02/check_exercises.py --check",
+      "expected": "An alternate Gaussian observation yields means -1 and -1.1875. A held-out asymmetric sensor yields normalized posteriors (0.5, 0.5) and (1/22, 21/22).",
+      "fixture_sha256": "6c01f27bc6a9c6963e90799bcae334d1c08882eb05ecfb2ae9d4e854ca4a6c8f",
+      "id": "learning-perception-transfer",
+      "metrics": {
+        "absolute_tolerance": 1e-12,
+        "categorical_observations": 2,
+        "gaussian_conditions": 2
+      },
+      "observed": "Alternate Gaussian means, uncertainties, categorical evidence, and both posterior vectors agreed with the independent fixture within 1e-12.",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "runtime": "CPython 3.14.10, Linux x86_64, Python standard library only",
+      "skill_id": "aii-choose-learning-path",
+      "source": "https://github.com/ActiveInferenceInstitute/Start/tree/01c1af532416a4519daa5186b1f609bdba87f33e",
+      "status": "pass"
+    },
+    {
+      "command": "python -B \"$SKILLS/scripts/qualify_applications_v02.py\" meta",
+      "expected": "Trace a retained DOI to the exact RDF primary-source link and four named graphs. Compare the citation-weighted score with independent arithmetic and distinguish balanced from empty zero scores.",
+      "fixture_sha256": "9c80e9566f65fc64798408c3ea489ffbc77bfb099c38b211751d2ca4613d438d",
+      "id": "nanopublication",
+      "metrics": {
+        "assertion_id": "llm_doi:10.1109/LRA.2025.3636032_FEP_UNIVERSALITY",
+        "balanced_count": 2,
+        "balanced_score": 0.0,
+        "empty_count": 0,
+        "empty_score": 0.0,
+        "expected_weighted_score": 0.22336711705247547,
+        "extraction_attribution": "pipeline_2.0.6:v2.0.6",
+        "fixture": {
+          "runner_sha256": "b240dc39a64d30d933e51d5e9346cadde054817f6992a20eff5f2babfdc8a42b",
+          "upstream_files": {
+            "output/data/nanopublications.jsonl": "406d3aacac011516129bca132f07e5cfd3501c887fb8f832f02ed30b5f75f2c4",
+            "src/knowledge_graph/hypothesis.py": "3eb7ed49c03ab998595b9ddff6f65645785a849793afd8d3794c68e44e13db0c",
+            "src/knowledge_graph/nanopublication.py": "ebb5fc07759474c8dc62de4cc7d50d371779a37b44ee667855aaff91db8aff8a",
+            "uv.lock": "7e7eee0c6d3af3a2a4f93fe9f48a3c9659bcf600387ca20406b686d92554fb82"
+          }
+        },
+        "named_graphs": [
+          "assertion",
+          "head",
+          "provenance",
+          "pubinfo"
+        ],
+        "nanopub_id": "nanopub:39807e325794",
+        "primary_source_link": true,
+        "source_id": "doi:10.1109/LRA.2025.3636032",
+        "weighted_score": 0.22336711705247547
+      },
+      "observed": "A retained assertion resolves to DOI 10.1109/LRA.2025.3636032 with recorded attribution and four named graphs. The weighted score was 0.22336711705247547. Balanced and empty cases had counts two and zero.",
+      "revision": "65088ea45924297694ff65d5e838540fdd381d27",
+      "runtime": "CPython 3.12.15 on Linux x86_64, act_inf_metaanalysis 2.0.6 source, rdflib 7.6.0 and locked offline import dependencies",
+      "skill_id": "aii-audit-nanopublications",
+      "source": "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/tree/65088ea45924297694ff65d5e838540fdd381d27",
       "status": "pass"
     },
     {
@@ -326,6 +793,24 @@
       "runtime": "Node 24.22.3, Playwright 1.62.1, Chromium 156.0.8078.79, HTTP requests blocked",
       "skill_id": "aii-gaussian-perception",
       "source": "https://github.com/ActiveInferenceInstitute/Start",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --locked --no-sync step-by-step lesson explore-exploit --output OUTPUT_DIR; python evidence/learning-v02/check_native_policy.py OUTPUT_DIR",
+      "expected": "Verify the native artifact manifest, two conditioned action sequences, normalized action and policy distributions, and 16 normalized policy precision updates.",
+      "fixture_sha256": "afe40a3e95119897120b5b95d201f2ff7824abd1b52fe55d55d4d8b42af155c8",
+      "id": "step-by-step-policy-trace",
+      "metrics": {
+        "conditioned_decision_rows": 4,
+        "first_action_probability_averse": 0.9999914388945446,
+        "first_action_probability_seeking": 0.4999999992603674,
+        "precision_updates": 16
+      },
+      "observed": "The controlled traces contained hint then left and right then start. Four decision rows passed normalized-policy and normalized-action checks, and the precision exercise returned 16 valid updates.",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "runtime": "CPython 3.14.10, Linux x86_64, Step by Step GNN 1.0.0, GNN 6.0.0, NumPy 2.5.5, SciPy 1.18.1",
+      "skill_id": "aii-explain-policy-selection",
+      "source": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/tree/30c25a2a730e639c97858b286b447e9e711d46cd",
       "status": "pass"
     },
     {

@@ -1,0 +1,37 @@
+{
+  "id": "aii-audit-game-decisions",
+  "title": "Audit a simulated game decision",
+  "description": "Explain why a simulated chess or card agent chose a legal action. Inspect expected free energy, replay a seeded episode, or compare policies on matched deals.",
+  "category": "apply",
+  "keywords": [
+    "chess",
+    "chessference",
+    "cardference",
+    "kuhn poker",
+    "fen",
+    "policy posterior",
+    "matched deals",
+    "legal move",
+    "payout",
+    "expected free energy"
+  ],
+  "prerequisites": [
+    "aii-discrete-perception"
+  ],
+  "inputs": [
+    "Pinned public Chessference or Cardference source checkout",
+    "Offline FEN position or seeded Kuhn deal",
+    "The source project's locked Python environment"
+  ],
+  "outputs": [
+    "Legal action trace, policy probabilities, and model-specific score terms",
+    "A replay-verified terminal state or a matched-deal comparison with scope"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/README.md",
+    "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py",
+    "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/tests/test_efe.py",
+    "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/README.md",
+    "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/docs/benchmarks/reproduction.md"
+  ]
+}

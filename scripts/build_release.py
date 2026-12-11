@@ -13,7 +13,11 @@ import tomllib
 import zipfile
 from pathlib import Path
 
+from check_client_discovery import check_client
 from render_manuscript import load_manuscript
+
+from aii_skills.catalog import Catalog
+from aii_skills.export import TARGETS
 
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "dist/manuscript"
@@ -63,13 +67,60 @@ def wheel_smoke(wheel: Path, work: Path, version: str) -> None:
         run("uv", "venv", "--offline", "--python", python_version, str(environment))
         python = str(environment / "bin/python")
         run("uv", "pip", "install", "--offline", "--python", python, str(wheel))
-        observed = run(python, "-m", "aii_skills", "--version", cwd=work, capture=True)
+        observed = run(python, "-I", "-m", "aii_skills", "--version", cwd=work, capture=True)
         if observed != version:
             raise ValueError(f"Python {python_version}: unexpected wheel version {observed}")
-        run(python, "-m", "aii_skills", "verify", "--release", cwd=work)
+        run(python, "-I", "-m", "aii_skills", "verify", "--release", cwd=work)
 
 
-def build(out: Path) -> None:
+def build_skill_bundles(work: Path, deliverables: Path, version: str) -> dict:
+    catalog = Catalog()
+    bundles = {}
+    for target, layout in TARGETS.items():
+        for pack in sorted(catalog.packs):
+            stage = work / f"{target}-{pack}"
+            run(
+                sys.executable,
+                "-m",
+                "aii_skills",
+                "export",
+                "--target",
+                target,
+                "--out",
+                str(stage),
+                "--pack",
+                pack,
+            )
+            # Individual archive installs can be combined in any order. The CLI
+            # owns the single managed project manifest when users install with it.
+            (stage / layout / ".aii-skills-install.json").unlink(missing_ok=True)
+            suffix = target if pack == "core" else f"{target}-{pack}"
+            path = deliverables / f"aii-active-inference-skills-{version}-{suffix}.zip"
+            archive(stage, path)
+            selected = catalog.selected([pack], [])
+            manifests = {f"{layout}/{row['id']}/SKILL.md": row["sha256"] for row in selected}
+            with zipfile.ZipFile(path) as package:
+                members = {
+                    name: hashlib.sha256(package.read(name)).hexdigest()
+                    for name in sorted(package.namelist())
+                }
+            if {
+                name: checksum for name, checksum in members.items() if name.endswith("/SKILL.md")
+            } != manifests:
+                raise ValueError(f"Unexpected installed skill manifests in {path.name}")
+            bundles[path.name] = {"target": target, "pack": pack, "files": members}
+    return bundles
+
+
+def validate_source_archive(wheel: Path, source: Path, work: Path) -> None:
+    rebuild = work / "rebuilt"
+    run("uv", "build", "--no-sources", "--wheel", str(source), "--out-dir", str(rebuild), cwd=work)
+    (rebuilt,) = rebuild.glob("*.whl")
+    if digest(wheel) != digest(rebuilt):
+        raise ValueError("Wheel rebuilt from the shipped source archive differs")
+
+
+def build(out: Path, clients: dict[str, str | None]) -> None:
     if out.exists() or out.is_symlink():
         raise ValueError(f"Release destination already exists: {out}")
     if run("git", "status", "--porcelain", capture=True):
@@ -87,27 +138,35 @@ def build(out: Path) -> None:
         run("uv", "build", "--no-sources", "--out-dir", str(deliverables))
         (deliverables / ".gitignore").unlink(missing_ok=True)
         (wheel,) = deliverables.glob("*.whl")
+        (source,) = deliverables.glob("*.tar.gz")
+        validate_source_archive(wheel, source, work)
         wheel_smoke(wheel, work, version)
-        for target in ("portable", "codex", "claude"):
-            stage = work / target
-            run(
-                sys.executable,
-                "-m",
-                "aii_skills",
-                "export",
-                "--target",
-                target,
-                "--out",
-                str(stage),
-            )
-            archive(stage, deliverables / f"aii-active-inference-skills-{version}-{target}.zip")
+        bundles = build_skill_bundles(work, deliverables, version)
+        checks = []
+        for target, binary in clients.items():
+            if binary:
+                archives = tuple(
+                    deliverables / name
+                    for name, pack in bundles.items()
+                    if pack["target"] == target
+                )
+                checks.append(check_client(target, binary, work / f"{target}-discovery", archives))
         shutil.copy2(
             MANUSCRIPT / "active-inference-skills.pdf",
             deliverables / "active-inference-skills.pdf",
         )
         archive(MANUSCRIPT, deliverables / "active-inference-skills-manuscript.zip")
         (deliverables / "release.json").write_text(
-            json.dumps({"version": version, "revision": revision}, indent=2) + "\n",
+            json.dumps(
+                {
+                    "version": version,
+                    "revision": revision,
+                    "skill_bundles": bundles,
+                    "client_discovery": checks,
+                },
+                indent=2,
+            )
+            + "\n",
             encoding="utf-8",
         )
         checksums = [
@@ -123,10 +182,12 @@ def build(out: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "dist/release")
+    parser.add_argument("--codex", default=shutil.which("codex"), help="path to Codex CLI")
+    parser.add_argument("--claude", default=shutil.which("claude"), help="path to Claude Code CLI")
     args = parser.parse_args()
     try:
-        build(args.out.absolute())
-    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as error:
+        build(args.out.absolute(), {"codex": args.codex, "claude": args.claude})
+    except (KeyError, OSError, ValueError, subprocess.SubprocessError) as error:
         print(f"build_release: {error}", file=sys.stderr)
         return 1
     return 0
