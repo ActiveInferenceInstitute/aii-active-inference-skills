@@ -1,0 +1,26 @@
+{
+  "id": "aii-cogsec-claim-provenance",
+  "title": "Trace claim provenance",
+  "description": "Trace a public claim through supplied dated excerpts and identify its earliest observed source, changes in wording, and independent or shared evidence. Use for repeated research findings and claims of replication.",
+  "category": "audit",
+  "keywords": [
+    "claim provenance",
+    "earliest source",
+    "shared origin",
+    "corroboration",
+    "replication",
+    "circular citation"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Precise claim",
+    "Dated public excerpts with the relevant source links or attribution text"
+  ],
+  "outputs": [
+    "Provenance chain with explicit, inferred, and missing links",
+    "Verdict bounded by the supplied evidence"
+  ],
+  "sources": [
+    "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md"
+  ]
+}

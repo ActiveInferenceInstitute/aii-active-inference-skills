@@ -1,0 +1,7 @@
+# Library design and source ownership {#sec:design}
+
+The library follows the source-owned design of CogSecSkills [@cogsecskills] and uses the portable Agent Skills format [@agentskills]. A skill has a concise entry point describing when it applies and a workflow describing inputs, steps, and expected outputs. The richer catalogue records its scope, origin, and place in the public ecosystem. For a task that depends on an Institute project, the catalogue describes the repository's relevant path, prerequisites, expected result, and qualification at its recorded revision.
+
+The Institute's public inventory supplies the repository catalogue [@instituteledger]. Entries can describe a project even when no workflow has been qualified for it. Repository status distinguishes active projects, archives, and this library's own entry. Archived material can provide historical context for a lesson or an audit. Its status remains visible before a reader follows the cited path.
+
+External skills retain source ownership and licensing. An approved module identifies its upstream repository, pinned revision, and specific source paths. Published provenance allows a reviewer to examine what entered the library and what was adapted. The first optional CogSec Evidence module covers citation integrity, claim provenance, and source credibility on supplied public excerpts [@cogsecevidence]. These methods support active-inference audit questions such as whether an empirical citation substantiates a model assumption or whether several reports repeat a single source.

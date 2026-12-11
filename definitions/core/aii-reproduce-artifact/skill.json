@@ -1,0 +1,34 @@
+{
+  "id": "aii-reproduce-artifact",
+  "title": "Reproduce a research artifact",
+  "description": "Verify a public artifact against an archive or rerun a source-bound scientific build to reproduce a figure, manuscript, or numerical output.",
+  "category": "audit",
+  "keywords": [
+    "reproducibility",
+    "artifact",
+    "manuscript",
+    "checksum",
+    "render",
+    "figure",
+    "witness",
+    "release bundle"
+  ],
+  "prerequisites": [
+    "aii-trace-research-claim"
+  ],
+  "inputs": [
+    "Target artifact and edition",
+    "Exact source revisions and documented build profile",
+    "Checksums, inputs, and any archived witnesses"
+  ],
+  "outputs": [
+    "Artifact comparison and source-bound run record",
+    "Separate verdicts for integrity, numerical replay, and rendering checks"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
+    "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/reproducibility/numerical-parity.md",
+    "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/release-verification-1.0.2.md",
+    "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/current-reproduction.md"
+  ]
+}

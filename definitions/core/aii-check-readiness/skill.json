@@ -1,0 +1,32 @@
+{
+  "id": "aii-check-readiness",
+  "title": "Check Institute repository readiness",
+  "description": "Measure documentation, agent, repository metadata, and local gate readiness for a public Institute repository using the organization standard.",
+  "category": "audit",
+  "keywords": [
+    "readiness",
+    "repository audit",
+    "documentation audit",
+    "local gate",
+    "github actions",
+    "waiver",
+    "public ledger",
+    "compliance"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Public repository identity and checkout path",
+    "Pinned readiness catalogue and evaluation date",
+    "Optional public GitHub access for API criteria"
+  ],
+  "outputs": [
+    "Readiness report by criterion and tier",
+    "Gate verdict with failures, waivers, and unavailable checks"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/standard.md",
+    "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/checker.md",
+    "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/ledger.md",
+    "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/standards/public-ledger.json"
+  ]
+}

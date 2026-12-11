@@ -1,0 +1,33 @@
+{
+  "id": "aii-compare-inference",
+  "title": "Compare inference results",
+  "description": "Check whether a PyMDP round trip, RxInfer calculation, or another active inference implementation agrees with a reference on the same declared model and observations.",
+  "category": "model",
+  "keywords": [
+    "inference comparison",
+    "pymdp",
+    "rxinfer",
+    "julia",
+    "round trip",
+    "numeric parity",
+    "tolerance",
+    "tensor orientation"
+  ],
+  "prerequisites": [
+    "aii-validate-gnn"
+  ],
+  "inputs": [
+    "Model and observations shared by the compared runs",
+    "Native runtime and parser version for each route",
+    "Reference quantity and tolerance"
+  ],
+  "outputs": [
+    "Comparison table with input identity and tolerances",
+    "Scoped result for numerical agreement or explanation of mismatch"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
+    "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/a51bae85139ba1e2a60b56de5b4e2f48da03c422/README.md",
+    "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md"
+  ]
+}

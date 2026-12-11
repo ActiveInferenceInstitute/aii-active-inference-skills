@@ -1,0 +1,1054 @@
+{
+  "schema": "aii-repositories/v1",
+  "repositories": [
+    {
+      "name": "ActiveInferenceInstitute/.github",
+      "id": 1447254859,
+      "default_branch": "main",
+      "revision": "4c20bcb63022cff16614cc6568ce71f4a2b8f4a6",
+      "status": "active",
+      "category": "audit",
+      "description": "Organization-wide community files and agent readiness standard.",
+      "task": "Read the readiness criteria and find the disposition for one public repository.",
+      "path": "standards/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A criterion ID and disposition with its evidence, including unavailable when evidence cannot be obtained.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/act_inf_metaanalysis",
+      "id": 1204226043,
+      "default_branch": "main",
+      "revision": "65088ea45924297694ff65d5e838540fdd381d27",
+      "status": "active",
+      "category": "audit",
+      "description": "Literature meta-analysis tools for source-linked assertions and knowledge graphs.",
+      "task": "Trace one knowledge graph assertion back to a source document.",
+      "path": "src/knowledge_graph/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A cited assertion and its source trail that distinguish extraction from evidence of consensus.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ActInf_RxInfer",
+      "id": 758042641,
+      "default_branch": "main",
+      "revision": "a51bae85139ba1e2a60b56de5b4e2f48da03c422",
+      "status": "active",
+      "category": "model",
+      "description": "Julia package and worked models for Active Inference with RxInfer.",
+      "task": "Follow the Beta-Bernoulli coin example and compare the message-passing posterior with the conjugate reference.",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Julia and the repository's project environment"
+      ],
+      "expected": "Posterior mean and spread compared with the analytic result under the documented data and model.",
+      "qualification": "reference",
+      "skills": [
+        "aii-compare-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/active-computeference",
+      "id": 1492649195,
+      "default_branch": "main",
+      "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
+      "status": "active",
+      "category": "model",
+      "description": "Public computeference software and research manuscript with model validation and evidence bundles.",
+      "task": "Validate the checked-in HMM or trace the host-only resource model to a verified evidence bundle.",
+      "path": "docs/tutorials/first-model.md",
+      "prerequisites": [
+        "Git checkout with uv and the locked project environment"
+      ],
+      "expected": "Model validation or an offline-verifiable bundle with the backend and execution scope identified.",
+      "qualification": "reference",
+      "skills": [
+        "aii-run-computeference",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Cardference",
+      "id": 1483750852,
+      "default_branch": "main",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "status": "active",
+      "category": "apply",
+      "description": "Research software and manuscript on Active Inference at the card table.",
+      "task": "Locate the card benchmark configuration and corresponding report for a published result.",
+      "path": "docs/benchmarks/reproduction.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented benchmark input and output trail for the result being inspected.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Chessference",
+      "id": 1483820696,
+      "default_branch": "main",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "status": "active",
+      "category": "apply",
+      "description": "Chess research models and reproducibility instructions for a public preprint.",
+      "task": "Identify the reproduction target and experimental setup for a reported chess result.",
+      "path": "docs/reproduction.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A chosen evaluation with configuration, reference outputs and known limits.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Fedference",
+      "id": 1329108882,
+      "default_branch": "main",
+      "revision": "9480527e5b412264bfb84281f1cca21a0defe376",
+      "status": "active",
+      "category": "apply",
+      "description": "Federated Active Inference models, simulations and evidence workflows.",
+      "task": "Find a small federated belief-sharing example and identify which beliefs are shared.",
+      "path": "docs/development/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named experiment with aggregation assumptions and output locations.",
+      "qualification": "reference",
+      "skills": [
+        "aii-compare-inference",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/active_fractal_rabbit",
+      "id": 1298742934,
+      "default_branch": "main",
+      "revision": "66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2",
+      "status": "active",
+      "category": "apply",
+      "description": "Synthetic waypoint simulations with a pymdp agent and reproducibility gates.",
+      "task": "Trace a waypoint run from its synthetic inputs to the recorded action-loop evidence.",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "The simulator and agent inputs, validation target, and recorded output path.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_InferAnts",
+      "id": 782172228,
+      "default_branch": "main",
+      "revision": "cb27e2226b528fc64bbadabc71d214c29eefa67f",
+      "status": "active",
+      "category": "apply",
+      "description": "Multi-language ant-inspired simulations and Active Inference model implementations.",
+      "task": "Select the maintained simulation path and identify the language runtime and model input.",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented runnable entry point with its model and expected output scope.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/active_inference_battleship",
+      "id": 1431251537,
+      "default_branch": "main",
+      "revision": "21128179912a7d7c8718a51e42c582c5833bd18d",
+      "status": "active",
+      "category": "apply",
+      "description": "Battleship as a GNN-based Active Inference simulation, dashboard and manuscript.",
+      "task": "Find the playable model and trace a shot choice to the documented decision display.",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A specified board state, decision surface and referenced model inputs.",
+      "qualification": "reference",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/active_inference_language_model",
+      "id": 1391521066,
+      "default_branch": "main",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "status": "active",
+      "category": "apply",
+      "description": "An explicit discrete language stack with recorded model traces and manuscript evidence.",
+      "task": "Choose a language inference trace and identify the documented local inspection route.",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "The trace's model level, provenance and recorded result, without initiating a new provider run.",
+      "qualification": "reference",
+      "skills": [
+        "aii-inspect-language-trace",
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Inference_Ontology",
+      "id": 343477486,
+      "default_branch": "main",
+      "revision": "3f05b8f09cca594818e43220bad021f5382e3fec",
+      "status": "active",
+      "category": "audit",
+      "description": "Versioned controlled vocabulary for Active Inference and the Free Energy Principle.",
+      "task": "Look up a term and trace its definition and curation source.",
+      "path": "docs/curation/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A stable term identifier, definition and available source or version provenance.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/active_inference_power",
+      "id": 1316699637,
+      "default_branch": "main",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "status": "active",
+      "category": "audit",
+      "description": "Statistical power and operating characteristic simulations for adaptive studies.",
+      "task": "Choose a power simulation and locate the stated assumptions and evidence output.",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named statistical procedure, simulation design and planned comparison metric.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Inference_Un0",
+      "id": 1304317678,
+      "default_branch": "main",
+      "revision": "ae21d24e18f9eb7adae7a891c8e8b99e4a8d23ea",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived organizational placeholder.",
+      "task": "Inspect the archived scope statement for historical context.",
+      "path": "docs/scope/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "The recorded scope and repository status.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Active_Skillference",
+      "id": 1329128138,
+      "default_branch": "main",
+      "revision": "8d43314db5930f038a5e6cce377ec5884559c514",
+      "status": "active",
+      "category": "learn",
+      "description": "Validated prerequisite graph and SkillTree export for human learners.",
+      "task": "Use the curriculum guide to locate the prerequisite graph and choose a foundation-to-application route.",
+      "path": "src/curriculum/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named curriculum starting point and a sequence of upstream learning resources.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ActiveBlockference",
+      "id": 460953286,
+      "default_branch": "main",
+      "revision": "8bdac0318dbef9ebde3a70c436c036cd23076042",
+      "status": "active",
+      "category": "model",
+      "description": "CPU-oriented radCAD and cadCAD examples for discrete Active Inference and grid worlds.",
+      "task": "Find a deterministic grid-world tutorial and identify the model variables and actions.",
+      "path": "docs/tutorials/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A tutorial and a description of its state, observations, policy inputs and outputs.",
+      "qualification": "reference",
+      "skills": [
+        "aii-discrete-perception"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ActiveInferenceCategoryTheory",
+      "id": 639962850,
+      "default_branch": "main",
+      "revision": "305130700b3fa027e343b84def943dfaf4b0f2ea",
+      "status": "active",
+      "category": "learn",
+      "description": "Self-paced curriculum connecting Category Theory and Active Inference.",
+      "task": "Select an entry exercise from the adventure syllabus and identify its prerequisites.",
+      "path": "IntroAdventureSyllabus.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named reading and exercise with a brief justification for starting there.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ActiveInferenceImplementations",
+      "id": 563844753,
+      "default_branch": "main",
+      "revision": "98e83b36d605f3252088a32b5db29baccebc3c0e",
+      "status": "active",
+      "category": "learn",
+      "description": "Teaching notebooks for probabilistic inference and variational message passing in RxInfer.",
+      "task": "Choose the Beta-Bernoulli learning example and describe its analytic baseline.",
+      "path": "RxInfer.jl/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A notebook entry point and the prior, observations and posterior quantities to compare.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-compare-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ActiveInferenceJournal",
+      "id": 562916661,
+      "default_branch": "main",
+      "revision": "95c514edf71f46a4610a71b4338aaf6496ffd2e6",
+      "status": "active",
+      "category": "maintain",
+      "description": "Structured video metadata, captions, transcripts and translations from the Institute archive.",
+      "task": "Inspect the data schema and locate the source attribution fields for a transcript.",
+      "path": "docs/SCHEMA.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A transcript provenance checklist covering video identity, language and source metadata.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/AEOS",
+      "id": 464689438,
+      "default_branch": "main",
+      "revision": "69d254a14685f3934b64a2a9127667ec3c1e95b7",
+      "status": "active",
+      "category": "audit",
+      "description": "Schema-validated ontology for informational entities, roles and interaction motifs.",
+      "task": "Inspect the data contract and identify the schema fields for one ontology entity.",
+      "path": "docs/data-contract.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "An entity ID or record type with its relationship fields and schema reference.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "id": null,
+      "default_branch": "main",
+      "revision": null,
+      "status": "self",
+      "category": "maintain",
+      "description": "Public skill and repository catalog for learning, applying and auditing Active Inference.",
+      "task": "Use the local repository guide to discover a skill or trace a repository entry to its upstream source.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A selected skill and a documented way to install it or use its source references.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/aii-org",
+      "id": 1184581029,
+      "default_branch": "main",
+      "revision": "0b4c95836a452f14140acf58bc77682bf90e36ee",
+      "status": "active",
+      "category": "learn",
+      "description": "Institute organizational site and interactive educational simulations.",
+      "task": "Choose one companion simulation and describe the Active Inference concept it illustrates.",
+      "path": "simulations/README.md",
+      "prerequisites": [
+        "Browser"
+      ],
+      "expected": "A simulation entry point, its basic runtime requirements and a concept to explore.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ants",
+      "id": 401134882,
+      "default_branch": "main",
+      "revision": "a835afff060fde25827f9a03846e05eaed71cc43",
+      "status": "active",
+      "category": "apply",
+      "description": "Original T-maze ant colony simulation associated with the 2021 Active Inferants paper.",
+      "task": "Locate the original T-maze model and relate the selected run to the paper's experiment.",
+      "path": "docs/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named model or experiment, its source citation and the documented run context.",
+      "qualification": "reference",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ATLAS",
+      "id": 845734639,
+      "default_branch": "main",
+      "revision": "5b8d968c7909ee363ad66eb92a0c4e83fb277d79",
+      "status": "active",
+      "category": "maintain",
+      "description": "Question-driven knowledge management with entities, patterns and a graph query engine.",
+      "task": "Locate the introductory query workflow and identify the modeled entity type.",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named query or example with its input entities and expected output shape.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Biofirm",
+      "id": 881414123,
+      "default_branch": "main",
+      "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
+      "status": "active",
+      "category": "apply",
+      "description": "Reproducible ecological-control and bioregion analysis with a pymdp controller.",
+      "task": "Choose a notebook and identify the ecological state, observation and control variables.",
+      "path": "docs/guides/notebooks/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named notebook with simulation inputs, model assumptions and controller outputs to inspect.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-run-spatial-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Bots",
+      "id": 583991583,
+      "default_branch": "main",
+      "revision": "2801ec93da2a029ae2787dca01d84ce7f4830a9b",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived placeholder for Institute bot and agent work.",
+      "task": "Read the archived scope document to determine what the repository contains.",
+      "path": "docs/scope/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A historical scope summary grounded in the archived record.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/CEREBRUM",
+      "id": 962267666,
+      "default_branch": "main",
+      "revision": "ee4a8170dc7ba4f062e3cf23979298dc9f5a5022",
+      "status": "active",
+      "category": "model",
+      "description": "Case-enabled reasoning project using Bayesian representations.",
+      "task": "Choose an introductory example and identify the modeled cases and inference output.",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named model with inputs and a description of its inference target.",
+      "qualification": "reference",
+      "skills": [
+        "aii-compare-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/COGANT",
+      "id": 1270308046,
+      "default_branch": "main",
+      "revision": "d798ea2699523eedb398b389853c949cdf0a6329",
+      "status": "active",
+      "category": "model",
+      "description": "Tools for translating source code into GNN representations and synthesizing source from GNN bundles.",
+      "task": "Inspect the GNN interoperability guide and identify the artifacts to check after a conversion.",
+      "path": "docs/guides/gnn_interoperability.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A conversion path with input language, output representation and documented validation boundary.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-check-release-compatibility"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/cognitive",
+      "id": 934362023,
+      "default_branch": "main",
+      "revision": "ed2259834f590634ee69590824c0e89e2423dda3",
+      "status": "active",
+      "category": "model",
+      "description": "Knowledge base and software for discrete and continuous Active Inference.",
+      "task": "Read the agent development guide and choose an inference formulation for a given illustrative model.",
+      "path": "docs/guides/agent_development.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A reasoned model choice and a list of states, observations and inference outputs to track.",
+      "qualification": "reference",
+      "skills": [
+        "aii-gaussian-perception",
+        "aii-discrete-perception"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/courses",
+      "id": 1153031275,
+      "default_branch": "main",
+      "revision": "86eeddc24e8ce491a628be59a5ed732ede608d2e",
+      "status": "active",
+      "category": "learn",
+      "description": "Level-adapted Active Inference courses, domain tracks, labs and publishing tools.",
+      "task": "Choose a course by audience level and locate a lesson, activity or lab.",
+      "path": "software/docs/COURSE_CATALOG.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named course and learning activity with its level and upstream location.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/FEP_Evolution",
+      "id": 1476952512,
+      "default_branch": "main",
+      "revision": "d17fa377da6127a43fcd21a81638bbfe37209493",
+      "status": "active",
+      "category": "apply",
+      "description": "Monograph and reproducible source relating classical evolutionary ecology to generative models.",
+      "task": "Locate the reproduction route for a selected evolutionary ecology result.",
+      "path": "docs/reproduction/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A source-backed route that distinguishes model derivation, computation and empirical inputs.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/fep_formal",
+      "id": 1210503162,
+      "default_branch": "main",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "status": "active",
+      "category": "model",
+      "description": "Catalog and verification tooling for formally stated Free Energy Principle and related results.",
+      "task": "Inspect the variational free energy bound and identify the route for native theorem verification.",
+      "path": "docs/guides/getting-started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A theorem identifier, explicit assumptions and distinct catalog and proof verification states.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-compare-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/FieldShifter",
+      "id": 1485214840,
+      "default_branch": "main",
+      "revision": "8ec2501ba25c100b8163cd53c2376c3b4da65789",
+      "status": "active",
+      "category": "apply",
+      "description": "Public companion to a research-transfer study across 31 fields.",
+      "task": "Find the deposited study companion and identify the aggregate measurements available for reproduction.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser and access to the linked public deposit"
+      ],
+      "expected": "A citation, artifact location and a summary of the evidence that can be recalculated from the public companion.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/fundamentals",
+      "id": 1186502930,
+      "default_branch": "main",
+      "revision": "e409b2e30bcf0a4f3530489fd50a6b91c089e0ec",
+      "status": "active",
+      "category": "learn",
+      "description": "Repository of computational materials related to Fundamentals of Active Inference.",
+      "task": "Pick a chapter companion and identify the concept and baseline example to study.",
+      "path": "chapters/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A chapter path and a concrete model or example matched to a learning objective.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Garden-of-Iris",
+      "id": 628355911,
+      "default_branch": "main",
+      "revision": "3eaf35d7b5b1e78fde92dd844c40e6855349b145",
+      "status": "active",
+      "category": "maintain",
+      "description": "Experimental collective-intelligence model and supporting community contribution workflows.",
+      "task": "Read the architecture overview to identify the FourThought data flow.",
+      "path": "docs/architecture/ARCHITECTURE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A map from contribution categories to the documented stages.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/GEN24",
+      "id": 844686337,
+      "default_branch": "main",
+      "revision": "9ccd643ed58e5315fa173cdd8bcc823b63ded733",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived pipeline for synthetic domain introduction letters and translations.",
+      "task": "Read the archived pipeline description to identify its stages and inputs.",
+      "path": "docs/pipeline.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A historical process map citing the archived documentation.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gen25",
+      "id": 948595644,
+      "default_branch": "main",
+      "revision": "55240bc67e0d3e5bf9e60225482c5a954e3acb52",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived Institute documentation project.",
+      "task": "Locate the archived documentation index and record the project's described scope.",
+      "path": "docs/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A historical scope summary with cited source.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "id": 622673569,
+      "default_branch": "main",
+      "revision": "ea5132424026d2d3659acff06abbc2eba990fb67",
+      "status": "active",
+      "category": "model",
+      "description": "Text notation, validation and execution tooling for state-space models.",
+      "task": "Run strict validation on the maintained discrete example and inspect model dimensions.",
+      "path": "docs/quickstart.md",
+      "prerequisites": [
+        "Git checkout with uv and the Python version pinned in the quickstart"
+      ],
+      "expected": "A validation result, state and observation dimensions, and source path at the recorded revision.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-check-release-compatibility"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/GEO_INFER",
+      "id": 982865943,
+      "default_branch": "main",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "status": "active",
+      "category": "apply",
+      "description": "Geospatial modeling and Active Inference workspace with spatial and domain-specific modules.",
+      "task": "Locate a GNN interoperability example and identify its spatial resolution and module inputs.",
+      "path": "docs/guides/gnn-interoperability.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented model route with spatial boundary, inputs and assumptions to check.",
+      "qualification": "reference",
+      "skills": [
+        "aii-run-spatial-inference",
+        "aii-validate-gnn"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/institute_website",
+      "id": 1263332613,
+      "default_branch": "main",
+      "revision": "6980adacad68ac57279d9f107784bd2f58cdee46",
+      "status": "active",
+      "category": "maintain",
+      "description": "Multilingual public website, resource directories and Open Source Map.",
+      "task": "Find the supported way to update and validate a public project page.",
+      "path": "docs/authoring/GETTING_STARTED.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "The source content location and review checks for a public site change.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/ISSS",
+      "id": 776085498,
+      "default_branch": "main",
+      "revision": "7374891d7d3fd07a8122370d1b65d01b295ce1a2",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived document discovery, extraction and archival pipeline for Open ISSS.",
+      "task": "Trace the historical flow from discovery to archived metadata.",
+      "path": "docs/architecture.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A source-cited inventory of stages and historical outputs.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Journal_Utilities",
+      "id": 562914273,
+      "default_branch": "main",
+      "revision": "58c4c88007365ac2607a8689e87551089506479e",
+      "status": "active",
+      "category": "maintain",
+      "description": "Support utilities for producing and verifying Institute journal content.",
+      "task": "Locate the supported pipeline route for a journal content update.",
+      "path": "docs/pipeline/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented input, output and relevant pipeline validation step.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Knowledge-Engineering",
+      "id": 457362490,
+      "default_branch": "main",
+      "revision": "755a593bbd74b08b9c48d0755a3da09c9d2a923c",
+      "status": "active",
+      "category": "audit",
+      "description": "Archive of historical literature search and analysis inputs.",
+      "task": "Identify the origin and retrieval method of one archived literature collection.",
+      "path": "Literature_Analysis/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A source-namespaced collection and its documented method or coverage limit.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/NoOrg",
+      "id": 970712065,
+      "default_branch": "main",
+      "revision": "981e8e3636d0465d0140c7578ed6fc4d310daf7d",
+      "status": "active",
+      "category": "maintain",
+      "description": "TypeScript agent coordination runtime with durable task state and provider configuration.",
+      "task": "Inspect the local gate and identify the check for a runtime change.",
+      "path": "docs/development/gate.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A project-documented local verification route with its prerequisites.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/on_policy_distillation",
+      "id": 1273321413,
+      "default_branch": "main",
+      "revision": "8fe4ca0c85b5347dbb4a7f45ccf696a06e1fe431",
+      "status": "active",
+      "category": "apply",
+      "description": "Finite Active Inference analysis of on-policy distillation with simulations and formal artifacts.",
+      "task": "Locate the reproduction path for a classroom simulation or analytic result.",
+      "path": "docs/reproducibility/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named result, its student sampling assumptions and the relevant evidence outputs.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Parr_et_al_2022_ActInf_Textbook",
+      "id": 486987976,
+      "default_branch": "main",
+      "revision": "b7b2d3fdbb130598dd3cc106bea59f4de3258239",
+      "status": "active",
+      "category": "learn",
+      "description": "Reading plan and computational materials for the Parr, Pezzulo and Friston textbook.",
+      "task": "Select a chapter and identify the recommended companion discussion or computational note.",
+      "path": "docs/guides/reading-plan.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A chapter citation and a scoped study activity using the publisher and Institute materials.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/policy_entanglement",
+      "id": 1251738367,
+      "default_branch": "main",
+      "revision": "8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee",
+      "status": "active",
+      "category": "model",
+      "description": "Mean-field deformation of policy ensembles with simulation and formal results.",
+      "task": "Identify how a policy ensemble decomposition separates baseline terms from coupling.",
+      "path": "docs/CONCEPTS.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A named decomposition with an assumption or special case to check.",
+      "qualification": "reference",
+      "skills": [
+        "aii-compare-inference",
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/pymcp",
+      "id": 982213757,
+      "default_branch": "main",
+      "revision": "a64875475881f0a486bcdc466e48735e58b91569",
+      "status": "active",
+      "category": "model",
+      "description": "MCP and REST interface for pymdp models, inference and simulation.",
+      "task": "Find the local state-inference example and identify the request and response fields.",
+      "path": "docs/guides/RUN_GUIDE.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented local model request and expected result shape.",
+      "qualification": "reference",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-check-release-compatibility"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/pymdp",
+      "id": 401134746,
+      "default_branch": "master",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "status": "active",
+      "category": "model",
+      "description": "Python implementation of Active Inference for Markov decision processes.",
+      "task": "Choose a maintained discrete example and map the observation and transition arrays to their documented axes.",
+      "path": "examples/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "An example location and an explicit model tensor interpretation with upstream API context.",
+      "qualification": "reference",
+      "skills": [
+        "aii-discrete-perception",
+        "aii-check-release-compatibility"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Research-Discovery-Engine",
+      "id": 948595787,
+      "default_branch": "main",
+      "revision": "948b34c7615273f8c2342fdefe874844ece660c2",
+      "status": "archived",
+      "category": "maintain",
+      "description": "Archived prototypes for navigating research through a knowledge graph.",
+      "task": "Identify the historical prototype boundaries and the input data described in the archive.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A source-backed record of the prototype and its archived scope.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Start",
+      "id": 903921695,
+      "default_branch": "main",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "status": "active",
+      "category": "learn",
+      "description": "Research and tooling for tailored Active Inference and Free Energy Principle curricula.",
+      "task": "Identify an education example and distinguish its authored inputs from optional provider-backed generation.",
+      "path": "docs/guides/getting_started.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented learning route or example with provider requirements marked separately.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "id": 1477370021,
+      "default_branch": "main",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "status": "active",
+      "category": "learn",
+      "description": "Runnable GNN-based course with tutorial scenarios and numerical parity targets.",
+      "task": "Select a lesson and match its objective to one runnable scenario.",
+      "path": "catalog/lessons.json",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A stable lesson and scenario ID with an explicit numerical or conceptual check.",
+      "qualification": "reference",
+      "skills": [
+        "aii-choose-learning-path",
+        "aii-validate-gnn"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Symposium",
+      "id": 883910219,
+      "default_branch": "main",
+      "revision": "fed947059b807a11e273d84ba184cf8ed462e199",
+      "status": "active",
+      "category": "maintain",
+      "description": "Public Symposium program and publishing workflows.",
+      "task": "Find the guide for validating a planned public program update.",
+      "path": "docs/guides/README.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A documented public publishing path and the relevant verification step.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/Working_Groups",
+      "id": 1388140643,
+      "default_branch": "main",
+      "revision": "5672c5f698e2a1e33cf6ca14c8ea64fcdc77f374",
+      "status": "active",
+      "category": "maintain",
+      "description": "Institute Working Groups' public governance materials and procedures.",
+      "task": "Locate the relevant operating procedure for a Working Group contribution.",
+      "path": "docs/governance/operating_procedures.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A cited procedure with its role, artifact or decision process.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-readiness"
+      ]
+    }
+  ]
+}

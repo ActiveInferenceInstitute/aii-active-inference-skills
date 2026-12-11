@@ -1,0 +1,5 @@
+GNN validation: ok
+parser revision: 574a43ed25670d52e1e6c0a8418ab25cb2f47041
+model name: example_three_state_pomdp
+sections: GNNSection, GNNVersionAndFlags, ModelName, ModelAnnotation, StateSpaceBlock, Connections, InitialParameterization, Equations, Time, ActInfOntologyAnnotation, ModelParameters, Footer, Signature
+parsed shapes: A(3, 3), B(3, 3, 3), C(3,), D(3,), E(3,)

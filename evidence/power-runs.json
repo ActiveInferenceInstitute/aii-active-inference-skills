@@ -1,0 +1,33 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "power-reference-example",
+      "skill_id": "aii-reproduce-artifact",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/active_inference_power/tree/291d701449020475e95c704a82a17a44b6e448ea",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "command": "JAX_PLATFORMS=cpu .venv/bin/python examples/01_reference_power.py --profile fast --workers 1 --seed 0 --output-root NEW_OUTPUT_DIRECTORY",
+      "runtime": "CPython 3.12.15, Linux x86_64, active-inference-power 1.0.0, JAX 0.11.0, inferactively-pymdp 1.0.5, CPU backend",
+      "fixture_sha256": "1addce89ae353ecc09a38dac4b55eb7a4c5a2b505bc6f8c086a6b7000a1a0f33",
+      "expected": "The standalone fast reference example generates operating-characteristic rows for seven policies, each with eight seeded replications.",
+      "observed": "One reference action-loop scenario, seven policies, and eight seeded replications per policy. This is scoped to the standalone example and its finite simulation design.",
+      "metrics": {
+        "scenario_count": 1,
+        "policy_count": 7,
+        "replications_per_policy": 8,
+        "fixture": {
+          "profile": "fast",
+          "workers": 1,
+          "seed": 0,
+          "inputs": {
+            "examples/01_reference_power.py": "e76d37478f9bbb66fbd7ce7f18b75f68c29fb68fc8436eeeb4d57e85835789fc",
+            "uv.lock": "f1d938d2419fcfb9a4ccf572d1e66012e73bcb75b03c1be94014ca407e28b770"
+          },
+          "scenario_hash": "78557ec6074e1dd73b31fe6233286ef4370bb557b39f94d8d4d3e57bc17067fe"
+        },
+        "result_sha256": "367c65bc998d8d7f0f508052cb6558041fbf9f29713f3b299b95f69a1f525e11"
+      }
+    }
+  ]
+}

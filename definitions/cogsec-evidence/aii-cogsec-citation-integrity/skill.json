@@ -1,0 +1,26 @@
+{
+  "id": "aii-cogsec-citation-integrity",
+  "title": "Audit citation integrity",
+  "description": "Audit whether a citation supports a sentence by comparing its wording, quantities, scope, and attribution with supplied public excerpts. Use for manuscript edits, quote checking, and numerical citation review.",
+  "category": "audit",
+  "keywords": [
+    "citation integrity",
+    "check quote",
+    "citation",
+    "claim support",
+    "manuscript",
+    "scope"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Cited sentence and reference details",
+    "Relevant public passages or table excerpts supplied as text"
+  ],
+  "outputs": [
+    "One finding per assertion with a support status",
+    "A scoped revision or request for specific missing text"
+  ],
+  "sources": [
+    "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md"
+  ]
+}

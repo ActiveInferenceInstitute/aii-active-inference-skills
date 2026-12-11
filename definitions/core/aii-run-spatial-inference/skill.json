@@ -1,0 +1,33 @@
+{
+  "id": "aii-run-spatial-inference",
+  "title": "Run a spatial active inference example",
+  "description": "Index a public or synthetic location with H3, run a categorical GEO-INFER belief update, or inspect a spatial free-energy decomposition.",
+  "category": "apply",
+  "keywords": [
+    "geo-infer",
+    "geo infer",
+    "geospatial",
+    "h3",
+    "spatial inference",
+    "categorical",
+    "free energy decomposition",
+    "crs"
+  ],
+  "prerequisites": [
+    "aii-discrete-perception"
+  ],
+  "inputs": [
+    "GEO-INFER source checkout and locked environment",
+    "Public or synthetic WGS84 coordinates",
+    "Categorical observation and action labels"
+  ],
+  "outputs": [
+    "H3 cell record with beliefs and proposed action",
+    "Free-energy decomposition and native check status"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
+    "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-ACT/SKILL.md",
+    "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/README.md"
+  ]
+}

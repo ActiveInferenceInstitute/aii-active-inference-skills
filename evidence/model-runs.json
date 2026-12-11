@@ -1,0 +1,168 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "start-gaussian",
+      "skill_id": "aii-gaussian-perception",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Start",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "command": "CHROMIUM_PATH=/usr/bin/chromium node evidence/model/verify-start.cjs \"$START/examples/vfe/vfe-compiled.html\"",
+      "runtime": "Node 24.22.3, Playwright 1.62.1, Chromium 156.0.8078.79, HTTP requests blocked",
+      "fixture": "examples/vfe/vfe-compiled.html",
+      "fixture_sha256": "493d171a9fbab682eaecb465cc76dda2b220b670be84e7a1a7536f0e919b51e1",
+      "expected": "Baseline mean 4/3 and SD 1/sqrt(3); at precision 4 mean 8/5 and SD 1/sqrt(5). Manual mean 1 preserves baseline surprise and adds 1/6 to free energy, within 0.0001 of displayed values.",
+      "observed": "Mean 1.3333 to 1.6000; SD 0.5774 to 0.4472. Manual mean 1.0000 gives free energy 2.6217 and unchanged surprise 2.4550. The numeric UI ran with a missing Tailwind CDN styling warning.",
+      "metrics": {
+        "baseline": {
+          "mean": 1.3333,
+          "sd": 0.5774,
+          "free_energy": 2.455,
+          "surprise": 2.455
+        },
+        "higher_precision": {
+          "mean": 1.6,
+          "sd": 0.4472,
+          "free_energy": 2.6305,
+          "surprise": 2.6305
+        },
+        "shifted_belief": {
+          "mean": 1,
+          "sd": 0.5774,
+          "free_energy": 2.6217,
+          "surprise": 2.455
+        },
+        "page_warnings": [
+          "tailwind is not defined"
+        ]
+      }
+    },
+    {
+      "id": "step-by-step-shaded-disc",
+      "skill_id": "aii-discrete-perception",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "command": "uv run --frozen --no-sync step-by-step lesson foundations --output ../disc-baseline && uv run --frozen --no-sync gnn validate --strict ../disc-edited.md && uv run --frozen --no-sync step-by-step run --scenario perception --model ../disc-edited.md --output ../disc-alternate && uv run --frozen --no-sync step-by-step compare ../disc-baseline ../disc-alternate",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, step-by-step-gnn 1.0.0, GNN v6.0.0 at 574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "fixture": "models/perception.md",
+      "fixture_sha256": "1571c1fdb26254c944e2cc4c556edc335ff3821083bb61cffe7cbdbf1d7a7d6b",
+      "expected": "Changing observation 0 to 1 moves the concave posterior from (0.45 × 0.9) / 0.46 to (0.45 × 0.1) / 0.54 within 1e-12. Posterior rows sum to one.",
+      "observed": "Concave posterior 0.8804347826086957 to 0.08333333333333334; evidence 0.46 to 0.54. Both posteriors normalize. GNN strict validation accepted the edited model.",
+      "metrics": {
+        "baseline_concave_posterior": 0.8804347826086957,
+        "alternate_concave_posterior": 0.08333333333333334,
+        "baseline_evidence": 0.46,
+        "alternate_evidence": 0.54,
+        "edited_fixture_sha256": "42f475274e90b0ba798f139435626abd55395009fee201308b725af208b79718"
+      }
+    },
+    {
+      "id": "gnn-strict-validation",
+      "skill_id": "aii-validate-gnn",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "ea5132424026d2d3659acff06abbc2eba990fb67",
+      "command": "uv run --frozen --no-sync gnn validate input/gnn_files/discrete/actinf_pomdp_agent.md --strict",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, GNN 6.0.0 from checkout",
+      "fixture": "input/gnn_files/discrete/actinf_pomdp_agent.md",
+      "fixture_sha256": "ea58f38a031aab36ebf44078ebcdcc2a2ca5594a32c9a8ed92e0f09d61f579bf",
+      "expected": "Strict parser exits zero and reports a valid maintained discrete-POMDP model.",
+      "observed": "Valid model with 13 variables and 11 connections. This command validates the specification.",
+      "metrics": {
+        "variables": 13,
+        "connections": 11
+      }
+    },
+    {
+      "id": "pymdp-gnn-publish",
+      "skill_id": "aii-compare-inference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/pymdp",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "command": "PYMDP_GNN_ROOT=\"$GNN_PIN/src\" uv run --no-sync python examples/gnn/publish_gnn_spec.py --out-dir ../pymdp-output",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, PyMDP 1.0.5, JAX and jaxlib 0.12.1, NumPy 2.5.5",
+      "fixture": "examples/gnn/publish_gnn_spec.py",
+      "fixture_sha256": "effb041d230a0b3396ede5456248c5ad4884a3fcb95ca762bea7091176f02691",
+      "expected": "The pinned GNN parser accepts emitted sections, tensor shapes, numerical values, and axis declaration.",
+      "observed": "Validation passed for GNN v6.0.0 pin with A (3, 3), B (3, 3, 3), and C/D/E (3,). B uses next-state, previous-state, action order.",
+      "metrics": {
+        "parser_revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+        "output_spec_sha256": "54235ab12199f7deabbc38bd4413a802d84d6cea4af48262113b822fa43896d1",
+        "tensor_shapes": {
+          "A": [
+            3,
+            3
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ],
+          "C": [
+            3
+          ],
+          "D": [
+            3
+          ],
+          "E": [
+            3
+          ]
+        },
+        "b_tensor_order": "next_state_previous_state_action"
+      }
+    },
+    {
+      "id": "pymdp-gnn-belief-parity",
+      "skill_id": "aii-compare-inference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/pymdp",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "command": "PYMDP_GNN_ROOT=\"$GNN_PIN/src\" PYTHONPATH=\"$GNN_PIN/src\" JAX_PLATFORMS=cpu uv run --no-sync python -m pytest -o addopts= test/test_gnn_bridge.py::TestGNNExecutorRoundTrip::test_beliefs_match_pymdp_inference -q",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, PyMDP 1.0.5, JAX and jaxlib 0.12.1 CPU, PyYAML 6.0.4, pytest 9.2.0",
+      "fixture": "test/test_gnn_bridge.py",
+      "fixture_sha256": "82bab697c4c4bb8fb516d3240614d39ed32b4df5539ec984cecf4e12e571f7d8",
+      "expected": "The GNN-native PyMDP rollout and direct PyMDP replay agree for the same observation/action sequence at each of four timesteps (NumPy assert_allclose with atol=1e-6).",
+      "observed": "The pinned GNN renderer and executor round-trip belief-parity test passed.",
+      "metrics": {
+        "parser_revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+        "timesteps": 4,
+        "absolute_tolerance": 1e-06
+      }
+    },
+    {
+      "id": "rxinfer-coin-flip",
+      "skill_id": "aii-compare-inference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer",
+      "revision": "a51bae85139ba1e2a60b56de5b4e2f48da03c422",
+      "command": "julia --project=. --startup-file=no examples/coin_flip.jl",
+      "runtime": "Julia 1.13.3, RxInfer 6.1.1, ReactiveMP 7.0.1, Linux x86_64",
+      "fixture": "specs/coin_flip.gnn.md",
+      "fixture_sha256": "5230036d9351a5a96097a451a2d872982c8f3e3393bef38dc8d8fd1007fb4fc0",
+      "expected": "Message-passing posterior agrees with the Beta-Bernoulli conjugate mean and SD to 1e-12, and its 95% credible interval contains the fixed true bias 0.75.",
+      "observed": "500 observations, 371 successes. Inferred and analytic mean 0.7400793650793651; SD 0.01951703487781785; 95% credible interval [0.70094837, 0.77740577].",
+      "metrics": {
+        "observations": 500,
+        "successes": 371,
+        "seed": 123,
+        "prior_beta_parameters": [
+          2,
+          2
+        ],
+        "posterior_beta_parameters": [
+          373,
+          131
+        ],
+        "inferred_mean": 0.7400793650793651,
+        "inferred_sd": 0.01951703487781785,
+        "conjugate_mean": 0.7400793650793651,
+        "conjugate_sd": 0.01951703487781785,
+        "credible_interval_95": [
+          0.7009483694712986,
+          0.7774057699488053
+        ]
+      }
+    }
+  ]
+}

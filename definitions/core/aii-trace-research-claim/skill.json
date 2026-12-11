@@ -1,0 +1,32 @@
+{
+  "id": "aii-trace-research-claim",
+  "title": "Trace a research claim to its evidence",
+  "description": "Audit a quantitative claim, theorem, figure, or reported count by following it from a versioned paper to its supporting data, code, declaration, or primary source.",
+  "category": "audit",
+  "keywords": [
+    "audit",
+    "research claim",
+    "evidence",
+    "figure provenance",
+    "claim ledger",
+    "lean",
+    "theorem",
+    "source trace"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Exact claim text or figure identifier",
+    "Public manuscript edition and supporting source"
+  ],
+  "outputs": [
+    "Versioned source-to-claim evidence trail",
+    "Assessment of support, scope, and unresolved links"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md",
+    "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/ISA.md",
+    "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/docs/design/gnn-bridge/README.md",
+    "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/README.md",
+    "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md"
+  ]
+}

@@ -1,0 +1,7 @@
+# From a research question to a model {#sec:context}
+
+Active inference supplies tools for modeling how an agent forms beliefs, selects actions, and learns when it has incomplete information [@parr2022active; @friston2017active]. An entry-level workflow starts by specifying a question and identifying the observations, hidden states, and available actions that the question requires. A modeler must then state the time horizon, preferences or target conditions, and uncertainty about state transitions. Writing these assumptions before selecting a simulator makes the model easier to inspect and compare with alternative formulations.
+
+A reader may need different resources for each stage. A textbook companion can explain why a likelihood matrix represents a particular observation model. A Generalized Notation Notation (GNN) source can document the same matrix with named dimensions and links to assumptions [@gnn]. A worked notebook or application can demonstrate behavior under one configuration. A reproducibility audit can determine which result survives rerunning the declared command at a pinned revision. The catalogue offers a route among these tasks and records where each source is best used.
+
+The intended outputs vary by audience. Learners should be able to explain what changed when they varied a model parameter. Builders should obtain a model specification, runnable input, and a small verification case. Auditors should obtain a claim tied to a source, explicit uncertainty, and a reproducible check whenever the claim is computational.

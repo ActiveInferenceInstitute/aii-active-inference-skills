@@ -1,0 +1,93 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "computeference-public-quickstart",
+      "skill_id": "aii-run-computeference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/active-computeference/tree/9d9b017c8b035f0936f1922228960639e1ae249a",
+      "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
+      "command": "python scripts/qualify_applications.py --computeference CHECKOUT",
+      "expected": "HMM source binding verifies, and the exact Beta(2,3) update for 1,0,1 is Beta(4,4). The resource-control policy is a proposal and its exported bundle verifies offline.",
+      "runtime": "CPython 3.14.10, Linux x86_64, active-computeference 1.0.0, numpy 2.5.5, scipy 1.18.1",
+      "fixture_sha256": "867c0a8bfd38f90d25fb10469338baa73f3a8604292d20fd9ff3a634bfe1033c",
+      "observed": "HMM binding verified. Exact Beta(4,4) mean 0.5. Policy proposed action 1 and executed none. Bundle and artifact closure verified.",
+      "metrics": {
+        "posterior_alpha": 4.0,
+        "posterior_beta": 4.0,
+        "posterior_mean": 0.5,
+        "posterior_variance": 0.027777777777777776,
+        "selected_action": 1,
+        "executed_action": false,
+        "bundle_verified": true,
+        "artifact_closure_verified": true
+      }
+    },
+    {
+      "id": "geo-public-quickstart",
+      "skill_id": "aii-run-spatial-inference",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "command": "python scripts/qualify_applications.py --geo CHECKOUT",
+      "expected": "Resolve the documented WGS84 point to H3 cell 89283082803ffff, check normalized categorical beliefs, and verify finite F = complexity - accuracy within 1e-12.",
+      "runtime": "CPython 3.12.15, Linux x86_64, geo-infer-act 0.5.1, geo-infer-space 0.5.1, h3 4.5.0, numpy 2.5.5",
+      "fixture_sha256": "935f5d8cc9ac826d108390994b21abca2365d5c7c082ad428be0d471aba4e011",
+      "observed": "H3 89283082803ffff, action survey, normalized beliefs. F 0.918079690, complexity 0.022730255, accuracy -0.895349435, residual 0.",
+      "metrics": {
+        "h3_cell": "89283082803ffff",
+        "center": [
+          37.773515097238146,
+          -122.41827103692466
+        ],
+        "states": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "action": "survey",
+        "step_free_energy": 1.0986123085021973,
+        "free_energy": 0.9180796900720948,
+        "complexity": 0.022730254805789232,
+        "accuracy": -0.8953494352663055,
+        "residual": 0.0
+      }
+    },
+    {
+      "id": "ailm-public-quickstart",
+      "skill_id": "aii-inspect-language-trace",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/tree/4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "command": "python scripts/qualify_applications.py --ailm CHECKOUT",
+      "expected": "Read eight retained gate rows, cross-check the Stage 1 baseline against its ledger, and perform live CPU inference for all seven letter positions of 'science'.",
+      "runtime": "CPython 3.12.15, Linux x86_64, ailm 1.0.0, jax 0.4.38, inferactively-pymdp 1.0.4, CPU backend",
+      "fixture_sha256": "cd5c3246791b135d9e6b1cb61ecd9652651ddb0858d823bc038c3948f748e657",
+      "observed": "Read 8 retained gate rows with Stage 1 ledger agreement. Live Stage 2B trace for science produced top phones S K IY AH N K EH over 7 positions.",
+      "metrics": {
+        "retained_gate_rows": 8,
+        "ledger_agrees": true,
+        "word": "science",
+        "live_positions": 7,
+        "top_phones": [
+          "S",
+          "K",
+          "IY",
+          "AH",
+          "N",
+          "K",
+          "EH"
+        ],
+        "top_probabilities": [
+          0.911,
+          0.929,
+          0.452,
+          0.408,
+          0.957,
+          0.602,
+          0.4
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "aii-check-release-compatibility",
+  "title": "Check release and consumer compatibility",
+  "description": "Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update.",
+  "category": "maintain",
+  "keywords": [
+    "release",
+    "compatibility",
+    "consumer",
+    "dependency",
+    "gnn pin",
+    "source pair",
+    "locked runtime",
+    "version upgrade"
+  ],
+  "prerequisites": [
+    "aii-validate-gnn"
+  ],
+  "inputs": [
+    "Producer candidate and consumer identities",
+    "Existing consumer pin or source-pair contract",
+    "Consumer model fixtures and documented gates"
+  ],
+  "outputs": [
+    "Compatibility matrix with observed scope",
+    "Update recommendation with pass, fail, and unavailable evidence"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md",
+    "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/.github/gnn-pin.json",
+    "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
+    "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/docs/design/gnn-bridge/README.md",
+    "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md"
+  ]
+}

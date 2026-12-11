@@ -1,0 +1,31 @@
+{
+  "id": "aii-choose-learning-path",
+  "title": "Choose a learning path",
+  "description": "Choose an Active Inference course level, plan a study sequence, or find the first lesson for a learner, class, or reading group.",
+  "category": "learn",
+  "keywords": [
+    "learn",
+    "course",
+    "curriculum",
+    "beginner",
+    "reading group",
+    "learning path",
+    "prerequisites"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Learning goal and available time",
+    "Current mathematics and programming experience",
+    "Preferred format or accessibility needs"
+  ],
+  "outputs": [
+    "Short lesson sequence with exact source links",
+    "Prerequisites and a learner checkpoint"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
+    "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
+    "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/data/course_material_sources.yaml",
+    "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/glossary.md"
+  ]
+}

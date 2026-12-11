@@ -1,0 +1,353 @@
+{
+  "runs": [
+    {
+      "command": "python scripts/qualify_applications.py --ailm CHECKOUT",
+      "expected": "Read eight retained gate rows, cross-check the Stage 1 baseline against its ledger, and perform live CPU inference for all seven letter positions of 'science'.",
+      "fixture_sha256": "cd5c3246791b135d9e6b1cb61ecd9652651ddb0858d823bc038c3948f748e657",
+      "id": "ailm-public-quickstart",
+      "metrics": {
+        "ledger_agrees": true,
+        "live_positions": 7,
+        "retained_gate_rows": 8,
+        "top_phones": [
+          "S",
+          "K",
+          "IY",
+          "AH",
+          "N",
+          "K",
+          "EH"
+        ],
+        "top_probabilities": [
+          0.911,
+          0.929,
+          0.452,
+          0.408,
+          0.957,
+          0.602,
+          0.4
+        ],
+        "word": "science"
+      },
+      "observed": "Read 8 retained gate rows with Stage 1 ledger agreement. Live Stage 2B trace for science produced top phones S K IY AH N K EH over 7 positions.",
+      "revision": "4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "runtime": "CPython 3.12.15, Linux x86_64, ailm 1.0.0, jax 0.4.38, inferactively-pymdp 1.0.4, CPU backend",
+      "skill_id": "aii-inspect-language-trace",
+      "source": "https://github.com/ActiveInferenceInstitute/active_inference_language_model/tree/4362573bdd4f6738f06b634a0e70f180d3b8062d",
+      "status": "pass"
+    },
+    {
+      "command": "python scripts/qualify_applications.py --computeference CHECKOUT",
+      "expected": "HMM source binding verifies, and the exact Beta(2,3) update for 1,0,1 is Beta(4,4). The resource-control policy is a proposal and its exported bundle verifies offline.",
+      "fixture_sha256": "867c0a8bfd38f90d25fb10469338baa73f3a8604292d20fd9ff3a634bfe1033c",
+      "id": "computeference-public-quickstart",
+      "metrics": {
+        "artifact_closure_verified": true,
+        "bundle_verified": true,
+        "executed_action": false,
+        "posterior_alpha": 4.0,
+        "posterior_beta": 4.0,
+        "posterior_mean": 0.5,
+        "posterior_variance": 0.027777777777777776,
+        "selected_action": 1
+      },
+      "observed": "HMM binding verified. Exact Beta(4,4) mean 0.5. Policy proposed action 1 and executed none. Bundle and artifact closure verified.",
+      "revision": "9d9b017c8b035f0936f1922228960639e1ae249a",
+      "runtime": "CPython 3.14.10, Linux x86_64, active-computeference 1.0.0, numpy 2.5.5, scipy 1.18.1",
+      "skill_id": "aii-run-computeference",
+      "source": "https://github.com/ActiveInferenceInstitute/active-computeference/tree/9d9b017c8b035f0936f1922228960639e1ae249a",
+      "status": "pass"
+    },
+    {
+      "command": "bash scripts/setup_checkout.sh --catalogue-only",
+      "expected": "Complete the upstream catalogue-only setup and check atlas and dashboard projections. The catalogue arm reports zero Lean-verified topics.",
+      "fixture_sha256": "e3efd344e7cc207e5e587a1c0ee8f96418b951b6c7956ebdde36c494c4fb0627",
+      "id": "fep-formal-catalogue",
+      "metrics": {
+        "atlas_current": true,
+        "catalogue_sources_sha256": "e3efd344e7cc207e5e587a1c0ee8f96418b951b6c7956ebdde36c494c4fb0627",
+        "catalogue_topics": 168,
+        "complete": true,
+        "dashboard_current": true,
+        "lean_topics_processed": 0,
+        "mode": "catalogue",
+        "repository": "ActiveInferenceInstitute/fep_formal",
+        "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+        "selected_topics": 168,
+        "setup_exit": 0,
+        "stages": {
+          "Environment Validation": "ok",
+          "Gauss Sessions": "not_run",
+          "Load Catalogue": "ok",
+          "Manuscript Artifacts": "ok"
+        },
+        "status": "ok",
+        "uv_lock_sha256": "5d677929e49a07853b4f53196d345c488b184a0c50b5d7214aeb4fe138f8383f",
+        "verification_capability": false,
+        "verified_topics": 0
+      },
+      "observed": "Setup exited 0 with 168 catalogue topics and current atlas and dashboard projections. The run processed zero Lean topics and reported verification capability false.",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "runtime": "CPython 3.14.10, Linux x86_64, uv 0.13.7, fep-formal 2.2.0",
+      "skill_id": "aii-reproduce-artifact",
+      "source": "https://github.com/ActiveInferenceInstitute/fep_formal/tree/2c013aaf8797791644d837c5d8396e446cf7b529",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --locked --no-dev python scripts/check_readiness.py --repo ActiveInferenceInstitute/fep_formal --path CHECKOUT --json",
+      "expected": "Produce a deterministic per-criterion report for the exact checkout, preserving unavailable checks and distinguishing an executed audit from a passing target gate.",
+      "fixture_sha256": "7bd1d9ac6f09c1a0ac1c58e842df618e7b742490fb20c9561ea34a43b43182c1",
+      "id": "fep-formal-institute-readiness",
+      "metrics": {
+        "blocking_criteria": [
+          "PY-COVERAGE-RUN",
+          "PY-RUFF-CI",
+          "PY-UVLOCK-CHECK"
+        ],
+        "report_sha256": "926f7ad53b165167291dfc869cf3ee2f724029d6a63efa1ac158540d7d961915",
+        "standard_revision": "4c20bcb63022cff16614cc6568ce71f4a2b8f4a6",
+        "summary": {
+          "blocking_failures": 3,
+          "blocking_unavailable": 0,
+          "fail": 12,
+          "not-applicable": 42,
+          "pass": 29,
+          "total": 87,
+          "unavailable": 4,
+          "waived": 0
+        },
+        "target_gate_exit": 3,
+        "target_gate_pass": false,
+        "tier": "python-service"
+      },
+      "observed": "Two reports were byte-identical. The target gate exited 3 with 3 blocking failures, 12 total failures, 29 passes, 4 unavailable and 42 not applicable.",
+      "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "runtime": "CPython 3.15.2, Linux x86_64, uv 0.13.9, AII readiness standard 1.1.0",
+      "skill_id": "aii-check-readiness",
+      "source": "https://github.com/ActiveInferenceInstitute/fep_formal/tree/2c013aaf8797791644d837c5d8396e446cf7b529",
+      "status": "pass"
+    },
+    {
+      "command": "python scripts/qualify_applications.py --geo CHECKOUT",
+      "expected": "Resolve the documented WGS84 point to H3 cell 89283082803ffff, check normalized categorical beliefs, and verify finite F = complexity - accuracy within 1e-12.",
+      "fixture_sha256": "935f5d8cc9ac826d108390994b21abca2365d5c7c082ad428be0d471aba4e011",
+      "id": "geo-public-quickstart",
+      "metrics": {
+        "accuracy": -0.8953494352663055,
+        "action": "survey",
+        "center": [
+          37.773515097238146,
+          -122.41827103692466
+        ],
+        "complexity": 0.022730254805789232,
+        "free_energy": 0.9180796900720948,
+        "h3_cell": "89283082803ffff",
+        "residual": 0.0,
+        "states": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "step_free_energy": 1.0986123085021973
+      },
+      "observed": "H3 89283082803ffff, action survey, normalized beliefs. F 0.918079690, complexity 0.022730255, accuracy -0.895349435, residual 0.",
+      "revision": "c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "runtime": "CPython 3.12.15, Linux x86_64, geo-infer-act 0.5.1, geo-infer-space 0.5.1, h3 4.5.0, numpy 2.5.5",
+      "skill_id": "aii-run-spatial-inference",
+      "source": "https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/c105c88f22e72c63eaaf9d9a08befb03a2064151",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --frozen --no-sync gnn validate input/gnn_files/discrete/actinf_pomdp_agent.md --strict",
+      "expected": "Strict parser exits zero and reports a valid maintained discrete-POMDP model.",
+      "fixture": "input/gnn_files/discrete/actinf_pomdp_agent.md",
+      "fixture_sha256": "ea58f38a031aab36ebf44078ebcdcc2a2ca5594a32c9a8ed92e0f09d61f579bf",
+      "id": "gnn-strict-validation",
+      "metrics": {
+        "connections": 11,
+        "variables": 13
+      },
+      "observed": "Valid model with 13 variables and 11 connections. This command validates the specification.",
+      "revision": "ea5132424026d2d3659acff06abbc2eba990fb67",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, GNN 6.0.0 from checkout",
+      "skill_id": "aii-validate-gnn",
+      "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "status": "pass"
+    },
+    {
+      "command": "JAX_PLATFORMS=cpu .venv/bin/python examples/01_reference_power.py --profile fast --workers 1 --seed 0 --output-root NEW_OUTPUT_DIRECTORY",
+      "expected": "The standalone fast reference example generates operating-characteristic rows for seven policies, each with eight seeded replications.",
+      "fixture_sha256": "1addce89ae353ecc09a38dac4b55eb7a4c5a2b505bc6f8c086a6b7000a1a0f33",
+      "id": "power-reference-example",
+      "metrics": {
+        "fixture": {
+          "inputs": {
+            "examples/01_reference_power.py": "e76d37478f9bbb66fbd7ce7f18b75f68c29fb68fc8436eeeb4d57e85835789fc",
+            "uv.lock": "f1d938d2419fcfb9a4ccf572d1e66012e73bcb75b03c1be94014ca407e28b770"
+          },
+          "profile": "fast",
+          "scenario_hash": "78557ec6074e1dd73b31fe6233286ef4370bb557b39f94d8d4d3e57bc17067fe",
+          "seed": 0,
+          "workers": 1
+        },
+        "policy_count": 7,
+        "replications_per_policy": 8,
+        "result_sha256": "367c65bc998d8d7f0f508052cb6558041fbf9f29713f3b299b95f69a1f525e11",
+        "scenario_count": 1
+      },
+      "observed": "One reference action-loop scenario, seven policies, and eight seeded replications per policy. This is scoped to the standalone example and its finite simulation design.",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "runtime": "CPython 3.12.15, Linux x86_64, active-inference-power 1.0.0, JAX 0.11.0, inferactively-pymdp 1.0.5, CPU backend",
+      "skill_id": "aii-reproduce-artifact",
+      "source": "https://github.com/ActiveInferenceInstitute/active_inference_power/tree/291d701449020475e95c704a82a17a44b6e448ea",
+      "status": "pass"
+    },
+    {
+      "command": "PYMDP_GNN_ROOT=\"$GNN_PIN/src\" PYTHONPATH=\"$GNN_PIN/src\" JAX_PLATFORMS=cpu uv run --no-sync python -m pytest -o addopts= test/test_gnn_bridge.py::TestGNNExecutorRoundTrip::test_beliefs_match_pymdp_inference -q",
+      "expected": "The GNN-native PyMDP rollout and direct PyMDP replay agree for the same observation/action sequence at each of four timesteps (NumPy assert_allclose with atol=1e-6).",
+      "fixture": "test/test_gnn_bridge.py",
+      "fixture_sha256": "82bab697c4c4bb8fb516d3240614d39ed32b4df5539ec984cecf4e12e571f7d8",
+      "id": "pymdp-gnn-belief-parity",
+      "metrics": {
+        "absolute_tolerance": 1e-06,
+        "parser_revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+        "timesteps": 4
+      },
+      "observed": "The pinned GNN renderer and executor round-trip belief-parity test passed.",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, PyMDP 1.0.5, JAX and jaxlib 0.12.1 CPU, PyYAML 6.0.4, pytest 9.2.0",
+      "skill_id": "aii-compare-inference",
+      "source": "https://github.com/ActiveInferenceInstitute/pymdp",
+      "status": "pass"
+    },
+    {
+      "command": "PYMDP_GNN_ROOT=\"$GNN_PIN/src\" uv run --no-sync python examples/gnn/publish_gnn_spec.py --out-dir ../pymdp-output",
+      "expected": "The pinned GNN parser accepts emitted sections, tensor shapes, numerical values, and axis declaration.",
+      "fixture": "examples/gnn/publish_gnn_spec.py",
+      "fixture_sha256": "effb041d230a0b3396ede5456248c5ad4884a3fcb95ca762bea7091176f02691",
+      "id": "pymdp-gnn-publish",
+      "metrics": {
+        "b_tensor_order": "next_state_previous_state_action",
+        "output_spec_sha256": "54235ab12199f7deabbc38bd4413a802d84d6cea4af48262113b822fa43896d1",
+        "parser_revision": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+        "tensor_shapes": {
+          "A": [
+            3,
+            3
+          ],
+          "B": [
+            3,
+            3,
+            3
+          ],
+          "C": [
+            3
+          ],
+          "D": [
+            3
+          ],
+          "E": [
+            3
+          ]
+        }
+      },
+      "observed": "Validation passed for GNN v6.0.0 pin with A (3, 3), B (3, 3, 3), and C/D/E (3,). B uses next-state, previous-state, action order.",
+      "revision": "1c160ae37133c4002689d1334ff69696354995fd",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, PyMDP 1.0.5, JAX and jaxlib 0.12.1, NumPy 2.5.5",
+      "skill_id": "aii-compare-inference",
+      "source": "https://github.com/ActiveInferenceInstitute/pymdp",
+      "status": "pass"
+    },
+    {
+      "command": "julia --project=. --startup-file=no examples/coin_flip.jl",
+      "expected": "Message-passing posterior agrees with the Beta-Bernoulli conjugate mean and SD to 1e-12, and its 95% credible interval contains the fixed true bias 0.75.",
+      "fixture": "specs/coin_flip.gnn.md",
+      "fixture_sha256": "5230036d9351a5a96097a451a2d872982c8f3e3393bef38dc8d8fd1007fb4fc0",
+      "id": "rxinfer-coin-flip",
+      "metrics": {
+        "conjugate_mean": 0.7400793650793651,
+        "conjugate_sd": 0.01951703487781785,
+        "credible_interval_95": [
+          0.7009483694712986,
+          0.7774057699488053
+        ],
+        "inferred_mean": 0.7400793650793651,
+        "inferred_sd": 0.01951703487781785,
+        "observations": 500,
+        "posterior_beta_parameters": [
+          373,
+          131
+        ],
+        "prior_beta_parameters": [
+          2,
+          2
+        ],
+        "seed": 123,
+        "successes": 371
+      },
+      "observed": "500 observations, 371 successes. Inferred and analytic mean 0.7400793650793651; SD 0.01951703487781785; 95% credible interval [0.70094837, 0.77740577].",
+      "revision": "a51bae85139ba1e2a60b56de5b4e2f48da03c422",
+      "runtime": "Julia 1.13.3, RxInfer 6.1.1, ReactiveMP 7.0.1, Linux x86_64",
+      "skill_id": "aii-compare-inference",
+      "source": "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer",
+      "status": "pass"
+    },
+    {
+      "command": "CHROMIUM_PATH=/usr/bin/chromium node evidence/model/verify-start.cjs \"$START/examples/vfe/vfe-compiled.html\"",
+      "expected": "Baseline mean 4/3 and SD 1/sqrt(3); at precision 4 mean 8/5 and SD 1/sqrt(5). Manual mean 1 preserves baseline surprise and adds 1/6 to free energy, within 0.0001 of displayed values.",
+      "fixture": "examples/vfe/vfe-compiled.html",
+      "fixture_sha256": "493d171a9fbab682eaecb465cc76dda2b220b670be84e7a1a7536f0e919b51e1",
+      "id": "start-gaussian",
+      "metrics": {
+        "baseline": {
+          "free_energy": 2.455,
+          "mean": 1.3333,
+          "sd": 0.5774,
+          "surprise": 2.455
+        },
+        "higher_precision": {
+          "free_energy": 2.6305,
+          "mean": 1.6,
+          "sd": 0.4472,
+          "surprise": 2.6305
+        },
+        "page_warnings": [
+          "tailwind is not defined"
+        ],
+        "shifted_belief": {
+          "free_energy": 2.6217,
+          "mean": 1,
+          "sd": 0.5774,
+          "surprise": 2.455
+        }
+      },
+      "observed": "Mean 1.3333 to 1.6000; SD 0.5774 to 0.4472. Manual mean 1.0000 gives free energy 2.6217 and unchanged surprise 2.4550. The numeric UI ran with a missing Tailwind CDN styling warning.",
+      "revision": "01c1af532416a4519daa5186b1f609bdba87f33e",
+      "runtime": "Node 24.22.3, Playwright 1.62.1, Chromium 156.0.8078.79, HTTP requests blocked",
+      "skill_id": "aii-gaussian-perception",
+      "source": "https://github.com/ActiveInferenceInstitute/Start",
+      "status": "pass"
+    },
+    {
+      "command": "uv run --frozen --no-sync step-by-step lesson foundations --output ../disc-baseline && uv run --frozen --no-sync gnn validate --strict ../disc-edited.md && uv run --frozen --no-sync step-by-step run --scenario perception --model ../disc-edited.md --output ../disc-alternate && uv run --frozen --no-sync step-by-step compare ../disc-baseline ../disc-alternate",
+      "expected": "Changing observation 0 to 1 moves the concave posterior from (0.45 × 0.9) / 0.46 to (0.45 × 0.1) / 0.54 within 1e-12. Posterior rows sum to one.",
+      "fixture": "models/perception.md",
+      "fixture_sha256": "1571c1fdb26254c944e2cc4c556edc335ff3821083bb61cffe7cbdbf1d7a7d6b",
+      "id": "step-by-step-shaded-disc",
+      "metrics": {
+        "alternate_concave_posterior": 0.08333333333333334,
+        "alternate_evidence": 0.54,
+        "baseline_concave_posterior": 0.8804347826086957,
+        "baseline_evidence": 0.46,
+        "edited_fixture_sha256": "42f475274e90b0ba798f139435626abd55395009fee201308b725af208b79718"
+      },
+      "observed": "Concave posterior 0.8804347826086957 to 0.08333333333333334; evidence 0.46 to 0.54. Both posteriors normalize. GNN strict validation accepted the edited model.",
+      "revision": "30c25a2a730e639c97858b286b447e9e711d46cd",
+      "runtime": "uv 0.13.9, CPython 3.14.10, Linux x86_64, step-by-step-gnn 1.0.0, GNN v6.0.0 at 574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+      "skill_id": "aii-discrete-perception",
+      "source": "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference",
+      "status": "pass"
+    }
+  ],
+  "schema": "aii-evidence/v1"
+}

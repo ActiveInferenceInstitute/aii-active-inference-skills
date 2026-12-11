@@ -1,0 +1,8 @@
+Specification:    specs/coin_flip.gnn.md
+True bias:        0.75
+Observations:     500 (371 successes)
+Inferred mean:    0.7400793650793651
+Inferred std:     0.01951703487781785
+95% CI:           [0.7009483694712986, 0.7774057699488053]
+Conjugate mean:   0.7400793650793651
+Conjugate std:    0.01951703487781785

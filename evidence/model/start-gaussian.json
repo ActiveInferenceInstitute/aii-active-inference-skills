@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "mean": 1.3333,
+    "sd": 0.5774,
+    "free_energy": 2.455,
+    "surprise": 2.455
+  },
+  "higher_precision": {
+    "mean": 1.6,
+    "sd": 0.4472,
+    "free_energy": 2.6305,
+    "surprise": 2.6305
+  },
+  "shifted_belief": {
+    "mean": 1,
+    "sd": 0.5774,
+    "free_energy": 2.6217,
+    "surprise": 2.455
+  },
+  "page_warnings": [
+    "tailwind is not defined"
+  ]
+}

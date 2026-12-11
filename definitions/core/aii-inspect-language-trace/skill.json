@@ -1,0 +1,30 @@
+{
+  "id": "aii-inspect-language-trace",
+  "title": "Inspect an active inference language-model trace",
+  "description": "Run the offline AILM demo or connected language runtime and interpret trace events, local predictions, and out-of-vocabulary handling.",
+  "category": "apply",
+  "keywords": [
+    "ailm",
+    "active inference language model",
+    "language trace",
+    "g2p",
+    "connected runtime",
+    "oov",
+    "lexicon",
+    "token"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "AILM source checkout and documented environment",
+    "Synthetic text or structured observations"
+  ],
+  "outputs": [
+    "Local trace showing prior, prediction, observation, and posterior",
+    "Interpretation of coverage and any unmeasured scores"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
+    "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md",
+    "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md"
+  ]
+}

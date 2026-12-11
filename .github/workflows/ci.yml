@@ -1,0 +1,46 @@
+name: Skills validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.14', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.9'
+          python-version: ${{ matrix.python-version }}
+      - name: Check and install the lockfile
+        run: |
+          uv lock --check
+          uv sync --frozen
+      - name: Validate the catalog, release and package
+        env:
+          UV_FROZEN: 'true'
+          UV_NO_SYNC: 'true'
+        run: |
+          uv run python scripts/build_catalog.py --check
+          uv run aii-skills verify --release
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy src
+          uv run pytest --cov=aii_skills --durations=5

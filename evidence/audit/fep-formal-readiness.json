@@ -1,0 +1,557 @@
+{
+  "repos": {
+    "ActiveInferenceInstitute/fep_formal": {
+      "commit": "2c013aaf8797791644d837c5d8396e446cf7b529",
+      "criteria": {
+        "BUN-BUILD-CI": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "BUN-LINT-CI": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "BUN-LOCK": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "BUN-PIN": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "BUN-TEST-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "BUN-TYPECHECK-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-bun",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "CD-FRONTMATTER": {
+          "blocking": false,
+          "evidence": "tier python-service excludes content-data",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "CD-LINKS": {
+          "blocking": true,
+          "evidence": "tier python-service excludes content-data",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "CD-NO-TESTFRAMEWORK-REQUIRED": {
+          "blocking": false,
+          "evidence": "tier python-service excludes content-data",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "CORE-ACTIONLINT": {
+          "blocking": false,
+          "evidence": "tool not found: actionlint",
+          "kind": "command",
+          "status": "unavailable"
+        },
+        "CORE-AGENTS": {
+          "blocking": true,
+          "evidence": "AGENTS.md",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-CI-CONCURRENCY": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: required paths resolve",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-CI-ON": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml: required paths resolve",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-CI-PERMISSIONS": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: required paths resolve",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-CI-PINNED": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: matched",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "CORE-CI-TIMEOUT": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: required paths resolve",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-DEPENDABOT": {
+          "blocking": true,
+          "evidence": ".github/dependabot.yml",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-DEPENDABOT-COOLDOWN": {
+          "blocking": false,
+          "evidence": ".github/dependabot.yml: required paths resolve",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-DEPENDABOT-ECOSYSTEM": {
+          "blocking": true,
+          "evidence": ".github/dependabot.yml: uv.lock is watched as uv",
+          "kind": "yaml-path",
+          "status": "pass"
+        },
+        "CORE-GITIGNORE": {
+          "blocking": true,
+          "evidence": ".gitignore",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-INHERIT-CODEOWNERS": {
+          "blocking": false,
+          "evidence": "github-api disabled; pass --github to evaluate",
+          "kind": "github-api",
+          "status": "unavailable"
+        },
+        "CORE-INHERIT-CONTRIBUTING": {
+          "blocking": false,
+          "evidence": "github-api disabled; pass --github to evaluate",
+          "kind": "github-api",
+          "status": "unavailable"
+        },
+        "CORE-INHERIT-SECURITY": {
+          "blocking": false,
+          "evidence": "github-api disabled; pass --github to evaluate",
+          "kind": "github-api",
+          "status": "unavailable"
+        },
+        "CORE-LICENSE": {
+          "blocking": true,
+          "evidence": "LICENSE",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-LOCK": {
+          "blocking": true,
+          "evidence": "uv.lock",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-READINESS": {
+          "blocking": true,
+          "evidence": ".aii/readiness.json:7",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "CORE-README": {
+          "blocking": true,
+          "evidence": "README.md",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "CORE-README-COMMANDS": {
+          "blocking": false,
+          "evidence": "README.md:47",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "HTML-CNAME-MATCH": {
+          "blocking": true,
+          "evidence": "tier python-service excludes static-html",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "HTML-FORMAT-CHECK": {
+          "blocking": false,
+          "evidence": "tier python-service excludes static-html",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "HTML-LINKS": {
+          "blocking": true,
+          "evidence": "tier python-service excludes static-html",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "HTML-NO-COVERAGE-GATE": {
+          "blocking": false,
+          "evidence": "tier python-service excludes static-html",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "HTML-VALIDATE": {
+          "blocking": true,
+          "evidence": "tier python-service excludes static-html",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "JL-FORMATTER": {
+          "blocking": true,
+          "evidence": "tier python-service excludes julia",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "JL-PROJECT": {
+          "blocking": true,
+          "evidence": "tier python-service excludes julia",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "JL-TEST-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes julia",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "NB-EXCLUDED-FROM-COVERAGE": {
+          "blocking": false,
+          "evidence": "tier python-service excludes notebook",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "NB-EXCLUDED-FROM-TYPECHECK": {
+          "blocking": true,
+          "evidence": "tier python-service excludes notebook",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "NB-RUFF-CLEAN": {
+          "blocking": false,
+          "evidence": "tier python-service excludes notebook",
+          "kind": "command",
+          "status": "not-applicable"
+        },
+        "NB-STRIPOUT": {
+          "blocking": false,
+          "evidence": "tier python-service excludes notebook",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "ORG-CHECKER-DETERMINISTIC": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "command",
+          "status": "not-applicable"
+        },
+        "ORG-CHECKER-EXIT-CODES": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "command",
+          "status": "not-applicable"
+        },
+        "ORG-CHECKER-TESTS": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "command",
+          "status": "not-applicable"
+        },
+        "ORG-CODEOWNERS": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "ORG-COMMUNITY-HEALTH": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "ORG-FUNDING": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "ORG-LEDGER-PUBLIC-ONLY": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "ORG-LEDGER-SCHEMA": {
+          "blocking": false,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "ORG-REUSABLE-WORKFLOWS": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "command",
+          "status": "not-applicable"
+        },
+        "ORG-STANDARD-README": {
+          "blocking": false,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "ORG-TIERS-YAML": {
+          "blocking": true,
+          "evidence": "tier python-service excludes org",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "PY-COMPLEXITY": {
+          "blocking": false,
+          "evidence": "pyproject.toml:119",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-COVERAGE-CONFIG": {
+          "blocking": false,
+          "evidence": "pyproject.toml:77",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-COVERAGE-GATE": {
+          "blocking": false,
+          "evidence": "pyproject.toml:86",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-COVERAGE-MATCH": {
+          "blocking": true,
+          "evidence": "threshold declared in only one place",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "PY-COVERAGE-RUN": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PY-DEPTRY": {
+          "blocking": false,
+          "evidence": "pyproject.toml: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PY-DURATIONS": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PY-FROZEN": {
+          "blocking": true,
+          "evidence": ".github/workflows/source-pair-qualification.yml:68",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-MYPY-CI": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml:393",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-MYPY-CONFIG": {
+          "blocking": true,
+          "evidence": "pyproject.toml:88",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-PRECOMMIT": {
+          "blocking": false,
+          "evidence": "none of: .pre-commit-config.yaml",
+          "kind": "file-exists",
+          "status": "fail"
+        },
+        "PY-PYPROJECT": {
+          "blocking": true,
+          "evidence": "pyproject.toml:15",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-PYTEST-CI": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml:253",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-PYTHON-FLOOR": {
+          "blocking": true,
+          "evidence": "pyproject.toml requires 3.11; CI exercises it",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-RUFF-CI": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml: missing 'ruff check'",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PY-RUFF-EXTEND": {
+          "blocking": true,
+          "evidence": "pyproject.toml:114",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-TARGET-VERSION": {
+          "blocking": true,
+          "evidence": "pyproject.toml:100",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PY-UVLOCK": {
+          "blocking": true,
+          "evidence": "uv.lock",
+          "kind": "file-exists",
+          "status": "pass"
+        },
+        "PY-UVLOCK-CHECK": {
+          "blocking": true,
+          "evidence": ".github/workflows/ci.yml: missing 'uv lock --check'",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PY-VULTURE": {
+          "blocking": false,
+          "evidence": "pyproject.toml: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PYSVC-ENV-TEMPLATE": {
+          "blocking": false,
+          "evidence": "none of: .env.example, .env.template",
+          "kind": "file-exists",
+          "status": "fail"
+        },
+        "PYSVC-HEALTH": {
+          "blocking": false,
+          "evidence": "docs/check_coverage_floors.py: missing 'healthz'",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PYSVC-LOGGING": {
+          "blocking": false,
+          "evidence": "docs/check_coverage_floors.py:311",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "PYSVC-METRICS": {
+          "blocking": false,
+          "evidence": "docs/check_coverage_floors.py: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PYSVC-OPENAPI-DIFF": {
+          "blocking": false,
+          "evidence": ".github/workflows/ci.yml: none of the accepted patterns matched",
+          "kind": "file-contains",
+          "status": "fail"
+        },
+        "PYSVC-RUNBOOK": {
+          "blocking": false,
+          "evidence": "none of: RUNBOOK.md, docs/RUNBOOK.md, OPERATIONS.md",
+          "kind": "file-exists",
+          "status": "fail"
+        },
+        "PYSVC-TRACING": {
+          "blocking": false,
+          "evidence": "tests/test_coverage_floors.py:476",
+          "kind": "file-contains",
+          "status": "pass"
+        },
+        "TS-BUILD-CI": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "TS-DEPENDABOT-NPM": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "yaml-path",
+          "status": "not-applicable"
+        },
+        "TS-FORMATTER-CHECK": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "TS-LINT-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "TS-LOCK": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "TS-NODE-PIN": {
+          "blocking": false,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "TS-TEST-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        },
+        "TS-TSCONFIG": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-exists",
+          "status": "not-applicable"
+        },
+        "TS-TYPECHECK-CI": {
+          "blocking": true,
+          "evidence": "tier python-service excludes typescript-node",
+          "kind": "file-contains",
+          "status": "not-applicable"
+        }
+      },
+      "default_branch": null,
+      "summary": {
+        "blocking_failures": 3,
+        "blocking_unavailable": 0,
+        "fail": 12,
+        "not-applicable": 42,
+        "pass": 29,
+        "total": 87,
+        "unavailable": 4,
+        "waived": 0
+      },
+      "tier": "python-service",
+      "tier_source": "manifest"
+    }
+  },
+  "schema": "aii-readiness-report/v1",
+  "standard": {
+    "schema": "aii-readiness-standard/v1",
+    "version": "1.1.0"
+  },
+  "summary": {
+    "fail": 12,
+    "not-applicable": 42,
+    "pass": 29,
+    "total": 87,
+    "unavailable": 4,
+    "waived": 0
+  }
+}

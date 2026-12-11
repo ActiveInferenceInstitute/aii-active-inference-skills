@@ -1,0 +1,3 @@
+warning: Found both a `uv.toml` file and a `[tool.uv]` section in an adjacent `pyproject.toml`. The following fields from `[tool.uv]` will be ignored in favor of the `uv.toml` file:
+- constraint-dependencies
+✅ input/gnn_files/discrete/actinf_pomdp_agent.md: valid (13 variables, 11 connections)

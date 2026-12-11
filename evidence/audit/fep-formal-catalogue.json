@@ -1,0 +1,23 @@
+{
+  "repository": "ActiveInferenceInstitute/fep_formal",
+  "revision": "2c013aaf8797791644d837c5d8396e446cf7b529",
+  "setup_exit": 0,
+  "status": "ok",
+  "mode": "catalogue",
+  "complete": true,
+  "catalogue_topics": 168,
+  "selected_topics": 168,
+  "verified_topics": 0,
+  "verification_capability": false,
+  "lean_topics_processed": 0,
+  "stages": {
+    "Load Catalogue": "ok",
+    "Environment Validation": "ok",
+    "Gauss Sessions": "not_run",
+    "Manuscript Artifacts": "ok"
+  },
+  "atlas_current": true,
+  "dashboard_current": true,
+  "catalogue_sources_sha256": "e3efd344e7cc207e5e587a1c0ee8f96418b951b6c7956ebdde36c494c4fb0627",
+  "uv_lock_sha256": "5d677929e49a07853b4f53196d345c488b184a0c50b5d7214aeb4fe138f8383f"
+}

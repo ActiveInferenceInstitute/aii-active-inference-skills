@@ -1,0 +1,26 @@
+{
+  "id": "aii-cogsec-source-credibility",
+  "title": "Assess source credibility",
+  "description": "Assess a public source's reliability and the strength of its specific claim as separate judgments using supplied excerpts. Use when evaluating publication evidence, research claims, or apparently corroborating sources.",
+  "category": "audit",
+  "keywords": [
+    "source credibility",
+    "source reliability",
+    "trustworthy",
+    "evidence quality",
+    "public claim",
+    "corroboration"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Precise claim and supplied public excerpts",
+    "Source identity, date, and relationship to evidence if available"
+  ],
+  "outputs": [
+    "Separate source-reliability and claim-support judgments",
+    "Decisive evidence and actionable evidence gaps"
+  ],
+  "sources": [
+    "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md"
+  ]
+}

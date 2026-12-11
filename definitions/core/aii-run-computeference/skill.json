@@ -1,0 +1,32 @@
+{
+  "id": "aii-run-computeference",
+  "title": "Run public Active Computeference examples",
+  "description": "Install the public Active Computeference release, validate its bundled GNN models, or run its pure analytic Bayesian examples on offline inputs.",
+  "category": "apply",
+  "keywords": [
+    "computeference",
+    "computer stack",
+    "hmm",
+    "beta bernoulli",
+    "offline inference",
+    "public reference",
+    "model catalog"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Python 3.13 or later",
+    "Checksum-verified public software distribution",
+    "Bundled model or synthetic analytic input"
+  ],
+  "outputs": [
+    "Model validation status and software identity",
+    "Computed analytic posterior and scope"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/README.md",
+    "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
+    "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/compatibility.md",
+    "https://doi.org/10.5281/zenodo.25071355",
+    "https://doi.org/10.5281/zenodo.25091625"
+  ]
+}

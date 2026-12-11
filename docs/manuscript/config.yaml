@@ -1,0 +1,39 @@
+paper:
+  title: "Active Inference Skills"
+  subtitle: "A portable library for learning, modeling, application, and audit"
+  version: "{{PACKAGE_VERSION}}"
+
+authors:
+  - name: "Active Inference Institute"
+
+publication:
+  repository_url: "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
+  transmission_bookends:
+    enabled: false
+
+metadata:
+  license: "Apache-2.0"
+  language: "en"
+
+keywords:
+  - "active inference"
+  - "agent skills"
+  - "scientific reproducibility"
+  - "model audit"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+
+rendering:
+  section_breaks: false
+  include_date: false
+  figure_height_fraction: 0.61
+
+bibliography:
+  fail_on_missing: true
+  fail_on_unused: true
