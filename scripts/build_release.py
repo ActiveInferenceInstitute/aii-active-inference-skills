@@ -85,6 +85,7 @@ def build(out: Path) -> None:
         deliverables = work / "assets"
         deliverables.mkdir()
         run("uv", "build", "--no-sources", "--out-dir", str(deliverables))
+        (deliverables / ".gitignore").unlink(missing_ok=True)
         (wheel,) = deliverables.glob("*.whl")
         wheel_smoke(wheel, work, version)
         for target in ("portable", "codex", "claude"):
