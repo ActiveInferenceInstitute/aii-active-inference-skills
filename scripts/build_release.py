@@ -135,10 +135,11 @@ def build(out: Path, clients: dict[str, str | None]) -> None:
         work = Path(temporary)
         deliverables = work / "assets"
         deliverables.mkdir()
-        run("uv", "build", "--no-sources", "--out-dir", str(deliverables))
+        run("uv", "build", "--no-sources", "--sdist", "--out-dir", str(deliverables))
+        (source,) = deliverables.glob("*.tar.gz")
+        run("uv", "build", "--no-sources", "--wheel", str(source), "--out-dir", str(deliverables))
         (deliverables / ".gitignore").unlink(missing_ok=True)
         (wheel,) = deliverables.glob("*.whl")
-        (source,) = deliverables.glob("*.tar.gz")
         validate_source_archive(wheel, source, work)
         wheel_smoke(wheel, work, version)
         bundles = build_skill_bundles(work, deliverables, version)
