@@ -6,7 +6,7 @@
   "default_branch": "main",
   "waivers": [],
   "baseline": {
-    "commit": "e2cd081fabf04c00696d4691a28a4dea9b154080",
-    "measured_at": "2026-12-11"
+    "commit": "3a94812401efbab1ce2311fd8f671610dfca0e6c",
+    "measured_at": "2026-12-12"
   }
 }
