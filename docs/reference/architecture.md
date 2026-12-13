@@ -1,6 +1,6 @@
 # Architecture and evidence
 
-`definitions/<pack>/<id>/` holds each skill’s manifest and workflow. The catalog generator validates IDs, resolves hard prerequisites, renders standard frontmatter, and inserts sources and expected outputs. All installable forms use the same rendered files.
+`definitions/<pack>/<id>/` holds each skill’s manifest, workflow, and `references/` modules. The catalog generator validates IDs, resolves hard prerequisites, renders standard frontmatter, and inserts sources and expected outputs. All installable forms carry the same generated entry point and reference content. Project README and AGENTS files guide source maintenance. The wheel and export payloads include the workflow and its references.
 
 ## Catalog records
 

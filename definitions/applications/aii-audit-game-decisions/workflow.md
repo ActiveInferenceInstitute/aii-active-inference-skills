@@ -2,32 +2,13 @@
 
 Use this workflow for a legal action, confidence, or policy comparison in a public game simulation. Select the game and model profile before interpreting a score. A Chessference analysis describes one position. A Cardference replay describes one deal. A paired benchmark estimates a contrast on its declared set of deals.
 
-## Chessference
+## Procedure
 
-Use the pinned source and its locked Python 3.12–3.14 environment. Analyze the fixed public position from the repository README.
+1. Freeze the position or deal, seat or player, model variant, and runtime. For a comparison, pair the same deals and rules across policies.
+2. Confirm legal actions and terminal status where available. Preserve the sign and scope of the emitted scores before explaining the selected action.
+3. Retain source, fixture, traces and budget alongside model-specific measurements. Match hardware, workload and timing scope when comparing speed.
 
-```sh
-uv sync --locked
-uv run --locked --no-sync gnn-chess analyze --fen "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"
-uv run --locked --no-sync python -m pytest -q tests/test_efe.py
-```
+## Choose a reference
 
-1. Record the FEN, player to move, agent model and selected move. Confirm that the move is in the legal set.
-2. Inspect the available policy scores and whether the agent uses state information gain, parameter information gain or a future term. Reconstruct the emitted total using the profile recorded for the analyzed position.
-3. For the full-board model's default formula, start with expected preference cost, subtract the weighted parameter information gain, then add the future term. When state information gain is enabled, also subtract outcome entropy minus ambiguity. Preserve the source definition of each field.
-4. Report why the action is selected under this model. Rank and explain close alternatives using the emitted components. If a client only reports the selected move, use the documented `GNNChessAgent` decision history to get the remaining trace.
-
-## Cardference
-
-Use the pinned checkout, committed lock, and README's public Kuhn example. Build the seat-zero `build_game_gnn_agent("kuhn", seat=0, players=2)`, pair it with `RandomAgent()`, initialize `Orchestrator` with `SeedTree(7)`, and play deal 0. Feed the returned episode to `engine.replay(result)`. Check that the last state is terminal, the replayed state equals the recorded final state, and the two Kuhn payoffs sum to zero. For each decision inspect the action and legal set, the finite posterior, the policy posterior normalization and the declared sign of `neg_efe`.
-
-To compare policies, use identical deals and declared seats with explicit budgets. Write new artifacts to a fresh directory.
-
-```sh
-CARD_RUN="$(mktemp -d)"
-uv run --locked python -m gnn_cards.bench.compare --game kuhn \
-  --agents random,first-legal --reference random --deals 20 --root-seed 7 \
-  --out "$CARD_RUN/kuhn.json" --report "$CARD_RUN/kuhn.md"
-```
-
-Retain the input, model and environment pins, numeric observations, and route outcome. Preserve per-deal pairs when recomputing intervals. Compare timings only after checking matching hardware, workload, warmup, legal actions, and timing scope.
+- [Audit a Chessference position](references/chessference.md). Inspect a legal move and reconstruct its policy scores under the declared full-board model.
+- [Replay a Cardference deal or compare paired policies](references/cardference.md). Check a single Kuhn deal’s replay or compare agents across declared identical deals.

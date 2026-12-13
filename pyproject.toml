@@ -23,7 +23,21 @@ dev = ["mypy>=1.19,<3", "pytest>=9,<10", "pytest-cov>=7,<8", "ruff>=0.15,<0.18"]
 
 [tool.uv.build-backend]
 module-name = "aii_skills"
-source-include = ["/CHANGELOG.md", "/CONTRIBUTING.md", "/definitions", "/docs", "/evidence", "/scripts", "/tests", "/.aii"]
+source-include = [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "src/AGENTS.md",
+    "src/README.md",
+    "definitions/**",
+    "docs/**",
+    "evidence/**",
+    "scripts/**",
+    "tests/**",
+    ".aii/**",
+    "uv.lock",
+]
+wheel-exclude = ["/src/aii_skills/**/README.md", "/src/aii_skills/**/AGENTS.md"]
 
 [tool.ruff]
 target-version = "py314"

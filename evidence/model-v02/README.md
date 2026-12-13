@@ -1,5 +1,7 @@
 # Replay the GNN model qualification
 
+The recorded model checks cover shared action-axis parity and the CLI and schema packaged in the candidate GNN model-record wheel.
+
 The [run ledger](../model-v02-runs.json) records the model bytes, source revisions, observed outcomes, and runtime identities. Use disposable output directories and the exact GNN revision identified for each run.
 
 ## Shared transition-axis trace

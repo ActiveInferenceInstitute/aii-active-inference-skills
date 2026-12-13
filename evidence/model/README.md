@@ -1,5 +1,7 @@
 # Replay the model qualification runs
 
+Start with the model ledger to choose the START Gaussian, shaded-disc, strict GNN, PyMDP, or RxInfer example. Treat each as a separate check with its own setup.
+
 [Model run ledger](../model-runs.json) identifies each source revision and fixture
 checksum. Check out the exact public revisions before running these steps.
 Use a fresh output location for each replay. Model recipes have independent
