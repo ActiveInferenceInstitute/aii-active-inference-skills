@@ -226,7 +226,7 @@ def admit_catalog(root: Path, outputs: dict[Path, str]) -> tuple[dict, dict[Path
                 target.write_text(content, encoding="utf-8")
         catalog = Catalog(staged)
         verification = catalog.verify()
-        view = project(catalog)
+        view = project(catalog, repository_root=root)
         reference = root / "docs/reference"
         docs = {
             reference / "repository-routes.md": markdown_routes(view),

@@ -213,6 +213,7 @@ def markdown_evidence(view: CatalogView) -> str:
     sections.extend(("", "## Recorded runs"))
     for run in view.runs:
         run_id = run["id"]
+        fixture = run.get("fixture_sha256") or "Not recorded"
         sections.extend(
             (
                 "",
@@ -221,7 +222,7 @@ def markdown_evidence(view: CatalogView) -> str:
                 f"### {run_id}",
                 "",
                 f"- **Skill and status** — {_skill_link(run['skill_id'])} · {QUALIFICATIONS[run['status']]}.",
-                f"- **Revision and fixture** — `{_plain(run['revision'])}` · SHA-256 `{_plain(run['fixture_sha256'])}`.",
+                f"- **Revision and fixture** — `{_plain(run['revision'])}` · SHA-256 `{_plain(fixture)}`.",
                 f"- **Runtime and command** — {_plain(run['runtime'])} · {_plain(run['command'])}.",
                 f"- **Expected** — {_plain(run['expected'])}",
                 f"- **Observed** — {_plain(run['observed'])}",
