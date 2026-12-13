@@ -14,8 +14,9 @@ from tempfile import NamedTemporaryFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from aii_skills.catalog import Catalog  # noqa: E402
 from catalog_views import QUALIFICATIONS, CatalogView, project  # noqa: E402
+
+from aii_skills.catalog import Catalog  # noqa: E402
 
 STYLE = """
 :root {
