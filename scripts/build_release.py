@@ -46,12 +46,14 @@ def archive(source: Path, destination: Path) -> None:
             raise ValueError(f"Invalid ZIP: {destination}")
 
 
-def verify_manuscript(version: str) -> None:
+def verify_manuscript(version: str, revision: str) -> None:
     receipt_path = MANUSCRIPT / "render-receipt.json"
     receipt = json.loads(receipt_path.read_bytes())
     current = load_manuscript()
     if receipt["version"] != version or receipt["inputs"] != current.inputs:
         raise ValueError("Manuscript inputs changed after rendering. Render again before release.")
+    if receipt.get("source") != {"revision": revision, "dirty": False}:
+        raise ValueError("The manuscript must be rendered from the clean release revision")
     files = {
         path.relative_to(MANUSCRIPT).as_posix(): digest(path)
         for path in MANUSCRIPT.rglob("*")
@@ -136,7 +138,7 @@ def build(out: Path, clients: dict[str, str | None]) -> None:
         raise ValueError("Commit and verify the release source before building artifacts")
     revision = run("git", "rev-parse", "HEAD", capture=True)
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    verify_manuscript(version)
+    verify_manuscript(version, revision)
     run(sys.executable, "scripts/build_catalog.py", "--check")
     run(sys.executable, "-m", "aii_skills", "verify", "--release")
     out.parent.mkdir(parents=True, exist_ok=True)
