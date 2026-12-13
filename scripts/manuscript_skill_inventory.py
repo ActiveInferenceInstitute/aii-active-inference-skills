@@ -1,0 +1,104 @@
+"""Project the validated skill catalogue into a readable and machine-readable inventory."""
+
+from __future__ import annotations
+
+import re
+from collections import Counter, defaultdict
+
+PACKS = {
+    "core": "Core",
+    "applications": "Applications",
+    "research-audit": "Research audit",
+    "cogsec-evidence": "CogSec evidence",
+}
+OUTCOMES = ("pass", "fail", "unavailable")
+
+
+def skill_inventory(skills: list[dict], profiles: list[dict], runs: list[dict]) -> list[dict]:
+    """Index a run by its declared owner and a profile by each skill it names."""
+    profiles_by_skill: defaultdict[str, list[dict]] = defaultdict(list)
+    for profile in profiles:
+        for skill_id in profile["skills"]:
+            profiles_by_skill[skill_id].append(
+                {
+                    "id": profile["route_id"],
+                    "repository": profile["repository"],
+                    "runtime": profile.get("runtime"),
+                    "qualification": profile["qualification"],
+                    "evidence": profile["evidence"],
+                }
+            )
+    runs_by_skill: defaultdict[str, list[dict]] = defaultdict(list)
+    for run in runs:
+        runs_by_skill[run["skill_id"]].append({"id": run["id"], "status": run["status"]})
+
+    def row(skill: dict) -> dict:
+        skill_id = skill["id"]
+        return {
+            **{
+                key: skill[key]
+                for key in (
+                    "id",
+                    "title",
+                    "pack",
+                    "category",
+                    "description",
+                    "inputs",
+                    "outputs",
+                    "prerequisites",
+                    "sources",
+                )
+            },
+            "references": sorted(skill.get("reference_sha256", {})),
+            "profiles": sorted(profiles_by_skill[skill_id], key=lambda profile: profile["id"]),
+            "checks": sorted(runs_by_skill[skill_id], key=lambda run: run["id"]),
+        }
+
+    return [row(skill) for skill in sorted(skills, key=lambda skill: skill["id"])]
+
+
+def pack_matrix(inventory: list[dict]) -> str:
+    lines = [
+        "| Pack | Skills | References | Skills with checks | Checks |",
+        "|:---|---:|---:|---:|---:|",
+    ]
+    for key, label in PACKS.items():
+        rows = [row for row in inventory if row["pack"] == key]
+        references = sum(len(row["references"]) for row in rows)
+        checked = sum(bool(row["checks"]) for row in rows)
+        checks = sum(len(row["checks"]) for row in rows)
+        lines.append(f"| {label} | {len(rows)} | {references} | {checked} | {checks} |")
+    return "\n".join(lines)
+
+
+def markdown_text(value: str) -> str:
+    return re.sub(r"([\\`*_{}\[\]<>$])", r"\\\1", value)
+
+
+def inventory_markdown(inventory: list[dict]) -> str:
+    """Show the same fields per skill in a page-breakable layout for PDF and HTML."""
+    groups = []
+    for key, label in PACKS.items():
+        cards = [f"## {label}"]
+        for row in inventory:
+            if row["pack"] != key:
+                continue
+            prerequisites = ", ".join(row["prerequisites"]) or "None from this library"
+            counts = Counter(run["status"] for run in row["checks"])
+            verdicts = [f"{counts[state]} {state}" for state in OUTCOMES if counts[state]]
+            checked = ", ".join(verdicts) or "No skill-owned check in the ledger"
+            outputs = "; ".join(markdown_text(out) for out in row["outputs"])
+            cards.append(f"### {markdown_text(row['title'])}")
+            cards.append(
+                "\n".join(
+                    (
+                        f"`{row['id']}`  ",
+                        f"**Task.** {markdown_text(row['description'])}  ",
+                        f"**Observable output.** {outputs}.  ",
+                        f"**Declared skill prerequisites.** {prerequisites}.  ",
+                        f"**References.** {len(row['references'])}. **Retained checks.** {checked}.",
+                    )
+                )
+            )
+        groups.append("\n\n".join(cards))
+    return "\n\n".join(groups)

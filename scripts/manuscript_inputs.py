@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from manuscript_plates import GNN_ROUTE, GNN_RUN, PLATES
+from manuscript_skill_inventory import inventory_markdown, pack_matrix, skill_inventory
 from worked_visuals import FIXTURE, OBSERVATIONS, LessonFigures, load_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +42,7 @@ class Manuscript:
     repositories: list[dict]
     runs: list[dict]
     skills: list[dict]
+    profiles: list[dict]
     gnn_route: dict
     gnn_run: dict
     learning_run: dict
@@ -200,6 +202,38 @@ def strict_parser_example(
     return route, run
 
 
+def worked_case_values(runs: list[dict]) -> dict[str, str]:
+    """Project the measurements shown in the worked examples from passing receipts."""
+    passing = {run["id"]: run for run in runs if run["status"] == "pass"}
+    required = ("gnn-transition-axis-parity", "card-replay", "field-aggregate")
+    if missing := set(required) - passing.keys():
+        raise ValueError(f"worked examples require passing checks: {', '.join(sorted(missing))}")
+    axis, card, field = (passing[run_id]["metrics"] for run_id in required)
+    swap_error = min(axis["pymdp_swapped_max_abs_error"], axis["rxinfer_swapped_max_abs_error"])
+
+    def scientific(value: float) -> str:
+        coefficient, exponent = f"{value:.1e}".split("e")
+        if coefficient == "1.0":
+            return rf"10^{{{int(exponent)}}}"
+        return rf"{float(coefficient):g} \times 10^{{{int(exponent)}}}"
+
+    return {
+        "AXIS_POSTERIORS": ", ".join(f"{row[0]:.6f}" for row in axis["expected"]),
+        "AXIS_ERROR": scientific(axis["backend_max_abs_error"]),
+        "AXIS_TOLERANCE": scientific(axis["absolute_tolerance"]),
+        "AXIS_SWAP_BOUND": f"{math.floor(swap_error * 10_000) / 10_000:.4f}",
+        "CARD_SEED": str(card["seed"]),
+        "CARD_DECISIONS": str(card["gnn_decisions"]),
+        "CARD_FIRST_ACTION": card["first_action"],
+        "CARD_PAYOFF_ZERO": f"{card['payoffs']['0']:+g}",
+        "CARD_PAYOFF_ONE": f"{card['payoffs']['1']:+g}",
+        "FIELD_PAIRS": str(field["unique_pairs"]),
+        "FIELD_DIAGONAL": str(field["diagonal_pairs"]),
+        "FIELD_STAGE_COUNT": str(len(field["stage_completions"])),
+        "FIELD_CORRELATION": f"{field['dissertation_grant_words_pearson_r']:.6f}",
+    }
+
+
 def load_manuscript() -> Manuscript:
     inputs = {
         file: file.read_bytes()
@@ -220,6 +254,7 @@ def load_manuscript() -> Manuscript:
     }:
         raise ValueError("update the skill packaging plate when the pack roster changes")
     profiles = verified_profiles(routes, runs, skills, repositories)
+    inventory = skill_inventory(skills, profiles, runs)
     qualified = sum(profile["qualification"] == "pass" for profile in profiles)
     gnn_route, gnn_run = strict_parser_example(routes, runs, skills)
     learning_run, lessons = retained_lessons(inputs, runs)
@@ -251,9 +286,13 @@ def load_manuscript() -> Manuscript:
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_SUMMARY": evidence_summary(runs, profiles, skills),
         "SKILL_COUNT": str(len(skills)),
+        "REFERENCE_FILE_COUNT": str(sum(len(row["references"]) for row in inventory)),
+        "PACK_MATRIX": pack_matrix(inventory),
+        "SKILL_INVENTORY": inventory_markdown(inventory),
         "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
         "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
         "GNN_COMMAND": gnn_run["command"],
+        **worked_case_values(runs),
     }
 
     sections = sorted(path for path in SOURCE.glob("*.md") if re.match(r"^\d\d_", path.name))
@@ -319,6 +358,8 @@ def load_manuscript() -> Manuscript:
         "scripts/manuscript_inputs.py",
         "scripts/manuscript_figures.py",
         "scripts/manuscript_plates.py",
+        "scripts/manuscript_skill_inventory.py",
+        "scripts/visual_theme.py",
         "scripts/worked_visuals.py",
         "src/aii_skills/catalog.py",
         "src/aii_skills/routing.py",
@@ -327,20 +368,30 @@ def load_manuscript() -> Manuscript:
         path = ROOT / name
         inputs[path] = path.read_bytes()
     return Manuscript(
-        contents,
-        repositories,
-        runs,
-        skills,
-        gnn_route,
-        gnn_run,
-        learning_run,
-        lessons,
-        cover,
-        {
+        contents=contents,
+        repositories=repositories,
+        runs=runs,
+        skills=skills,
+        profiles=profiles,
+        gnn_route=gnn_route,
+        gnn_run=gnn_run,
+        learning_run=learning_run,
+        lessons=lessons,
+        cover=cover,
+        json_assets={
             **{path.name: inputs[path] for path in (CATALOGUE, EVIDENCE, ROUTES, SKILLS)},
             "learning-fixtures.json": inputs[FIXTURE],
             "learning-observed.json": inputs[OBSERVATIONS],
+            "skill-inventory.json": (
+                json.dumps(
+                    {"schema": "aii-skills-manuscript-inventory/v1", "skills": inventory},
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n"
+            ).encode("utf-8"),
         },
-        version,
-        {str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
+        version=version,
+        inputs={str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
     )

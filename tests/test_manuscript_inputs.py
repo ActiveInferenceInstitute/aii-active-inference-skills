@@ -40,3 +40,25 @@ def test_rejects_observations_that_disagree_with_fixture(monkeypatch):
     observations["gaussian"][0]["mean"] = -1.1
     with pytest.raises(ValueError, match="differs from the fixture"):
         lesson.load_lessons(lesson.FIXTURE.read_bytes(), json.dumps(observations).encode())
+
+
+def test_inventory_covers_every_skill_and_does_not_transfer_profile_evidence(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    manuscript = importlib.import_module("manuscript_inputs").load_manuscript()
+    inventory = json.loads(manuscript.json_assets["skill-inventory.json"])
+    rows = {row["id"]: row for row in inventory["skills"]}
+    assert set(rows) == {skill["id"] for skill in manuscript.skills}
+    assert sum(len(row["checks"]) for row in rows.values()) == len(manuscript.runs)
+    assert sum(len(row["references"]) for row in rows.values()) == sum(
+        len(skill["reference_sha256"]) for skill in manuscript.skills
+    )
+    assert all(f"`{skill_id}`" in manuscript.contents["07_skill_inventory.md"] for skill_id in rows)
+
+    language = rows["aii-inspect-language-trace"]
+    connected = next(
+        profile for profile in language["profiles"] if profile["id"] == "ailm-connected-trace"
+    )
+    assert connected["qualification"] == "reference"
+    assert not connected["evidence"]
+    assert language["checks"] == [{"id": "ailm-public-quickstart", "status": "pass"}]
+    assert "scripts/manuscript_skill_inventory.py" in manuscript.inputs
