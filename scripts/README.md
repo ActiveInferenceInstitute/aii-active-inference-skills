@@ -5,7 +5,8 @@ Run these entry points from the repository root.
 | Script | Purpose |
 | --- | --- |
 | [build_catalog.py](build_catalog.py) | Generate or check skills, indexes, and routing material. |
-| [check_repository_docs.py](check_repository_docs.py) | Check folder guides and their local links. |
+| [build_skill_explorer.py](build_skill_explorer.py) | Build a standalone view of skills, routes, and recorded evidence. |
+| [check_repository_docs.py](check_repository_docs.py) | Check folder guides and local Markdown links. |
 | [build_release.py](build_release.py) | Build and inspect the source archive, wheel, agent ZIPs, and manuscript bundle. |
 | [check_client_discovery.py](check_client_discovery.py) | Probe Codex and Claude Code in disposable projects. |
 | [render_manuscript.py](render_manuscript.py) | Build the current [manuscript](../docs/manuscript/README.md) with its pinned Template toolchain. |

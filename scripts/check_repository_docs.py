@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check source-directory guides and local links in guides and installed skills."""
+"""Check source-directory guides and local links in maintained Markdown."""
 
 from __future__ import annotations
 
@@ -13,6 +13,9 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = Path("src/aii_skills/data/skills")
 GUIDES = {"README.md", "AGENTS.md"}
+UPSTREAM = Path("src/aii_skills/data/upstream")
+MANUSCRIPT = Path("docs/manuscript")
+MANUSCRIPT_FIGURE = re.compile(r"\.\./figures/[a-z0-9]+(?:-[a-z0-9]+)*\.png")
 SOURCE_DIRS = {".aii", "definitions", "docs", "evidence", "scripts", "src", "tests"}
 LINK = re.compile(r"\[[^\]\n]+\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
@@ -91,6 +94,14 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
             url = urlsplit(destination)
             if url.scheme or url.netloc:
                 continue
+            # Template stages these confined assets outside the markup directory.
+            # Its source and bundle checks verify that each referenced asset exists.
+            if (
+                source.parent == MANUSCRIPT
+                and source.name not in GUIDES
+                and (MANUSCRIPT_FIGURE.fullmatch(url.path) or url.path == "../runs.json")
+            ):
+                continue
             local = (
                 (root / source.parent / unquote(url.path)).resolve() if url.path else root / source
             )
@@ -123,7 +134,7 @@ def verify(root: Path) -> tuple[int, list[str]]:
             if guide not in paths or not (root / guide).is_file():
                 issues.append(f"{guide}: missing folder guide")
     for path in sorted(paths):
-        if path.name in GUIDES or (path.suffix == ".md" and installed_skill_root(path)):
+        if path.name in GUIDES or (path.suffix == ".md" and not path.is_relative_to(UPSTREAM)):
             if (root / path).is_file():
                 issues.extend(links_in(root, path, paths, directories))
             else:
@@ -140,7 +151,7 @@ def main() -> int:
     if issues:
         print("\n".join(issues), file=sys.stderr)
         return 1
-    print(f"Checked folder guides and local links across {count} source directories.")
+    print(f"Checked folder guides and maintained Markdown links across {count} source directories.")
     return 0
 
 

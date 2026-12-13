@@ -16,6 +16,10 @@ Run from the pinned public Meta-Analysis checkout. Use the retained assertion le
 
 Keep retained-snapshot arithmetic separate from live literature acquisition and a new analysis. The offline tests require neither a provider credential nor a locally running model.
 
+## First check
+
+Start with one DOI-linked assertion and the controlled RDF fixture. Return the assertion identifier, source linkage and score with its support and opposition counts. If the source text is unavailable, restrict the finding to attribution and keep assertion support unresolved.
+
 ## Choose a reference
 
 - [Inspect RDF provenance and reproduce the offline score](references/rdf-and-scoring.md). Open for the retained ledger, RDF checks, exact scoring formula, controls, and offline tests.

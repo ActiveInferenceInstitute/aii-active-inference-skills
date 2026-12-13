@@ -12,6 +12,10 @@ Allow about 45 minutes for the paper exercise. Begin after the learner can norma
 
 Give the learner an unfamiliar predicted food probability or change the initial context uncertainty. Ask them to report expected outcome score, information gain, cost-sign convention, normalized policy probabilities, and which assumptions changed. In the native case, ask them to label one observed variable and one hidden variable. Assess the result against the declared inputs. Label any native replay with source, environment and trace path, and distinguish it from a paper exercise.
 
+## First check
+
+Start with two policies in the paper exercise and ask the learner to identify the preferred one under a declared cost convention. Check which term favors information gathering and that probabilities sum to one. If a native record lacks whole-policy scores, explain the paper result and mark the trace comparison unavailable.
+
 ## Choose a reference
 
 - [Compare two policies on paper](references/paper-policy.md). Use the finite example to explain cost, expected information gain, and policy precision.

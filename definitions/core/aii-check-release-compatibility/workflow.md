@@ -12,6 +12,10 @@ Use this workflow when a release or toolchain upgrade affects an importer. Set a
 
 Identify the supported version range, observed capability, exact tested pair, release constraint, and remaining gaps. For a version bump, the reviewed candidate should couple pin, lock, compatibility tests and changed documentation to the same consumer revision. When a required native runtime or asset is unavailable, preserve the last reviewed pin for published guidance and describe which check would permit reevaluation.
 
+## First check
+
+Start with one consumer importing one frozen GNN fixture under the current and candidate parser pins. Compare the same expected parse or numerical result, and record both source pairs. If either runtime is unavailable or the fixtures differ, keep the prior pin and record the missing check.
+
 ## Choose a reference
 
 - [Compare producer and consumer revisions](references/consumer-checks.md). Open for the PyMDP, FEP Formal, and AILM compatibility checks.

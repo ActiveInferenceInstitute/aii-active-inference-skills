@@ -11,7 +11,7 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
-from aii_skills.routing import AUDIENCES, RUNTIMES, RouteFilters, relevance
+from aii_skills.routing import AUDIENCES, RUNTIMES, RouteFilters, qualification, relevance
 
 DATA = Path(__file__).with_name("data")
 SKILL_ID = re.compile(r"aii-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -173,6 +173,22 @@ class Catalog:
             references[name] = content
         return references
 
+    def skill_reference(self, skill_id: str, name: str) -> dict[str, str]:
+        """Return the named portable reference after verifying its catalog checksum."""
+        if skill_id not in self.by_id:
+            raise ValueError(f"No skill named {skill_id!r}")
+        path = f"references/{name}.md"
+        if not REFERENCE.fullmatch(path):
+            raise ValueError("Provide a reference name without an extension")
+        if (content := self.skill_references(skill_id).get(path)) is None:
+            raise ValueError(f"{skill_id}: unknown reference {name!r}")
+        return {
+            "skill_id": skill_id,
+            "reference": name,
+            "sha256": hashlib.sha256(content).hexdigest(),
+            "markdown": content.decode("utf-8"),
+        }
+
     def selected(self, packs: list[str], skill_ids: list[str]) -> list[dict]:
         selected_ids = set(skill_ids)
         if not packs and not selected_ids:
@@ -195,15 +211,11 @@ class Catalog:
         row = self.repo_by_name[profile["repository"].casefold()]
         runs = {run["id"]: run for run in self.runs}
         selected = [runs[run_id] for run_id in profile["evidence"]]
-        outcomes = {run["status"] for run in selected}
-        status = next(
-            (value for value in ("fail", "unavailable", "pass") if value in outcomes), "reference"
-        )
         return {
             **row,
             **{key: value for key, value in profile.items() if key != "id"},
             "route_id": profile["id"],
-            "qualification": status,
+            "qualification": qualification(run["status"] for run in selected),
             "runs": selected,
             "url": repository_url({**row, **profile}),
         }
@@ -262,6 +274,8 @@ class Catalog:
                 match = self.show(skill["id"])
                 if filters.uses_profile:
                     match["routes"] = [self.task(profile) for profile in associated]
+                    eligible = {run_id for profile in associated for run_id in profile["evidence"]}
+                    match["runs"] = [run for run in match["runs"] if run["id"] in eligible]
                 matches.append((score, "skill", skill["id"], match, why))
         if filters.kind != "skills":
             for profile in profiles:

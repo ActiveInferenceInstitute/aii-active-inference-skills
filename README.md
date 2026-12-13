@@ -1,10 +1,10 @@
 # Active Inference Skills
 
-Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 24 portable skills to public repositories, prerequisites, and recorded checks.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 24 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
 
 | What do you want to do? | Start here |
 | --- | --- |
-| Learn how observations change beliefs or how agents select policies | [Choose a learning path](docs/guides/learning-paths.md) and try the Gaussian perception or shaded-disc exercise. |
+| Learn how observations change beliefs or how agents select policies | [Choose a learning path](docs/guides/learning-paths.md) or try the [worked visual exercises](docs/guides/worked-visuals.md). |
 | Validate a model or compare inference results | [Find a model workflow](docs/reference/repository-routes.md) for GNN validation, model records, PyMDP, or RxInfer. |
 | Apply a workflow to a concrete example | Explore the [applications pack](definitions/applications/README.md) for simulated games, federated beliefs, and seeded ecological control. |
 | Audit a claim, dataset, or reproducibility receipt | Use the [research audit](definitions/research-audit/README.md) and [CogSec evidence](definitions/cogsec-evidence/README.md) packs and consult the [recorded evidence](evidence/README.md). |
@@ -19,7 +19,7 @@ aii-skills --version
 aii-skills verify
 ```
 
-The same release provides ZIPs that unpack directly into a client project. See the [installation and discovery guide](docs/guides/installation.md).
+The same published release provides ZIPs that unpack directly into a client project. The reference lookup and explorer described on this page are preview features of this checkout. See the [installation and discovery guide](docs/guides/installation.md) for each path.
 
 ## Find and install a workflow
 
@@ -41,6 +41,16 @@ The export includes the skill's required prerequisites. Open or restart the agen
 | `portable` | `skills/` |
 
 Catalog lookup and export use bundled data offline. Individual workflows may require a specific toolchain, upstream checkout, or public input. Read the route and its prerequisites before running its commands.
+
+## Explore offline
+
+Build the current checkout's interactive preview and open the resulting HTML file in a browser.
+
+```sh
+uv run --locked python scripts/build_skill_explorer.py --out dist/explorer/index.html
+```
+
+Filter routes by pack, runtime, and evidence status. Follow a route into its skill or exact run. The full tables are available with JavaScript disabled. The [static indexes](docs/reference/README.md) cover the same data.
 
 ## Browse the four packs
 
@@ -85,6 +95,7 @@ uv lock --check
 uv run --locked python scripts/build_catalog.py --check
 uv run --locked python scripts/check_repository_docs.py
 uv run --locked python scripts/render_manuscript.py --check
+uv run --locked python scripts/build_skill_explorer.py --out dist/explorer/index.html
 uv run --locked aii-skills verify --release
 uv run --locked ruff check .
 uv run --locked ruff format --check .

@@ -12,6 +12,10 @@ Use the Institute's organization-wide criterion catalogue and checker from a pin
 
 The published ledger is a dated snapshot. Follow its generation and boundary rules if an authorized operator prepares an updated public projection. A single-repository audit can cite the public ledger and exact local findings without copying raw fleet data. For each actionable criterion, record the path and a concise next change the repository owner can test. [Public ledger](https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/standards/public-ledger.json) · [Ledger publication and scope](https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/ledger.md)
 
+## First check
+
+Start with one public repository and a single criterion such as required source documentation. Report the criterion ID, tracked path, measurement and verdict. If a GitHub measurement cannot be made in local mode, mark it unavailable and report only the local gate separately.
+
 ## Choose a reference
 
 - [Measure readiness and classify findings](references/checker-and-findings.md). Open for local checker commands, reporting modes, and exit codes.

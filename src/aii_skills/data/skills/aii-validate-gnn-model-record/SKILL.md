@@ -16,6 +16,10 @@ Use GNN's JSON reader when an application needs the original model's identity, v
 
 Check the advertised schema and digest, then inspect the independent parse, compliance and type-check flags before relying on extraction. Preserve the original axis declaration and the provenance fields your consumer uses.
 
+## First check
+
+Start with the compliant fixture and its unreadable control under the same installed reader. Compare the identities, findings and exit outcomes before admitting the extraction downstream. If the executing interpreter or schema does not match, stop and record the mismatch.
+
 ## Choose a reference
 
 - [Run the installed model-record reader](references/installed-reader.md). Open for the CLI, reference fixtures, and complete exit and error expectations.

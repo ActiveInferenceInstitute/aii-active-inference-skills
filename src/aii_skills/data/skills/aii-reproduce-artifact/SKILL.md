@@ -20,6 +20,10 @@ Record the source, command, profile, input digests, tool versions, exit outcome,
 
 Adapted from Daniel Ari Friedman's MIT-licensed Power suite skill. This adaptation selects the publication evidence sequence and incorporates it into the general artifact reproduction workflow. [Upstream Power skill](https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/.agents/skills/active-inference-power/SKILL.md)
 
+## First check
+
+If the user asks whether a distributed PDF is the reviewed artifact, compare that PDF’s SHA-256 and page count to the recorded publication witness. Report the checks you performed. If a numerical replay is requested and the necessary inputs are missing, retain the distribution check and name the missing replay input.
+
 ## Choose a reference
 
 - [Step-by-Step numerical or manuscript build](references/step-by-step.md). Choose the scientific-only or full manuscript profile and keep the parity evidence with its inputs.

@@ -16,6 +16,10 @@ Locate the pinned FEP Evolution release cut, its finite-population implementatio
 
 Report the test scope, source revision, fixture and runtime. A separate theorem compilation report requires the exact formal source, Lean, Mathlib and named declarations from the formal guide. If that environment is unavailable, retain the numerical outcome and state the formal status accordingly.
 
+## First check
+
+Start with one neutral transition row and compare its entries and total to the checked finite-population fixture. Record the fixture’s axes and observed agreement. If the Lean environment is unavailable, report the numerical result and leave theorem compilation unverified.
+
 ## Choose a reference
 
 - [Check neutral and selection–mutation fixtures](references/finite-population.md). Open for pinned local test commands, concrete expected values, and the mapping to Lean.
