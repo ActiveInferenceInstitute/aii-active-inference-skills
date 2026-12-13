@@ -760,6 +760,141 @@
       ]
     },
     {
+      "name": "ActiveInferenceInstitute/gnn-categorical",
+      "id": 1494358870,
+      "default_branch": "main",
+      "revision": "f8aa7f372328054a85ead23ae86a330e4251f191",
+      "status": "active",
+      "category": "model",
+      "description": "Categorical analysis of finite discrete GNN models with arithmetic-specific sequent checks.",
+      "task": "Read the claim register and distinguish verified model families from the stated limits of the categorical construction.",
+      "path": "docs/claims.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A cited scope note identifying the mathematical claim and the model family it covers.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-connector",
+      "id": 1494358581,
+      "default_branch": "main",
+      "revision": "b23441bad67923ffe88e8929321f59476eff71ab",
+      "status": "active",
+      "category": "model",
+      "description": "Converters between GNN and external formats with stepwise fidelity and loss reports.",
+      "task": "Identify the compatible converter, input format, and fidelity report for a documented local conversion.",
+      "path": "docs/first_use.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A conversion plan naming the format IDs, the emitted artifact, and the reported scope of fidelity.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-execute",
+      "id": 1493329985,
+      "default_branch": "main",
+      "revision": "3b26a3f93fe602fbca75062df69f22ed5569d2cc",
+      "status": "active",
+      "category": "model",
+      "description": "Source-bound PyMDP or RxInfer execution plans and receipts for finite categorical model updates.",
+      "task": "Inspect the plan, native run, and offline verification receipt contracts for a pinned GNN model.",
+      "path": "docs/contract.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "The source and record binding, observation selector, and distinction between admission and numerical agreement in a receipt.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn-model-record",
+        "aii-compare-inference"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-models",
+      "id": 1493329809,
+      "default_branch": "main",
+      "revision": "07787fd681e856cdb6abaf07339103f81b7ae53c",
+      "status": "active",
+      "category": "model",
+      "description": "Offline GNN model catalog with stable IDs, original sources, public model records, and finite probability references.",
+      "task": "Find the matching source and record for one catalog model and identify the reference comparison and digests.",
+      "path": "docs/reference/catalog.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "An exact model ID with source and record identities and its stated rational comparison.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn-model-record"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-orchestrate",
+      "id": 1493330073,
+      "default_branch": "main",
+      "revision": "a47a2122231acc94d408333b28c2e6503c7bace2",
+      "status": "active",
+      "category": "audit",
+      "description": "Coordinator for typed GNN workflows with SQLite journals and scoped structural trace export.",
+      "task": "Read the structural trace format and identify the provenance fields retained for a call and delivery.",
+      "path": "docs/traces.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "An inventory of workflow and journal digests, participant ticks, and delivery lineage supported by this trace format.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-router",
+      "id": 1493329889,
+      "default_branch": "main",
+      "revision": "41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
+      "status": "active",
+      "category": "model",
+      "description": "Local GNN routing for named participant ports, deterministic deliveries, and declared reducers.",
+      "task": "Read how a public GNN model record binds a declared variable to a named routing port.",
+      "path": "docs/protocol.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A cited binding between a model source and record, participant, variable, and port contract.",
+      "qualification": "reference",
+      "skills": [
+        "aii-validate-gnn-model-record"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/gnn-viz",
+      "id": 1493330170,
+      "default_branch": "main",
+      "revision": "e751f89d80c50beb675455053b910375d66f1868",
+      "status": "active",
+      "category": "apply",
+      "description": "Offline HTML, accessible SVG, and CSV renderings of GNN topologies, structural traces, and disclosed beliefs.",
+      "task": "Choose the offline report input format and identify the files and provenance preserved in its manifest.",
+      "path": "docs/usage.md",
+      "prerequisites": [
+        "Browser or Git checkout"
+      ],
+      "expected": "A report plan naming the input schema, output files, and the scope of the supplied trace or belief data.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
       "name": "ActiveInferenceInstitute/institute_website",
       "id": 1263332613,
       "default_branch": "main",
