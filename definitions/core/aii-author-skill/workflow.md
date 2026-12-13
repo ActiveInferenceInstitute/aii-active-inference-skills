@@ -9,9 +9,15 @@ Budget 30 minutes to draft a skill with an existing reviewed source. Pick one ta
 3. Preview the draft in the Skills checkout. Give it a recognizable entrypoint and put longer commands or examples in linked reference files. Check that a standalone export contains all required files.
 4. Test an in-scope request and a nearby out-of-scope request. Preserve actual observations separately from expected results.
 
+## Check whether the task belongs in the catalogue
+
+Compare “predict whether the posterior narrows when sensory precision rises” with “validate the GNN file used in my simulation.” The first belongs in the Gaussian lesson and the second belongs in model validation. Improve an existing entry when it already returns the needed result. A new entry needs a distinct input, procedure or output that a user can recognize.
+
+Return the proposed intent, a nearby request that should select another skill, the pinned source and rights decision, the expected result, and the export check. The dry run establishes scaffold contents. A fixture result, a packaged file check, and a client discovery result each require their own observation.
+
 ## First check
 
-Start with a draft around the Gaussian precision exercise. Preview the manifest, folder guides, workflow, and linked reference, then verify that the user can identify the expected output. If the source path or its terms cannot be verified, keep the draft out of the release and request a reviewed source.
+Use a disposable draft around the Gaussian precision exercise for the scaffold check. Preview the manifest, folder guides, workflow, and linked reference, then verify that the user can identify the expected output. If the source path or its terms cannot be verified, keep the draft out of the release and request a reviewed source.
 
 ## Choose a reference
 
