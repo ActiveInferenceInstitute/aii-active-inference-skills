@@ -41,6 +41,7 @@ SKILLS = ROOT / "src/aii_skills/data/skills.json"
 COVER = Path("assets/cover.png")
 PROJECT = ROOT / "pyproject.toml"
 OUTPUT = ROOT / "dist" / "manuscript"
+PDF_COMPILER = "lualatex"
 TEMPLATE_VERSION = "5.0.0"
 TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
@@ -500,6 +501,46 @@ def prepare_offline_html(html: Path) -> None:
     html.write_text(rendered, encoding="utf-8")
 
 
+def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt: str) -> None:
+    root = pdf.root_object
+    marked = root["/MarkInfo"].get("/Marked") if "/MarkInfo" in root else None
+    if not getattr(marked, "value", False) or "/StructTreeRoot" not in root:
+        raise ValueError("PDF structure tags are missing")
+
+    first_pages = {cover_alt: pdf.pages[0].indirect_reference}
+    first_pages.update(
+        {
+            figures[name]["alt_text"]: pdf.pages[index].indirect_reference
+            for index, name in enumerate(PLATES.values(), 1)
+        }
+    )
+    found = []
+    nodes = [root["/StructTreeRoot"]]
+    while nodes:
+        node = nodes.pop().get_object()
+        if isinstance(node, list):
+            nodes.extend(reversed(node))
+        elif isinstance(node, dict):
+            if node.get("/S") == "/Figure":
+                alt = node.get("/Alt")
+                if not isinstance(alt, str) or not alt.strip():
+                    raise ValueError("a PDF figure tag lacks alternative text")
+                found.append(alt)
+                if alt in first_pages:
+                    content = node["/K"]
+                    if not isinstance(content, dict) or (
+                        "/Pg" not in content or content.raw_get("/Pg") != first_pages[alt]
+                    ):
+                        raise ValueError(f"PDF figure tag is missing its expected page: {alt}")
+            if "/K" in node:
+                nodes.append(node["/K"])
+    expected = [cover_alt, *(figure["alt_text"] for figure in figures.values())]
+    if found != expected:
+        raise ValueError(
+            "PDF figures lack the exact ordered alternative text in the structure tree"
+        )
+
+
 def verify_bundle(
     bundle: Path,
     manuscript: Manuscript,
@@ -511,7 +552,9 @@ def verify_bundle(
     pdf = pypdf.PdfReader(bundle / "active-inference-skills.pdf")
     if len(pdf.pages) < 5:
         raise ValueError("PDF does not contain the cover, three plates, and the written abstract")
-    page_text = [" ".join(page.extract_text().split()) for page in pdf.pages]
+    verify_pdf_figure_tags(pdf, figures, cover_alt)
+    raw_pages = [page.extract_text() for page in pdf.pages]
+    page_text = [" ".join(text.split()) for text in raw_pages]
     for token in ("Active Inference Skills", "Active Inference Institute", "A portable library"):
         if token not in page_text[0]:
             raise ValueError(f"PDF cover is missing selectable text: {token}")
@@ -529,8 +572,13 @@ def verify_bundle(
         heading = (
             manuscript.contents[source].splitlines()[0].removeprefix("# ").removesuffix(" {-}")
         )
-        if heading not in page_text[index] or len(pdf.pages[index].images) != 1:
-            raise ValueError(f"PDF page {index + 1} is missing its plate: {heading}")
+        caption = manuscript.contents[source].split("![", 1)[1].split("](", 1)[0]
+        if (
+            heading not in page_text[index]
+            or caption not in page_text[index]
+            or len(pdf.pages[index].images) != 1
+        ):
+            raise ValueError(f"PDF page {index + 1} is missing its plate or caption: {heading}")
         actual = pdf.pages[index].images[0].image.convert("RGB")
         with image.open(bundle / "figures" / f"{name}.png") as source_image:
             expected = source_image.convert("RGB")
@@ -541,6 +589,12 @@ def verify_bundle(
         raise ValueError("the written abstract must start on physical PDF page 5")
     if not pdf.outline:
         raise ValueError("PDF section bookmarks are missing")
+    raw_pdf = "\n".join(raw_pages)
+    trace_position = raw_pdf.find("Top inferred phone and probability")
+    references = re.search(r"^(?:\d+\s+)?References[ \t]*$", raw_pdf, re.MULTILINE)
+    if references is None or not 0 <= trace_position < references.start():
+        raise ValueError("the language trace figure must appear before the references")
+    pdf_text = " ".join(page_text)
 
     html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
     web = WebAssets(bundle)
@@ -572,7 +626,7 @@ def verify_bundle(
             raise ValueError(
                 f"HTML is missing the local figure, alt text, or description for {name}"
             )
-    for artifact in (" ".join(page_text), html):
+    for artifact in (pdf_text, html):
         if "Recorded checks" not in artifact or TOKEN.search(artifact):
             raise ValueError(
                 "rendered manuscript lacks expected text or contains unresolved variables"
@@ -591,7 +645,7 @@ def source_state() -> dict[str, str | bool | None]:
 
 def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bool | None]) -> None:
     rendering = load_template(template_dir)
-    for tool in ("pandoc", "pandoc-crossref", "xelatex", "bibtex"):
+    for tool in ("pandoc", "pandoc-crossref", PDF_COMPILER, "bibtex"):
         if shutil.which(tool) is None:
             raise ValueError(f"required manuscript tool is missing: {tool}")
     if not (template_dir / "node_modules" / "mathjax" / "tex-chtml.js").is_file():
@@ -610,7 +664,10 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         (sources / COVER).parent.mkdir()
         (sources / COVER).write_bytes(manuscript.cover)
         yaml = importlib.import_module("yaml")
-        paper = yaml.safe_load(manuscript.contents["config.yaml"])["paper"]
+        settings = yaml.safe_load(manuscript.contents["config.yaml"])
+        if settings["metadata"].get("tagged_pdf") is not True:
+            raise ValueError("enable Template's tagged PDF configuration")
+        paper = settings["paper"]
         if (
             tuple(paper["frontmatter"]) != tuple(PLATES)
             or paper["cover"]["image"] != COVER.as_posix()
@@ -691,7 +748,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
                     "pandoc-crossref": command_output("pandoc-crossref", "--version").splitlines()[
                         0
                     ],
-                    "xelatex": command_output("xelatex", "--version").splitlines()[0],
+                    "lualatex": command_output(PDF_COMPILER, "--version").splitlines()[0],
                 },
                 "inputs": manuscript.inputs,
                 "artifacts": artifacts,

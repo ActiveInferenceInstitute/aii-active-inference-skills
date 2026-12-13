@@ -22,6 +22,7 @@ publication:
 metadata:
   license: "Apache-2.0"
   language: "en"
+  tagged_pdf: true
 
 keywords:
   - "active inference"

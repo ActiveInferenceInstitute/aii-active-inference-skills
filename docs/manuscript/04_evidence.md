@@ -16,6 +16,10 @@ The active-inference language model trace gives one example of what a recorded r
 
 ![Top inferred phone and probability at each position of the recorded language-model trace.](../figures/language-trace.png){#fig:language-trace width=88%}
 
+```{=latex}
+\FloatBarrier
+```
+
 {{RUN_TABLE}}
 
 The figures and their descriptions, the catalog snapshot, and the ledger are distributed with the artifact bundle. The public source includes the figure generation code. Technical outcomes are limited to the dated or revision-specific run records. Comparisons across libraries require aligning model assumptions, fixtures, and output criteria before interpreting results.

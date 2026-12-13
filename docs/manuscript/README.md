@@ -20,7 +20,7 @@ Run the source check from the skills checkout. It validates source and figure bi
 uv run python scripts/render_manuscript.py --check
 ```
 
-Use [Template v5.0.0](https://github.com/docxology/template/releases/tag/v5.0.0), Pandoc and a pandoc-crossref built for that Pandoc version, XeLaTeX, BibTeX, and Node.js 24. From the skills checkout, prepare a clean Template checkout with its locked dependencies.
+Use [Template v5.0.0](https://github.com/docxology/template/releases/tag/v5.0.0), Pandoc and a pandoc-crossref built for that Pandoc version, LuaLaTeX with PDF tagging support, BibTeX, and Node.js 24. The tagged PDF build was verified with TeX Live 2026. From the skills checkout, prepare a clean Template checkout with its locked dependencies.
 
 ```sh
 git clone --depth 1 --branch v5.0.0 https://github.com/docxology/template.git ../template
@@ -29,4 +29,10 @@ npm exec --yes --package npm@11.20.0 -- npm ci --ignore-scripts --prefix ../temp
 ../template/.venv/bin/python scripts/render_manuscript.py --template-dir ../template
 ```
 
-The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages and checks that HTML loads its images, styles, and scripts from the bundle. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The PDF, catalog and route snapshots, ledger, and licenses are also under `dist/manuscript/`. The render receipt records the source revision and worktree state when available, the toolchain, and SHA-256 hashes of inputs and artifacts.
+The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages, the figure alternative text in the tagged PDF, and the local resources and alternatives in the HTML. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The PDF, catalog and route snapshots, ledger, and licenses are also under `dist/manuscript/`. The render receipt records the source revision and worktree state when available, the toolchain, and SHA-256 hashes of inputs and artifacts.
+
+To enable the local MathJax speech worker in Chromium when reviewing the offline HTML, serve the extracted bundle on loopback and open `http://127.0.0.1:8000/web/index.html`. The worker uses files from the bundle.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/manuscript
+```
