@@ -207,6 +207,43 @@ class Catalog:
             pending.extend(missing)
         return [self.by_id[slug] for slug in sorted(selected_ids)]
 
+    def repository_bundle(self, name: str) -> tuple[list[dict], dict]:
+        """Select skills and scoped evidence for one exact active repository."""
+        owner, _, repository_name = name.partition("/")
+        if not owner or not repository_name or "/" in repository_name:
+            raise ValueError("--repository requires a full OWNER/REPO name")
+        repository = self.show(name)
+        if repository["status"] != "active":
+            raise ValueError(f"{repository['name']}: repository bundles require an active entry")
+
+        routes = repository["routes"]
+        direct = set(repository["skills"])
+        for route in routes:
+            direct.update(route["skills"])
+        if not routes or not direct:
+            raise ValueError(f"{repository['name']}: no matching task routes and skills")
+
+        selected = self.selected([], sorted(direct))
+        return selected, {
+            "repository": repository["name"],
+            "revision": repository["revision"],
+            "url": repository["url"],
+            "direct_skills": sorted(direct),
+            "prerequisite_skills": [skill["id"] for skill in selected if skill["id"] not in direct],
+            "routes": [
+                {
+                    "route_id": route["route_id"],
+                    "revision": route["revision"],
+                    "url": route["url"],
+                    "runtime": route.get("runtime"),
+                    "skills": route["skills"],
+                    "qualification": route["qualification"],
+                    "run_ids": route["evidence"],
+                }
+                for route in routes
+            ],
+        }
+
     def task(self, profile: dict) -> dict:
         row = self.repo_by_name[profile["repository"].casefold()]
         runs = {run["id"]: run for run in self.runs}

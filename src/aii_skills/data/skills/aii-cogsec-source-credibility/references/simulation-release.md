@@ -8,3 +8,9 @@ This is a synthetic exercise. The supplied release note reads: “Release S3 giv
 | Does S3 support high accuracy on new environments? | The note states the claim. The actual accuracy metric, comparison baseline, and held-out environment results are missing. | Insufficient evidence for the claim. |
 
 Request the held-out evaluation passage with the environment split, baseline, accuracy result, and scope. Keep that request separate from the judgment about how transparently S3 describes its tooling.
+
+## Check a documented but limited result
+
+Suppose a second supplied excerpt identifies a held-out test on two simulated environments, mean accuracy `0.78`, and baseline `0.76`, with no uncertainty or additional environments. These invented exercise inputs would support a bounded descriptive statement about the two tested environments. “High accuracy” still needs a threshold and a generalization claim needs broader evaluation evidence. Two summaries quoting that table remain one measurement stream.
+
+Mark funding or author interests as unknown if the excerpts omit a disclosure. If a disclosure is supplied, record the relevant relationship separately from whether the comparison supports the claim.

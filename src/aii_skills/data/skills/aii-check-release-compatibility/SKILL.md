@@ -18,6 +18,12 @@ Use this workflow when a release or toolchain upgrade affects an importer. Set a
 
 Identify the supported version range, observed capability, exact tested pair, release constraint, and remaining gaps. For a version bump, the reviewed candidate should couple pin, lock, compatibility tests and changed documentation to the same consumer revision. When a required native runtime or asset is unavailable, preserve the last reviewed pin for published guidance and describe which check would permit reevaluation.
 
+## Compare the exact source pairs
+
+For a proposed parser upgrade in a PyMDP consumer, retain the consumer checkout and capability, current and candidate parser IDs, the fixed input digest and the exact native test selected by the consumer. Report separate results for parsing and for comparing beliefs. Check that both executions use the declared tensor axes and tolerance before evaluating a numeric difference.
+
+A passing baseline and a failing candidate under equivalent conditions identify a candidate-specific compatibility issue for that fixture. If the baseline also fails, first locate the common fixture or runtime problem. If the native backend is skipped, retain any parser finding and mark the native comparison unavailable.
+
 ## First check
 
 Start with one consumer importing one frozen GNN fixture under the current and candidate parser pins. Compare the same expected parse or numerical result, and record both source pairs. If either runtime is unavailable or the fixtures differ, keep the prior pin and record the missing check.

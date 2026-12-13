@@ -1,0 +1,29 @@
+{
+  "id": "aii-audit-route-evidence",
+  "title": "Audit route evidence coverage",
+  "description": "Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles.",
+  "category": "audit",
+  "keywords": [
+    "audit route evidence",
+    "task profile qualification",
+    "route evidence binding",
+    "route coverage audit",
+    "profile bound run",
+    "receipt scope audit"
+  ],
+  "inputs": [
+    "Reviewed Skills catalogue edition and one or more exact route IDs",
+    "Requested runtime, operation and any run IDs claimed in support"
+  ],
+  "outputs": [
+    "Route-by-route report with pinned source, runtime, bound run IDs and observed outcomes",
+    "Recomputed qualification and the smallest evidence gap that affects the requested claim"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/reference/architecture.md",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/routing.py",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/runs.json"
+  ],
+  "prerequisites": []
+}

@@ -1,19 +1,22 @@
 # Replay federated belief aggregation
 
-Use the default locked public environment with the committed categorical inputs. It includes the local example ladder. Record the source revision, interpreter, lock digest, and example configuration.
+Use the committed synthetic categorical example when asked how a change in aggregation method or local transport affects a result. Use the source's locked runtime and a fresh output directory. Keep real client data, remote participants, and production credentials outside this exercise. The Gaussian perception prerequisite illustrates how weighting changes a posterior. This exercise uses categorical vectors and distinguishes the rule's diagnostic weights from its effective log-pool coefficients.
 
 ## Procedure
 
-1. Compare normalized consensus from naive, robust, and variational rules. Check which coefficients are used by the log pool.
-2. Verify the zero-robustness identity and adapter agreement under the same categorical inputs.
-3. Check transcript integrity and the nominal solver outcome, then retain configuration and input, transcript and solver identities.
-
-The example uses synthetic beliefs and local transports. Its receipt covers code paths and solver behavior for that explicit configuration. Confirmatory conclusions require the separate, source-bound research profiles described upstream.
+1. Record categorical state order, each source's declared support, priors and supplied evidence, configuration and lockfile digests. Check that all vectors use the same support before interpreting a component.
+2. Inspect each rule's finite, normalized consensus and report the effective log-pool coefficients alongside diagnostic weights. Run the zero-robustness controls under the documented configuration and check that their full arrays match the reference.
+3. Compare direct, spawned-process, and loopback results against the same canonical aggregate. Verify configuration and input identities first. Report recipient-specific outputs separately when a recipient's own broadcast is deliberately excluded.
+4. Replay the emitted transcript and inspect integrity, solver status, and findings independently. Preserve the artifacts and stop the parity claim at the first mismatching input, adapter, or replay check.
 
 ## First check
 
-Use the single local categorical configuration when asked whether transport changes the consensus. Check direct, spawned-process, and loopback output against the same reference, then report transcript integrity and solver findings. Stop comparison if one adapter changes the configuration or input identity.
+Ask whether the local transport changes the synthetic consensus. The retained `fedference` receipt has bit-identical direct, process, and loopback arrays under its configuration, valid transcript integrity, a nominal solver, and an empty findings array. Check full arrays for identity. Rounded display values support explanation only.
+
+## Return a record
+
+Return one row per method and one per adapter. Include the support labels, effective coefficients, consensus or digest, configuration and transcript digests, reference comparison and replay findings. State whether the method comparison or transport observation was inspected or executed. Limit the result to the fixture and its configured local boundaries.
 
 ## Choose a reference
 
-- [Fedference aggregation and transcript replay](references/local-replay.md). Open for the locked commands, transport checks, and receipt fields.
+- [Fedference aggregation and transcript replay](references/local-replay.md). Use the pinned commands and interpret transport parity and solver findings.

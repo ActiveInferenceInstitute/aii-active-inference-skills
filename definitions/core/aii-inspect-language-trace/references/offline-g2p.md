@@ -10,3 +10,9 @@ uv sync --locked
 Distinguish the retained gate rows from the new local grapheme-to-phoneme decode. The catalogue receipt `ailm-public-quickstart` reports eight retained rows, agreement with the Stage 1 ledger, and seven live letter positions for `science`. Its recorded top phones are `S K IY AH N K EH` for those positions. Compare like with like at the recorded revision and log any difference before claiming replay agreement.
 
 Record the command, revision, actual interpreter, runtime, input and trace output. If the reviewed local environment is unavailable, report the retained observation and skip the execution claim.
+
+## Keep a comparable row for each letter
+
+Record the input word and normalization, followed by one row per position with the observed grapheme, top phone, top probability and any reported missing value. Compare the same positions at the same input and source revision. Use the total number of positions to make coverage visible and retain raw trace output for later inspection.
+
+A top probability measures what the model assigned to one phone. A claim about pronunciation agreement also needs a labeled reference, a rule for aligning phones and a denominator for any words or positions excluded from the comparison.

@@ -103,6 +103,9 @@ def build_parser() -> argparse.ArgumentParser:
     exporting.add_argument("--out", type=Path, required=True)
     exporting.add_argument("--pack", action="append", default=[])
     exporting.add_argument("--skill", action="append", default=[])
+    exporting.add_argument(
+        "--repository", metavar="OWNER/REPO", help="select skills for one active catalog repository"
+    )
     export_mode = exporting.add_mutually_exclusive_group()
     export_mode.add_argument("--dry-run", action="store_true")
     export_mode.add_argument("--status", action="store_true")
@@ -245,18 +248,31 @@ def main(argv: list[str] | None = None) -> int:
 
             _json(plan_inventory(catalog.data_dir))
         elif args.action == "export":
+            selection = None
+            if args.repository is not None:
+                if args.pack or args.skill:
+                    raise ValueError("--repository cannot be combined with --pack or --skill")
+                selected, selection = catalog.repository_bundle(args.repository)
+            else:
+                selected = catalog.selected(args.pack, args.skill)
             sources = validate_sources(catalog.data_dir)
-            selected = catalog.selected(args.pack, args.skill)
             if args.status:
                 from aii_skills.export import export_status
 
-                _json(export_status(catalog, args.target, args.out, selected, sources))
-                return 0
-            options = {"dry_run": args.dry_run}
-            if args.upgrade:
-                options["upgrade"] = True
-            result = export_skills(catalog, args.target, args.out, selected, sources, **options)
-            if args.json:
+                result = export_status(catalog, args.target, args.out, selected, sources)
+            else:
+                result = export_skills(
+                    catalog,
+                    args.target,
+                    args.out,
+                    selected,
+                    sources,
+                    dry_run=args.dry_run,
+                    upgrade=args.upgrade,
+                )
+            if selection is not None:
+                result["repository_selection"] = selection
+            if args.status or args.json:
                 _json(result)
             else:
                 verb = "Would stage" if args.dry_run else "Staged"

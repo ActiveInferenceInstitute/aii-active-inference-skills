@@ -12,6 +12,12 @@ This exercise uses the public exports of GEO-INFER-SPACE and GEO-INFER-ACT. The 
 
 Record the source revision, H3 resolution and coordinate order, state and observation dimensions, seed, action selection mode, input class, and the shape and finite values actually returned. The example indexes an isolated demonstration point and evaluates an abstract action label. Multi-cell or hierarchical results use additional typed interfaces and require appropriate H3 adjacency and resolution checks. Use public or synthetic coordinates in shared outputs. [GEO-INFER-ACT agent skill](https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-ACT/SKILL.md)
 
+## Keep the spatial and inference evidence aligned
+
+The recorded ACT and SPACE fixture maps `(37.7749, -122.4194)` to cell `89283082803ffff` at H3 resolution `9`, with latitude supplied first. Check the cell at the declared resolution before attaching the proposed `survey` action and normalized beliefs. A changed resolution yields a different index and calls for its own comparison.
+
+Report the input coordinates, CRS, cell and resolution alongside the ACT fixture, belief vector and action. Check the separate free-energy example by recording the complexity, accuracy and residual of `F - (complexity - accuracy)`. Keep that residual with its own fixture when interpreting the typed step result.
+
 ## First check
 
 Start with one published example coordinate and record its H3 resolution and cell. Confirm the typed beliefs and finite free-energy components within their respective fixtures. If the coordinate order or resolution changes, stop the comparison and rederive the cell under the declared convention.

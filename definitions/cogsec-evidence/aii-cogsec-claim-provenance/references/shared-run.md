@@ -13,3 +13,9 @@ This is a synthetic exercise. The dates and identifiers below are supplied exerc
 | Review note | Run R17 | Reuses the same reported result |
 
 Count one observed evidence stream. The two later notes establish attribution to the same run. To assess independent replication, request a different run artifact with its own fixture, input digest, environment, and observed result.
+
+## Check an unresolved branch
+
+Replace the review note with “A later audit found posterior 0.80 for A” and omit its link and fixture details. Its relation to R17 becomes unresolved. The earliest supplied R17 remains on 4 March, the lab summary still belongs to R17, and the review could refer to either the same run or a new one. Keep one verified evidence stream and a possible second stream pending attribution.
+
+A claim such as “posterior 0.80 on all fixtures” would expand the scope from F2. Record that wording change on the link where it appears. Request the separate fixture identifiers and results needed to assess the added scope.

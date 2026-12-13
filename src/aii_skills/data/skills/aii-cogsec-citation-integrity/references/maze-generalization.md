@@ -11,3 +11,9 @@ This is a synthetic exercise. Treat the following sentences as the supplied evid
 | The agent generalizes across all environments. | T1 A1 covers three mazes under one observation model. An evaluation on different environment classes was not supplied. | Insufficient evidence. | Remove the generalization or request the held-out evaluation. |
 
 Revised wording: “The agent completed 27 of 30 trials across simulated mazes A, B, and C under observation model O1.”
+
+## Check an incomplete excerpt
+
+If Table T1 A1 is missing and the conversation supplies only the bibliography, the citation identity may be resolvable while both support judgments become insufficient. Ask for the exact table, its observation model, and the held-out evaluation methods. Treat a passage about training success or a selectively quoted row as evidence for that smaller scope and request the trial counts needed for the stated percentage.
+
+If the table uses equal runs per maze, pooled and equal-weight maze success agree here. Recalculate from counts when denominators differ and state the estimator explicitly. Use “contradicted” for a conflicting applicable observation, such as supplied counts that establish a different rate for the same trials.

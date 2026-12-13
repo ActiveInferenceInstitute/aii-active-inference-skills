@@ -1,0 +1,28 @@
+{
+  "id": "aii-qualify-learning-exercise",
+  "title": "Qualify a learning exercise",
+  "description": "Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes.",
+  "category": "learn",
+  "keywords": [
+    "qualify learning exercise",
+    "qualify a learning exercise",
+    "worksheet answer key",
+    "verify practice calculations",
+    "validate scoring rubric",
+    "check a synthetic worksheet"
+  ],
+  "inputs": [
+    "Versioned exercise, objective, synthetic fixture and authored answer key",
+    "Scoring criteria, units and tolerance declared for the exercise"
+  ],
+  "outputs": [
+    "Independently calculated values, comparison with the answer key, and a verdict on arithmetic and exercise scope",
+    "Separate report of observable checkpoints and any unmeasured outcomes"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/README.md",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/fixtures.json",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/check_exercises.py"
+  ],
+  "prerequisites": []
+}

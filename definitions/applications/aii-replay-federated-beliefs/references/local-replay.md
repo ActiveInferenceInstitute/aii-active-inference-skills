@@ -19,3 +19,13 @@ uv run --locked fedference replay --replay "$FED_RUN/round/replay.json" \
 ## Compare with the retained check
 
 The catalogue receipt `fedference` at source revision `9480527e5b412264bfb84281f1cca21a0defe376` reports bit-identical direct, process, and loopback results against the same categorical reference. The replay reported `integrity_valid: true`, `nominal_solver: true`, and `findings: []`. Record each separately. Use the recorded vectors only after confirming configuration and fixture identities. A mismatched adapter or solver result warrants a separate finding, with its own input and environment.
+
+The receipt lists rounded method vectors in their common categorical order.
+
+| Method | Consensus displayed to six decimals |
+| --- | --- |
+| Naive | `[0.750000, 0.107143, 0.142857]` |
+| Robust | `[0.818356, 0.147523, 0.034121]` |
+| Variational | `[0.416799, 0.309848, 0.273353]` |
+
+These values describe the three rules. Use the unrounded arrays from the same configuration to check the zero-robustness identity and transport equality. For a discrepancy, preserve both configurations and identify the first differing adapter, coordinate, or replay finding.
