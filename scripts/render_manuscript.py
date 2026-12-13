@@ -14,6 +14,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
+from html import escape
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
@@ -31,6 +33,7 @@ from manuscript_inputs import (
     load_manuscript,
 )
 from manuscript_plates import PLATES, FigureDescription
+from visual_theme import BLACK, PALE, RED, RULE, WHITE
 
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
@@ -42,6 +45,33 @@ LOCAL_MATHJAX = re.compile(
     r'(?P<src>src="(?P<path>assets/mathjax-[0-9.]+/mathjax/tex-chtml\.js)")'
     r' integrity="sha384-(?P<integrity>[A-Za-z0-9+/=]+)" crossorigin="anonymous"'
 )
+
+
+@dataclass(frozen=True, slots=True)
+class PaperAuthor:
+    name: str
+    affiliation: str
+    email: str
+    orcid: str
+
+    @property
+    def orcid_url(self) -> str:
+        return f"https://orcid.org/{self.orcid}"
+
+
+def author_details(settings: dict) -> PaperAuthor:
+    authors = settings.get("authors")
+    if not isinstance(authors, list) or len(authors) != 1 or not isinstance(authors[0], dict):
+        raise ValueError("the manuscript requires one corresponding author")
+    row = authors[0]
+    keys = ("name", "affiliation", "email", "orcid")
+    if any(not isinstance(row.get(key), str) or not row[key].strip() for key in keys):
+        raise ValueError("the author requires a name, affiliation, email, and ORCID")
+    if not re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", row["orcid"]):
+        raise ValueError("the author ORCID must be in its canonical form")
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", row["email"]):
+        raise ValueError("the corresponding author's email is invalid")
+    return PaperAuthor(*(row[key] for key in keys))
 
 
 def command_output(*command: str) -> str:
@@ -71,6 +101,7 @@ class WebAssets(HTMLParser):
         self.hrefs: set[str] = set()
         self.images: dict[str, str] = {}
         self.text: list[str] = []
+        self.author: str | None = None
 
     def handle_data(self, data: str) -> None:
         self.text.append(data)
@@ -81,6 +112,8 @@ class WebAssets(HTMLParser):
             self.ids.append(identifier)
         if tag == "a" and (href := attributes.get("href")):
             self.hrefs.add(href)
+        if tag == "meta" and attributes.get("name") == "author":
+            self.author = attributes.get("content")
         if tag == "img" and (source := attributes.get("src")):
             self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
@@ -94,7 +127,39 @@ class WebAssets(HTMLParser):
                 raise ValueError(f"HTML references a missing asset: {value}")
 
 
-def prepare_offline_html(html: Path) -> None:
+def publication_html_theme(html: str) -> str:
+    """Recolor the pinned Template and Pandoc styles without changing layout or resources."""
+    brand_colors = {"#5b6ee0", "#7e8ce8", "#1f6f8b", "#3498db"}
+
+    def neutralize(match: re.Match[str]) -> str:
+        color = match[0].lower()
+        if color in brand_colors:
+            return RED
+        red, green, blue = bytes.fromhex(color[1:])
+        if green == blue and red >= green:
+            return color
+        gray = round(0.2126 * red + 0.7152 * green + 0.0722 * blue)
+        return f"#{gray:02x}{gray:02x}{gray:02x}"
+
+    def style(match: re.Match[str]) -> str:
+        return re.sub(r"#[a-fA-F0-9]{6}\b", neutralize, match[0])
+
+    html = re.sub(r"<style>.*?</style>", style, html, flags=re.DOTALL)
+    theme = (
+        "<style>\n"
+        f":root {{ color-scheme: only light; color: {BLACK}; background: {WHITE};\n"
+        f"  --brand-1: {RED}; --web-bg: {WHITE}; --web-surface: {WHITE};\n"
+        f"  --web-text: {BLACK}; --web-border: {RULE}; }}\n"
+        f"::selection {{ background: {RED}; color: {WHITE}; }}\n"
+        f"pre.sourceCode {{ background: {PALE}; color: {BLACK}; }}\n"
+        "</style>\n"
+    )
+    if html.count("</head>") != 1:
+        raise ValueError("could not identify the Template HTML head")
+    return html.replace("</head>", f"{theme}</head>", 1)
+
+
+def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     """Check Template's local MathJax checksum and enable direct file opening."""
 
     def local_script(match: re.Match[str]) -> str:
@@ -110,7 +175,16 @@ def prepare_offline_html(html: Path) -> None:
     rendered, substitutions = LOCAL_MATHJAX.subn(local_script, rendered)
     if substitutions != 1:
         raise ValueError("could not verify the one local MathJax resource")
-    html.write_text(rendered, encoding="utf-8")
+    heading = f'<p class="author">{escape(author.name)}</p>'
+    if rendered.count(heading) != 1:
+        raise ValueError("could not identify the Template HTML author block")
+    author_contact = (
+        f'{heading}\n<p id="paper-author-contact">{escape(author.affiliation)}<br>\n'
+        f'<a href="mailto:{escape(author.email)}">{escape(author.email)}</a><br>\n'
+        f'<a href="{escape(author.orcid_url)}">ORCID {escape(author.orcid)}</a></p>'
+    )
+    rendered = rendered.replace(heading, author_contact, 1)
+    html.write_text(publication_html_theme(rendered), encoding="utf-8")
 
 
 def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt: str) -> None:
@@ -158,6 +232,7 @@ def verify_bundle(
     manuscript: Manuscript,
     figures: dict[str, FigureDescription],
     cover_alt: str,
+    author: PaperAuthor,
 ) -> int:
     pypdf = importlib.import_module("pypdf")
     image = importlib.import_module("PIL.Image")
@@ -167,7 +242,16 @@ def verify_bundle(
     verify_pdf_figure_tags(pdf, figures, cover_alt)
     raw_pages = [page.extract_text() for page in pdf.pages]
     page_text = [" ".join(text.split()) for text in raw_pages]
-    for token in ("Active Inference Skills", "Active Inference Institute", "A portable library"):
+    if pdf.metadata.author != author.name:
+        raise ValueError("PDF author metadata differs from the manuscript byline")
+    for token in (
+        "Active Inference Skills",
+        "A portable library",
+        author.name,
+        author.affiliation,
+        author.email,
+        author.orcid,
+    ):
         if token not in page_text[0]:
             raise ValueError(f"PDF cover is missing selectable text: {token}")
     if len(pdf.pages[0].images) != 1:
@@ -212,11 +296,12 @@ def verify_bundle(
     web = WebAssets(bundle)
     web.feed(html)
     web.close()
-    if (
-        "../runs.json" not in web.hrefs
-        or (bundle / "runs.json").read_bytes() != manuscript.json_assets["runs.json"]
-    ):
-        raise ValueError("the manuscript HTML must link the complete local run ledger")
+    for asset in ("runs.json", "skill-inventory.json"):
+        if (
+            f"../{asset}" not in web.hrefs
+            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
+        ):
+            raise ValueError(f"the manuscript HTML must link the complete local {asset}")
     ordered = (
         "paper-cover",
         "paper-frontmatter-1",
@@ -236,6 +321,13 @@ def verify_bundle(
     ):
         raise ValueError("HTML cover is missing its illustration or alternative text")
     text = " ".join(" ".join(web.text).split())
+    if (
+        web.author != author.name
+        or web.ids.count("paper-author-contact") != 1
+        or author.affiliation not in text
+        or {f"mailto:{author.email}", author.orcid_url} - web.hrefs
+    ):
+        raise ValueError("the manuscript HTML is missing the author byline or contact details")
     for name, description in figures.items():
         if web.images.get(f"../figures/{name}.png") != description["alt_text"] or (
             description["long_description"] not in text
@@ -282,6 +374,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         (sources / COVER).write_bytes(manuscript.cover)
         yaml = importlib.import_module("yaml")
         settings = yaml.safe_load(manuscript.contents["config.yaml"])
+        author = author_details(settings)
         if settings["metadata"].get("tagged_pdf") is not True:
             raise ValueError("enable Template's tagged PDF configuration")
         paper = settings["paper"]
@@ -321,7 +414,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         shutil.copytree(
             web_path.parent, bundle / "web", ignore=shutil.ignore_patterns("_*.md", "*.log")
         )
-        prepare_offline_html(bundle / "web" / "index.html")
+        prepare_offline_html(bundle / "web" / "index.html", author)
         shutil.copytree(figures, bundle / "figures")
         licenses = bundle / "licenses"
         licenses.mkdir()
@@ -343,7 +436,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         )
         for name, data in manuscript.json_assets.items():
             (bundle / name).write_bytes(data)
-        pages = verify_bundle(bundle, manuscript, figure_descriptions, cover_alt)
+        pages = verify_bundle(bundle, manuscript, figure_descriptions, cover_alt, author)
         if source_state() != source or load_manuscript().inputs != manuscript.inputs:
             raise ValueError("manuscript source changed during rendering; build again")
         artifacts = {
@@ -356,6 +449,12 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
             {
                 "schema": "aii-manuscript-render/v1",
                 "version": manuscript.version,
+                "author": {
+                    "name": author.name,
+                    "affiliation": author.affiliation,
+                    "email": author.email,
+                    "orcid": author.orcid_url,
+                },
                 "source": source,
                 "template": {"version": TEMPLATE_VERSION, "commit": TEMPLATE_COMMIT},
                 "toolchain": {
