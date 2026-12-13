@@ -20,6 +20,12 @@ The parser checks model structure and types. The Step-by-Step trace records resu
 
 If a learner wants to use the model in another simulator, continue with `aii-validate-gnn` and `aii-compare-inference`. The course's [GNN syntax lab](https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/course_development/gnn/01_gnn_syntax/lab.md) provides a larger set of packaged exemplars.
 
+## Check an observation-only change
+
+In the retained shaded-disc fixture, changing the observation changes the marginal likelihood from `0.46` to `0.54` and the concave-state probability from about `0.880435` to `0.083333`. Compare the two vectors in the declared hidden-state order. A larger marginal likelihood for the new observation can coexist with a lower probability of a particular cause.
+
+Return one row per observation with the likelihood row, weighted products, their sum and the normalized posterior. Match the prior and likelihood across the two cases. A change to either of them calls for a new comparison. A zero sum leaves the posterior undefined for that observation.
+
 ## First check
 
 For the first shaded-disc check, change just the observation on a copy and calculate both normalized belief vectors. Explain which likelihood row accounts for the change. If an observation has zero marginal likelihood, report that the update is undefined for the fixture and recheck the declared categories.

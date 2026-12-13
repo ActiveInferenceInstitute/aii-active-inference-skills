@@ -1,18 +1,18 @@
 # Active Inference Skills manuscript
 
-*A portable library for learning, modeling, application, and audit* describes the design of the 24-skill reference library, the kinds of work each pack supports, and the evidence a reader needs to evaluate a result. This edition is authored by Daniel Ari Friedman, Active Inference Institute. [ORCID record](https://orcid.org/0000-0001-6232-9096)
+*A portable library for learning, modeling, application, and audit* describes the design of the 27-skill reference library, the kinds of work each pack supports, and the evidence a reader needs to evaluate a result. This edition is authored by Daniel Ari Friedman, Active Inference Institute. [ORCID record](https://orcid.org/0000-0001-6232-9096)
 
 The public release includes a [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf) and [offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip). Build this edition using the instructions below.
 
 | PDF page | Source | What it shows |
 | --- | --- | --- |
 | 1 | [Cover illustration](assets/cover.png) and [publication settings](config.yaml) | Four kinds of work enter a stack of portable procedures and produce an inspectable record |
-| 2 | [Skill atlas](00a_workflow.md) | What all 24 skills do across the four packs |
+| 2 | [Skill atlas](00a_workflow.md) | What all 27 skills do across the four packs |
 | 3 | [Workflow comparison](00b_package.md) | How two task requests select, compose, and hand off different skills |
 | 4 | [Evidence coverage](00c_evidence.md) | What retained checks cover and how to read that scope |
 | 5 | [Written abstract](00_abstract.md) | The library's scope, contribution, and evidence limits |
 
-Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of all 24 skills. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
+Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of all 27 skills. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
 
 ## Check and render
 

@@ -6,23 +6,26 @@ description: "Execute Biofirm’s offline synthetic ecological control notebook 
 
 # Run a seeded ecological control walkthrough
 
-Use Biofirm's pinned source, packaged configuration and offline notebook. Record the Python, JAX, PyMDP, and lockfile versions. Before executing a notebook, inspect its source and verify it has no credentials, sensitive location inputs, shell escapes, or external provider calls. Use the documented test to run it in an isolated process.
+Choose this Biofirm path to explain one transition in a synthetic ecological model. Use the pinned notebook, packaged configuration, offline simulation and locked CPU runtime. The discrete-perception prerequisite explains how observation, inferred state, and action differ. Before starting, review the notebook source and stop if it requests credentials, sensitive location inputs, shell escapes, or an external provider.
 
 ## Procedure
 
-1. Inspect the model configuration alongside the notebook before running the maintained test.
-2. Compare the simulation summary with the expected step and record counts. If you want a different configuration, scope it as a separate replay.
-3. Explain one transition in terms of observation, inference and simulated action.
-
-Preserve the notebook and configuration identities, runtime and test output. A passing run qualifies the seeded offline simulation for its own inputs. Live biological or regional research has separate evidence and access requirements.
+1. Identify the configuration, controller, seed, horizon, units, state and observation variables, and the action set in the pinned source. Record notebook and dependency identities.
+2. Run the documented notebook test in isolation when the locked dependencies are available. Check the packaged simulation separately. Keep the actual test result and a short trace rather than relying on the notebook's displayed outputs.
+3. Check the record indices and counts, including the initial state. Pick one transition and record the observation or cue, inferred state if the trace exposes it, selected action, and next simulated state. If the trace omits a field, mark it unavailable.
+4. Record any mismatch against the stated seed, horizon, or runtime. Treat a changed configuration as a separate replay and keep conclusions scoped to simulated quantities.
 
 ## First check
 
-Start with the pinned seeded notebook when asked to explain a simulated policy decision. Check its 10 time steps and 11 records including the initial state, then annotate one observation and ensuing action. If the reviewed notebook or the pinned runtime is unavailable, inspect the retained summary and label it as a recorded result.
+The retained `ecological-control` receipt pairs one passing notebook test with the CPU simulation at seed 7. It records 10 transitions and 11 states indexed from 0 to 10. The three initial values are 50.0 in model units, and the recorded terminal values are approximately 46.9638 for biodiversity, 48.3035 for soil moisture, and 47.0691 for water quality. These endpoint values describe the packaged simulation.
+
+## Return a record
+
+Return the runtime, notebook and configuration identities, execution or inspection status, step and record counts, and one trace row with its timestep and units. Separate initial, terminal, observed, inferred, and control fields according to the source. A field efficacy or intervention claim requires its own observations and study design.
 
 ## Choose a reference
 
-- [Inspect and run the seeded Biofirm notebook](references/seeded-notebook.md). Open for the official locked test, exact expected counts, and entrypoint checks.
+- [Inspect and run the seeded Biofirm notebook](references/seeded-notebook.md). Use the documented test, exact recorded counts, and trace-reading guidance.
 
 ## Inputs
 

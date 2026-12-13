@@ -37,7 +37,7 @@ SKILL_COPY = {
     ),
     "aii-compare-inference": ("Compare inference results", "Input alignment and tolerance"),
     "aii-inspect-language-trace": (
-        "Inspect a language-model trace",
+        "Inspect a language trace",
         "Forecast and observation events",
     ),
     "aii-run-computeference": (
@@ -53,6 +53,15 @@ SKILL_COPY = {
         "Consumer compatibility matrix",
     ),
     "aii-author-skill": ("Author a reusable skill", "Manifest, workflow and source decision"),
+    "aii-audit-route-evidence": ("Audit route evidence", "Profile and receipt coverage"),
+    "aii-plan-repository-skill-bundle": (
+        "Plan a repository bundle",
+        "Scoped export and conflict plan",
+    ),
+    "aii-qualify-learning-exercise": (
+        "Qualify a learning exercise",
+        "Checked answer and tolerance",
+    ),
     "aii-audit-game-decisions": (
         "Audit game decisions",
         "Legal policies and terminal replay",
@@ -140,7 +149,7 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
     by_pack = {
         pack: [slug for slug in SKILL_COPY if roster[slug]["pack"] == pack] for pack in PACK_LABELS
     }
-    if len(by_pack["core"]) > 16 or any(
+    if len(by_pack["core"]) > 18 or any(
         len(group) > 3 for pack, group in by_pack.items() if pack != "core"
     ):
         raise ValueError("refresh the skill atlas layout for the changed pack sizes")
@@ -154,12 +163,14 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
     core = by_pack["core"]
     plate.text(3.5, 74.1, f"CORE  /  {len(core)} SKILLS", size=11.8, weight="bold", color=RED)
     plate.rule(3.5, 63.5, 70.3, color=RED, width=0.8)
+    rows_per_column = math.ceil(len(core) / 2)
+    row_step = min(7.45, 54 / max(1, rows_per_column - 1))
     for index, slug in enumerate(core):
-        column, row = divmod(index, 8)
-        x, y = (3.5, 34.7)[column], 67.2 - 7.45 * row
+        column, row = divmod(index, rows_per_column)
+        x, y = (3.5, 34.7)[column], 67.2 - row_step * row
         _atlas_row(plate, x, y, slug)
-        if row < 7:
-            plate.rule(x, x + 28.7, y - 6, width=0.45)
+        if row + 1 < rows_per_column and index + 1 < len(core):
+            plate.rule(x, x + 28.7, y - row_step + 1.2, width=0.45)
 
     for pack, y in (("applications", 74.1), ("research-audit", 51.8), ("cogsec-evidence", 29.5)):
         x = 68.5

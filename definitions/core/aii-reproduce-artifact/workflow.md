@@ -14,6 +14,12 @@ Record the source, command, profile, input digests, tool versions, exit outcome,
 
 Adapted from Daniel Ari Friedman's MIT-licensed Power suite skill. This adaptation selects the publication evidence sequence and incorporates it into the general artifact reproduction workflow. [Upstream Power skill](https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/.agents/skills/active-inference-power/SKILL.md)
 
+## Issue a verdict for each requested result
+
+For an archived PDF, record the edition locator, expected and measured digests, and reported and measured page counts. When the bytes match, report distribution identity. A mismatch leaves the identity unresolved even if the title and page count agree. Use the original bytes for a repeat comparison.
+
+For numerical replay, record the independently computed quantity and declared tolerance. For a build, record the renderer, receipt and generated artifact. Return separate verdicts for the checks the user requested. A passing distribution check remains useful if the fixture needed for replay is unavailable.
+
 ## First check
 
 If the user asks whether a distributed PDF is the reviewed artifact, compare that PDF’s SHA-256 and page count to the recorded publication witness. Report the checks you performed. If a numerical replay is requested and the necessary inputs are missing, retain the distribution check and name the missing replay input.

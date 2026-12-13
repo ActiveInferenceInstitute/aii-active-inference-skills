@@ -123,9 +123,208 @@
       "packaged schema",
       "source digest",
       "model record provenance"
+    ],
+    "aii-plan-repository-skill-bundle": [
+      "plan a repository skill bundle",
+      "repository skill bundle preview",
+      "repository bundle selection"
+    ],
+    "aii-audit-route-evidence": [
+      "audit route evidence coverage",
+      "inspect route evidence binding",
+      "review task profile qualification"
+    ],
+    "aii-qualify-learning-exercise": [
+      "qualify a learning exercise",
+      "check an authored answer key",
+      "verify worksheet calculations"
     ]
   },
   "routes": [
+    {
+      "id": "gnn-categorical-model-analysis",
+      "repository": "ActiveInferenceInstitute/gnn-categorical",
+      "skills": [
+        "aii-validate-gnn",
+        "aii-trace-research-claim"
+      ],
+      "path": "README.md",
+      "task": "Run categorical-gnn analyze actinf_pomdp_agent from the locked checkout and inspect the per-arithmetic theory verdicts.",
+      "expected": "Theory verdicts by arithmetic and a counterexample for any reported failing sequent.",
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "aliases": [
+        "categorical gnn",
+        "check coherent theories",
+        "gnn theory sequent",
+        "arithmetic model verdict"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "The pinned checkout with uv and the locked Python 3.14 environment"
+      ]
+    },
+    {
+      "id": "gnn-connector-dot-roundtrip",
+      "repository": "ActiveInferenceInstitute/gnn-connector",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "path": "README.md",
+      "task": "Run the documented gnn-connector roundtrip dot.graph sample.dot example and review the fidelity and loss report.",
+      "expected": "A structural comparison, achieved fidelity level, and any losses reported at each stage.",
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "gnn connector",
+        "dot graph roundtrip",
+        "graph conversion fidelity",
+        "connector loss report"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Python 3.12 through 3.14 with the pinned connector installed",
+        "The small DOT fixture in the README"
+      ]
+    },
+    {
+      "id": "gnn-execute-two-state-admission",
+      "repository": "ActiveInferenceInstitute/gnn-execute",
+      "skills": [
+        "aii-validate-gnn-model-record",
+        "aii-compare-inference"
+      ],
+      "path": "README.md",
+      "task": "Export the two_state_bistable source and record with gnn-models, then plan its observation-zero update for the PyMDP backend.",
+      "expected": "A planned admission receipt that binds the model, catalog, and observation. The native worker runs in a separate step.",
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "aliases": [
+        "gnn execute",
+        "plan pymdp update",
+        "categorical worker admission",
+        "gnn execution receipt"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Linux with Python 3.14 or 3.15 and compatible gnn-execute and gnn-models installs"
+      ]
+    },
+    {
+      "id": "gnn-models-bistable-reference",
+      "repository": "ActiveInferenceInstitute/gnn-models",
+      "skills": [
+        "aii-validate-gnn-model-record",
+        "aii-discrete-perception"
+      ],
+      "path": "README.md",
+      "task": "Use gnn-models verify two_state_bistable and export its public model record from the same installed catalog.",
+      "expected": "The checked reference result and original record for the named model and catalog revision.",
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "gnn models catalog",
+        "two state bistable model",
+        "export original model record",
+        "verify rational reference"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Linux with Python 3.14 or 3.15 and the pinned gnn-models package, or its locked source checkout"
+      ]
+    },
+    {
+      "id": "gnn-orchestrate-structural-trace",
+      "repository": "ActiveInferenceInstitute/gnn-orchestrate",
+      "skills": [
+        "aii-trace-research-claim",
+        "aii-reproduce-artifact"
+      ],
+      "path": "docs/traces.md",
+      "task": "Use the trace command on a retained coordinator journal and inspect the resulting structural event sequence.",
+      "expected": "The selected run’s structural trace, with workflow and journal digests and contributing sources for deliveries.",
+      "runtime": "local",
+      "audiences": [
+        "advanced",
+        "researcher",
+        "maintainer"
+      ],
+      "aliases": [
+        "gnn orchestrate trace",
+        "coordinator journal trace",
+        "gnn delivery lineage",
+        "structural run export"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Linux with Python 3.14 or 3.15, the pinned coordinator, matching router, and access to a retained local journal"
+      ]
+    },
+    {
+      "id": "gnn-router-weighted-beliefs",
+      "repository": "ActiveInferenceInstitute/gnn-router",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "path": "README.md",
+      "task": "Validate the thermometers fixture and route the documented message batch, then inspect label alignment and reduction.",
+      "expected": "The aligned weighted mixture and its two contributor evidence IDs and delivery digest.",
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "gnn router thermometer",
+        "weighted belief routing",
+        "reorder probability labels",
+        "deterministic deliveries"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "The pinned router checkout and installed Python 3.14 or later CLI",
+        "The thermometer topology and messages included in the checkout"
+      ]
+    },
+    {
+      "id": "gnn-viz-structural-trace-report",
+      "repository": "ActiveInferenceInstitute/gnn-viz",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "path": "README.md",
+      "task": "Use gnn-viz trace on the packaged beacon-trace fixture and review the offline delivery table.",
+      "expected": "An offline report with a delivery table, contributor lineage, and matching input and artifact metadata.",
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher",
+        "maintainer"
+      ],
+      "aliases": [
+        "gnn viz",
+        "beacon trace report",
+        "offline gnn visualization",
+        "delivery table lineage"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "Linux with Python 3.14 or 3.15 and the pinned gnn-viz checkout",
+        "A fresh output path and a browser to inspect the generated HTML"
+      ]
+    },
     {
       "id": "start-gaussian-lab",
       "repository": "ActiveInferenceInstitute/Start",
@@ -799,6 +998,84 @@
       ],
       "prerequisites": [
         "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "skills-plan-repository-bundle",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-plan-repository-skill-bundle"
+      ],
+      "path": "docs/guides/installation.md",
+      "category": "maintain",
+      "task": "Preview an exact repository skill bundle and report direct skills, prerequisites and destination status.",
+      "expected": "Direct skills, required prerequisite skills and route qualifications for the named repository. Per-path export status and a verified staged bundle or documented conflicts.",
+      "minutes": 15,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "plan a repository skill bundle",
+        "repository skill bundle preview",
+        "repository bundle selection"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "An installed Skills catalogue or reviewed local checkout and a staging destination"
+      ]
+    },
+    {
+      "id": "skills-audit-route-evidence",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-audit-route-evidence"
+      ],
+      "path": "docs/reference/architecture.md",
+      "category": "audit",
+      "task": "Check a named task profile's scoped run bindings and recompute qualification.",
+      "expected": "Route-by-route report with pinned source, runtime, bound run IDs and observed outcomes. Recomputed qualification and the smallest evidence gap that affects the requested claim.",
+      "minutes": 15,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "audit route evidence coverage",
+        "inspect route evidence binding",
+        "review task profile qualification"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "An installed Skills catalogue or reviewed local checkout"
+      ]
+    },
+    {
+      "id": "skills-qualify-learning-exercise",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-qualify-learning-exercise"
+      ],
+      "path": "evidence/learning-v02/README.md",
+      "category": "learn",
+      "task": "Calculate a synthetic exercise independently and compare the answer key and observable scoring criteria.",
+      "expected": "Independently calculated values, comparison with the answer key, and a verdict on arithmetic and exercise scope. Separate report of observable checkpoints and any unmeasured outcomes.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "educator",
+        "intermediate"
+      ],
+      "aliases": [
+        "qualify a learning exercise",
+        "check an authored answer key",
+        "verify worksheet calculations"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "A synthetic worksheet, answer key and stated objective"
       ]
     }
   ]

@@ -151,5 +151,23 @@
     "prompt": "Inspect the packaged schema and source digest in a GNN model record.",
     "nearby": "aii-validate-gnn",
     "nearby_prompt": "A model record can wait. Check a GNN specification with the strict parser and type check for model kind and syntax."
+  },
+  {
+    "skill": "aii-plan-repository-skill-bundle",
+    "prompt": "Plan a repository skill bundle preview with a repository scoped export and bundle prerequisite closure.",
+    "nearby": "aii-author-skill",
+    "nearby_prompt": "Write an installable skill and scaffold a skill manifest for an upstream workflow."
+  },
+  {
+    "skill": "aii-audit-route-evidence",
+    "prompt": "Audit route evidence coverage and inspect route evidence binding for a task profile qualification.",
+    "nearby": "aii-check-readiness",
+    "nearby_prompt": "Check repository readiness, the local gate, missing hosted checks and a waiver."
+  },
+  {
+    "skill": "aii-qualify-learning-exercise",
+    "prompt": "Qualify a learning exercise and verify worksheet calculations, the worksheet answer key and the scoring rubric.",
+    "nearby": "aii-choose-learning-path",
+    "nearby_prompt": "Plan a first lesson for a beginner who is new to active inference and needs an activity with no install."
   }
 ]

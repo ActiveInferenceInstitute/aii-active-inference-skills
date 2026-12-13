@@ -6,23 +6,26 @@ description: "Independently check FEP Evolution’s finite-population transition
 
 # Check a finite evolutionary model
 
-Locate the pinned FEP Evolution release cut, its finite-population implementation, and the repository runtime selection. Run the numerical tests in the locked environment.
+Choose the pinned FEP Evolution release cut and its locked numerical environment. Apply the inference-comparison prerequisite by establishing source and destination axes, state enumeration, and tolerances before reading the transition matrix. Treat the Lean and Mathlib crosswalk as a separate verification task with its own pins and declaration names.
 
 ## Procedure
 
-1. Record source and destination axes and the type order before reading the finite transition kernel.
-2. Independently compute one neutral destination row and the conditional mean after selection and mutation.
-3. Check stochasticity and the fixture-specific absorbing states. Report numerical and formal outcomes according to their own environments and declarations.
-
-Report the test scope, source revision, fixture and runtime. A separate theorem compilation report requires the exact formal source, Lean, Mathlib and named declarations from the formal guide. If that environment is unavailable, retain the numerical outcome and state the formal status accordingly.
+1. Write down population size, the count-state enumeration, type order, growth rates, and the direction of the mutation matrix. Identify which axis receives the current state and which lists the next state.
+2. Compute the two-individual neutral row independently using the binomial mass. Compare the entries, stochasticity, and the absorbing pure states under neutral evolution without mutation.
+3. For the three-individual selection fixture, normalize fecundity-weighted frequencies and apply the declared mutation kernel. Independently calculate the conditional mean by weighting the model's destination states under its emitted transition row. Compare the two mean vectors in the same order.
+4. Record the largest normalization and numeric comparison residuals and the tolerance. Keep formal execution and numerical evidence as separate rows. If a formal environment is available, specify the declaration and its assumptions before reporting any formal outcome.
 
 ## First check
 
-Start with one neutral transition row and compare its entries and total to the checked finite-population fixture. Record the fixture’s axes and observed agreement. If the Lean environment is unavailable, report the numerical result and leave theorem compilation unverified.
+The `finite-evolution` receipt reports a neutral mixed row of `[0.25, 0.5, 0.25]`, a selected mutation mean close to `[0.52, 0.48]`, and a maximum row-sum residual of `4.44e-16` under a `1e-15` absolute tolerance. Lean was recorded as `not_run`.
+
+## Return a record
+
+Include source and fixture identities, state and type order, growth and mutation conventions, expected and observed probabilities and means, tolerance and residual, and observed numerical and formal statuses. The checked values describe these finite fixtures under their stated assumptions.
 
 ## Choose a reference
 
-- [Check neutral and selection–mutation fixtures](references/finite-population.md). Open for pinned local test commands, concrete expected values, and the mapping to Lean.
+- [Check neutral and selection–mutation fixtures](references/finite-population.md). Open for the local test, hand calculation, and formal mapping.
 
 ## Inputs
 

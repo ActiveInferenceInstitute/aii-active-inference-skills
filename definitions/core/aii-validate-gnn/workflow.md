@@ -14,6 +14,12 @@ Use this workflow for a model declared in Generalized Notation Notation. The [co
 - Treat optional preflight warnings and missing runtimes as separate findings. For a requested execution, identify a public renderer for that model kind, then check whether the intended runner completed on this model. An unsupported renderer, missing dependency, or rendered script without an execution receipt leaves native execution unverified.
 - Report parser, type checker, renderer, native executor, and numerical comparison separately. Include relevant warnings, output paths, and revision-specific scope. An independently verified runtime comparison can follow `aii-compare-inference`.
 
+## Stop at the last observed stage
+
+The retained strict parser fixture reports 13 variables and 11 connections. Accept those counts for the recorded specification and parser. For a request to compare numerical posteriors, carry the model identity forward into a verified renderer and native execution with the same input and declared axes.
+
+Record one verdict per requested stage with the tool revision, input digest, exit status and first meaningful diagnostic. A successful stage leaves any downstream skipped or missing stages unverified. Resolve a model error on a copy and retain the original output when reporting the difference.
+
 ## First check
 
 Start with the pinned passing strict-parser fixture before substituting the user’s model. Return the exit code and first diagnostic or recognized model summary. If the parser accepts the declaration but the requested backend is unavailable, record parser acceptance and leave execution unverified.

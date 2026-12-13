@@ -1,6 +1,6 @@
 # Active Inference Skills
 
-Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 24 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 27 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
 
 | What do you want to do? | Start here |
 | --- | --- |
@@ -42,6 +42,17 @@ The export includes the skill's required prerequisites. Open or restart the agen
 
 Catalog lookup and export use bundled data offline. Individual workflows may require a specific toolchain, upstream checkout, or public input. Read the route and its prerequisites before running its commands.
 
+## Prepare a bundle for an Institute repository
+
+Use the current checkout to see which skills apply to a given repository and which prerequisites they include. Start with an empty staging directory and review the selection before making project changes.
+
+```sh
+uv run --locked aii-skills export --repository ActiveInferenceInstitute/ActInf_RxInfer \
+  --target portable --out ./review/rxinfer --dry-run --json
+```
+
+The selection lists the repository's reviewed source revision, the direct and prerequisite skills, and the recorded checks associated with its task profiles. Unqualified profiles remain available as references. The [installation guide](docs/guides/installation.md) covers Codex, Claude Code, portable exports, and safe upgrades.
+
 ## Explore offline
 
 Build the current checkout's interactive preview and open the resulting HTML file in a browser.
@@ -56,7 +67,7 @@ Filter routes by pack, runtime, and evidence status. Follow a route into its ski
 
 | Pack | Includes |
 | --- | --- |
-| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, modeling, compatibility, and artifact reproduction. |
+| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, modeling, artifact reproduction, compatibility, route evidence, and repository bundles. |
 | [`applications`](definitions/applications/README.md) | Seeded games, federated belief aggregation, and synthetic ecological control. |
 | [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublication provenance, and finite evolutionary models. |
 | [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, and source credibility. |

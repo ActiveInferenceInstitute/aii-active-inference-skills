@@ -18,6 +18,12 @@ Allow about 45 minutes for the paper exercise. Begin after the learner can norma
 
 Give the learner an unfamiliar predicted food probability or change the initial context uncertainty. Ask them to report expected outcome score, information gain, cost-sign convention, normalized policy probabilities, and which assumptions changed. In the native case, ask them to label one observed variable and one hidden variable. Assess the result against the declared inputs. Label any native replay with source, environment and trace path, and distinguish it from a paper exercise.
 
+## Separate changed predictions from changed precision
+
+In the paper example, set the exploit food probability to `1.0`, `0.7` and `0.5` in turn. The exploration cue reveals a uniform binary context, yielding `ln(2)` nats under the stated assumptions. Holding those assumptions fixed, the retained exercise prefers exploit, exploit and then explore. In the separate precision comparison, hold the costs fixed and vary only policy precision.
+
+Report the outcome and information terms, declared cost sign, policy probabilities and chosen action with their own labels. If multiple policies start with the same action, combine their probabilities to obtain the marginal for that action. A trace that records actions alone cannot identify the full policy distribution.
+
 ## First check
 
 Start with two policies in the paper exercise and ask the learner to identify the preferred one under a declared cost convention. Check which term favors information gathering and that probabilities sum to one. If a native record lacks whole-policy scores, explain the paper result and mark the trace comparison unavailable.

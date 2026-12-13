@@ -16,6 +16,12 @@ Use GNN's JSON reader when an application needs the original model's identity, v
 
 Check the advertised schema and digest, then inspect the independent parse, compliance and type-check flags before relying on extraction. Preserve the original axis declaration and the provenance fields your consumer uses.
 
+## Decide what can enter a downstream pipeline
+
+In the retained wheel check, the compliant fixture exits `0` and can be considered for typed extraction after its declared fields are validated. The readable incomplete fixture exits `1` and retains source identity and diagnostics. A missing path also exits `1` and returns `FileNotFoundError` without an input record.
+
+Preserve stdout, the exit status and the observed schema or error type separately. Admit an extraction only after comparing the independent source digest, parse, compliance and type checks, and the fields the consumer needs. Preserve an advertised null reader commit for a wheel unless a separately verified install record establishes another identity.
+
 ## First check
 
 Start with the compliant fixture and its unreadable control under the same installed reader. Compare the identities, findings and exit outcomes before admitting the extraction downstream. If the executing interpreter or schema does not match, stop and record the mismatch.

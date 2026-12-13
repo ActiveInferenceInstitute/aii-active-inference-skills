@@ -2,7 +2,7 @@
 
 <!-- Generated from the validated catalog by scripts/build_catalog.py. -->
 
-22 of 74 routes have a recorded pass in their linked observations. The ledger has 25 runs associated with 18 of 24 skills.
+22 of 91 routes have a recorded pass in their linked observations. The ledger has 25 runs associated with 18 of 27 skills.
 
 The ledger tracks observations at a specific revision, input, command, and runtime. Use the result for that scope. A skill can reference a published method without having a recorded run.
 
@@ -24,6 +24,7 @@ The ledger tracks observations at a specific revision, input, command, and runti
 
 ### core
 
+- [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md) · Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles. No linked run in this ledger.
 - [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md) · Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim. No linked run in this ledger.
 - [aii-check-readiness](../../src/aii_skills/data/skills/aii-check-readiness/SKILL.md) · Measure documentation, agent, repository metadata, and local gate readiness for a public Institute repository using the organization standard. Recorded runs · [fep-formal-institute-readiness](catalog-evidence.md#run-fep-formal-institute-readiness)
 - [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md) · Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update. No linked run in this ledger.
@@ -33,6 +34,8 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - [aii-explain-policy-selection](../../src/aii_skills/data/skills/aii-explain-policy-selection/SKILL.md) · Teach or work a College 101 exercise on expected free energy, exploration versus exploitation, policy precision, or how posterior policy probabilities determine action probabilities. Recorded runs · [college101-policy-selection](catalog-evidence.md#run-college101-policy-selection), [college101-worksheet-merged](catalog-evidence.md#run-college101-worksheet-merged), [step-by-step-policy-trace](catalog-evidence.md#run-step-by-step-policy-trace)
 - [aii-gaussian-perception](../../src/aii_skills/data/skills/aii-gaussian-perception/SKILL.md) · Compute and explain a Gaussian Bayesian percept, compare prior and sensory precision, or distinguish surprisal from variational free energy in the START lab. Recorded runs · [start-gaussian](catalog-evidence.md#run-start-gaussian)
 - [aii-inspect-language-trace](../../src/aii_skills/data/skills/aii-inspect-language-trace/SKILL.md) · Run the offline AILM demo or connected language runtime and interpret trace events, local predictions, and out-of-vocabulary handling. Recorded runs · [ailm-public-quickstart](catalog-evidence.md#run-ailm-public-quickstart)
+- [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md) · Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation. No linked run in this ledger.
+- [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md) · Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes. No linked run in this ledger.
 - [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md) · Verify a public artifact against an archive or rerun a source-bound scientific build to reproduce a figure, manuscript, or numerical output. Recorded runs · [fep-formal-catalogue](catalog-evidence.md#run-fep-formal-catalogue), [power-reference-example](catalog-evidence.md#run-power-reference-example)
 - [aii-run-computeference](../../src/aii_skills/data/skills/aii-run-computeference/SKILL.md) · Install the public Active Computeference release, validate its bundled GNN models, or run its pure analytic Bayesian examples on offline inputs. Recorded runs · [computeference-public-quickstart](catalog-evidence.md#run-computeference-public-quickstart)
 - [aii-run-spatial-inference](../../src/aii_skills/data/skills/aii-run-spatial-inference/SKILL.md) · Index a public or synthetic location with H3, run a categorical GEO-INFER belief update, or inspect a spatial free-energy decomposition. Recorded runs · [geo-public-quickstart](catalog-evidence.md#run-geo-public-quickstart)

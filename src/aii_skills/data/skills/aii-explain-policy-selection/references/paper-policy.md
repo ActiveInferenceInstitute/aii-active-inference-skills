@@ -6,3 +6,9 @@
 4. For a separate precision exercise, fix policy costs to `[-5, -3]` and equal prior policy weights. Compute the probabilities with `softmax(-gamma * G)` at `gamma = 0.1, 1, 10`. Verify that they sum to one and that the lower-cost policy gains probability as `gamma` rises. Policy precision scales the preference among policies. Sensory precision changes how strongly observations affect inference.
 
 Ask the learner to predict outcomes before checking the calculations. The catalogue records an independent finite exercise under `college101-policy-selection`. This fixture checks the arithmetic under its stated toy assumptions. The upstream model uses separate time-indexed policy distributions and a richer generative model.
+
+## Locate the preference boundary
+
+Let `p` be the exploit policy's predicted food probability. Its score is `4p - 1`, and the explore score stays `1 + ln(2)` in this exercise. Set these equal to obtain the tie at `p = (2 + ln(2)) / 4`, about `0.6733`. Try one probability on either side and explain the change in preference. At the tie, the two policies are equally probable under the same prior weight and finite precision.
+
+For a different cue, first calculate its information gain under the declared context prior and likelihood. Recalculate the boundary only after identifying which predicted outcomes and numerical weights remain fixed.

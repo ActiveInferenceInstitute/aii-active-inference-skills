@@ -20,6 +20,12 @@ Higher precision gives the observation more weight and narrows the posterior. Fo
 
 Record the source revision, input settings, predictions, measured values if available, and the learner's explanation. To move from a continuous to a categorical belief update, follow `aii-discrete-perception`.
 
+## Check the direction before checking the values
+
+In the retained START comparison, the posterior mean moves from about `1.3333` to `1.6000` while its standard deviation falls from about `0.5774` to `0.4472`. Verify that the prior and observation stayed fixed. If prior precision also changed, record a second intervention before attributing the result to sensory precision.
+
+For each setting, record prior and observation values, both precisions, posterior mean and standard deviation, and whether the result came from a calculation or the simulator. If comparing a manual belief to the exact posterior, keep the same model and observation and record surprisal separately from the extra free energy.
+
 ## First check
 
 Start with the fixture’s two sensory precision settings on the same observation. Record which mean is closer to the observation and which posterior is narrower. If the local lab is unavailable, compute the pair by hand and label the values as calculated from the authored fixture.
