@@ -202,6 +202,38 @@ def strict_parser_example(
     return route, run
 
 
+def worked_case_values(runs: list[dict]) -> dict[str, str]:
+    """Project the measurements shown in the worked examples from passing receipts."""
+    passing = {run["id"]: run for run in runs if run["status"] == "pass"}
+    required = ("gnn-transition-axis-parity", "card-replay", "field-aggregate")
+    if missing := set(required) - passing.keys():
+        raise ValueError(f"worked examples require passing checks: {', '.join(sorted(missing))}")
+    axis, card, field = (passing[run_id]["metrics"] for run_id in required)
+    swap_error = min(axis["pymdp_swapped_max_abs_error"], axis["rxinfer_swapped_max_abs_error"])
+
+    def scientific(value: float) -> str:
+        coefficient, exponent = f"{value:.1e}".split("e")
+        if coefficient == "1.0":
+            return rf"10^{{{int(exponent)}}}"
+        return rf"{float(coefficient):g} \times 10^{{{int(exponent)}}}"
+
+    return {
+        "AXIS_POSTERIORS": ", ".join(f"{row[0]:.6f}" for row in axis["expected"]),
+        "AXIS_ERROR": scientific(axis["backend_max_abs_error"]),
+        "AXIS_TOLERANCE": scientific(axis["absolute_tolerance"]),
+        "AXIS_SWAP_BOUND": f"{math.floor(swap_error * 10_000) / 10_000:.4f}",
+        "CARD_SEED": str(card["seed"]),
+        "CARD_DECISIONS": str(card["gnn_decisions"]),
+        "CARD_FIRST_ACTION": card["first_action"],
+        "CARD_PAYOFF_ZERO": f"{card['payoffs']['0']:+g}",
+        "CARD_PAYOFF_ONE": f"{card['payoffs']['1']:+g}",
+        "FIELD_PAIRS": str(field["unique_pairs"]),
+        "FIELD_DIAGONAL": str(field["diagonal_pairs"]),
+        "FIELD_STAGE_COUNT": str(len(field["stage_completions"])),
+        "FIELD_CORRELATION": f"{field['dissertation_grant_words_pearson_r']:.6f}",
+    }
+
+
 def load_manuscript() -> Manuscript:
     inputs = {
         file: file.read_bytes()
@@ -260,6 +292,7 @@ def load_manuscript() -> Manuscript:
         "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
         "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
         "GNN_COMMAND": gnn_run["command"],
+        **worked_case_values(runs),
     }
 
     sections = sorted(path for path in SOURCE.glob("*.md") if re.match(r"^\d\d_", path.name))

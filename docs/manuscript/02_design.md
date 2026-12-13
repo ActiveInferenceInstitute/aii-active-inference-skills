@@ -1,12 +1,12 @@
 # Library design and catalogue methods {#sec:design}
 
-The corpus is the Institute's public repository inventory at the catalogue snapshot [@instituteledger]. Each repository entry records a task-oriented description, relevant path, source revision, expected result, and status. Further task profiles add distinctions that a repository-level listing would obscure. A single project can expose both an offline run and a connected workflow with different prerequisites and evidence. Archived projects remain identifiable and can support historical interpretation. The library's own entry identifies the catalogue as a resource.
+The corpus is the Institute's public repository inventory at the catalogue snapshot [@instituteledger]. Each repository entry records a task-oriented description, relevant path, expected result, and status. External repository entries also record the reviewed source revision. Further task profiles add distinctions that a repository-level listing would obscure. A single project can expose both an offline run and a connected workflow with different prerequisites and evidence. Archived projects remain identifiable and can support historical interpretation. The library's own entry identifies the catalogue as a resource.
 
 ## Units of description and validation
 
 | Unit | Question it answers | Fields to inspect |
 |:---|:---|:---|
-| Repository entry | Where is the upstream resource? | Repository, category, revision, path, and status |
+| Repository entry | Where is the upstream resource? | Repository, category, path, status, and external source revision |
 | Task profile | Which procedure fits the question and execution conditions? | Profile ID, skills, runtime, audience, duration, and bound run IDs |
 | Skill | What should a reader or agent do, produce, and verify? | Entry point, scope, inputs, outputs, direct prerequisites, and references |
 | Retained check | What actually happened under these conditions? | Run ID, skill ID, source revision, fixture digest, command, runtime, expected and observed outcomes |

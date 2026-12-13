@@ -6,6 +6,12 @@ The inventory enumerates every distributed skill. The fields are projected from 
 
 The core pack covers common learning, modeling, software, and verification work. The application pack applies procedures to games, federated aggregation, and a bounded ecological control example. The research-audit pack decomposes checks for structured assertions, published aggregates, and finite-model calculations. The CogSec evidence pack supplies methods for judging textual support and tracing claims. These last methods can be useful with public excerpts even where a numerical reproduction is unavailable. The machine-readable inventory retains exact input and output fields, reference paths, known task profiles and their qualification, and the IDs of each skill's retained checks.
 
-[Download the skill inventory](../skill-inventory.json) to compare tasks, prerequisites, source links, route qualifications, and evidence records programmatically.
+```{=html}
+<p><a href="../skill-inventory.json">Download the skill inventory</a> to compare tasks, prerequisites, source links, route qualifications, and evidence records programmatically.</p>
+```
+
+```{=latex}
+Download \href{skill-inventory.json}{the skill inventory} in the same artifact bundle to compare tasks, prerequisites, source links, route qualifications, and evidence records programmatically.
+```
 
 {{SKILL_INVENTORY}}
