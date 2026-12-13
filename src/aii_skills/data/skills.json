@@ -190,7 +190,7 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/scaffold-and-check.md": "34c113b6157993b18bf066eca4706d642976886f19e992336f38e2ddb6d029ff"
+        "references/scaffold-and-check.md": "50f11a37d39d018d664d16020ebd167192605de05d214b70c215574b00b94ba9"
       },
       "sha256": "99d4b5e525ae5dd9c84cd3dbec0c42a9b3b0585bbc5be8266777aea9798932d6",
       "sources": [
