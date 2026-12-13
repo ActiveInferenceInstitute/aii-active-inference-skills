@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = Path("src/aii_skills/data/skills")
 GUIDES = {"README.md", "AGENTS.md"}
+SOURCE_DIRS = {".aii", "definitions", "docs", "evidence", "scripts", "src", "tests"}
 LINK = re.compile(r"\[[^\]\n]+\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
@@ -28,8 +29,14 @@ def indexed_paths(root: Path) -> set[Path]:
         return {Path(name.decode()) for name in raw.split(b"\0") if name}
     if not (root / "PKG-INFO").is_file():
         raise ValueError("expected a Git checkout or an unpacked source distribution")
-    # Source distributions omit CI and Git metadata. Check what they actually ship.
-    return {path.relative_to(root) for path in root.rglob("*") if path.is_file()}
+    # Source distributions omit Git metadata. Limit the scan to source trees so
+    # installing or running tools in an unpacked distribution leaves the check usable.
+    paths = {path.relative_to(root) for path in root.iterdir() if path.is_file()}
+    for name in SOURCE_DIRS:
+        for directory, children, files in (root / name).walk():
+            children[:] = [child for child in children if child != "__pycache__"]
+            paths.update((directory / file).relative_to(root) for file in files)
+    return paths
 
 
 def content_lines(path: Path) -> list[str]:
