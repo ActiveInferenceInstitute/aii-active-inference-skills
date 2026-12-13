@@ -168,6 +168,8 @@ def build(out: Path, clients: dict[str, str | None]) -> None:
             deliverables / "active-inference-skills.pdf",
         )
         archive(MANUSCRIPT, deliverables / "active-inference-skills-manuscript.zip")
+        explorer = deliverables / "active-inference-skills-explorer.html"
+        run(sys.executable, "scripts/build_skill_explorer.py", "--out", str(explorer))
         (deliverables / "release.json").write_text(
             json.dumps(
                 {
@@ -175,6 +177,7 @@ def build(out: Path, clients: dict[str, str | None]) -> None:
                     "revision": revision,
                     "skill_bundles": bundles,
                     "client_discovery": checks,
+                    "catalog_explorer": {"file": explorer.name, "sha256": digest(explorer)},
                 },
                 indent=2,
             )

@@ -9,16 +9,16 @@ import os
 import re
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from catalog_output import apply, changes, managed_path  # noqa: E402
+
 from aii_skills.catalog import (  # noqa: E402
-    CATEGORIES,
     Catalog,
-    compare_generated,
     reference_paths,
-    repository_url,
     rows,
     validate_skill,
     verify_reference_links,
@@ -83,51 +83,6 @@ def skill_guides(
     return files
 
 
-def markdown_catalog(repositories: list[dict], profiles: list[dict]) -> str:
-    sections = [
-        "# Public repository routes\n",
-        "Each route names a task and points to a source at a reviewed revision. "
-        "Use the linked skills to plan the work and open their evidence records for observed results.\n",
-    ]
-    titles = {
-        "learn": "Learn and teach",
-        "model": "Model and implement",
-        "apply": "Apply active inference",
-        "audit": "Research and audit",
-        "maintain": "Maintain the ecosystem",
-    }
-    for category in CATEGORIES:
-        sections.append(f"## {titles[category]}\n")
-        for row in repositories:
-            if row["status"] == "archived" or row["category"] != category:
-                continue
-            name = row["name"].split("/", 1)[1]
-            links = ", ".join(f"`{skill}`" for skill in row["skills"])
-            sections.append(
-                f"- **{name}**. {row['task']} {row['expected']} "
-                f"Skills {links}. [Source]({repository_url(row)})"
-            )
-        sections.append("")
-    sections.append("## Specific task profiles\n")
-    for profile in profiles:
-        if profile["id"].startswith("repo-"):
-            continue
-        entry = {**profile, "name": profile["repository"]}
-        linked_runs = ", ".join(f"`{run}`" for run in profile["evidence"])
-        evidence = f" Recorded evidence {linked_runs}." if linked_runs else ""
-        sections.append(
-            f"- **{profile['id']}**. {profile['task']}{evidence} [Source]({repository_url(entry)})"
-        )
-    sections.append("\n## Historical repositories\n")
-    for row in repositories:
-        if row["status"] == "archived":
-            migration = f" [Successor]({row['migration_url']})" if row.get("migration_url") else ""
-            sections.append(
-                f"- {row['name'].split('/', 1)[1]}. [Archived source]({repository_url(row)}){migration}"
-            )
-    return "\n".join(sections) + "\n"
-
-
 def build_profiles(repositories: list[dict], authored: list[dict], runs: list[dict]) -> list[dict]:
     public = {row["name"]: row for row in repositories if row["status"] != "archived"}
     receipts = {run["id"]: run for run in runs}
@@ -177,7 +132,7 @@ def build_profiles(repositories: list[dict], authored: list[dict], runs: list[di
     return sorted(profiles, key=lambda profile: profile["id"])
 
 
-def build(root: Path, *, check: bool) -> None:
+def collect_outputs(root: Path) -> dict[Path, str]:
     data = root / "src/aii_skills/data"
     outputs: dict[Path, str] = {}
     packs: dict[str, list[str]] = {
@@ -251,17 +206,121 @@ def build(root: Path, *, check: bool) -> None:
         raise ValueError(f"Routing aliases name unknown skills: {sorted(unknown)}")
     profiles = build_profiles(repositories, routing["routes"], runs)
     outputs[data / "routes.json"] = json_document({"schema": "aii-routes/v1", "routes": profiles})
-    outputs[root / "docs/reference/repository-routes.md"] = markdown_catalog(repositories, profiles)
     outputs[data / "LICENSE"] = (root / "LICENSE").read_text(encoding="utf-8")
-    for path, content in outputs.items():
-        if check:
-            diff = compare_generated(path, content)
-            if diff:
-                raise ValueError(f"Generated file is stale\n{diff[:4000]}")
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
-    print(json.dumps(Catalog(data).verify(), sort_keys=True))
+    return outputs
+
+
+def admit_catalog(root: Path, outputs: dict[Path, str]) -> tuple[dict, dict[Path, str]]:
+    """Validate candidate runtime bytes before rendering docs or changing any output."""
+    from catalog_views import markdown_evidence, markdown_routes, project
+
+    data = root / "src/aii_skills/data"
+    repository_bytes = (data / "repositories.json").read_bytes()
+    with TemporaryDirectory(prefix="aii-catalog-check-") as scratch:
+        staged = Path(scratch)
+        (staged / "repositories.json").write_bytes(repository_bytes)
+        for path, content in outputs.items():
+            if path.is_relative_to(data):
+                target = staged / path.relative_to(data)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(content, encoding="utf-8")
+        catalog = Catalog(staged)
+        verification = catalog.verify()
+        view = project(catalog)
+        reference = root / "docs/reference"
+        docs = {
+            reference / "repository-routes.md": markdown_routes(view),
+            reference / "catalog-evidence.md": markdown_evidence(view),
+        }
+    return verification, docs
+
+
+def previous_skill_hashes(root: Path, stale: set[Path]) -> dict[Path, str]:
+    """Establish deletion authority from prior packaged content and guide recipes."""
+    if not stale:
+        return {}
+    data = root / "src/aii_skills/data"
+    prior_file = data / "skills.json"
+    managed_path(root, prior_file)
+    if not prior_file.is_file():
+        return {}
+    prior = rows(data, "skills.json", "aii-skills/v1", "skills")
+    hashes: dict[Path, str] = {}
+    for skill in prior:
+        validate_skill(skill)
+        pack = skill["pack"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", pack):
+            raise ValueError(f"Invalid prior pack name: {pack}")
+        slug = skill["id"]
+        folder = data / "skills" / slug
+        references = skill.get("reference_sha256", {})
+        hashes[folder / "SKILL.md"] = skill["sha256"]
+        for name, digest in references.items():
+            if not re.fullmatch(r"references/[a-z0-9]+(?:-[a-z0-9]+)*\.md", name):
+                raise ValueError(f"Invalid prior reference path: {name}")
+            hashes[folder / name] = digest
+        if any(
+            path.name in {"README.md", "AGENTS.md"} and path.is_relative_to(folder)
+            for path in stale
+        ):
+            owned_references = {}
+            for name, digest in sorted(references.items()):
+                path = folder / name
+                managed_path(root, path)
+                if not path.is_file():
+                    break
+                content = path.read_bytes()
+                if hashlib.sha256(content).hexdigest() != digest:
+                    break
+                owned_references[name] = content.decode("utf-8")
+            else:
+                manifest = root / "definitions" / pack / slug / "skill.json"
+                for path, content in skill_guides(
+                    folder, manifest, skill["title"], owned_references
+                ).items():
+                    hashes[path] = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    return hashes
+
+
+def existing_skill_outputs(root: Path) -> set[Path]:
+    skills = root / "src/aii_skills/data/skills"
+    managed_path(root, skills, directory=True)
+    present: set[Path] = set()
+    if not skills.is_dir():
+        return present
+    for folder in skills.iterdir():
+        if folder.name in {"README.md", "AGENTS.md"}:
+            continue
+        managed_path(root, folder, directory=True)
+        for name in ("SKILL.md", "README.md", "AGENTS.md"):
+            path = folder / name
+            managed_path(root, path)
+            if path.exists():
+                present.add(path)
+        references = folder / "references"
+        managed_path(root, references, directory=True)
+        if references.exists():
+            for path in references.iterdir():
+                managed_path(root, path)
+                present.add(path)
+    return present
+
+
+def build(root: Path, *, check: bool) -> None:
+    outputs = collect_outputs(root)
+    verification, docs = admit_catalog(root, outputs)
+    outputs.update(docs)
+    stale = existing_skill_outputs(root) - outputs.keys()
+    plan, protected = changes(root, outputs, stale, previous_skill_hashes(root, stale))
+    if protected or (check and plan):
+        diagnostics = [
+            f"preserve unverified obsolete file {path.relative_to(root)}" for path in protected
+        ]
+        diagnostics.extend(f"{item.action} {item.path.relative_to(root)}" for item in plan)
+        raise ValueError("Catalog output needs review\n" + "\n".join(diagnostics[:24]))
+    if not check:
+        apply(root, plan)
+    print(json.dumps(verification, sort_keys=True))
 
 
 def main() -> int:
