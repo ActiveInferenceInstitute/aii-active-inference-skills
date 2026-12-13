@@ -4,3 +4,7 @@
 2. Read `data/matrix_summary.json`, `data/evidence.json` and `data/length_structure.json` directly from the archive. Confirm that the raw matrix digest matches the evidence record. Record the upstream study revision independently of the repository checkout.
 3. Confirm the matrix contains one row for each ordered pair of the 31 field IDs, including all 31 diagonal pairs. Check type and presence of per-stage measurements and compare derived completion counts for shift, outline, dissertation, and grant with the evidence report.
 4. Independently compute one length summary over the exact matched population defined in the deposit. Include the sample count, units, aggregation method, and tolerance. Keep reciprocal pairs and shared field membership in mind when interpreting an aggregate.
+
+## Compare with the retained check
+
+The catalogue receipt `field-aggregate` for the [versioned Zenodo deposit](https://doi.org/10.5281/zenodo.24878255) records 961 unique ordered pairs, including 31 diagonal pairs, and 961 completed records at each of the four stages. It records Pearson `r = 0.24090223421677023` for the matched dissertation and grant word lengths, which rounds to the deposited `0.24`. Compare these values only after verifying the archive and raw matrix digests. Report any mismatch with its exact member, aggregation population and precision.

@@ -14,7 +14,7 @@ Inside the Skills checkout, use the local scaffold to preview a new skill's path
 uv run --locked aii-skills author aii-example-perception --title "Explain a perception result" --category learn --source https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md --dry-run
 ```
 
-Run the same command without `--dry-run` after reviewing the destination. Edit its `skill.json` and `workflow.md` under `definitions/<pack>/<id>/`. Describe when to use the skill, the inputs required, hard prerequisites, the exact upstream entry point, the expected result, and the interpretation the evidence supports. Keep workflows usable when exported individually. Teach from a small fixture and tell the reader which steps are optional or need another runtime, network access, authorization, or original input. [Agent Skills specification](https://agentskills.io/specification)
+Run the same command without `--dry-run` after reviewing the destination. Edit its `skill.json` and `workflow.md` under `definitions/<pack>/<id>/`. The draft also creates reader and maintainer guides for the skill and its references, with one linked example to replace with your worked case. Describe when to use the skill, the inputs required, hard prerequisites, the exact upstream entry point, the expected result, and the interpretation the evidence supports. Keep workflows usable when exported individually. Teach from a small fixture and tell the reader which steps are optional or need another runtime, network access, authorization, or original input. [Agent Skills specification](https://agentskills.io/specification)
 
 ## Check the draft
 

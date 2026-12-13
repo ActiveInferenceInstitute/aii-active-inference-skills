@@ -16,6 +16,10 @@ Obtain the original study ZIP from the versioned Zenodo record. Work with origin
 
 Treat stored text artifact hashes as identifiers. Use the public numerical fields for the audit. External model execution and regeneration of the underlying grant or dissertation drafts require separate access and evidence.
 
+## First check
+
+For an aggregate audit, start with the deposited matrix and compare the verified archive and matrix digests, the 961 ordered pairs including 31 diagonal pairs, and the rounded correlation of 0.24. If either digest disagrees, stop and record the mismatching member before examining the totals.
+
 ## Choose a reference
 
 - [Audit the deposited transfer matrix](references/deposited-matrix.md). Open for the inspected archive digest, member paths, and pair-count checks.
