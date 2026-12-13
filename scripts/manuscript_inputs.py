@@ -359,6 +359,7 @@ def load_manuscript() -> Manuscript:
         "scripts/manuscript_figures.py",
         "scripts/manuscript_plates.py",
         "scripts/manuscript_skill_inventory.py",
+        "scripts/visual_theme.py",
         "scripts/worked_visuals.py",
         "src/aii_skills/catalog.py",
         "src/aii_skills/routing.py",
