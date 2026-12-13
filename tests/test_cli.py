@@ -29,7 +29,7 @@ def test_catalog_order_and_pack_selection(capsys):
         "aii-cogsec-claim-provenance",
         "aii-cogsec-source-credibility",
     }
-    assert set(row["pack"] for row in skills) >= {
+    assert {row["pack"] for row in skills} >= {
         "applications",
         "cogsec-evidence",
         "core",

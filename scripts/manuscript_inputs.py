@@ -124,11 +124,15 @@ def evidence_summary(runs: list[dict], profiles: list[dict], skills: list[dict])
         (
             "| Unit | Recorded scope |",
             "|:---|:---|",
-            f"| Checks | {run_counts['pass']} pass, {run_counts['fail']} fail, "
-            f"{run_counts['unavailable']} unavailable |",
+            (
+                f"| Checks | {run_counts['pass']} pass, {run_counts['fail']} fail, "
+                f"{run_counts['unavailable']} unavailable |"
+            ),
             f"| Skill IDs | {evidenced} of {len(skills)} have a recorded check |",
-            f"| Route profiles | {profile_counts['pass']} pass, {profile_counts['fail']} fail, "
-            f"{profile_counts['unavailable']} unavailable, {profile_counts['reference']} reference |",
+            (
+                f"| Route profiles | {profile_counts['pass']} pass, {profile_counts['fail']} fail, "
+                f"{profile_counts['unavailable']} unavailable, {profile_counts['reference']} reference |"
+            ),
             f"| Runtime | {unspecified} of {len(profiles)} route profiles do not declare one |",
         )
     )
