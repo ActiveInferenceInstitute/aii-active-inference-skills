@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Added worked checks and stop conditions for all 24 skills, with 34 on-demand reference modules across all three install layouts.
+- Scoped filtered CLI evidence to eligible routes and added checksum-verified offline reference reading.
+- Added staged catalog validation, safe retirement of obsolete generated references, and contributor scaffolding for folder guides and starter references.
+- Added linked guides and an offline explorer covering 74 task routes, 24 skills, and 25 retained run records.
+- Revised the tagged manuscript with three graphical abstracts and added worked Gaussian, categorical, and policy precision visuals from committed fixtures.
+
 ## 0.2.0
 
 - Added task-level routes with source-bound qualification, audience and time filters, and explanations for ranking.

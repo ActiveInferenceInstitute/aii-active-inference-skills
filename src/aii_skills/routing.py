@@ -10,11 +10,59 @@ AUDIENCES = ("beginner", "intermediate", "advanced", "educator", "researcher", "
 RUNTIMES = ("no-install", "local", "connected")
 KINDS = ("skills", "repositories")
 WORDS = re.compile(r"[a-z0-9]+")
-COMMON = set(
-    "a an and are as at be by can do does for from get how i in is it learn me my of on or "
-    "our please show the then this to use want what when where which with you your active "
-    "inference model models project repository check data run using".split()
-)
+COMMON = {
+    "a",
+    "active",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "by",
+    "can",
+    "check",
+    "data",
+    "do",
+    "does",
+    "for",
+    "from",
+    "get",
+    "how",
+    "i",
+    "in",
+    "inference",
+    "is",
+    "it",
+    "learn",
+    "me",
+    "model",
+    "models",
+    "my",
+    "of",
+    "on",
+    "or",
+    "our",
+    "please",
+    "project",
+    "repository",
+    "run",
+    "show",
+    "the",
+    "then",
+    "this",
+    "to",
+    "use",
+    "using",
+    "want",
+    "what",
+    "when",
+    "where",
+    "which",
+    "with",
+    "you",
+    "your",
+}
 
 
 def normalized(text: str) -> str:
