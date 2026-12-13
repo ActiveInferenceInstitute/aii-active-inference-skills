@@ -264,6 +264,7 @@ def draw_graphical_abstracts(
                 f"The fixture SHA-256 is {learning_run['fixture_sha256']}. Recorded command: "
                 f"{learning_run['command']}. Expected result: {learning_run['expected']} "
                 f"Observed result: {learning_run['observed']} "
+                f"The recorded absolute tolerance is {lessons.tolerance:.0e}. "
                 "The result applies to the fixed exercises. Human learning outcomes were not measured."
             ),
         },
