@@ -1,5 +1,5 @@
-# Institute sidecar
+# Institute metadata
 
-[`config.yaml`](config.yaml) records public project metadata, source relationships, and local commands. [`readiness.json`](readiness.json) declares the Python library tier. The baseline identifies the commit evaluated against the published Institute standard.
+The Institute readiness standard consumes this sidecar. Use [config.yaml](config.yaml) for the public project metadata, source relationships, and validation commands. Use [readiness.json](readiness.json) to identify the Python library tier and the revision previously assessed.
 
-Use the [public readiness standard](https://github.com/ActiveInferenceInstitute/.github/tree/main/standards) and its checker to evaluate the repository. The catalog and skills work independently of InstituteOS.
+The catalog and skills run independently of InstituteOS. See the [public readiness standard](https://github.com/ActiveInferenceInstitute/.github/tree/main/standards) for the assessment procedure.

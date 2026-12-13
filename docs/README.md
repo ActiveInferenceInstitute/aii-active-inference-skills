@@ -1,11 +1,10 @@
-# Documentation
+# Active Inference Skills documentation
 
-- [Install and export skills](guides/installation.md)
-- [Follow a learning path](guides/learning-paths.md)
-- [Find a public repository route](reference/repository-routes.md)
-- [Catalog, intake, and evidence formats](reference/architecture.md)
-- [Replay the launch examples](../evidence/README.md)
-- [Build the manuscript](manuscript/README.md)
-- [Contribute changes](../CONTRIBUTING.md)
-- [Build and publish a release](reference/release.md)
-- [Follow-up work](reference/follow-up.md)
+| Goal | Guide |
+| --- | --- |
+| Install and use the library | [Installation and discovery](guides/installation.md) |
+| Plan a lesson | [Learning paths](guides/learning-paths.md) |
+| Find an upstream workflow | [Repository routes](reference/repository-routes.md) |
+| Understand and maintain the catalog | [Architecture](reference/architecture.md) and [release process](reference/release.md) |
+| Read or render the manuscript | [Manuscript sources and tools](manuscript/README.md) |
+| Inspect or replay a check | [Evidence guide](../evidence/README.md) |
