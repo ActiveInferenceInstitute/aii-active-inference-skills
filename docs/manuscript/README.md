@@ -12,7 +12,7 @@ The public release includes a [published PDF](https://github.com/ActiveInference
 | 4 | [Evidence coverage](00c_evidence.md) | What retained checks cover and how to read that scope |
 | 5 | [Written abstract](00_abstract.md) | The library's scope, contribution, and evidence limits |
 
-Continue with [library design](02_design.md), [workflows](03_workflows.md), [recorded observations](04_evidence.md), [reproduction](05_reproduction.md), and [limitations](06_limitations.md). The [run ledger](../../evidence/runs.json) carries the exact records underlying the selected figures. [Plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
+Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of all 24 skills. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
 
 ## Check and render
 
@@ -31,7 +31,7 @@ npm exec --yes --package npm@11.20.0 -- npm ci --ignore-scripts --prefix ../temp
 ../template/.venv/bin/python scripts/render_manuscript.py --template-dir ../template
 ```
 
-The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages, the figure alternative text in the tagged PDF, and the local resources and alternatives in the HTML. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The PDF, catalog and route snapshots, complete linked ledger, retained learning fixture and observation, and licenses are also under `dist/manuscript/`. See the [worked visual guide](../guides/worked-visuals.md) to interpret the three learning examples. The render receipt records the source revision and worktree state when available, the toolchain, and SHA-256 hashes of inputs and artifacts.
+The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages, the tagged figure descriptions, and the author details and local resources in the HTML. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The bundle includes the PDF, the full run ledger, catalog and route snapshots, a machine-readable `skill-inventory.json`, the retained learning fixture and observation, and licenses. See the [worked visual guide](../guides/worked-visuals.md) to interpret the three learning examples. The render receipt records the source revision, toolchain, and SHA-256 hashes of inputs and artifacts.
 
 To enable the local MathJax speech worker in Chromium when reviewing the offline HTML, serve the extracted bundle on loopback and open `http://127.0.0.1:8000/web/index.html`. The worker uses files from the bundle.
 
