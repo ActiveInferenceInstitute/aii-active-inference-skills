@@ -4,6 +4,10 @@ The current inventory records **{{ACTIVE_COUNT}}** active, **{{ARCHIVED_COUNT}}*
 
 ![Repository entries by assigned category and recorded status. The source is the packaged public repository catalogue.](../figures/repository-coverage.png){#fig:repository-coverage width=90%}
 
+```{=latex}
+\FloatBarrier
+```
+
 ## Recorded checks
 
 The evidence ledger contains **{{RUN_COUNT}}** recorded checks spanning **{{EVIDENCED_SKILL_COUNT}}** distinct skill IDs. Every pass summarizes an observed match under a recorded fixture and environment. The tested cases represent the selected release checks, so this count has no statistical interpretation as a population estimate. The full ledger provides both expected and observed values, including recorded failures or unavailable checks when present.
@@ -14,4 +18,4 @@ The active-inference language model trace gives one example of what a recorded r
 
 {{RUN_TABLE}}
 
-The figure sources and ledger are distributed with the artifact bundle. Technical outcomes are limited to the dated or revision-specific run records. Comparisons across libraries require aligning model assumptions, fixtures, and output criteria before interpreting results.
+The figures and their descriptions, the catalog snapshot, and the ledger are distributed with the artifact bundle. The public source includes the figure generation code. Technical outcomes are limited to the dated or revision-specific run records. Comparisons across libraries require aligning model assumptions, fixtures, and output criteria before interpreting results.

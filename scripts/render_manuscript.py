@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import importlib
 import importlib.metadata
@@ -19,25 +20,40 @@ import tomllib
 from collections import Counter
 from dataclasses import dataclass
 from html.parser import HTMLParser
+from io import BytesIO
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from manuscript_plates import (
+    GNN_ROUTE,
+    GNN_RUN,
+    PLATES,
+    FigureDescription,
+    draw_graphical_abstracts,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs" / "manuscript"
 CATALOGUE = ROOT / "src" / "aii_skills" / "data" / "repositories.json"
 EVIDENCE = ROOT / "evidence" / "runs.json"
 ROUTES = ROOT / "src/aii_skills/data/routes.json"
+SKILLS = ROOT / "src/aii_skills/data/skills.json"
+COVER = Path("assets/cover.png")
 PROJECT = ROOT / "pyproject.toml"
 OUTPUT = ROOT / "dist" / "manuscript"
 TEMPLATE_VERSION = "5.0.0"
 TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
-SECTION = re.compile(r"^# .+ \{#(sec:[a-z-]+)\}$", re.MULTILINE)
+SECTION = re.compile(r"^# .+ \{#(sec:[a-z-]+)(?: \.unnumbered)?\}$", re.MULTILINE)
 CITE = re.compile(r"@([a-zA-Z][a-zA-Z0-9_-]+)")
 HEX_DIGEST = re.compile(r"[a-f0-9]{64}")
 PANDOC_POLYFILL = re.compile(
     r'(?m)^[ \t]*<script src="https://polyfill\.io/v3/polyfill\.min\.js\?features=es6">'
     r"</script>\n?"
+)
+LOCAL_MATHJAX = re.compile(
+    r'(?P<src>src="(?P<path>assets/mathjax-[0-9.]+/mathjax/tex-chtml\.js)")'
+    r' integrity="sha384-(?P<integrity>[A-Za-z0-9+/=]+)" crossorigin="anonymous"'
 )
 REPO_CATEGORIES = ("learn", "model", "apply", "audit", "maintain")
 REPO_STATES = ("active", "archived", "self")
@@ -50,8 +66,11 @@ class Manuscript:
     contents: dict[str, str]
     repositories: list[dict]
     runs: list[dict]
-    catalogue_json: bytes
-    evidence_json: bytes
+    skills: list[dict]
+    gnn_route: dict
+    gnn_run: dict
+    cover: bytes
+    json_assets: dict[str, bytes]
     version: str
     inputs: dict[str, str]
 
@@ -134,8 +153,32 @@ def run_table(runs: list[dict]) -> str:
     return "\n".join([*heading, *rows])
 
 
+def strict_parser_example(
+    routes: list[dict], runs: list[dict], skills: list[dict]
+) -> tuple[dict, dict]:
+    """Bind frontmatter claims to a passing route, skill, and recorded result."""
+    route = next((record for record in routes if record["id"] == GNN_ROUTE), None)
+    run = next((record for record in runs if record["id"] == GNN_RUN), None)
+    if (
+        route is None
+        or run is None
+        or run["status"] != "pass"
+        or run["id"] not in route["evidence"]
+        or run["skill_id"] not in route["skills"]
+        or run["skill_id"] not in {skill["id"] for skill in skills}
+        or run["revision"] != route["revision"]
+        or not re.fullmatch(r"[a-f0-9]{40}", run["revision"])
+    ):
+        raise ValueError("the graphical abstracts require a matching passing strict GNN check")
+    for metric in ("variables", "connections"):
+        value = run["metrics"].get(metric)
+        if type(value) is not int or value < 0:
+            raise ValueError(f"the recorded strict GNN check requires a nonnegative {metric} count")
+    return route, run
+
+
 def load_manuscript() -> Manuscript:
-    inputs = {file: file.read_bytes() for file in (PROJECT, CATALOGUE, EVIDENCE, ROUTES)}
+    inputs = {file: file.read_bytes() for file in (PROJECT, CATALOGUE, EVIDENCE, ROUTES, SKILLS)}
     version = tomllib.loads(inputs[PROJECT].decode())["project"]["version"]
     repositories = read_records(inputs[CATALOGUE], "aii-repositories/v1", "repositories", "name")
     runs = read_records(inputs[EVIDENCE], "aii-evidence/v1", "runs", "id")
@@ -146,6 +189,25 @@ def load_manuscript() -> Manuscript:
         bool(route["evidence"]) and set(route["evidence"]) <= passed for route in routes
     )
     language_trace(runs)
+    skills = read_records(inputs[SKILLS], "aii-skills/v1", "skills", "id")
+    if {skill["pack"] for skill in skills} != {
+        "core",
+        "applications",
+        "research-audit",
+        "cogsec-evidence",
+    }:
+        raise ValueError("update the skill packaging plate when the pack roster changes")
+    gnn_route, gnn_run = strict_parser_example(routes, runs, skills)
+    cover_path = SOURCE / COVER
+    if cover_path.is_symlink() or not cover_path.is_file():
+        raise ValueError(f"the manuscript cover must be a regular source file: {COVER}")
+    cover = cover_path.read_bytes()
+    if not cover.startswith(bytes.fromhex("89504e470d0a1a0a")):
+        raise ValueError("the manuscript cover must be a PNG")
+    inputs[cover_path] = cover
+    for name in ("LICENSE", "NOTICE"):
+        path = ROOT / name
+        inputs[path] = path.read_bytes()
     for record in repositories:
         if record.get("category") not in REPO_CATEGORIES or record.get("status") not in REPO_STATES:
             raise ValueError(f"{record['name']} has an unknown repository category or status")
@@ -163,11 +225,22 @@ def load_manuscript() -> Manuscript:
         "PASS_COUNT": str(sum(run["status"] in {"pass", "passed"} for run in runs)),
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_TABLE": run_table(runs),
+        "SKILL_COUNT": str(len(skills)),
+        "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
+        "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
+        "GNN_COMMAND": gnn_run["command"],
     }
 
     sections = sorted(path for path in SOURCE.glob("*.md") if re.match(r"^\d\d_", path.name))
-    if len(sections) < 2 or not sections[-1].name.startswith("99_"):
-        raise ValueError("the numbered manuscript must end with a references section")
+    if (
+        len(sections) < 2
+        or sections[0].name != "00_abstract.md"
+        or not sections[-1].name.startswith("99_")
+    ):
+        raise ValueError(
+            "numbered manuscript sources must start with the abstract and end with references"
+        )
+    plates = [SOURCE / name for name in PLATES]
     labels = set()
     citations = set()
     contents = {}
@@ -181,7 +254,7 @@ def load_manuscript() -> Manuscript:
         return values[name]
 
     supplemental = [SOURCE / name for name in ("config.yaml", "preamble.md", "references.bib")]
-    for path in [*sections, *supplemental]:
+    for path in [*plates, *sections, *supplemental]:
         inputs[path] = path.read_bytes()
         source = inputs[path].decode()
         if path.suffix == ".bib":
@@ -196,6 +269,19 @@ def load_manuscript() -> Manuscript:
                 raise ValueError(f"{path.name} requires exactly one unique section label")
             labels.update(headings)
             citations.update(CITE.findall(contents[path.name]))
+        if path in plates:
+            figure = PLATES[path.name]
+            if not re.fullmatch(
+                r"#[^\n]+\n\n!\[[^\n]+\]\(\.\./figures/"
+                + re.escape(figure)
+                + r"\.png\)\{#fig:"
+                + re.escape(figure)
+                + r"\}\s*",
+                contents[path.name],
+            ):
+                raise ValueError(
+                    f"{path.name} requires one heading and one labeled {figure} figure"
+                )
     if unused := values.keys() - used:
         raise ValueError(f"unused manuscript variables: {', '.join(sorted(unused))}")
     bibliography = re.findall(r"@\w+\{([^,\s]+),", contents["references.bib"])
@@ -203,13 +289,20 @@ def load_manuscript() -> Manuscript:
         raise ValueError(
             f"citation or bibliography mismatch: {sorted(citations ^ set(bibliography))}"
         )
-    inputs[Path(__file__).resolve()] = Path(__file__).read_bytes()
+    for path in (
+        Path(__file__).resolve(),
+        Path(__file__).with_name("manuscript_plates.py").resolve(),
+    ):
+        inputs[path] = path.read_bytes()
     return Manuscript(
         contents,
         repositories,
         runs,
-        inputs[CATALOGUE],
-        inputs[EVIDENCE],
+        skills,
+        gnn_route,
+        gnn_run,
+        cover,
+        {path.name: inputs[path] for path in (CATALOGUE, EVIDENCE, ROUTES, SKILLS)},
         version,
         {str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
     )
@@ -219,7 +312,7 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
-def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, str]:
+def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDescription]:
     matplotlib = importlib.import_module("matplotlib")
     matplotlib.use("Agg")
     plt = importlib.import_module("matplotlib.pyplot")
@@ -302,27 +395,39 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, str]:
     )
     save(figure, "language-trace.png")
 
-    descriptions = {
-        "repository-coverage": ". ".join(
-            f"{category.title()}: "
-            + ", ".join(f"{counts[category, state]} {state}" for state in REPO_STATES)
-            for category in REPO_CATEGORIES
-        ),
-        "language-trace": f"For {word}: "
-        + ", ".join(
-            f"position {index} {letter.upper()} yields {phone} at {probability:.3f}"
-            for index, (letter, phone, probability) in enumerate(
-                zip(word, phones, probabilities, strict=True), 1
-            )
-        )
-        + ".",
-    }
+    descriptions = draw_graphical_abstracts(
+        directory, route=manuscript.gnn_route, run=manuscript.gnn_run, skills=manuscript.skills
+    )
+    descriptions.update(
+        {
+            "repository-coverage": {
+                "alt_text": "Stacked bars show repository entries by primary category and catalog status.",
+                "long_description": ". ".join(
+                    f"{category.title()}: "
+                    + ", ".join(f"{counts[category, state]} {state}" for state in REPO_STATES)
+                    for category in REPO_CATEGORIES
+                )
+                + ".",
+            },
+            "language-trace": {
+                "alt_text": f"Horizontal bars show the highest-probability phone per position in {word}.",
+                "long_description": f"For {word}: "
+                + ", ".join(
+                    f"position {index} {letter.upper()} yields {phone} at {probability:.3f}"
+                    for index, (letter, phone, probability) in enumerate(
+                        zip(word, phones, probabilities, strict=True), 1
+                    )
+                )
+                + ".",
+            },
+        }
+    )
     write_json(
         directory / "figure_registry.json",
         {
             "figures": [
-                {"label": f"fig:{name}", "filename": f"{name}.png", "alt_text": alt}
-                for name, alt in descriptions.items()
+                {"label": f"fig:{name}", "filename": f"{name}.png", **description}
+                for name, description in descriptions.items()
             ],
         },
     )
@@ -352,8 +457,19 @@ class WebAssets(HTMLParser):
     def __init__(self, root: Path):
         super().__init__()
         self.root = root
+        self.ids: list[str] = []
+        self.images: dict[str, str] = {}
+        self.text: list[str] = []
+
+    def handle_data(self, data: str) -> None:
+        self.text.append(data)
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if identifier := attributes.get("id"):
+            self.ids.append(identifier)
+        if tag == "img" and (source := attributes.get("src")):
+            self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
             if value is None or (key != "src" and (tag, key) != ("link", "href")):
                 continue
@@ -365,28 +481,115 @@ class WebAssets(HTMLParser):
                 raise ValueError(f"HTML references a missing asset: {value}")
 
 
-def verify_bundle(bundle: Path, figure_alts: dict[str, str]) -> int:
+def prepare_offline_html(html: Path) -> None:
+    """Check Template's local MathJax checksum and enable direct file opening."""
+
+    def local_script(match: re.Match[str]) -> str:
+        script = (html.parent / match["path"]).read_bytes()
+        sha384 = base64.b64encode(hashlib.sha384(script).digest()).decode("ascii")
+        if sha384 != match["integrity"]:
+            raise ValueError("Template's local MathJax file does not match its integrity digest")
+        # File URLs have opaque origins. SRI-bearing scripts require a CORS response
+        # even when the script is in the same unzipped artifact.
+        return match["src"]
+
+    rendered = PANDOC_POLYFILL.sub("", html.read_text(encoding="utf-8"))
+    rendered, substitutions = LOCAL_MATHJAX.subn(local_script, rendered)
+    if substitutions != 1:
+        raise ValueError("could not verify the one local MathJax resource")
+    html.write_text(rendered, encoding="utf-8")
+
+
+def verify_bundle(
+    bundle: Path,
+    manuscript: Manuscript,
+    figures: dict[str, FigureDescription],
+    cover_alt: str,
+) -> int:
     pypdf = importlib.import_module("pypdf")
+    image = importlib.import_module("PIL.Image")
     pdf = pypdf.PdfReader(bundle / "active-inference-skills.pdf")
-    pdf_text = " ".join(page.extract_text() for page in pdf.pages)
+    if len(pdf.pages) < 5:
+        raise ValueError("PDF does not contain the cover, three plates, and the written abstract")
+    page_text = [" ".join(page.extract_text().split()) for page in pdf.pages]
+    for token in ("Active Inference Skills", "Active Inference Institute", "A portable library"):
+        if token not in page_text[0]:
+            raise ValueError(f"PDF cover is missing selectable text: {token}")
+    if len(pdf.pages[0].images) != 1:
+        raise ValueError("PDF cover must contain one illustration")
+    actual_cover = pdf.pages[0].images[0].image.convert("RGB")
+    with image.open(BytesIO(manuscript.cover)) as authored_cover:
+        expected_cover = authored_cover.convert("RGB")
+    if (
+        actual_cover.size != expected_cover.size
+        or actual_cover.tobytes() != expected_cover.tobytes()
+    ):
+        raise ValueError("PDF does not embed the authored cover illustration")
+    for index, (source, name) in enumerate(PLATES.items(), 1):
+        heading = (
+            manuscript.contents[source].splitlines()[0].removeprefix("# ").removesuffix(" {-}")
+        )
+        if heading not in page_text[index] or len(pdf.pages[index].images) != 1:
+            raise ValueError(f"PDF page {index + 1} is missing its plate: {heading}")
+        actual = pdf.pages[index].images[0].image.convert("RGB")
+        with image.open(bundle / "figures" / f"{name}.png") as source_image:
+            expected = source_image.convert("RGB")
+        if actual.size != expected.size or actual.tobytes() != expected.tobytes():
+            raise ValueError(f"PDF page {index + 1} does not embed the staged plate: {name}")
+    abstract_start = " ".join(manuscript.contents["00_abstract.md"].split("\n\n")[1].split()[:6])
+    if "Abstract" not in page_text[4] or abstract_start not in page_text[4]:
+        raise ValueError("the written abstract must start on physical PDF page 5")
+    if not pdf.outline:
+        raise ValueError("PDF section bookmarks are missing")
+
     html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
-    WebAssets(bundle).feed(html)
-    for name, alt in figure_alts.items():
-        if f"../figures/{name}.png" not in html or alt not in html:
-            raise ValueError(f"HTML is missing the local path or alt text for {name}")
-    for text in (pdf_text, html):
-        if (
-            "Active Inference Skills" not in text
-            or "Recorded checks" not in text
-            or TOKEN.search(text)
+    web = WebAssets(bundle)
+    web.feed(html)
+    web.close()
+    ordered = (
+        "paper-cover",
+        "paper-frontmatter-1",
+        "paper-frontmatter-2",
+        "paper-frontmatter-3",
+        "TOC",
+        "paper-body",
+        "sec:abstract",
+    )
+    if any(web.ids.count(identifier) != 1 for identifier in ordered) or [
+        identifier for identifier in web.ids if identifier in ordered
+    ] != list(ordered):
+        raise ValueError("HTML cover, plates, navigation, and body are missing or out of order")
+    if (
+        web.images.get("assets/paper-cover.png") != cover_alt
+        or (bundle / "web" / "assets" / "paper-cover.png").read_bytes() != manuscript.cover
+    ):
+        raise ValueError("HTML cover is missing its illustration or alternative text")
+    text = " ".join(" ".join(web.text).split())
+    for name, description in figures.items():
+        if web.images.get(f"../figures/{name}.png") != description["alt_text"] or (
+            description["long_description"] not in text
         ):
+            raise ValueError(
+                f"HTML is missing the local figure, alt text, or description for {name}"
+            )
+    for artifact in (" ".join(page_text), html):
+        if "Recorded checks" not in artifact or TOKEN.search(artifact):
             raise ValueError(
                 "rendered manuscript lacks expected text or contains unresolved variables"
             )
     return len(pdf.pages)
 
 
-def build(manuscript: Manuscript, template_dir: Path) -> None:
+def source_state() -> dict[str, str | bool | None]:
+    if not (ROOT / ".git").exists():
+        return {"revision": None, "dirty": None}
+    return {
+        "revision": command_output("git", "-C", str(ROOT), "rev-parse", "HEAD"),
+        "dirty": bool(command_output("git", "-C", str(ROOT), "status", "--porcelain")),
+    }
+
+
+def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bool | None]) -> None:
     rendering = load_template(template_dir)
     for tool in ("pandoc", "pandoc-crossref", "xelatex", "bibtex"):
         if shutil.which(tool) is None:
@@ -404,8 +607,22 @@ def build(manuscript: Manuscript, template_dir: Path) -> None:
         sources.mkdir(parents=True)
         for name, content in manuscript.contents.items():
             (sources / name).write_text(content, encoding="utf-8")
+        (sources / COVER).parent.mkdir()
+        (sources / COVER).write_bytes(manuscript.cover)
+        yaml = importlib.import_module("yaml")
+        paper = yaml.safe_load(manuscript.contents["config.yaml"])["paper"]
+        if (
+            tuple(paper["frontmatter"]) != tuple(PLATES)
+            or paper["cover"]["image"] != COVER.as_posix()
+        ):
+            raise ValueError(
+                "Template cover and frontmatter must match the admitted source inventory"
+            )
+        cover_alt = paper["cover"]["alt"]
+        if not isinstance(cover_alt, str) or not cover_alt.strip():
+            raise ValueError("Template cover requires authored alternative text")
         figures = stage / "output" / "figures"
-        figure_alts = draw_figures(manuscript, figures)
+        figure_descriptions = draw_figures(manuscript, figures)
         config = rendering.RenderingConfig(
             manuscript_dir=str(sources),
             output_dir=str(stage / "output"),
@@ -417,7 +634,11 @@ def build(manuscript: Manuscript, template_dir: Path) -> None:
             enable_slides=False,
         )
         manager = rendering.RenderManager(config, manuscript_dir=sources, figures_dir=figures)
-        sections = [sources / name for name in manuscript.contents if re.match(r"^\d\d_", name)]
+        sections = [
+            sources / name
+            for name in manuscript.contents
+            if name in PLATES or re.match(r"^\d\d_", name)
+        ]
         pdf_path = manager.render_combined_pdf(sections, sources, "active-inference-skills")
         web_path = manager.render_combined_web(sections, sources, "active-inference-skills")
         bundle = Path(publication) / "bundle"
@@ -426,9 +647,7 @@ def build(manuscript: Manuscript, template_dir: Path) -> None:
         shutil.copytree(
             web_path.parent, bundle / "web", ignore=shutil.ignore_patterns("_*.md", "*.log")
         )
-        html = bundle / "web" / "index.html"
-        # Pandoc 3.1 emits this legacy external script alongside local MathJax.
-        html.write_text(PANDOC_POLYFILL.sub("", html.read_text(encoding="utf-8")), encoding="utf-8")
+        prepare_offline_html(bundle / "web" / "index.html")
         shutil.copytree(figures, bundle / "figures")
         licenses = bundle / "licenses"
         licenses.mkdir()
@@ -448,9 +667,11 @@ def build(manuscript: Manuscript, template_dir: Path) -> None:
             template_dir / "node_modules" / "mathjax" / "LICENSE",
             licenses / "mathjax-apache-2.0.txt",
         )
-        (bundle / "repositories.json").write_bytes(manuscript.catalogue_json)
-        (bundle / "runs.json").write_bytes(manuscript.evidence_json)
-        pages = verify_bundle(bundle, figure_alts)
+        for name, data in manuscript.json_assets.items():
+            (bundle / name).write_bytes(data)
+        pages = verify_bundle(bundle, manuscript, figure_descriptions, cover_alt)
+        if source_state() != source or load_manuscript().inputs != manuscript.inputs:
+            raise ValueError("manuscript source changed during rendering; build again")
         artifacts = {
             path.relative_to(bundle).as_posix(): digest(path.read_bytes())
             for path in sorted(bundle.rglob("*"))
@@ -461,6 +682,7 @@ def build(manuscript: Manuscript, template_dir: Path) -> None:
             {
                 "schema": "aii-manuscript-render/v1",
                 "version": manuscript.version,
+                "source": source,
                 "template": {"version": TEMPLATE_VERSION, "commit": TEMPLATE_COMMIT},
                 "toolchain": {
                     "python": platform.python_version(),
@@ -505,13 +727,14 @@ def main() -> int:
     if not args.check and args.template_dir is None:
         parser.error("rendering requires --template-dir")
     try:
+        source = source_state() if not args.check else {}
         manuscript = load_manuscript()
         if args.check:
             print(
                 f"Verified manuscript inputs for v{manuscript.version} and {len(manuscript.runs)} checks"
             )
         else:
-            build(manuscript, args.template_dir.resolve())
+            build(manuscript, args.template_dir.resolve(), source)
     except (
         ImportError,
         KeyError,

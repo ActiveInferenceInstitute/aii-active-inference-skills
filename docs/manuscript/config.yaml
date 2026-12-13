@@ -2,9 +2,17 @@ paper:
   title: "Active Inference Skills"
   subtitle: "A portable library for learning, modeling, application, and audit"
   version: "{{PACKAGE_VERSION}}"
+  cover:
+    image: assets/cover.png
+    alt: "A teal observation arrow points from a landscape of geometric objects toward a layered blue agent. A copper action arrow points back toward the landscape."
+  frontmatter:
+    - 00a_workflow.md
+    - 00b_package.md
+    - 00c_evidence.md
 
 authors:
   - name: "Active Inference Institute"
+    orcid_status: "not applicable to an institutional author"
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
@@ -33,6 +41,7 @@ rendering:
   section_breaks: false
   include_date: false
   figure_height_fraction: 0.61
+  front_matter_figure_height_fraction: 0.64
 
 bibliography:
   fail_on_missing: true
