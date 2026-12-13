@@ -6,9 +6,48 @@ from pathlib import Path
 import pytest
 
 from aii_skills.catalog import Catalog
-from aii_skills.routing import RouteFilters
+from aii_skills.routing import RouteFilters, qualification
 
 CASES = Path(__file__).with_name("fixtures") / "routing.json"
+COVERAGE = Path(__file__).with_name("fixtures") / "skill-routing-coverage.json"
+SKILL_CASES = json.loads(COVERAGE.read_text(encoding="utf-8"))
+
+
+def test_skill_cases_cover_all_catalog_entries():
+    expected = {row["skill"] for row in SKILL_CASES}
+    assert len(expected) == len(SKILL_CASES)
+    assert expected == set(Catalog().by_id)
+
+
+@pytest.mark.parametrize("case", SKILL_CASES, ids=[row["skill"] for row in SKILL_CASES])
+def test_skill_intent_and_boundary(case):
+    catalog = Catalog()
+
+    def rank(prompt, **constraints):
+        results = catalog.route(
+            prompt, None, len(catalog.skills), filters=RouteFilters(kind="skills", **constraints)
+        )
+        return [result["match"]["id"] for result in results]
+
+    skill = case["skill"]
+    assert rank(case["prompt"])[0] == skill
+    if nearby := case.get("nearby"):
+        assert rank(case["nearby_prompt"])[0] == nearby
+    else:
+        assert skill not in rank(case["prompt"], **case["filters"])
+
+
+@pytest.mark.parametrize(
+    ("outcomes", "expected"),
+    [
+        ([], "reference"),
+        (["pass"], "pass"),
+        (["pass", "unavailable"], "unavailable"),
+        (["pass", "unavailable", "fail"], "fail"),
+    ],
+)
+def test_route_qualification_prefers_negative_and_unavailable_evidence(outcomes, expected):
+    assert qualification(outcomes) == expected
 
 
 def test_independent_routing_cases():

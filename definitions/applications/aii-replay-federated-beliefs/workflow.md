@@ -10,6 +10,10 @@ Use the default locked public environment with the committed categorical inputs.
 
 The example uses synthetic beliefs and local transports. Its receipt covers code paths and solver behavior for that explicit configuration. Confirmatory conclusions require the separate, source-bound research profiles described upstream.
 
+## First check
+
+Use the single local categorical configuration when asked whether transport changes the consensus. Check direct, spawned-process, and loopback output against the same reference, then report transcript integrity and solver findings. Stop comparison if one adapter changes the configuration or input identity.
+
 ## Choose a reference
 
 - [Fedference aggregation and transcript replay](references/local-replay.md). Open for the locked commands, transport checks, and receipt fields.

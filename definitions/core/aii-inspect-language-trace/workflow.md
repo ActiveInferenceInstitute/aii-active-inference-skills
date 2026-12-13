@@ -14,8 +14,13 @@ Use the pinned Active Inference Language Model source and its documented project
 2. Where the trace provides separate letter loss and word loss, identify their own scopes. For an out-of-vocabulary token the full word loss can be `null` with `word_loss_status: infinite_oov`. Retain that status in the report and avoid averaging only covered tokens unless the measure explicitly asks for that.
 3. For structured input, use only lowercase ASCII word forms and optional upper-level tags available before the spelling observation. Record whether you supplied tags. When comparing raw and structured traces, apply the same declared information boundary to both. [Connected input and clock contract](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md)
 
-Report the source revision, local runtime, input mode, and run scope. This exercise uses the offline model and can establish the shown local trace. The project has separate environment, source, formal verification, corpus, and publication gates with their own qualification requirements. [AILM release checklist](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md)
+Report the source revision, runtime, input mode, and run scope. Each execution establishes only the results observed for its specified instance. The project has separate environment, source, formal verification, corpus, and publication gates with their own qualification requirements. [AILM release checklist](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md)
+
+## First check
+
+For a first check, start with the retained offline receipt for `science` and label its grapheme-to-phoneme output separately from retained gate rows. If the user needs connected-runtime events, begin a separate scoped record using the connected reference and leave its status unknown until a matching trace is inspected.
 
 ## Choose a reference
 
-- [AILM quickstart and local connected-runtime example](references/local-and-connected.md). Open to choose the offline demonstration or the local connected-runtime trace and preserve their distinct identities.
+- [Inspect the offline G2P demonstration](references/offline-g2p.md). Check what the retained gate rows and local grapheme-to-phoneme decode each establish.
+- [Inspect a connected-runtime trace](references/connected-trace.md). Read the local synthetic example and keep the result separate from the offline receipt.

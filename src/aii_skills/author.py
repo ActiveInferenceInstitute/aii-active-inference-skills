@@ -25,7 +25,37 @@ Describe the concrete user goal and identifying details.
 
 ## Worked example
 
-Provide a source-bound example with an expected outcome and a way to check it.
+Start with the [worked example](references/worked-example.md). State when to
+stop, what can still be checked from retained evidence, and which input or
+runtime would allow the full procedure.
+"""
+_REFERENCE = """# Worked example
+
+Describe the smallest source-bound input and its required setup. Record the
+source revision and command or steps, then state the expected observable
+result and how to compare it with what you obtain.
+"""
+_SKILL_README = """# {title}
+
+Review the [manifest](skill.json) and [workflow](workflow.md).
+Finalize the draft after reviewing the [worked example](references/worked-example.md).
+"""
+_SKILL_AGENTS = """# Maintain this skill
+
+Define when to use the skill in [workflow.md](workflow.md). Keep longer checks
+in [references](references/README.md), and preserve the exact source and any
+permissions or limits needed to interpret the result.
+"""
+_REF_README = """# Supporting references
+
+The [skill workflow](../workflow.md) explains when to use the
+[worked example](worked-example.md).
+"""
+_REF_AGENTS = """# Maintain supporting references
+
+Review each reference against its pinned source and keep all linked files
+inside this skill. Put the conditions for executing a procedure in the
+[workflow](../workflow.md).
 """
 
 
@@ -77,16 +107,25 @@ def scaffold_skill(
         other = other_pack / skill_id
         if other.exists() or other.is_symlink():
             raise ValueError(f"Skill ID already exists: {other}")
-    filenames = ("skill.json", "workflow.md")
+    files = {
+        "skill.json": json.dumps(skill, indent=2) + "\n",
+        "workflow.md": _WORKFLOW.format(title=title),
+        "README.md": _SKILL_README.format(title=title),
+        "AGENTS.md": _SKILL_AGENTS,
+        "references/worked-example.md": _REFERENCE,
+        "references/README.md": _REF_README,
+        "references/AGENTS.md": _REF_AGENTS,
+    }
     if not dry_run:
         destination.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(
             prefix=".aii-skill-draft-", dir=destination.parent
         ) as root:
             stage = Path(root) / skill_id
-            stage.mkdir()
-            (stage / filenames[0]).write_text(json.dumps(skill, indent=2) + "\n", encoding="utf-8")
-            (stage / filenames[1]).write_text(_WORKFLOW.format(title=title), encoding="utf-8")
+            for name, content in files.items():
+                path = stage / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content, encoding="utf-8")
             if destination.exists() or destination.is_symlink():
                 raise ValueError(f"Skill authoring collision at {destination}")
             stage.rename(destination)
@@ -94,6 +133,6 @@ def scaffold_skill(
         "id": skill_id,
         "pack": pack,
         "draft": True,
-        "paths": [str(destination / filename) for filename in filenames],
+        "paths": [str(destination / name) for name in files],
         "dry_run": dry_run,
     }

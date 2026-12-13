@@ -9,6 +9,10 @@ Budget 30 minutes to draft a skill with an existing reviewed source. Pick one ta
 3. Preview the draft in the Skills checkout. Give it a recognizable entrypoint and put longer commands or examples in linked reference files. Check that a standalone export contains all required files.
 4. Test an in-scope request and a nearby out-of-scope request. Preserve actual observations separately from expected results.
 
+## First check
+
+Start with a draft around the Gaussian precision exercise. Preview the manifest, folder guides, workflow, and linked reference, then verify that the user can identify the expected output. If the source path or its terms cannot be verified, keep the draft out of the release and request a reviewed source.
+
 ## Choose a reference
 
 - [Preview and qualify a skill draft](references/scaffold-and-check.md). Open for the exact scaffold command and native discovery checks.
