@@ -19,6 +19,9 @@ REPOSITORY = re.compile(r"ActiveInferenceInstitute/[A-Za-z0-9_.-]+\Z")
 REVISION = re.compile(r"[a-f0-9]{40}\Z")
 DIGEST = re.compile(r"[a-f0-9]{64}\Z")
 TASK_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+REFERENCE = re.compile(r"references/[a-z0-9]+(?:-[a-z0-9]+)*\.md")
+_REFERENCE_LINK = re.compile(r"\]\((?:\./)?(references/[^)\s]+)\)")
+_REPOSITORY_GUIDES = {"README.md", "AGENTS.md"}
 CATEGORIES = ("learn", "model", "apply", "audit", "maintain")
 
 
@@ -76,6 +79,37 @@ def validate_skill(skill: dict) -> None:
             raise ValueError(f"{slug}: invalid public source URL {source}")
 
 
+def reference_paths(skill_dir: Path) -> dict[str, Path]:
+    """Find authored or packaged reference modules and exclude repository guides."""
+    directory = skill_dir / "references"
+    if skill_dir.is_symlink() or directory.is_symlink():
+        raise ValueError(f"Symbolic link in skill reference path: {directory}")
+    if not directory.exists():
+        return {}
+    if not directory.is_dir():
+        raise ValueError(f"Expected a references directory: {directory}")
+    paths = {}
+    for path in sorted(directory.iterdir()):
+        name = f"references/{path.name}"
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected a regular reference file: {path}")
+        if path.name in _REPOSITORY_GUIDES:
+            continue
+        if not REFERENCE.fullmatch(name):
+            raise ValueError(f"Invalid skill reference path: {path}")
+        paths[name] = path
+    return paths
+
+
+def verify_reference_links(content: str, names: set[str], source: Path) -> None:
+    links = set(_REFERENCE_LINK.findall(content))
+    if links != names:
+        raise ValueError(
+            f"{source}: skill reference link mismatch "
+            f"(missing files: {sorted(links - names)}, unlinked files: {sorted(names - links)})"
+        )
+
+
 def repository_url(row: dict) -> str:
     name = row["name"]
     if row.get("revision"):
@@ -115,6 +149,29 @@ class Catalog:
         if skill_id not in self.by_id:
             raise ValueError(f"Unknown skill: {skill_id}")
         return self.data_dir / "skills" / skill_id / "SKILL.md"
+
+    def skill_references(self, skill_id: str) -> dict[str, bytes]:
+        """Read exactly the bundled reference bytes verified by the catalog."""
+        hashes = self.by_id[skill_id].get("reference_sha256", {})
+        if not isinstance(hashes, dict) or any(
+            not REFERENCE.fullmatch(name)
+            or not isinstance(digest, str)
+            or not DIGEST.fullmatch(digest)
+            for name, digest in hashes.items()
+        ):
+            raise ValueError(f"{skill_id}: invalid reference checksums")
+        paths = reference_paths(self.skill_path(skill_id).parent)
+        if paths.keys() != hashes.keys():
+            raise ValueError(f"{skill_id}: reference paths differ from catalog")
+        references = {}
+        for name, path in paths.items():
+            content = path.read_bytes()
+            if hashlib.sha256(content).hexdigest() != hashes[name]:
+                raise ValueError(f"{skill_id}: {name} differs from catalog")
+            if not content.decode("utf-8").strip():
+                raise ValueError(f"{skill_id}: empty reference {name}")
+            references[name] = content
+        return references
 
     def selected(self, packs: list[str], skill_ids: list[str]) -> list[dict]:
         selected_ids = set(skill_ids)
@@ -249,6 +306,8 @@ class Catalog:
                 raise ValueError(f"{slug}: portable file differs from catalog")
             if not content.startswith(f"---\nname: {slug}\n".encode()):
                 raise ValueError(f"{slug}: portable frontmatter name mismatch")
+            references = self.skill_references(slug)
+            verify_reference_links(content.decode("utf-8"), set(references), path)
         actual_paths = set((self.data_dir / "skills").glob("*/SKILL.md"))
         if expected_paths != actual_paths:
             raise ValueError("Unexpected portable skill files")

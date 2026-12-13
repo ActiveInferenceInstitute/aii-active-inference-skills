@@ -13,9 +13,11 @@ Work within the relevant public excerpts pasted in the conversation. Evaluate th
 3. Assess what the evidence supports about the specific claim. Examine measurement, fit to scope, consistency, and independence. Two sources repeating the same experimental output form one stream.
 4. Give a separate judgment for source reliability and claim support. Cite the decisive lines and state the most important additional excerpt. Mark either judgment insufficient when the supplied record cannot establish it.
 
-**Worked example.** A publication repository gives exact runtime pins and makes a simulation bundle available. This supports transparency of the source. A separate claim about predictive accuracy still needs the relevant measured outcome, comparison baseline, and held-out evaluation in the supplied record.
-
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
+
+## Choose a reference
+
+- [Worked credibility audit for a simulation release](references/simulation-release.md). Assess the repository’s transparency separately from support for a predictive-accuracy claim.
 
 ## Inputs
 

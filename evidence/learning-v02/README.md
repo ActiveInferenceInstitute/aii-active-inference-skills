@@ -1,5 +1,7 @@
 # Perception and policy selection exercises
 
+Use this folder to administer the independent perception and policy exercises and inspect the companion native lesson trace. Compare each response with its stated scoring criterion.
+
 The [finite fixtures](fixtures.json) include a Gaussian observation separate from START's example, two observations from an asymmetric categorical sensor, and a two-policy comparison. The synthetic fixtures test whether the computations generalize to different inputs. The native Step-by-Step trace checks the companion implementation's documented `explore-exploit` lesson.
 
 ## Give the exercise before the answers

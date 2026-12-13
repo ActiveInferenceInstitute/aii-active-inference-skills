@@ -15,9 +15,11 @@ Use this workflow when reviewing a sentence against the public excerpts supplied
 
 Return the assertion, reference, decisive excerpt or missing passage, judgment, and proposed action. Keep the review within evidence already supplied as conversation text.
 
-**Worked example.** A manuscript says “the agent generalizes across all environments.” The supplied table reports accuracy in three simulated mazes under one observation model. The table supports a narrower statement about performance in those three mazes. Evidence about new environment classes would be needed for the generalization claim.
-
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
+
+## Choose a reference
+
+- [Worked citation audit for a maze result](references/maze-generalization.md). Check how a simulated-maze table constrains the wording in a manuscript sentence.
 
 ## Inputs
 

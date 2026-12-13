@@ -1,5 +1,7 @@
 # Replay the public application examples
 
+These are the public CPU application checks for Computeference, GEO-INFER, and AILM. Refer to the ledger for each upstream revision, command, fixture, and runtime before comparing a replay.
+
 Use separate Git checkouts at the revisions in the [application receipts](../application-runs.json). Each checkout supplies its own committed `uv.lock` and local `.venv`. Prepare the recorded CPU environments from the respective checkout roots.
 
 | Checkout | Environment command |

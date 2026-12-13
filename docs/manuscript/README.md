@@ -1,18 +1,38 @@
-# Manuscript
+# Active Inference Skills manuscript
 
-*Active Inference Skills* documents the public skills library, its source and provenance model, and the observations supporting a release. The numbered Markdown sections and the bibliography are the canonical manuscript sources. The companion PDF and HTML are rendered into `dist/manuscript/`.
+*A portable library for learning, modeling, application, and audit* explains how a reader can choose a procedure, run it at a known revision, and inspect the evidence behind its result. Read the [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf) or the [published offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip). To preview this source revision, build it using the instructions below.
 
-Validate sources and data bindings with `uv run python scripts/render_manuscript.py --check`. The check reads the project version in `pyproject.toml`, the public inventory in `src/aii_skills/data/repositories.json`, and the recorded observations in `evidence/runs.json`. It checks section order, cross-references, citation keys, and replacement of all manuscript variables. Changes to data require regenerating the manuscript, figures, and receipt.
+| PDF page | Source | What it shows |
+| --- | --- | --- |
+| 1 | [Cover illustration](assets/cover.png) and [publication settings](config.yaml) | The observation and action loop, with selectable title and author text |
+| 2 | [From a question to a workflow](00a_workflow.md) | Routing a discrete GNN validation question to a pinned procedure |
+| 3 | [How a skill travels](00b_package.md) | Authoring, packaging, and the three installation layouts |
+| 4 | [From a run to a claim](00c_evidence.md) | What the retained GNN specification check supports |
+| 5 | [Written abstract](00_abstract.md) | The library's scope, contribution, and evidence limits |
 
-For PDF and HTML, prepare the [released Template v5.0.0](https://github.com/docxology/template/releases/tag/v5.0.0), Pandoc and its matching pandoc-crossref filter, XeLaTeX, BibTeX, and Node.js 24. From the skills checkout, prepare the Template checkout's locked toolchain and run the manuscript script with its interpreter.
+Continue with [library design](02_design.md), [workflows](03_workflows.md), [recorded observations](04_evidence.md), [reproduction](05_reproduction.md), and [limitations](06_limitations.md). The [run ledger](../../evidence/runs.json) carries the exact records underlying the selected figures. [Plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
 
-```bash
+## Check and render
+
+Run the source check from the skills checkout. It validates source and figure bindings, checks the evidence records, and resolves manuscript values from package and evidence data.
+
+```sh
+uv run python scripts/render_manuscript.py --check
+```
+
+Use [Template v5.0.0](https://github.com/docxology/template/releases/tag/v5.0.0), Pandoc and a pandoc-crossref built for that Pandoc version, LuaLaTeX with PDF tagging support, BibTeX, and Node.js 24. The tagged PDF build was verified with TeX Live 2026. From the skills checkout, prepare a clean Template checkout with its locked dependencies.
+
+```sh
 git clone --depth 1 --branch v5.0.0 https://github.com/docxology/template.git ../template
 uv sync --project ../template --locked --no-default-groups --no-install-project
 npm exec --yes --package npm@11.20.0 -- npm ci --ignore-scripts --prefix ../template
 ../template/.venv/bin/python scripts/render_manuscript.py --template-dir ../template
 ```
 
-The renderer checks the exact Template revision and stages sources and figures outside the canonical manuscript directory. Keep `web/` and `figures/` together when distributing the local HTML bundle. `render-receipt.json` records input and artifact SHA-256 checksums, software versions, and the manuscript toolchain. The recorded runs are also included with the bundle so readers can inspect exact expected and observed values.
+The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages, the figure alternative text in the tagged PDF, and the local resources and alternatives in the HTML. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The PDF, catalog and route snapshots, ledger, and licenses are also under `dist/manuscript/`. The render receipt records the source revision and worktree state when available, the toolchain, and SHA-256 hashes of inputs and artifacts.
 
-Read [Reproduction](05_reproduction.md) for what each evidence field means and [Limitations](06_limitations.md) for the evidence boundaries.
+To enable the local MathJax speech worker in Chromium when reviewing the offline HTML, serve the extracted bundle on loopback and open `http://127.0.0.1:8000/web/index.html`. The worker uses files from the bundle.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/manuscript
+```

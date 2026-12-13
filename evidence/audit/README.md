@@ -1,5 +1,7 @@
 # FEP Formal audit examples
 
+The two receipts distinguish the FEP Formal catalogue run from the Institute readiness assessment. Use the catalogue to inspect generated projections and the readiness report to inspect specific blockers.
+
 Both runs use a public checkout of `ActiveInferenceInstitute/fep_formal` at `2c013aaf8797791644d837c5d8396e446cf7b529`. The catalog and readiness checker answer different questions about that revision. [Pinned checkout](https://github.com/ActiveInferenceInstitute/fep_formal/tree/2c013aaf8797791644d837c5d8396e446cf7b529)
 
 ## Reproduce the formalism catalog
