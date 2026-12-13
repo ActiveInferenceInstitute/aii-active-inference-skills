@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Expanded the worked decisions, acceptance criteria, and output records in all 24 existing skills.
+- Added skills for planning repository bundles, auditing route evidence, and qualifying learning exercises.
+- Added repository-scoped exports with prerequisite resolution and repository-specific evidence summaries.
+- Added documentary routes for seven first-party GNN component repositories.
+
 ## 0.3.0
 
 - Added worked checks and stop conditions for all 24 skills, with 34 on-demand reference modules across all three install layouts.
