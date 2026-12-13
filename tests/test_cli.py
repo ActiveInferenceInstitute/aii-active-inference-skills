@@ -62,6 +62,54 @@ def test_deterministic_routing_and_empty_matches(capsys):
     assert project["prerequisites"]
 
 
+def test_filtered_skill_reports_only_evidence_bound_to_eligible_routes(capsys):
+    slug = "aii-inspect-language-trace"
+    base = ["route", slug, "--kind", "skills"]
+    connected = _json_command(capsys, *base, "--runtime", "connected")[0]["match"]
+    assert connected["id"] == slug
+    assert connected["runs"] == []
+    assert [(row["route_id"], row["qualification"]) for row in connected["routes"]] == [
+        ("ailm-connected-trace", "reference")
+    ]
+    assert cli.main([*base, "--runtime", "connected"]) == 0
+    reported = capsys.readouterr().out
+    assert "Evidence: reference" in reported
+    assert "ailm-public-quickstart" not in reported
+    advanced = _json_command(capsys, *base, "--audience", "advanced")[0]["match"]
+    assert advanced["runs"] == []
+    assert advanced["routes"] == connected["routes"]
+
+    local = _json_command(capsys, *base, "--runtime", "local")[0]["match"]
+    assert [run["id"] for run in local["runs"]] == ["ailm-public-quickstart"]
+    assert local["routes"][0]["qualification"] == "pass"
+    within_budget = _json_command(capsys, *base, "--minutes", "30")[0]["match"]
+    assert within_budget["runs"] == local["runs"]
+    assert within_budget["routes"] == local["routes"]
+    assert _json_command(capsys, *base, "--runtime", "no-install") == []
+    history = _json_command(capsys, "show", slug)
+    assert history["runs"] == local["runs"]
+
+
+def test_show_portable_reference_in_text_and_json(capsys):
+    slug = "aii-compare-inference"
+    args = ["show", slug, "--reference", "transition-axes"]
+    result = _json_command(capsys, *args)
+    hashes = Catalog().by_id[slug]["reference_sha256"]
+    assert result["sha256"] == hashes["references/transition-axes.md"]
+    assert result["skill_id"] == slug
+    assert result["reference"] == "transition-axes"
+    assert cli.main(args) == 0
+    assert capsys.readouterr().out == result["markdown"]
+
+
+@pytest.mark.parametrize("name", ["../../LICENSE", "transition-axes.md", "missing-reference"])
+def test_show_rejects_invalid_or_unknown_reference(capsys, name):
+    assert cli.main(["show", "aii-compare-inference", "--reference", name]) == 1
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert "reference" in result.err
+
+
 @pytest.mark.parametrize(
     ("target", "discovery"), [("portable", ""), ("codex", ".agents"), ("claude", ".claude")]
 )
@@ -151,7 +199,7 @@ def test_core_adaptation_exports_its_mit_license(capsys, tmp_path):
     )
 
 
-def test_catalog_refuses_tampered_reference(tmp_path):
+def test_catalog_refuses_tampered_reference(tmp_path, capsys, monkeypatch):
     data = tmp_path / "data"
     shutil.copytree(Catalog().data_dir, data)
     catalog = Catalog(data)
@@ -161,6 +209,11 @@ def test_catalog_refuses_tampered_reference(tmp_path):
     wrong_reference.write_text("changed input", encoding="utf-8")
     with pytest.raises(ValueError, match="transition-axes.md differs from catalog"):
         catalog.verify()
+    monkeypatch.setattr(cli, "Catalog", lambda: catalog)
+    assert cli.main(["show", slug, "--reference", "transition-axes"]) == 1
+    result = capsys.readouterr()
+    assert result.out == ""
+    assert "transition-axes.md differs from catalog" in result.err
 
 
 def test_release_gate_requires_passing_runs_for_each_launch_skill(capsys, monkeypatch):

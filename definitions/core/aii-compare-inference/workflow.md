@@ -12,6 +12,10 @@ Compare a specific numerical quantity such as a posterior vector for an identica
 
 Record which model and outputs each path actually used, the absolute or relative difference, maximum difference for vector quantities, the preselected threshold, and any skips. Report the PyMDP and RxInfer exercises as distinct comparisons unless you run both on a single shared model with comparable outputs. The same numerical result on a controlled fixture supports agreement for the checked quantities and inputs. The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md) describes different proof obligations for a runtime import, a compiled artifact, and a structural declaration.
 
+## First check
+
+For a first single-runtime check, compare the RxInfer coin-flip posterior to the fixture’s analytic Beta parameters. Report the observed parameters and comparison tolerance. If the inputs, priors, or axis order cannot be matched, stop the cross-runtime claim and identify which single-runtime comparison remains supported.
+
 ## Choose a reference
 
 - [PyMDP to GNN and back](references/pymdp-round-trip.md). Check native rendering and execution for the single-factor, single-modality interop fixture.

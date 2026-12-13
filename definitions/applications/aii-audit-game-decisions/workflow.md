@@ -8,6 +8,10 @@ Use this workflow for a legal action, confidence, or policy comparison in a publ
 2. Confirm legal actions and terminal status where available. Preserve the sign and scope of the emitted scores before explaining the selected action.
 3. Retain source, fixture, traces and budget alongside model-specific measurements. Match hardware, workload and timing scope when comparing speed.
 
+## First check
+
+Start with the fixed-FEN Chessference case or the single Kuhn deal in the linked references. Return the selected action, its legal-action check, and the corresponding trace row. If the rules, seat, or position differ, qualify the single replay first and defer the paired comparison.
+
 ## Choose a reference
 
 - [Audit a Chessference position](references/chessference.md). Inspect a legal move and reconstruct its policy scores under the declared full-board model.

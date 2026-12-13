@@ -18,6 +18,10 @@ Use the new public Active Computeference reference for local model validation an
 
 The packaged parser, pure posterior, and reference software report only the checked artifact and synthetic inputs. Hardware calibration, native lab receipts, and claims about an observed system require separately governed evidence. If the request needs that unavailable evidence, report which part was outside the public release's verification scope and link the public manuscript. [Compatibility](https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/compatibility.md)
 
+## First check
+
+Start with the documented analytic Beta–Bernoulli posterior when the user needs a check of local inference. Compare the parameters with the closed-form calculation and identify whether the run used a checkout or wheel. If the expected package or model identity is unavailable, retain the theoretical comparison and defer the execution claim.
+
 ## Choose a reference
 
 - [Install and validate with the released wheel](references/released-wheel.md). Verify distribution identity and run the maintained model fixture.

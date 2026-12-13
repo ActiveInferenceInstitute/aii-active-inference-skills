@@ -17,6 +17,10 @@ Return the assertion, reference, decisive excerpt or missing passage, judgment, 
 
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
 
+## First check
+
+Try the synthetic maze excerpt in the linked reference for a sentence that generalizes beyond the test cases. Produce one audit row per claim and reduce the scope of the sentence to the measured population. If the cited passage is missing, mark that row insufficient and identify the passage needed.
+
 ## Choose a reference
 
 - [Worked citation audit for a maze result](references/maze-generalization.md). Check how a simulated-maze table constrains the wording in a manuscript sentence.

@@ -14,6 +14,10 @@ The parser checks model structure and types. The Step-by-Step trace records resu
 
 If a learner wants to use the model in another simulator, continue with `aii-validate-gnn` and `aii-compare-inference`. The course's [GNN syntax lab](https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/course_development/gnn/01_gnn_syntax/lab.md) provides a larger set of packaged exemplars.
 
+## First check
+
+For the first shaded-disc check, change just the observation on a copy and calculate both normalized belief vectors. Explain which likelihood row accounts for the change. If an observation has zero marginal likelihood, report that the update is undefined for the fixture and recheck the declared categories.
+
 ## Choose a reference
 
 - [Shaded-disc model and observation swap](references/shaded-disc.md). Open for the lock, baseline and edited-run commands, expected values, and original model.

@@ -13,6 +13,10 @@ Start with the exact statement, figure label, or table cell. Record its manuscri
 
 Report the claim, exact source edition, evidence type, locator, checked conditions, and a plain-language assessment. Point to the first unresolved link when evidence is partial. A recommendation to rerun the result belongs in the next step, with the `aii-reproduce-artifact` if appropriate.
 
+## First check
+
+Start with one figure caption and check the named quantity, units and conditions against the figure registry or retained run. Return the strongest source-supported wording. If there is no matching receipt, identify the missing link and report the supported attribution separately.
+
 ## Choose a reference
 
 - [Upstream evidence records by project](references/upstream-receipts.md). Look up claim, formal-proof, finite-calculation, or deposited study records in the source projects.

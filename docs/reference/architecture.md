@@ -10,6 +10,10 @@ The task profiles in `definitions/routing.json` add specific workflows alongside
 
 Skill manifests carry an ID, title, description, category, keyword list, prerequisites, inputs, outputs, and sources. The core pack covers learning and common workflows. CogSec Evidence, applications, and research audit are optional packs. The CLI uses these terms for offline ranking.
 
+### Shared catalog views
+
+The [route index](repository-routes.md), [skill and evidence index](catalog-evidence.md), and [offline explorer](README.md#open-the-offline-explorer) are generated from the same validated catalog projection. A route displays its own linked runs. Filtering a skill search by runtime, audience, or time leaves only observations linked to eligible routes. The skill’s full run history is available without those filters through `aii-skills show`.
+
 ## Modular intake
 
 `src/aii_skills/data/sources.json` records approved public sources with commit and path pins, checksums, license evidence, and a mode.

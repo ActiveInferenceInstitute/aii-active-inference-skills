@@ -16,6 +16,10 @@ Use Biofirm's pinned source, packaged configuration and offline notebook. Record
 
 Preserve the notebook and configuration identities, runtime and test output. A passing run qualifies the seeded offline simulation for its own inputs. Live biological or regional research has separate evidence and access requirements.
 
+## First check
+
+Start with the pinned seeded notebook when asked to explain a simulated policy decision. Check its 10 time steps and 11 records including the initial state, then annotate one observation and ensuing action. If the reviewed notebook or the pinned runtime is unavailable, inspect the retained summary and label it as a recorded result.
+
 ## Choose a reference
 
 - [Inspect and run the seeded Biofirm notebook](references/seeded-notebook.md). Open for the official locked test, exact expected counts, and entrypoint checks.

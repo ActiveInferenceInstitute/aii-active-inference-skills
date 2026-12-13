@@ -8,46 +8,32 @@ import base64
 import hashlib
 import importlib
 import importlib.metadata
-import json
-import math
 import platform
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
-from collections import Counter
-from dataclasses import dataclass
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from manuscript_plates import (
-    GNN_ROUTE,
-    GNN_RUN,
-    PLATES,
-    FigureDescription,
-    draw_graphical_abstracts,
+from manuscript_figures import draw_figures, write_json
+from manuscript_inputs import (
+    COVER,
+    ROOT,
+    TEMPLATE_COMMIT,
+    TEMPLATE_VERSION,
+    TOKEN,
+    Manuscript,
+    digest,
 )
+from manuscript_inputs import load_manuscript as load_manuscript
+from manuscript_plates import PLATES, FigureDescription
 
-ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "docs" / "manuscript"
-CATALOGUE = ROOT / "src" / "aii_skills" / "data" / "repositories.json"
-EVIDENCE = ROOT / "evidence" / "runs.json"
-ROUTES = ROOT / "src/aii_skills/data/routes.json"
-SKILLS = ROOT / "src/aii_skills/data/skills.json"
-COVER = Path("assets/cover.png")
-PROJECT = ROOT / "pyproject.toml"
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
-TEMPLATE_VERSION = "5.0.0"
-TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
-TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
-SECTION = re.compile(r"^# .+ \{#(sec:[a-z-]+)(?: \.unnumbered)?\}$", re.MULTILINE)
-CITE = re.compile(r"@([a-zA-Z][a-zA-Z0-9_-]+)")
-HEX_DIGEST = re.compile(r"[a-f0-9]{64}")
 PANDOC_POLYFILL = re.compile(
     r'(?m)^[ \t]*<script src="https://polyfill\.io/v3/polyfill\.min\.js\?features=es6">'
     r"</script>\n?"
@@ -56,383 +42,6 @@ LOCAL_MATHJAX = re.compile(
     r'(?P<src>src="(?P<path>assets/mathjax-[0-9.]+/mathjax/tex-chtml\.js)")'
     r' integrity="sha384-(?P<integrity>[A-Za-z0-9+/=]+)" crossorigin="anonymous"'
 )
-REPO_CATEGORIES = ("learn", "model", "apply", "audit", "maintain")
-REPO_STATES = ("active", "archived", "self")
-
-
-@dataclass(frozen=True)
-class Manuscript:
-    """One snapshot of source, metadata, and inputs for both output formats."""
-
-    contents: dict[str, str]
-    repositories: list[dict]
-    runs: list[dict]
-    skills: list[dict]
-    gnn_route: dict
-    gnn_run: dict
-    cover: bytes
-    json_assets: dict[str, bytes]
-    version: str
-    inputs: dict[str, str]
-
-
-def digest(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def read_records(data: bytes, schema: str, key: str, identifier: str) -> list[dict]:
-    payload = json.loads(data)
-    if not isinstance(payload, dict) or payload.get("schema") != schema:
-        raise ValueError(f"{key} must declare {schema}")
-    records = payload.get(key)
-    if not isinstance(records, list) or not records:
-        raise ValueError(f"{key} must be a nonempty array")
-    ids = set()
-    for record in records:
-        if not isinstance(record, dict):
-            raise ValueError(f"{key} records must be objects")
-        value = record.get(identifier)
-        if not isinstance(value, str) or not value.strip() or value in ids:
-            raise ValueError(f"{key} contains a missing or repeated {identifier}: {value!r}")
-        ids.add(value)
-    return records
-
-
-def verify_runs(runs: list[dict]) -> None:
-    fields = ("skill_id", "status", "revision", "command", "runtime")
-    for run in runs:
-        for field in fields:
-            if not isinstance(run.get(field), str) or not run[field].strip():
-                raise ValueError(f"{run['id']} requires a nonempty {field}")
-        fixture = run.get("fixture_sha256")
-        if not isinstance(fixture, str) or not HEX_DIGEST.fullmatch(fixture):
-            raise ValueError(f"{run['id']} requires a SHA-256 fixture digest")
-        if "expected" not in run or "observed" not in run:
-            raise ValueError(f"{run['id']} requires explicit expected and observed entries")
-
-
-def language_trace(runs: list[dict]) -> tuple[str, list[str], list[float]]:
-    trace = next((run for run in runs if run["id"] == "ailm-public-quickstart"), None)
-    if trace is None or trace["status"] not in {"pass", "passed"}:
-        raise ValueError("the manuscript requires the passing language-model trace")
-    metrics = trace["metrics"]
-    word = metrics["word"]
-    phones = metrics["top_phones"]
-    probabilities = metrics["top_probabilities"]
-    if (
-        not isinstance(word, str)
-        or not word
-        or not isinstance(phones, list)
-        or not isinstance(probabilities, list)
-        or len(word) != metrics["live_positions"]
-        or len(phones) != len(word)
-        or len(probabilities) != len(word)
-        or not all(isinstance(phone, str) and phone for phone in phones)
-        or not all(
-            type(value) in (float, int) and math.isfinite(value) and 0 <= value <= 1
-            for value in probabilities
-        )
-    ):
-        raise ValueError(
-            "invalid recorded word, phones, or probabilities for the language-model figure"
-        )
-    return word, phones, probabilities
-
-
-def table_cell(value: str) -> str:
-    """Emit authored strings as literal text in a Pandoc table cell."""
-
-    return re.sub(r"([\\|*_~&#<>\[\]\x60])", r"\\\1", " ".join(value.split()))
-
-
-def run_table(runs: list[dict]) -> str:
-    heading = ["| Check | Skill | Outcome |", "|:---|:---|:---|"]
-    rows = [
-        "| " + " | ".join(table_cell(run[field]) for field in ("id", "skill_id", "status")) + " |"
-        for run in runs
-    ]
-    return "\n".join([*heading, *rows])
-
-
-def strict_parser_example(
-    routes: list[dict], runs: list[dict], skills: list[dict]
-) -> tuple[dict, dict]:
-    """Bind frontmatter claims to a passing route, skill, and recorded result."""
-    route = next((record for record in routes if record["id"] == GNN_ROUTE), None)
-    run = next((record for record in runs if record["id"] == GNN_RUN), None)
-    if (
-        route is None
-        or run is None
-        or run["status"] != "pass"
-        or run["id"] not in route["evidence"]
-        or run["skill_id"] not in route["skills"]
-        or run["skill_id"] not in {skill["id"] for skill in skills}
-        or run["revision"] != route["revision"]
-        or not re.fullmatch(r"[a-f0-9]{40}", run["revision"])
-    ):
-        raise ValueError("the graphical abstracts require a matching passing strict GNN check")
-    for metric in ("variables", "connections"):
-        value = run["metrics"].get(metric)
-        if type(value) is not int or value < 0:
-            raise ValueError(f"the recorded strict GNN check requires a nonnegative {metric} count")
-    return route, run
-
-
-def load_manuscript() -> Manuscript:
-    inputs = {file: file.read_bytes() for file in (PROJECT, CATALOGUE, EVIDENCE, ROUTES, SKILLS)}
-    version = tomllib.loads(inputs[PROJECT].decode())["project"]["version"]
-    repositories = read_records(inputs[CATALOGUE], "aii-repositories/v1", "repositories", "name")
-    runs = read_records(inputs[EVIDENCE], "aii-evidence/v1", "runs", "id")
-    verify_runs(runs)
-    routes = read_records(inputs[ROUTES], "aii-routes/v1", "routes", "id")
-    passed = {run["id"] for run in runs if run["status"] == "pass"}
-    qualified = sum(
-        bool(route["evidence"]) and set(route["evidence"]) <= passed for route in routes
-    )
-    language_trace(runs)
-    skills = read_records(inputs[SKILLS], "aii-skills/v1", "skills", "id")
-    if {skill["pack"] for skill in skills} != {
-        "core",
-        "applications",
-        "research-audit",
-        "cogsec-evidence",
-    }:
-        raise ValueError("update the skill packaging plate when the pack roster changes")
-    gnn_route, gnn_run = strict_parser_example(routes, runs, skills)
-    cover_path = SOURCE / COVER
-    if cover_path.is_symlink() or not cover_path.is_file():
-        raise ValueError(f"the manuscript cover must be a regular source file: {COVER}")
-    cover = cover_path.read_bytes()
-    if not cover.startswith(bytes.fromhex("89504e470d0a1a0a")):
-        raise ValueError("the manuscript cover must be a PNG")
-    inputs[cover_path] = cover
-    for name in ("LICENSE", "NOTICE"):
-        path = ROOT / name
-        inputs[path] = path.read_bytes()
-    for record in repositories:
-        if record.get("category") not in REPO_CATEGORIES or record.get("status") not in REPO_STATES:
-            raise ValueError(f"{record['name']} has an unknown repository category or status")
-    states = Counter(record["status"] for record in repositories)
-    values = {
-        "PACKAGE_VERSION": version,
-        "TEMPLATE_VERSION": TEMPLATE_VERSION,
-        "REPOSITORY_COUNT": str(len(repositories)),
-        "ACTIVE_COUNT": str(states["active"]),
-        "ARCHIVED_COUNT": str(states["archived"]),
-        "SELF_COUNT": str(states["self"]),
-        "RUN_COUNT": str(len(runs)),
-        "TASK_ROUTE_COUNT": str(len(routes)),
-        "QUALIFIED_ROUTE_COUNT": str(qualified),
-        "PASS_COUNT": str(sum(run["status"] in {"pass", "passed"} for run in runs)),
-        "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
-        "RUN_TABLE": run_table(runs),
-        "SKILL_COUNT": str(len(skills)),
-        "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
-        "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
-        "GNN_COMMAND": gnn_run["command"],
-    }
-
-    sections = sorted(path for path in SOURCE.glob("*.md") if re.match(r"^\d\d_", path.name))
-    if (
-        len(sections) < 2
-        or sections[0].name != "00_abstract.md"
-        or not sections[-1].name.startswith("99_")
-    ):
-        raise ValueError(
-            "numbered manuscript sources must start with the abstract and end with references"
-        )
-    plates = [SOURCE / name for name in PLATES]
-    labels = set()
-    citations = set()
-    contents = {}
-    used = set()
-
-    def inject(match: re.Match[str]) -> str:
-        name = match[1]
-        if name not in values:
-            raise ValueError(f"unknown manuscript variable {name!r}")
-        used.add(name)
-        return values[name]
-
-    supplemental = [SOURCE / name for name in ("config.yaml", "preamble.md", "references.bib")]
-    for path in [*plates, *sections, *supplemental]:
-        inputs[path] = path.read_bytes()
-        source = inputs[path].decode()
-        if path.suffix == ".bib":
-            contents[path.name] = source
-            continue
-        contents[path.name] = TOKEN.sub(inject, source)
-        if TOKEN.search(contents[path.name]):
-            raise ValueError(f"unexpected variable in hydrated {path.name}")
-        if path in sections:
-            headings = SECTION.findall(contents[path.name])
-            if len(headings) != 1 or headings[0] in labels:
-                raise ValueError(f"{path.name} requires exactly one unique section label")
-            labels.update(headings)
-            citations.update(CITE.findall(contents[path.name]))
-        if path in plates:
-            figure = PLATES[path.name]
-            if not re.fullmatch(
-                r"#[^\n]+\n\n!\[[^\n]+\]\(\.\./figures/"
-                + re.escape(figure)
-                + r"\.png\)\{#fig:"
-                + re.escape(figure)
-                + r"\}\s*",
-                contents[path.name],
-            ):
-                raise ValueError(
-                    f"{path.name} requires one heading and one labeled {figure} figure"
-                )
-    if unused := values.keys() - used:
-        raise ValueError(f"unused manuscript variables: {', '.join(sorted(unused))}")
-    bibliography = re.findall(r"@\w+\{([^,\s]+),", contents["references.bib"])
-    if len(set(bibliography)) != len(bibliography) or citations != set(bibliography):
-        raise ValueError(
-            f"citation or bibliography mismatch: {sorted(citations ^ set(bibliography))}"
-        )
-    for path in (
-        Path(__file__).resolve(),
-        Path(__file__).with_name("manuscript_plates.py").resolve(),
-    ):
-        inputs[path] = path.read_bytes()
-    return Manuscript(
-        contents,
-        repositories,
-        runs,
-        skills,
-        gnn_route,
-        gnn_run,
-        cover,
-        {path.name: inputs[path] for path in (CATALOGUE, EVIDENCE, ROUTES, SKILLS)},
-        version,
-        {str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
-    )
-
-
-def write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-
-def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDescription]:
-    matplotlib = importlib.import_module("matplotlib")
-    matplotlib.use("Agg")
-    plt = importlib.import_module("matplotlib.pyplot")
-    directory.mkdir(parents=True)
-    colors = {"active": "#0E685F", "archived": "#1F4774", "self": "#8C421B"}
-    canvas = "#F6F8FC"
-    ink = "#18263C"
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": ink})
-
-    def panel(title: str, subtitle: str, height: float):
-        figure, axes = plt.subplots(figsize=(8.4, height), facecolor=canvas)
-        axes.set_facecolor(canvas)
-        figure.subplots_adjust(left=0.17, top=0.68, right=0.92, bottom=0.19)
-        figure.text(0.035, 0.92, title, size=19, weight="bold", va="top")
-        figure.text(0.035, 0.79, subtitle, size=10.5, va="top")
-        axes.spines[["top", "right", "left", "bottom"]].set_visible(False)
-        axes.tick_params(axis="both", length=0, labelcolor=ink)
-        axes.set_axisbelow(True)
-        axes.grid(axis="x", color="#CCD6E1", linewidth=0.65)
-        return figure, axes
-
-    def save(figure, filename: str) -> None:
-        figure.savefig(directory / filename, dpi=240, facecolor=canvas)
-        plt.close(figure)
-
-    counts = Counter((record["category"], record["status"]) for record in manuscript.repositories)
-    figure, axes = panel(
-        "Public repository inventory",
-        f"{len(manuscript.repositories)} entries by primary category and catalogue status",
-        4.1,
-    )
-    axes.invert_yaxis()
-    categories = [category.title() for category in REPO_CATEGORIES]
-    left = [0] * len(categories)
-    for state in REPO_STATES:
-        widths = [counts[category, state] for category in REPO_CATEGORIES]
-        bars = axes.barh(categories, widths, left=left, color=colors[state], label=state.title())
-        for bar, width in zip(bars, widths, strict=True):
-            if width:
-                axes.text(
-                    bar.get_x() + width / 2,
-                    bar.get_y() + bar.get_height() / 2,
-                    str(width),
-                    ha="center",
-                    va="center",
-                    color="white",
-                    size=10,
-                    weight="bold",
-                )
-        left = [subtotal + width for subtotal, width in zip(left, widths, strict=True)]
-    axes.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), ncols=3, frameon=False)
-    axes.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
-    save(figure, "repository-coverage.png")
-
-    word, phones, probabilities = language_trace(manuscript.runs)
-    figure, axes = panel(
-        f'Inference trace for "{word}"',
-        "Highest-probability phone, by letter position, from the recorded CPU run",
-        5.2,
-    )
-    figure.subplots_adjust(left=0.15, top=0.73, right=0.85, bottom=0.13)
-    axes.invert_yaxis()
-    axes.set_xlim(0, 1)
-    axes.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "0.25", "0.50", "0.75", "1.00"])
-    axes.set_xlabel("Top phone probability", labelpad=8)
-    bars = axes.barh(
-        [f"{index}  {letter}" for index, letter in enumerate(word.upper(), 1)],
-        probabilities,
-        color=colors["active"],
-        height=0.60,
-    )
-    axes.bar_label(
-        bars,
-        labels=[
-            f"{phone}  {value:.3f}" for phone, value in zip(phones, probabilities, strict=True)
-        ],
-        padding=7,
-        color=ink,
-        fontweight="bold",
-    )
-    save(figure, "language-trace.png")
-
-    descriptions = draw_graphical_abstracts(
-        directory, route=manuscript.gnn_route, run=manuscript.gnn_run, skills=manuscript.skills
-    )
-    descriptions.update(
-        {
-            "repository-coverage": {
-                "alt_text": "Stacked bars show repository entries by primary category and catalog status.",
-                "long_description": ". ".join(
-                    f"{category.title()}: "
-                    + ", ".join(f"{counts[category, state]} {state}" for state in REPO_STATES)
-                    for category in REPO_CATEGORIES
-                )
-                + ".",
-            },
-            "language-trace": {
-                "alt_text": f"Horizontal bars show the highest-probability phone per position in {word}.",
-                "long_description": f"For {word}: "
-                + ", ".join(
-                    f"position {index} {letter.upper()} yields {phone} at {probability:.3f}"
-                    for index, (letter, phone, probability) in enumerate(
-                        zip(word, phones, probabilities, strict=True), 1
-                    )
-                )
-                + ".",
-            },
-        }
-    )
-    write_json(
-        directory / "figure_registry.json",
-        {
-            "figures": [
-                {"label": f"fig:{name}", "filename": f"{name}.png", **description}
-                for name, description in descriptions.items()
-            ],
-        },
-    )
-    return descriptions
 
 
 def command_output(*command: str) -> str:
@@ -459,6 +68,7 @@ class WebAssets(HTMLParser):
         super().__init__()
         self.root = root
         self.ids: list[str] = []
+        self.hrefs: set[str] = set()
         self.images: dict[str, str] = {}
         self.text: list[str] = []
 
@@ -469,6 +79,8 @@ class WebAssets(HTMLParser):
         attributes = dict(attrs)
         if identifier := attributes.get("id"):
             self.ids.append(identifier)
+        if tag == "a" and (href := attributes.get("href")):
+            self.hrefs.add(href)
         if tag == "img" and (source := attributes.get("src")):
             self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
@@ -600,6 +212,11 @@ def verify_bundle(
     web = WebAssets(bundle)
     web.feed(html)
     web.close()
+    if (
+        "../runs.json" not in web.hrefs
+        or (bundle / "runs.json").read_bytes() != manuscript.json_assets["runs.json"]
+    ):
+        raise ValueError("the manuscript HTML must link the complete local run ledger")
     ordered = (
         "paper-cover",
         "paper-frontmatter-1",
