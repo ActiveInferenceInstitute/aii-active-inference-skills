@@ -4,15 +4,18 @@ paper:
   version: "{{PACKAGE_VERSION}}"
   cover:
     image: assets/cover.png
-    alt: "A teal observation arrow points from a landscape of geometric objects toward a layered blue agent. A copper action arrow points back toward the landscape."
+    alt: "Posterior curves, a model graph, a feedback loop, and an audit magnifier feed a stack of procedure cards. Their paths converge on a single evidence record."
   frontmatter:
     - 00a_workflow.md
     - 00b_package.md
     - 00c_evidence.md
 
 authors:
-  - name: "Active Inference Institute"
-    orcid_status: "not applicable to an institutional author"
+  - name: "Daniel Ari Friedman"
+    affiliation: "Active Inference Institute, Crescent City, California, USA"
+    email: "daniel@activeinference.institute"
+    orcid: "0000-0001-6232-9096"
+    corresponding: true
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
