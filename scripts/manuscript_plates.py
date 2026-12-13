@@ -20,13 +20,7 @@ PACK_LABELS = {
     "research-audit": "Research audit",
     "cogsec-evidence": "CogSec evidence",
 }
-WHITE = "#FFFFFF"
-INK = "#142D43"
-TEAL = "#007367"
-ORANGE = "#9D4929"
-MUTED = "#42566A"
-RULE = "#D7E0E6"
-PALE = "#E6ECF0"
+from visual_theme import BLACK, GRAY, PALE, RED, RULE, WHITE
 
 # Short editorial labels and outputs. The manifest supplies the roster, pack,
 # prerequisite relationships, and the full skill names and outputs.
@@ -111,12 +105,12 @@ class Plate:
         self.figure.subplots_adjust(left=0, right=1, top=1, bottom=0)
         self.axis.set(xlim=(0, 100), ylim=(0, 100))
         self.axis.set_axis_off()
-        self.text(3.5, 95, kicker.upper(), size=11, weight="bold", color=TEAL)
+        self.text(3.5, 95, kicker.upper(), size=11, weight="bold", color=RED)
         self.text(3.5, 89.5, title, size=23, weight="bold")
-        self.text(3.5, 81.5, premise, size=10.6, color=MUTED)
+        self.text(3.5, 81.5, premise, size=10.6, color=GRAY)
         self.rule(3.5, 96.5, 77)
 
-    def text(self, x, y, value, *, size=11.2, weight="normal", color=INK, **kwargs):
+    def text(self, x, y, value, *, size=11.2, weight="normal", color=BLACK, **kwargs):
         return self.axis.text(
             x, y, value, fontsize=size, fontweight=weight, va="top", color=color, **kwargs
         )
@@ -129,7 +123,7 @@ class Plate:
 
     def bar(self, x, y, total_width, fraction):
         self.axis.barh(y, total_width, left=x, height=2.0, color=PALE, linewidth=0)
-        self.axis.barh(y, total_width * fraction, left=x, height=2.0, color=TEAL, linewidth=0)
+        self.axis.barh(y, total_width * fraction, left=x, height=2.0, color=RED, linewidth=0)
 
     def save(self, directory: Path, name: str) -> None:
         from matplotlib import pyplot as plt
@@ -157,8 +151,8 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
     )
     plate.vertical(66, 74.5, 10.0)
     core = by_pack["core"]
-    plate.text(3.5, 74.1, f"CORE  /  {len(core)} SKILLS", size=11.8, weight="bold", color=TEAL)
-    plate.rule(3.5, 63.5, 70.3, color=TEAL, width=0.8)
+    plate.text(3.5, 74.1, f"CORE  /  {len(core)} SKILLS", size=11.8, weight="bold", color=RED)
+    plate.rule(3.5, 63.5, 70.3, color=RED, width=0.8)
     for index, slug in enumerate(core):
         column, row = divmod(index, 8)
         x, y = (3.5, 34.7)[column], 67.2 - 7.45 * row
@@ -170,8 +164,8 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
         x = 68.5
         label = PACK_LABELS[pack]
         group = by_pack[pack]
-        plate.text(x, y, f"{label.upper()}  /  {len(group)}", size=11.3, weight="bold", color=TEAL)
-        plate.rule(x, 96.5, y - 3.8, color=TEAL, width=0.8)
+        plate.text(x, y, f"{label.upper()}  /  {len(group)}", size=11.3, weight="bold", color=RED)
+        plate.rule(x, 96.5, y - 3.8, color=RED, width=0.8)
         for row, slug in enumerate(group):
             _atlas_row(plate, x, y - 6.5 - 4.9 * row, slug)
     plate.rule(3.5, 96.5, 7.5)
@@ -180,7 +174,7 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
         5.3,
         "Each row names a skill and a representative output. Full identifiers appear in the catalog.",
         size=9.5,
-        color=MUTED,
+        color=GRAY,
     )
     plate.save(directory, "question-to-workflow")
     descriptions = []
@@ -200,7 +194,7 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
 def _atlas_row(plate: Plate, x: float, y: float, slug: str) -> None:
     label, output = SKILL_COPY[slug]
     plate.text(x, y, label, size=11.4, weight="bold")
-    plate.text(x, y - 2.58, output, size=9.4, color=MUTED)
+    plate.text(x, y - 2.58, output, size=9.4, color=GRAY)
 
 
 def _recorded_run(profiles: dict, route: str, run: str) -> dict:
@@ -226,11 +220,11 @@ def _workflow_node(
             "",
             xy=(x + 0.8, y + 1.0),
             xytext=(x + 0.8, y + 5.0),
-            arrowprops={"arrowstyle": "-|>", "color": TEAL, "lw": 1.35, "mutation_scale": 11},
+            arrowprops={"arrowstyle": "-|>", "color": RED, "lw": 1.35, "mutation_scale": 11},
         )
-    plate.text(x, y, role.upper(), size=9.7, weight="bold", color=TEAL)
+    plate.text(x, y, role.upper(), size=9.7, weight="bold", color=RED)
     plate.text(x, y - 3.25, title, size=13, weight="bold")
-    plate.text(x, y - 7, detail, size=10.1, color=MUTED, linespacing=1.3)
+    plate.text(x, y - 7, detail, size=10.1, color=GRAY, linespacing=1.3)
 
 
 def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDescription:
@@ -267,8 +261,8 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
     plate.vertical(50, 73.5, 15)
     plate.text(3.5, 73.3, "MODEL INTEROPERABILITY", size=12.6, weight="bold")
     plate.text(53, 73.3, "RESEARCH AUDIT", size=12.6, weight="bold")
-    plate.rule(3.5, 47, 69.9, color=TEAL, width=1.1)
-    plate.rule(53, 96.5, 69.9, color=TEAL, width=1.1)
+    plate.rule(3.5, 47, 69.9, color=RED, width=1.1)
+    plate.rule(53, 96.5, 69.9, color=RED, width=1.1)
 
     _workflow_node(
         plate,
@@ -329,7 +323,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         9.1,
         "Arrows connect declared prerequisites to the skills that use them. Each result has its own pinned fixture.",
         size=9.2,
-        color=MUTED,
+        color=GRAY,
     )
     plate.save(directory, "portable-skill")
     return {
@@ -379,16 +373,16 @@ def _evidence(
         plate.text(3.5, y + 1.1, label, size=12.1, weight="bold")
         plate.bar(31, y, 31, numerator / denominator)
         plate.text(
-            65.2, y + 1.15, f"{numerator} of {denominator}", size=12.4, weight="bold", color=TEAL
+            65.2, y + 1.15, f"{numerator} of {denominator}", size=12.4, weight="bold", color=RED
         )
-        plate.text(78.6, y + 0.7, interpretation, size=9.65, color=MUTED)
+        plate.text(78.6, y + 0.7, interpretation, size=9.65, color=GRAY)
     plate.text(
         3.5,
         44.6,
         f"Route statuses · {status_counts['pass']} pass · {status_counts['reference']} reference · "
         f"{status_counts['fail']} fail · {status_counts['unavailable']} unavailable",
         size=10.3,
-        color=MUTED,
+        color=GRAY,
     )
 
     offline = profiles["ailm-offline-g2p"]
@@ -410,27 +404,27 @@ def _evidence(
         25.1,
         f"Local runtime · {offline['qualification'].title()} qualification",
         size=10.6,
-        color=TEAL,
+        color=RED,
     )
     plate.text(
         3.5,
         20.6,
         f"The recorded CPU run produced predictions\nat all {positions} positions in “{word}”.",
         size=10.75,
-        color=MUTED,
+        color=GRAY,
         linespacing=1.25,
     )
     plate.text(53, 29.4, "Connected language trace", size=13.4, weight="bold")
     qualifier = connected["qualification"]
     plate.text(
-        53, 25.1, f"Connected runtime · {qualifier.title()} qualification", size=10.6, color=ORANGE
+        53, 25.1, f"Connected runtime · {qualifier.title()} qualification", size=10.6, color=GRAY
     )
     connection_detail = (
         f"{len(connected_runs)} retained records link to this profile."
         if connected_runs
         else "This route specifies a trace procedure.\nIts profile has no retained receipt."
     )
-    plate.text(53, 20.6, connection_detail, size=10.75, color=MUTED, linespacing=1.25)
+    plate.text(53, 20.6, connection_detail, size=10.75, color=GRAY, linespacing=1.25)
 
     plate.rule(3.5, 96.5, 9)
     plate.text(
@@ -438,7 +432,7 @@ def _evidence(
         6.3,
         "A passing receipt covers its recorded revision, fixture, command, and runtime.",
         size=10,
-        color=MUTED,
+        color=GRAY,
     )
     plate.save(directory, "run-to-claim")
     unit_summary = " ".join(
