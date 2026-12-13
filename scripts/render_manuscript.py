@@ -33,6 +33,7 @@ from manuscript_inputs import (
     load_manuscript,
 )
 from manuscript_plates import PLATES, FigureDescription
+from visual_theme import BLACK, PALE, RED, RULE, WHITE
 
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
@@ -126,6 +127,38 @@ class WebAssets(HTMLParser):
                 raise ValueError(f"HTML references a missing asset: {value}")
 
 
+def publication_html_theme(html: str) -> str:
+    """Recolor the pinned Template and Pandoc styles without changing layout or resources."""
+    brand_colors = {"#5b6ee0", "#7e8ce8", "#1f6f8b", "#3498db"}
+
+    def neutralize(match: re.Match[str]) -> str:
+        color = match[0].lower()
+        if color in brand_colors:
+            return RED
+        red, green, blue = bytes.fromhex(color[1:])
+        if green == blue and red >= green:
+            return color
+        gray = round(0.2126 * red + 0.7152 * green + 0.0722 * blue)
+        return f"#{gray:02x}{gray:02x}{gray:02x}"
+
+    def style(match: re.Match[str]) -> str:
+        return re.sub(r"#[a-fA-F0-9]{6}\b", neutralize, match[0])
+
+    html = re.sub(r"<style>.*?</style>", style, html, flags=re.DOTALL)
+    theme = (
+        "<style>\n"
+        f":root {{ color-scheme: only light; color: {BLACK}; background: {WHITE};\n"
+        f"  --brand-1: {RED}; --web-bg: {WHITE}; --web-surface: {WHITE};\n"
+        f"  --web-text: {BLACK}; --web-border: {RULE}; }}\n"
+        f"::selection {{ background: {RED}; color: {WHITE}; }}\n"
+        f"pre.sourceCode {{ background: {PALE}; color: {BLACK}; }}\n"
+        "</style>\n"
+    )
+    if html.count("</head>") != 1:
+        raise ValueError("could not identify the Template HTML head")
+    return html.replace("</head>", f"{theme}</head>", 1)
+
+
 def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     """Check Template's local MathJax checksum and enable direct file opening."""
 
@@ -151,7 +184,7 @@ def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
         f'<a href="{escape(author.orcid_url)}">ORCID {escape(author.orcid)}</a></p>'
     )
     rendered = rendered.replace(heading, author_contact, 1)
-    html.write_text(rendered, encoding="utf-8")
+    html.write_text(publication_html_theme(rendered), encoding="utf-8")
 
 
 def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt: str) -> None:

@@ -16,8 +16,9 @@ HTML navigation.
 \usepackage{placeins}
 \usepackage{listings}
 \usepackage{xcolor}
-\definecolor{SkillsLink}{HTML}{164C78}
+\definecolor{SkillsLink}{HTML}{A31522}
 \AtBeginDocument{\hypersetup{linkcolor=SkillsLink,citecolor=SkillsLink,urlcolor=SkillsLink}}
+\AddToHook{env/Highlighting/begin}{\selectcolormodel{gray}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from manuscript_inputs import REPO_CATEGORIES, REPO_STATES, Manuscript, language_trace
 from manuscript_plates import FigureDescription, draw_graphical_abstracts
+from visual_theme import BLACK, GRAY, RED, RULE, WHITE
 
 
 def write_json(path: Path, value: object) -> None:
@@ -20,25 +21,23 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDes
     matplotlib.use("Agg")
     plt = importlib.import_module("matplotlib.pyplot")
     directory.mkdir(parents=True)
-    colors = {"active": "#0E685F", "archived": "#1F4774", "self": "#8C421B"}
-    canvas = "#FFFFFF"
-    ink = "#18263C"
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": ink})
+    colors = {"active": BLACK, "archived": GRAY, "self": RED}
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": BLACK})
 
     def panel(title: str, subtitle: str, height: float):
-        figure, axes = plt.subplots(figsize=(8.4, height), facecolor=canvas)
-        axes.set_facecolor(canvas)
+        figure, axes = plt.subplots(figsize=(8.4, height), facecolor=WHITE)
+        axes.set_facecolor(WHITE)
         figure.subplots_adjust(left=0.17, top=0.68, right=0.92, bottom=0.19)
         figure.text(0.035, 0.92, title, size=19, weight="bold", va="top")
         figure.text(0.035, 0.79, subtitle, size=10.5, va="top")
         axes.spines[["top", "right", "left", "bottom"]].set_visible(False)
-        axes.tick_params(axis="both", length=0, labelcolor=ink)
+        axes.tick_params(axis="both", length=0, labelcolor=BLACK)
         axes.set_axisbelow(True)
-        axes.grid(axis="x", color="#CCD6E1", linewidth=0.65)
+        axes.grid(axis="x", color=RULE, linewidth=0.65)
         return figure, axes
 
     def save(figure, filename: str) -> None:
-        figure.savefig(directory / filename, dpi=240, facecolor=canvas)
+        figure.savefig(directory / filename, dpi=240, facecolor=WHITE)
         plt.close(figure)
 
     counts = Counter((record["category"], record["status"]) for record in manuscript.repositories)
@@ -84,7 +83,7 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDes
     bars = axes.barh(
         [f"{index}  {letter}" for index, letter in enumerate(word.upper(), 1)],
         probabilities,
-        color=colors["active"],
+        color=RED,
         height=0.60,
     )
     axes.bar_label(
@@ -93,7 +92,7 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDes
             f"{phone}  {value:.3f}" for phone, value in zip(phones, probabilities, strict=True)
         ],
         padding=7,
-        color=ink,
+        color=BLACK,
         fontweight="bold",
     )
     save(figure, "language-trace.png")

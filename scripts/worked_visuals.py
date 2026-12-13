@@ -9,15 +9,12 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
+from visual_theme import BLACK, GRAY, RED, RULE, WHITE
+
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "evidence" / "learning-v02" / "fixtures.json"
 OBSERVATIONS = FIXTURE.with_name("observed.json")
 GUIDE_ASSETS = ROOT / "docs" / "guides" / "assets"
-INK = "#162E42"
-TEAL = "#086655"
-OCHRE = "#8C421B"
-SLATE = "#41586D"
-PAPER = "#FAF8F3"
 
 
 @dataclass(frozen=True)
@@ -104,35 +101,35 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
     from matplotlib import pyplot as plt
 
     def panel(title: str, subtitle: str):
-        fig, ax = plt.subplots(figsize=(8.6, 3.3), facecolor=PAPER)
+        fig, ax = plt.subplots(figsize=(8.6, 3.3), facecolor=WHITE)
         fig.subplots_adjust(left=0.16, right=0.94, bottom=0.23, top=0.72)
-        fig.text(0.055, 0.91, title, weight="bold", size=19, color=INK)
-        fig.text(0.055, 0.81, subtitle, size=11, color=SLATE)
-        ax.set_facecolor(PAPER)
+        fig.text(0.055, 0.91, title, weight="bold", size=19, color=BLACK)
+        fig.text(0.055, 0.81, subtitle, size=11, color=GRAY)
+        ax.set_facecolor(WHITE)
         ax.spines[["bottom", "top", "left", "right"]].set_visible(False)
         ax.set_axisbelow(True)
-        ax.tick_params(axis="both", color=SLATE, labelcolor=INK, length=0)
+        ax.tick_params(axis="both", color=GRAY, labelcolor=BLACK, length=0)
         return fig, ax
 
     def save(fig, name: str) -> None:
         target.mkdir(parents=True, exist_ok=True)
-        fig.savefig(target / f"{name}.png", dpi=180, facecolor=PAPER)
+        fig.savefig(target / f"{name}.png", dpi=180, facecolor=WHITE)
         plt.close(fig)
 
     fig, ax = panel("Gaussian perception", "Posterior means and one-standard-deviation intervals")
-    ax.axvline(lessons.observation, color=OCHRE, ls="--", lw=1.8)
-    ax.axvline(lessons.prior_mean, color=SLATE, ls=":", lw=1.8)
+    ax.axvline(lessons.observation, color=RED, ls="--", lw=1.8)
+    ax.axvline(lessons.prior_mean, color=GRAY, ls=":", lw=1.8)
     ax.set(xlim=(-2, 0), ylim=(-0.7, 1.7), xlabel="State value")
-    ax.grid(axis="x", color="#D8DED9", lw=0.8)
-    ax.text(lessons.observation, 1.49, " Observation", color=OCHRE, fontsize=10)
-    ax.text(lessons.prior_mean, 1.49, "Prior mean ", ha="right", color=SLATE, fontsize=10)
+    ax.grid(axis="x", color=RULE, lw=0.8)
+    ax.text(lessons.observation, 1.49, " Observation", color=RED, fontsize=10)
+    ax.text(lessons.prior_mean, 1.49, "Prior mean ", ha="right", color=GRAY, fontsize=10)
     for row_index, row in enumerate(lessons.gaussian):
         ax.errorbar(
             row["mean"],
             1 - row_index,
             xerr=row["standard_deviation"],
             fmt="o",
-            color=TEAL,
+            color=BLACK,
             capsize=6,
             linewidth=2.4,
             markersize=7,
@@ -142,7 +139,7 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
             (row["mean"], 1 - row_index),
             xytext=(8, 8),
             textcoords="offset points",
-            color=INK,
+            color=BLACK,
         )
     ax.set_yticks([1, 0], [f"Precision {row['precision']:g}" for row in lessons.gaussian])
     save(fig, "gaussian-precision")
@@ -152,7 +149,7 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
     )
     for index, row in enumerate(lessons.categorical):
         left = 0.0
-        for value, color in zip(row["posterior"], (TEAL, OCHRE), strict=True):
+        for value, color in zip(row["posterior"], (BLACK, RED), strict=True):
             ax.barh(1 - index, value, left=left, height=0.46, color=color)
             if value >= 0.1:
                 ax.text(
@@ -168,7 +165,7 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
     ax.set(xlim=(0, 1), xlabel="Posterior probability")
     ax.set_yticks([1, 0], [f"Observation {r['observation']}" for r in lessons.categorical])
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0%", "25%", "50%", "75%", "100%"])
-    fig.text(0.055, 0.07, "Each bar starts with State 0, then State 1.", color=SLATE, size=10.5)
+    fig.text(0.055, 0.07, "Each bar starts with State 0, then State 1.", color=GRAY, size=10.5)
     fig.subplots_adjust(bottom=0.26)
     save(fig, "categorical-observations")
 
@@ -177,7 +174,7 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
         "Policy precision", f"Expected costs stay fixed at {costs} across the three points"
     )
     levels = [row["policy_precision"] for row in lessons.policy]
-    for index, color, marker in ((0, TEAL, "o"), (1, OCHRE, "s")):
+    for index, color, marker in ((0, BLACK, "o"), (1, RED, "s")):
         ax.plot(
             levels,
             [row["probabilities"][index] for row in lessons.policy],
@@ -195,13 +192,13 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
     )
     ax.set_xticks(levels, [f"{level:g}" for level in levels])
     ax.set_yticks([0, 0.5, 1], ["0", "0.5", "1"])
-    ax.grid(axis="y", color="#D8DED9", lw=0.8)
+    ax.grid(axis="y", color=RULE, lw=0.8)
     ax.annotate(
         "Lower cost",
         (levels[-1], lessons.policy[-1]["probabilities"][0]),
         xytext=(-68, -13),
         textcoords="offset points",
-        color=TEAL,
+        color=BLACK,
         weight="bold",
     )
     ax.annotate(
@@ -209,7 +206,7 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
         (levels[-1], lessons.policy[-1]["probabilities"][1]),
         xytext=(-72, 7),
         textcoords="offset points",
-        color=OCHRE,
+        color=RED,
         weight="bold",
     )
     save(fig, "policy-precision")
