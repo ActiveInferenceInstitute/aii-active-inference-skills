@@ -123,6 +123,21 @@
       "packaged schema",
       "source digest",
       "model record provenance"
+    ],
+    "aii-plan-repository-skill-bundle": [
+      "plan a repository skill bundle",
+      "repository skill bundle preview",
+      "repository bundle selection"
+    ],
+    "aii-audit-route-evidence": [
+      "audit route evidence coverage",
+      "inspect route evidence binding",
+      "review task profile qualification"
+    ],
+    "aii-qualify-learning-exercise": [
+      "qualify a learning exercise",
+      "check an authored answer key",
+      "verify worksheet calculations"
     ]
   },
   "routes": [
@@ -799,6 +814,84 @@
       ],
       "prerequisites": [
         "The public fixture and exact runtime listed in the linked replay receipt"
+      ]
+    },
+    {
+      "id": "skills-plan-repository-bundle",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-plan-repository-skill-bundle"
+      ],
+      "path": "docs/guides/installation.md",
+      "category": "maintain",
+      "task": "Preview an exact repository skill bundle and report direct skills, prerequisites and destination status.",
+      "expected": "Direct skills, required prerequisite skills and route qualifications for the named repository. Per-path export status and a verified staged bundle or documented conflicts.",
+      "minutes": 15,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "plan a repository skill bundle",
+        "repository skill bundle preview",
+        "repository bundle selection"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "An installed Skills catalogue or reviewed local checkout and a staging destination"
+      ]
+    },
+    {
+      "id": "skills-audit-route-evidence",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-audit-route-evidence"
+      ],
+      "path": "docs/reference/architecture.md",
+      "category": "audit",
+      "task": "Check a named task profile's scoped run bindings and recompute qualification.",
+      "expected": "Route-by-route report with pinned source, runtime, bound run IDs and observed outcomes. Recomputed qualification and the smallest evidence gap that affects the requested claim.",
+      "minutes": 15,
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "aliases": [
+        "audit route evidence coverage",
+        "inspect route evidence binding",
+        "review task profile qualification"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "An installed Skills catalogue or reviewed local checkout"
+      ]
+    },
+    {
+      "id": "skills-qualify-learning-exercise",
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "skills": [
+        "aii-qualify-learning-exercise"
+      ],
+      "path": "evidence/learning-v02/README.md",
+      "category": "learn",
+      "task": "Calculate a synthetic exercise independently and compare the answer key and observable scoring criteria.",
+      "expected": "Independently calculated values, comparison with the answer key, and a verdict on arithmetic and exercise scope. Separate report of observable checkpoints and any unmeasured outcomes.",
+      "minutes": 30,
+      "runtime": "local",
+      "audiences": [
+        "educator",
+        "intermediate"
+      ],
+      "aliases": [
+        "qualify a learning exercise",
+        "check an authored answer key",
+        "verify worksheet calculations"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "A synthetic worksheet, answer key and stated objective"
       ]
     }
   ]

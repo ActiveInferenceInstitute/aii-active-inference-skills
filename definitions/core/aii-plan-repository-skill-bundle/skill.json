@@ -1,0 +1,28 @@
+{
+  "id": "aii-plan-repository-skill-bundle",
+  "title": "Plan a repository skill bundle",
+  "description": "Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation.",
+  "category": "maintain",
+  "keywords": [
+    "repository skill bundle",
+    "select skills for a repository",
+    "repository scoped export",
+    "bundle prerequisite closure",
+    "preview a repository bundle",
+    "managed skill collision"
+  ],
+  "inputs": [
+    "Canonical public Institute repository in OWNER/REPO form",
+    "Reviewed Skills catalogue edition, target client and destination directory"
+  ],
+  "outputs": [
+    "Direct skills, required prerequisite skills and route qualifications for the named repository",
+    "Per-path export status and a verified staged bundle or documented conflicts"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/guides/installation.md",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/export.py"
+  ],
+  "prerequisites": []
+}
