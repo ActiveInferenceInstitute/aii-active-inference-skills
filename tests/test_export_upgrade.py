@@ -1,5 +1,6 @@
 """Exercise managed installation and recovery independently of package release fixtures."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -10,18 +11,23 @@ _FIRST = "aii-test-first"
 _SECOND = "aii-test-second"
 _PENDING = ".aii-skills-transaction"
 _MANIFEST = ".aii-skills-install.json"
+_REFERENCE = "references/example.md"
 
 
 class _Catalog:
     def __init__(self, data_dir):
         self.data_dir = data_dir
         self.data_dir.mkdir()
+        self.references = {}
         (self.data_dir / "LICENSE").write_text("test license", encoding="utf-8")
         for name in (_FIRST, _SECOND):
             self.write(name, "old")
 
     def skill_path(self, name):
         return self.data_dir / name
+
+    def skill_references(self, name):
+        return self.references.get(name, {})
 
     def write(self, name, text):
         self.skill_path(name).write_text(text, encoding="utf-8")
@@ -89,6 +95,7 @@ def test_interrupted_upgrade_rolls_forward_using_verified_staged_bytes(project, 
     export_skills(*args)
     catalog.write(_FIRST, "new")
     catalog.write(_SECOND, "new")
+    catalog.references[_FIRST] = {_REFERENCE: b"new example"}
     rename = Path.rename
 
     def interrupt_before_promotion(path, target):
@@ -103,9 +110,59 @@ def test_interrupted_upgrade_rolls_forward_using_verified_staged_bytes(project, 
     pending = layout / _PENDING
     assert (pending / "previous" / _FIRST / "SKILL.md").read_text() == "old"
     assert (pending / "next" / _FIRST / "SKILL.md").read_text() == "new"
+    assert (pending / "next" / _FIRST / _REFERENCE).read_bytes() == b"new example"
     assert export_status(*args)["pending_recovery"]
     assert export_skills(*args, upgrade=True, dry_run=True)["pending_recovery"]
     export_skills(*args, upgrade=True)
     assert not pending.exists()
     for slug in (_FIRST, _SECOND):
         assert (layout / slug / "SKILL.md").read_text() == "new"
+    assert (layout / _FIRST / _REFERENCE).read_bytes() == b"new example"
+
+
+@pytest.mark.parametrize("damage", ["edited", "missing", "extra", "file-link", "directory-link"])
+def test_reference_changes_block_managed_upgrades(project, tmp_path, damage):
+    catalog, layout, args = project
+    export_skills(*args)
+    catalog.references[_FIRST] = {_REFERENCE: b"new example"}
+    export_skills(*args, upgrade=True)
+    paths = json.loads((layout / _MANIFEST).read_bytes())["skills"][_FIRST]
+    assert _REFERENCE in paths
+    catalog.write(_SECOND, "new")
+
+    reference = layout / _FIRST / _REFERENCE
+    if damage == "edited":
+        reference.write_bytes(b"user changes")
+    elif damage == "missing":
+        reference.unlink()
+    elif damage == "extra":
+        reference.with_name("notes.md").write_text("user notes", encoding="utf-8")
+    elif damage == "file-link":
+        target = tmp_path / reference.name
+        reference.rename(target)
+        reference.symlink_to(target)
+    else:
+        target = tmp_path / "references"
+        reference.parent.rename(target)
+        reference.parent.symlink_to(target, target_is_directory=True)
+
+    receipt = (layout / _MANIFEST).read_bytes()
+    assert export_status(*args)["entries"][0]["status"] == "modified"
+    with pytest.raises(ValueError, match="modified"):
+        export_skills(*args, upgrade=True)
+    assert (layout / _MANIFEST).read_bytes() == receipt
+    assert (layout / _SECOND / "SKILL.md").read_text() == "old"
+
+
+@pytest.mark.parametrize(
+    "name", ["references/../escape.md", "references/nested/other.md", "references/AGENTS.md"]
+)
+def test_managed_manifest_refuses_out_of_scope_reference_paths(project, name):
+    _, layout, args = project
+    export_skills(*args)
+    path = layout / _MANIFEST
+    record = json.loads(path.read_bytes())
+    record["skills"][_FIRST][name] = "0" * 64
+    path.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid managed install manifest"):
+        export_skills(*args, upgrade=True)

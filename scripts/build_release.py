@@ -99,15 +99,24 @@ def build_skill_bundles(work: Path, deliverables: Path, version: str) -> dict:
             archive(stage, path)
             selected = catalog.selected([pack], [])
             manifests = {f"{layout}/{row['id']}/SKILL.md": row["sha256"] for row in selected}
+            references = {
+                f"{layout}/{row['id']}/{name}": checksum
+                for row in selected
+                for name, checksum in row.get("reference_sha256", {}).items()
+            }
             with zipfile.ZipFile(path) as package:
                 members = {
                     name: hashlib.sha256(package.read(name)).hexdigest()
                     for name in sorted(package.namelist())
                 }
             if {
-                name: checksum for name, checksum in members.items() if name.endswith("/SKILL.md")
-            } != manifests:
-                raise ValueError(f"Unexpected installed skill manifests in {path.name}")
+                name: checksum
+                for name, checksum in members.items()
+                if name.endswith("/SKILL.md") or "/references/" in name
+            } != manifests | references:
+                raise ValueError(f"Unexpected installed skill files in {path.name}")
+            if any(Path(name).name in {"README.md", "AGENTS.md"} for name in members):
+                raise ValueError(f"Repository guides leaked into {path.name}")
             bundles[path.name] = {"target": target, "pack": pack, "files": members}
     return bundles
 

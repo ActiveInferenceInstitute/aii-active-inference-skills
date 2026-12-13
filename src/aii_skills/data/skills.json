@@ -61,7 +61,10 @@
       "prerequisites": [
         "aii-reproduce-artifact"
       ],
-      "sha256": "91ef6c0527133a67dbe6f08548d78740c659d7788f0cac445cf5163b8d7c69de",
+      "reference_sha256": {
+        "references/deposited-matrix.md": "0b85bca3bbdd6a1488f9888c4a26121fb0fdc55345ded4e2c6f0f73eefa7c40f"
+      },
+      "sha256": "0a5ecf72b32493299ea90ed75ff36cebd388e561977c9b48e9804cd06026fdeb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md",
@@ -99,7 +102,11 @@
       "prerequisites": [
         "aii-discrete-perception"
       ],
-      "sha256": "d3c41e11f39578053227bf2d954094ee2b131cae9c19c57a76c912c9052ced29",
+      "reference_sha256": {
+        "references/cardference.md": "9cee54fcacda07d8eebe8f6e55ef4da61ad90823266c4029ba424e4a48e6ce67",
+        "references/chessference.md": "5b98d6bbc33696369611a35a5a6bba464b0bc41f462c3cd1c5f053a9c8b0623a"
+      },
+      "sha256": "4e2959fc319ece8a2c628a761c39d22ed2ec6cf5ae184d1153c777ad9d0e22e6",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py",
@@ -136,7 +143,10 @@
       "prerequisites": [
         "aii-trace-research-claim"
       ],
-      "sha256": "dc3cf2e99f3fd34f4f4a7b214fa7f94c2cbd78677e7a2e00f89865412063c8f1",
+      "reference_sha256": {
+        "references/rdf-and-scoring.md": "36bf1d3d3a254a9dd10a27b1b0fce2b13974666cd4370bbbf58db35783468b47"
+      },
+      "sha256": "cee5b59820e799cd307b6bc09ba15a560eaec50c8e7dbc92602fb5642c669a58",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/src/knowledge_graph/README.md",
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_hypothesis.py",
@@ -179,7 +189,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "f486b32f4b07978adeada94e4eda10367e4e71baab636e3da9af8121d09596fe",
+      "reference_sha256": {
+        "references/scaffold-and-check.md": "34c113b6157993b18bf066eca4706d642976886f19e992336f38e2ddb6d029ff"
+      },
+      "sha256": "99d4b5e525ae5dd9c84cd3dbec0c42a9b3b0585bbc5be8266777aea9798932d6",
       "sources": [
         "https://agentskills.io/specification",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
@@ -215,7 +228,10 @@
       "prerequisites": [
         "aii-compare-inference"
       ],
-      "sha256": "8e5987bbacf25a838783e6557b5606d8c49d1408a47355e5225d9f82c6a52d05",
+      "reference_sha256": {
+        "references/finite-population.md": "bea74a8e53eeca2ccb57246401373729f9a6b23fd0a6bbc3f54c6328a3f0c50e"
+      },
+      "sha256": "875f8c556517aa5fd8c3cf185b1c05328d26fc309b83f3592cd4b58910a7b1a0",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/formal-synthesis-crosswalk.md",
@@ -254,7 +270,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "92361d4f8aadf14ce5b85ad668632e454feb725f452552fff773a3f1178f65aa",
+      "reference_sha256": {
+        "references/checker-and-findings.md": "5165e138971c66a84ca784b730daf387169377a621486b62b518317ea7c9c063"
+      },
+      "sha256": "ae521ec5f4783f851d54f356a8f71e60a88ca144819c0db02450d4194b7ed22a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/standard.md",
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/checker.md",
@@ -296,7 +315,10 @@
       "prerequisites": [
         "aii-validate-gnn"
       ],
-      "sha256": "985d4e2cfafdec97386cebc5f87a54ee9d9f8b7529cd17937f00c27680e4cabb",
+      "reference_sha256": {
+        "references/consumer-checks.md": "62480244d9db2b1f8e8afcde41821b68186d1ea8e2404a9ef91827cb799e1485"
+      },
+      "sha256": "2e5fe30baee204b9b97d9f641e4882747f548f637b8905ff171f15419dccd0cb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md",
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/.github/gnn-pin.json",
@@ -345,7 +367,11 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "1dcccb9987311c954035cfea9cc756f9fc0df0e657cb5ab135b0183d04a3364c",
+      "reference_sha256": {
+        "references/first-lesson.md": "f7219214f8365df2e49db3d8e8056eb7fa849d9fcc528b5882dbe85b4aa8ac68",
+        "references/perception-to-action.md": "8a633469df00b4534b0bc1cdbee41d66b9d237d553ccab9aa6c328a455dc1fdb"
+      },
+      "sha256": "08749b22828779efaa982dfbb5959a67d8457b9a7b924d053831f0a2cbf7d157",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
@@ -383,7 +409,10 @@
       ],
       "pack": "cogsec-evidence",
       "prerequisites": [],
-      "sha256": "85a0d3d5c66ddbd96233e018e1c8d07bf92f95a212601b6e635c3d10c867bce6",
+      "reference_sha256": {
+        "references/maze-generalization.md": "d655dcf7a81420f39ef8546052040d56cf4437a3e93194557295972a6301f2bc"
+      },
+      "sha256": "e2c9bbe90be1888a59d1622d792ecc79a96770b3329eed2b639d70c41057004e",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md"
       ],
@@ -416,7 +445,10 @@
       ],
       "pack": "cogsec-evidence",
       "prerequisites": [],
-      "sha256": "1a34959edf86d773b4757e0edbe39e6fc3557e1a5fbea3362bd9d0f378778afc",
+      "reference_sha256": {
+        "references/shared-run.md": "fbf6f2daf83ac7bea387fb7eca5ce459ad0a76e34748cfe59f298dedb4fb879c"
+      },
+      "sha256": "26fddad6e11e2bf53b7ef6c62d98e3a9bdee87bb390d066ca8c6c5009a7c2d72",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md"
       ],
@@ -449,7 +481,10 @@
       ],
       "pack": "cogsec-evidence",
       "prerequisites": [],
-      "sha256": "52a9b0c8b0ec8dc5a3e6d0448842bfb1645a06d352f703e298b53310b4ce8bb4",
+      "reference_sha256": {
+        "references/simulation-release.md": "502f81ddd54842bcb2729e942ef09c3044b8fe6a43e134ffe0262361e6d6fa80"
+      },
+      "sha256": "c411a56f3a2ca1c33bae8f6c0c9804006ece1fd11830c17bfec7ad314824537b",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md"
       ],
@@ -498,7 +533,12 @@
       "prerequisites": [
         "aii-validate-gnn"
       ],
-      "sha256": "10a08c881f3cad9fccd1c9d7b0c512c35fa31f38bb7b2c4a4361def9dbb0f75a",
+      "reference_sha256": {
+        "references/pymdp-round-trip.md": "08f59693ed5f1a9c3a193715e009701b6f1872f0e0a85452ec1d45febf7a528a",
+        "references/rxinfer-coin-flip.md": "7db74f1a489b92b808d3faac076e63501737532873fc4fa2f43bd7161c4b7a59",
+        "references/transition-axes.md": "bd19f6159234c5f9aa48bdcaf460c61b5ef44a5f55ecbde753c8dba088ab74b0"
+      },
+      "sha256": "35ed59ee7c9553663df0df29d9252c27e81cd6be542ca599652841c970796dbc",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
         "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/a51bae85139ba1e2a60b56de5b4e2f48da03c422/README.md",
@@ -537,7 +577,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "77097e3e14d2f552ff0ecd3b2a5d4070d47c5fd475e932dd1cf3332537db7bfb",
+      "reference_sha256": {
+        "references/shaded-disc.md": "076a5106c97525c6e98a73940ae3e92c94b87df7ab171ba82b0ce91e106cc201"
+      },
+      "sha256": "11ef5a70d09486e44f498efe8f21b4414b4e1ae3e86090e39539a16bd8781fac",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -584,7 +627,11 @@
       "prerequisites": [
         "aii-discrete-perception"
       ],
-      "sha256": "393273f211db340b67fae14c9eb69135f2861a47b13b560d82695aac7dcbb10b",
+      "reference_sha256": {
+        "references/native-trial.md": "0befddac350f3505d4789efdda61dc1171b1ae75f49d59a1661a5113ff39fe63",
+        "references/paper-policy.md": "256e4e1261ac358760697a52994dbf37fb90ca7ab8e76e667f9a8e31216b791a"
+      },
+      "sha256": "5a9b16bc0b846cc8f81bb3f68d88293c38b6fe2177508b615cfa60f538c547bc",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/e3876ad422df4d2c3be34d10a513cae2d5ac652a/course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -624,7 +671,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "a68cb9dc607101345940e2a3897b56addf32d8ce10570333265e9718663fe5e8",
+      "reference_sha256": {
+        "references/precision-fixture.md": "1ecb19250ce910a6a5b82f02a2ff59a77a6524d08a9e0394922a21d98defe821"
+      },
+      "sha256": "1731d120d931920de32f1084c70ec5e8d4e66dbccb1ab3dd777fe62e2a95fdfb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md",
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/specs/education/gaussian-perception.json",
@@ -664,7 +714,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "8108b06a0a816d79471bbd9d094b79a2dd170d8614e35e0e43cde062fd2b677c",
+      "reference_sha256": {
+        "references/local-and-connected.md": "d4ea6080ce9c26cb31012bf1e8ab36f92a0407dc4cb729970e1f8e6a124e6ce4"
+      },
+      "sha256": "2ae87ab2238dcd5d0ca5843b8df1cdeb515077acdbbee582db6a8a7fcba2fd58",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md",
@@ -700,7 +753,10 @@
       "prerequisites": [
         "aii-gaussian-perception"
       ],
-      "sha256": "d8e92568b3b3ca9cf15150fcad49098c658eb2a5174ecb3195d236afdcc3bee7",
+      "reference_sha256": {
+        "references/local-replay.md": "bb760126501be0c83740781c8e8622a4c6eaf08a81dcb450c7d4ffa38e9cd739"
+      },
+      "sha256": "43fb07bec3ce5ea25a8d423d89e4585b95677a4fe426843b9b96ba774a2c59a6",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/02_compare_aggregation_methods.py",
@@ -741,7 +797,13 @@
       "prerequisites": [
         "aii-trace-research-claim"
       ],
-      "sha256": "54279fb7b77b4841a9202bd6ca32d86d7632f3d8b0e487fdceaa0a42df675329",
+      "reference_sha256": {
+        "references/computeference.md": "4d7a6766c6dd4551606e43f6974aab1eab7ebc12f4e4cd72da18e6333c488372",
+        "references/fep-evolution.md": "a7e9307090b1222594e0094960dd5482f2193996e68691d658a74366f33af98b",
+        "references/power.md": "415b6a36a9aa378aa37e5a70c7b7b5ec9bbd5720fdd68a83207ada2ac6886ef7",
+        "references/step-by-step.md": "bff0374361488f5222f8529e7858531fbb4be7e8b6acac11e2ca58b82c84ec73"
+      },
+      "sha256": "11a9ef95d5f59127ce69fad247241b3c5763c49300a4ba00557a53747839d48f",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/reproducibility/numerical-parity.md",
@@ -780,7 +842,11 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "0d379392a4d7c677865703205ab3a5d3fbb626ef2755ecaa1aea3d99ba1eb464",
+      "reference_sha256": {
+        "references/analytic-posterior.md": "a508e845071caa104e20fbc4ae1b7445094ec7b0449088e148e644ad4dc6f180",
+        "references/released-wheel.md": "b63b7526d14867fadd7e9b96c969775300ec648126cc2947eba55d8c83d6d067"
+      },
+      "sha256": "f5df967ed556da903dc99be5344e48f1723195d00b3c4f4686d48437bc0c6b80",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/README.md",
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
@@ -816,7 +882,10 @@
       "prerequisites": [
         "aii-discrete-perception"
       ],
-      "sha256": "7b45496e506252fb457af52c78011df28879cca216b7dfaef5841a6dc10a410e",
+      "reference_sha256": {
+        "references/seeded-notebook.md": "64112197abdc583acf55ce7fc62d03663657bc835a9a4485779c03cba865ef38"
+      },
+      "sha256": "66917baf54e2499e64a68fba43a419e6cf214d0d7045c01e6f2d40949c8b45cd",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb",
@@ -858,7 +927,10 @@
       "prerequisites": [
         "aii-discrete-perception"
       ],
-      "sha256": "6777ca0c4793850b8a3c05a35615f7c75c1d0a30ed39c98b75c38b16b0fc64c7",
+      "reference_sha256": {
+        "references/h3-and-act.md": "102bd4b5f936f7b114850728aa622e0d5e20bb3a4000fe2f4b7637cea0e47280"
+      },
+      "sha256": "93940fcc6d5590f743994183121f813e80161d71d9e2d19a1bb0ff6a545fb514",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-ACT/SKILL.md",
@@ -896,7 +968,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "6386d9e2af347ed7a082125498948b6a1c190d34e51bde011add14f495a29e17",
+      "reference_sha256": {
+        "references/upstream-receipts.md": "9fda13969daaf130d58e10a9ebf76dcadc68a5aa774648345532626a201f7dea"
+      },
+      "sha256": "fc7d77c2bb78224f1c2c6e06aec85cf87106ae06cbc739167bd63e127a1b90b0",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/ISA.md",
@@ -936,7 +1011,10 @@
       ],
       "pack": "core",
       "prerequisites": [],
-      "sha256": "b1d93413119332a3541fbae95f224007dffa2572cd16dfb00feae1a6efcb9595",
+      "reference_sha256": {
+        "references/standalone-validation.md": "b08ea270ed73bb8c7f332e26c682ede3c90d905490644bbd8d096f8fbf899658"
+      },
+      "sha256": "8ec434090dbdddc2f479e2de0ca816f5fb95f71b5339e4fc8c424ddadac2ad61",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/gnn_syntax.md",
@@ -980,7 +1058,10 @@
       "prerequisites": [
         "aii-validate-gnn"
       ],
-      "sha256": "38a6fa068ed50fd63983bb4c00efe81c97d2d2c7774839ff1d36bdc60f118c8e",
+      "reference_sha256": {
+        "references/installed-reader.md": "3f2c76a910886bf3402942a4e2c0dad812b12fbb346f78ba2282c9f967e97f52"
+      },
+      "sha256": "d2a1f7e8ef3fb4f77a560bf862d8de3d1613e3b3c114678a0cb1b10eb69c09eb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/development/interop_api.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/f6e09960b6ff855437989a323b17f25b74f4d0d9/examples/model_records/README.md",
