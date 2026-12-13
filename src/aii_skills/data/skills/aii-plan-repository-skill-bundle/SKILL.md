@@ -36,6 +36,6 @@ Preview FEP Evolution and inspect how the finite-population skill brings in the 
 
 ## Sources
 
-- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/guides/installation.md>
-- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py>
-- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/export.py>
+- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/docs/guides/installation.md>
+- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/catalog.py>
+- <https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/cli.py>

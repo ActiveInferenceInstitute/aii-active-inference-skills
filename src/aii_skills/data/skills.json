@@ -798,11 +798,11 @@
       "reference_sha256": {
         "references/selected-bundle.md": "1ed8da500a5b4f18f3a40283ceea5e95a43e7a5b3460eb85f82d925d6b92eb21"
       },
-      "sha256": "4f35022876aaa163d511d308a243aed3bfd5791beb020c2e9f8461092511689f",
+      "sha256": "3c0d45635df09604e9819975c205be8b025e4286ef92731d3f98f0ef8f4e9ec9",
       "sources": [
-        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/guides/installation.md",
-        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
-        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/export.py"
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/docs/guides/installation.md",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/catalog.py",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/cli.py"
       ],
       "title": "Plan a repository skill bundle"
     },
