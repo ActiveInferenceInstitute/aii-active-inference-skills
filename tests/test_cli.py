@@ -1,6 +1,7 @@
 """Exercise the installed CLI surface using the packaged catalog."""
 
 import json
+import shutil
 
 import pytest
 
@@ -61,7 +62,9 @@ def test_deterministic_routing_and_empty_matches(capsys):
     assert project["prerequisites"]
 
 
-@pytest.mark.parametrize(("target", "discovery"), [("codex", ".agents"), ("claude", ".claude")])
+@pytest.mark.parametrize(
+    ("target", "discovery"), [("portable", ""), ("codex", ".agents"), ("claude", ".claude")]
+)
 def test_target_exports_include_prerequisites_and_respect_dry_runs(
     capsys, tmp_path, target, discovery
 ):
@@ -76,16 +79,26 @@ def test_target_exports_include_prerequisites_and_respect_dry_runs(
     ]
     planned = _json_command(capsys, *args, "--dry-run")
     assert planned["new"] >= 2
-    assert not (tmp_path / discovery).exists()
+    assert not (tmp_path / discovery / "skills").exists()
 
     staged = _json_command(capsys, *args)
     assert staged["new"] == planned["new"]
     assert staged["paths"] == planned["paths"]
     directory = tmp_path / discovery / "skills"
+    catalog = Catalog()
     for slug in ("aii-compare-inference", "aii-validate-gnn"):
-        portable_skill = directory / slug / "SKILL.md"
+        skill_dir = directory / slug
+        portable_skill = skill_dir / "SKILL.md"
         assert portable_skill.read_text(encoding="utf-8").startswith(f"---\nname: {slug}\n")
-        assert (directory / slug / "LICENSE").is_file()
+        assert (skill_dir / "LICENSE").is_file()
+        files = catalog.skill_references(slug)
+        assert files
+        assert {
+            f"references/{path.name}": path.read_bytes()
+            for path in (skill_dir / "references").iterdir()
+        } == files
+        assert not (skill_dir / "AGENTS.md").exists()
+        assert not (skill_dir / "README.md").exists()
     assert _json_command(capsys, *args)["new"] == 0
 
 
@@ -136,6 +149,18 @@ def test_core_adaptation_exports_its_mit_license(capsys, tmp_path):
     assert "Active Inference Power publication workflow" in (skill / "SKILL.md").read_text(
         encoding="utf-8"
     )
+
+
+def test_catalog_refuses_tampered_reference(tmp_path):
+    data = tmp_path / "data"
+    shutil.copytree(Catalog().data_dir, data)
+    catalog = Catalog(data)
+    assert all(catalog.skill_references(skill["id"]) for skill in catalog.skills)
+    slug = "aii-compare-inference"
+    wrong_reference = catalog.skill_path(slug).parent / "references/transition-axes.md"
+    wrong_reference.write_text("changed input", encoding="utf-8")
+    with pytest.raises(ValueError, match="transition-axes.md differs from catalog"):
+        catalog.verify()
 
 
 def test_release_gate_requires_passing_runs_for_each_launch_skill(capsys, monkeypatch):

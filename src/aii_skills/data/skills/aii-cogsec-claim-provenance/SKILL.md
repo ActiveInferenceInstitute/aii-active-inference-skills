@@ -15,9 +15,11 @@ Use public excerpts already supplied as conversation text. Ask for dated attribu
 
 Return a compact chain with dates, attribution and support, the earliest observed source, and the concrete source that could close the largest gap.
 
-**Worked example.** An article calls two lab notes independent confirmations of a posterior trace. Both supplied notes cite the same archived run ID. Trace both to that run and request a distinct artifact with its own inputs and environment before claiming replication.
-
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
+
+## Choose a reference
+
+- [Worked provenance audit for a shared run](references/shared-run.md). Trace two reports to the same archived run and preserve the difference between sources and independent results.
 
 ## Inputs
 

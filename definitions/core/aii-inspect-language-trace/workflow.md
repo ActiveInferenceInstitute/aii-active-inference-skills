@@ -2,19 +2,11 @@
 
 Use the pinned Active Inference Language Model source and its documented project interpreter. Familiarity with a prior, a predicted observation, and a posterior helps. Use `aii-discrete-perception` as an optional exercise. Start with synthetic, non-sensitive text. [AILM quickstart](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md)
 
-## Select the local execution path
+## Procedure
 
-From the source checkout, follow the maintained exact Python and uv setup in the quickstart, then run the locked install. Use the project interpreter explicitly so the source checkout's dependency pins apply.
-
-```sh
-uv sync --locked
-.venv/bin/python -m ailm
-.venv/bin/python scripts/run_connected_ailm.py --text "the man." --trace
-```
-
-The first invocation shows the repository's retained Stage 1–6 gate table and a new local grapheme-to-phoneme decode. The second produces new connected-runtime events for the specified input. Record the command and distinguish those three evidence streams. [AILM quickstart](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md)
-
-The catalogue evidence record `ailm-public-quickstart` records the offline demo, including the retained Stage 1 ledger check and local grapheme-to-phoneme output for `science`. The connected-runtime command above is a separate upstream example.
+1. Choose whether to inspect retained gate outcomes, run the local grapheme-to-phoneme demo, or record new connected-runtime trace events. Check the pinned runtime, task scope, and input mode before execution.
+2. Use synthetic text and the documented local runtime. For any further provider-backed or corpus execution, establish the required authorization and data boundaries separately.
+3. Keep the retained ledger, new decode, and connected trace separately identified in the report.
 
 ## Interpret a trace
 
@@ -23,3 +15,7 @@ The catalogue evidence record `ailm-public-quickstart` records the offline demo,
 3. For structured input, use only lowercase ASCII word forms and optional upper-level tags available before the spelling observation. Record whether you supplied tags. When comparing raw and structured traces, apply the same declared information boundary to both. [Connected input and clock contract](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md)
 
 Report the source revision, local runtime, input mode, and run scope. This exercise uses the offline model and can establish the shown local trace. The project has separate environment, source, formal verification, corpus, and publication gates with their own qualification requirements. [AILM release checklist](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md)
+
+## Choose a reference
+
+- [AILM quickstart and local connected-runtime example](references/local-and-connected.md). Open to choose the offline demonstration or the local connected-runtime trace and preserve their distinct identities.

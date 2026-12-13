@@ -9,7 +9,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from aii_skills.catalog import DIGEST, SKILL_ID, Catalog
+from aii_skills.catalog import DIGEST, REFERENCE, SKILL_ID, Catalog
 
 TARGETS = {
     "portable": Path("skills"),
@@ -48,7 +48,7 @@ def _valid_files(files: object) -> bool:
         and {"SKILL.md", "LICENSE"} <= files.keys()
         and all(
             isinstance(name, str)
-            and _EXPORT_FILE.fullmatch(name)
+            and (_EXPORT_FILE.fullmatch(name) or REFERENCE.fullmatch(name))
             and isinstance(digest, str)
             and DIGEST.fullmatch(digest)
             for name, digest in files.items()
@@ -87,8 +87,18 @@ def _file_digest(path: Path) -> str:
 def _matches(path: Path, files: dict[str, str]) -> bool:
     if path.is_symlink() or not path.is_dir():
         return False
-    if {item.name for item in path.iterdir()} != files.keys():
+
+    flat = {name for name in files if "/" not in name}
+    references = files.keys() - flat
+    expected = flat | ({"references"} if references else set())
+    if {item.name for item in path.iterdir()} != expected:
         return False
+    if references:
+        directory = path / "references"
+        if directory.is_symlink() or not directory.is_dir():
+            return False
+        if {f"references/{item.name}" for item in directory.iterdir()} != references:
+            return False
     for name, digest in files.items():
         current = path / name
         if current.is_symlink() or not current.is_file() or _file_digest(current) != digest:
@@ -108,6 +118,7 @@ def _bundle(catalog: Catalog, skills: list[dict], sources: dict) -> dict[str, di
     content = {}
     for slug in sorted(selected):
         files = {"SKILL.md": catalog.skill_path(slug).read_bytes(), "LICENSE": own_license}
+        files.update(catalog.skill_references(slug))
         upstream = licenses.get(slug, {})
         if len(upstream) == 1:
             files["UPSTREAM-LICENSE"] = next(iter(upstream.values()))
@@ -243,7 +254,9 @@ def _commit(root: Path, target: str, before: dict | None, after: dict, changes: 
             skill = stage / "next" / slug
             skill.mkdir()
             for name, content in files.items():
-                (skill / name).write_bytes(content)
+                path = skill / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(content)
         journal = {
             "schema": "aii-skills-transaction/v1",
             "before": before,

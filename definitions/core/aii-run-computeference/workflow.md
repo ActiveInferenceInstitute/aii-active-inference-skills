@@ -2,34 +2,17 @@
 
 Use the new public Active Computeference reference for local model validation and analytic Bayesian computation. The software release described by these instructions is `1.0.0`, and the separately citable manuscript edition is `1.0.2`. Select the software DOI for executable artifact identity and the manuscript DOI for the scientific text. [Public software](https://doi.org/10.5281/zenodo.25071355) · [Manuscript and model atlas](https://doi.org/10.5281/zenodo.25091625)
 
-## Install the released software
+## Procedure
 
-Obtain the wheel and published `SHA256SUMS` from the software deposit. Compare the downloaded bytes against the wheel's specific checksum before installing in an isolated Python 3.13 or newer environment. Record the distribution checksum, version, and interpreter.
-
-```sh
-python -m pip install ./active_computeference-1.0.0-py3-none-any.whl
-computeference --version
-computeference --help
-computeference validate models/examples/hmm.gnn.md
-```
-
-Follow the released README's working-directory guidance. Use a matching public fixture from the software archive if the CLI reports that the example path cannot be found. Record the validation result and the actual model source. The GNN source declares the parameters and topology. Its adjacent stack sidecar binds the source digest and supplies contracts. [Public README](https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/README.md) · [First model tutorial](https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md)
-
-## Compute an analytic posterior
-
-In the same environment, run the documented pure Python API with a synthetic series.
-
-```python
-from active_computeference.inference import infer
-
-result = infer("beta_bernoulli", {"alpha": 2, "beta": 3}, [1, 0, 1])
-print(result["posterior"]["mean"])
-```
-
-Explain the expected result independently. Two successes and one failure update the prior `Beta(2, 3)` to `Beta(4, 4)`, with mean `0.5`. Retain the input, actual posterior value, release identity and any validation diagnostics.
-
-The catalogue evidence record `computeference-public-quickstart` records the source-checkout model binding and analytic results separately from the released-wheel installation procedure.
+1. Establish whether the task needs released software or manuscript bytes. Match the edition and verified digest.
+2. For software, validate a documented model in isolation, then compare the pure-Python posterior to a closed-form reference. Record runtime, source and output separately for each run.
+3. The catalogue evidence record `computeference-public-quickstart` covers the source checkout. The released-wheel procedure has its own inputs and verdict.
 
 ## Scope the evidence
 
 The packaged parser, pure posterior, and reference software report only the checked artifact and synthetic inputs. Hardware calibration, native lab receipts, and claims about an observed system require separately governed evidence. If the request needs that unavailable evidence, report which part was outside the public release's verification scope and link the public manuscript. [Compatibility](https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/compatibility.md)
+
+## Choose a reference
+
+- [Install and validate with the released wheel](references/released-wheel.md). Verify distribution identity and run the maintained model fixture.
+- [Compute an analytic posterior](references/analytic-posterior.md). Check the Beta–Bernoulli API result with a hand calculation.
