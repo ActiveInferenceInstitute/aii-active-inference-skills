@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 AUDIENCES = ("beginner", "intermediate", "advanced", "educator", "researcher", "maintainer")
@@ -22,6 +23,15 @@ def normalized(text: str) -> str:
 
 def terms(text: str) -> set[str]:
     return set(normalized(text).split()) - COMMON
+
+
+def qualification(statuses: Iterable[str]) -> str:
+    """Summarize a route using only the outcomes of its bound runs."""
+    outcomes = set(statuses)
+    return next(
+        (status for status in ("fail", "unavailable", "pass") if status in outcomes),
+        "reference",
+    )
 
 
 @dataclass(frozen=True)

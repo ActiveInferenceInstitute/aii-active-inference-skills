@@ -9,6 +9,10 @@ Work within the relevant public excerpts pasted in the conversation. Evaluate th
 
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
 
+## First check
+
+Try the synthetic release excerpt when a reproducible artifact is being used to claim predictive accuracy. Return distinct source-transparency and claim-support judgments. If the comparison cohort or method is missing, mark the accuracy claim insufficient and ask for the evaluation section.
+
 ## Choose a reference
 
 - [Worked credibility audit for a simulation release](references/simulation-release.md). Assess the repository’s transparency separately from support for a predictive-accuracy claim.

@@ -76,6 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
     routing.add_argument("--json", action="store_true")
     showing = commands.add_parser("show", help="Show a skill or repository route")
     showing.add_argument("name")
+    showing.add_argument("--reference", help="show a skill reference by name, without .md")
     showing.add_argument("--json", action="store_true")
     checking = commands.add_parser("verify", help="Check the installed payload")
     checking.add_argument("--release", action="store_true", help="also require launch evidence")
@@ -217,9 +218,14 @@ def main(argv: list[str] | None = None) -> int:
         elif args.action == "route":
             _route(catalog, args)
         elif args.action == "show":
-            item = catalog.show(args.name)
-            if args.json or args.name not in catalog.by_id:
-                _json(item)
+            if args.reference is not None:
+                reference = catalog.skill_reference(args.name, args.reference)
+                if args.json:
+                    _json(reference)
+                else:
+                    print(reference["markdown"], end="")
+            elif args.json or args.name not in catalog.by_id:
+                _json(catalog.show(args.name))
             else:
                 print(catalog.skill_path(args.name).read_text(encoding="utf-8"), end="")
         elif args.action == "verify":

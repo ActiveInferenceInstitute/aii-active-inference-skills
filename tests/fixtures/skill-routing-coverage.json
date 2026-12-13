@@ -1,0 +1,155 @@
+[
+  {
+    "skill": "aii-audit-field-transfer",
+    "prompt": "Audit the FieldShifter ordered pairs and the deposited matrix digest.",
+    "filters": {
+      "runtime": "connected"
+    }
+  },
+  {
+    "skill": "aii-audit-game-decisions",
+    "prompt": "Check a Chessference FEN for its legal move and policy posterior.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-audit-nanopublications",
+    "prompt": "Trace nanopublication RDF provenance and recompute the hypothesis score.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-author-skill",
+    "prompt": "Scaffold an installable skill and preview the skill manifest.",
+    "nearby": "aii-check-release-compatibility",
+    "nearby_prompt": "For an existing installable skill, evaluate a consumer pin and release compatibility after a parser version upgrade."
+  },
+  {
+    "skill": "aii-check-finite-evolution",
+    "prompt": "Verify a finite population Wright Fisher transition law under neutral evolution.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-check-readiness",
+    "prompt": "Check the Institute repository readiness criteria and list each local gate and waiver.",
+    "nearby": "aii-check-release-compatibility",
+    "nearby_prompt": "The local gate and missing hosted checks are recorded. Compare the current and proposed consumer pin for release compatibility and source pair."
+  },
+  {
+    "skill": "aii-check-release-compatibility",
+    "prompt": "Compare a consumer pin before and after a parser version upgrade.",
+    "nearby": "aii-check-readiness",
+    "nearby_prompt": "Before a version upgrade, check repository readiness, missing hosted checks, a waiver and the public ledger."
+  },
+  {
+    "skill": "aii-choose-learning-path",
+    "prompt": "Plan a first lesson for a beginner's reading group with no install.",
+    "nearby": "aii-gaussian-perception",
+    "nearby_prompt": "A reading group asks what changes in a Gaussian posterior mean under higher sensory precision. Show the calculation for a Gaussian belief and continuous posterior."
+  },
+  {
+    "skill": "aii-cogsec-citation-integrity",
+    "prompt": "Check a quotation for citation scope and support against the pasted manuscript passage.",
+    "nearby": "aii-cogsec-claim-provenance",
+    "nearby_prompt": "These manuscript citations may copy one another. Trace the earliest source, citation chain and shared origin."
+  },
+  {
+    "skill": "aii-cogsec-claim-provenance",
+    "prompt": "Trace the earliest source in this citation chain and find the shared origin.",
+    "nearby": "aii-cogsec-citation-integrity",
+    "nearby_prompt": "Some notes cite the earliest source. Check a quotation for a misquoted citation and the citation scope in the manuscript."
+  },
+  {
+    "skill": "aii-cogsec-source-credibility",
+    "prompt": "Evaluate the source reliability of two conflicting sources on this public claim.",
+    "nearby": "aii-cogsec-citation-integrity",
+    "nearby_prompt": "Before judging source reliability, check a quotation for citation scope and claim support in a manuscript."
+  },
+  {
+    "skill": "aii-compare-inference",
+    "prompt": "Check tensor axes and numeric parity between PyMDP and RxInfer on a shared tape.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-discrete-perception",
+    "prompt": "Repeat the shaded disc discrete Bayes update for a different categorical sensor outcome.",
+    "nearby": "aii-gaussian-perception",
+    "nearby_prompt": "The shaded disc is in an adjacent lesson. For now calculate the Gaussian posterior mean and width at a different sensory precision."
+  },
+  {
+    "skill": "aii-explain-policy-selection",
+    "prompt": "Explain pragmatic value and epistemic value in a paper policy selection exercise.",
+    "nearby": "aii-discrete-perception",
+    "nearby_prompt": "We discussed expected free energy earlier. Now find the shaded disc lesson and do the discrete Bayes update for a categorical sensor."
+  },
+  {
+    "skill": "aii-gaussian-perception",
+    "prompt": "Predict how changing sensory precision affects a Gaussian posterior mean and width.",
+    "nearby": "aii-discrete-perception",
+    "nearby_prompt": "We practiced Gaussian precision. Now replay the shaded-disc discrete Bayes update for a categorical sensor."
+  },
+  {
+    "skill": "aii-inspect-language-trace",
+    "prompt": "Read a language trace of grapheme to phoneme predictions and check OOV handling.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-replay-federated-beliefs",
+    "prompt": "Check a Fedference consensus replay against the same local loopback configuration.",
+    "filters": {
+      "runtime": "connected"
+    }
+  },
+  {
+    "skill": "aii-reproduce-artifact",
+    "prompt": "Verify the checksum and release bundle before trying to rebuild the manuscript.",
+    "nearby": "aii-trace-research-claim",
+    "nearby_prompt": "I already have an artifact checksum. Trace the figure provenance and the claim ledger to find what the result proved."
+  },
+  {
+    "skill": "aii-run-computeference",
+    "prompt": "Check a Computeference host-only model against an analytic posterior.",
+    "filters": {
+      "runtime": "no-install"
+    }
+  },
+  {
+    "skill": "aii-run-ecological-control",
+    "prompt": "Run the seeded Biofirm notebook for an offline ecological control trajectory.",
+    "filters": {
+      "runtime": "connected"
+    }
+  },
+  {
+    "skill": "aii-run-spatial-inference",
+    "prompt": "Calculate one H3 cell and inspect the spatial free energy decomposition.",
+    "nearby": "aii-run-computeference",
+    "nearby_prompt": "I have one H3 cell suggestion for later. Use a Computeference host-only model now and check the HMM binding in its verified bundle."
+  },
+  {
+    "skill": "aii-trace-research-claim",
+    "prompt": "Trace the figure provenance to the claim ledger and ask what the result proved.",
+    "nearby": "aii-reproduce-artifact",
+    "nearby_prompt": "A research claim about the paper is cited. I need to rebuild the manuscript and verify the release bundle checksum from the exact source."
+  },
+  {
+    "skill": "aii-validate-gnn",
+    "prompt": "Use the strict parser to check a GNN specification for syntax and type errors.",
+    "nearby": "aii-validate-gnn-model-record",
+    "nearby_prompt": "The parser already did strict validation. I need the GNN model record packaged schema and source digest for the consumer contract."
+  },
+  {
+    "skill": "aii-validate-gnn-model-record",
+    "prompt": "Inspect the packaged schema and source digest in a GNN model record.",
+    "nearby": "aii-validate-gnn",
+    "nearby_prompt": "A model record can wait. Check a GNN specification with the strict parser and type check for model kind and syntax."
+  }
+]
