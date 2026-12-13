@@ -99,7 +99,10 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
             if (
                 source.parent == MANUSCRIPT
                 and source.name not in GUIDES
-                and (MANUSCRIPT_FIGURE.fullmatch(url.path) or url.path == "../runs.json")
+                and (
+                    MANUSCRIPT_FIGURE.fullmatch(url.path)
+                    or url.path in {"../runs.json", "../skill-inventory.json"}
+                )
             ):
                 continue
             local = (
