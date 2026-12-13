@@ -1,5 +1,7 @@
 # Native client discovery
 
+This page records the original discovery probe and shows how to repeat that kind of check with [check_client_discovery.py](../../scripts/check_client_discovery.py).
+
 Both skill packs were exported to fresh disposable Git projects on Linux x86-64. Each client returned all 15 project skills with the descriptions in the catalogue. This check covers project discovery and metadata parsing. The client received only protocol initialization and discovery requests.
 
 | Client observed | Project path | Discovery evidence |

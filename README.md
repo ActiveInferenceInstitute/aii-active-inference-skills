@@ -1,43 +1,93 @@
 # Active Inference Skills
 
-Learn active inference, work with Institute models, and check what a result actually demonstrates. This repository connects portable, task-oriented skills to source material and runnable examples in the public Active Inference Institute ecosystem.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 24 portable skills to public repositories, prerequisites, and recorded checks.
 
-- [Choose a learning path](docs/guides/learning-paths.md)
-- [Find a task by repository](docs/reference/repository-routes.md)
-- [Browse the portable skills](src/aii_skills/data/skills)
-- [Inspect the launch evidence](evidence/README.md)
-- [Read the manuscript source](docs/manuscript)
+| What do you want to do? | Start here |
+| --- | --- |
+| Learn how observations change beliefs or how agents select policies | [Choose a learning path](docs/guides/learning-paths.md) and try the Gaussian perception or shaded-disc exercise. |
+| Validate a model or compare inference results | [Find a model workflow](docs/reference/repository-routes.md) for GNN validation, model records, PyMDP, or RxInfer. |
+| Apply a workflow to a concrete example | Explore the [applications pack](definitions/applications/README.md) for simulated games, federated beliefs, and seeded ecological control. |
+| Audit a claim, dataset, or reproducibility receipt | Use the [research audit](definitions/research-audit/README.md) and [CogSec evidence](definitions/cogsec-evidence/README.md) packs and consult the [recorded evidence](evidence/README.md). |
 
-## Get started
+## Install a release
 
-Use Python 3.14 or 3.15 and [uv](https://docs.astral.sh/uv/). From this checkout:
-
-```sh
-uv sync --locked
-uv run aii-skills route "validate a discrete GNN model"
-uv run aii-skills show aii-discrete-perception
-uv run aii-skills verify
-```
-
-You can also install the release wheel locally and use the catalog offline.
+Use Python 3.14 or 3.15 and [uv](https://docs.astral.sh/uv/). Download the wheel from the [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0), compare its SHA-256 with `SHA256SUMS` from that release, and install it from the download directory.
 
 ```sh
 uv tool install ./aii_active_inference_skills-0.2.0-py3-none-any.whl
-aii-skills list --kind repositories
-aii-skills route "beginner Gaussian lab" --runtime no-install --minutes 20 --explain
-aii-skills export --target codex --out ./my-project --dry-run
-aii-skills export --target codex --out ./my-project
+aii-skills --version
+aii-skills verify
 ```
 
-Use `--target claude` for Claude Code or `--target portable` for a plain skills directory. The default export includes the core skills. Add `--pack core --pack cogsec-evidence` to install the core and evidence packs, or use `--skill aii-validate-gnn` for a single skill plus its prerequisites. Start a fresh agent session in the destination project after export.
+The same release provides ZIPs that unpack directly into a client project. See the [installation and discovery guide](docs/guides/installation.md).
 
-See the [installation guide](docs/guides/installation.md) for discovery and the [contributor guide](CONTRIBUTING.md) for new routes or skills. Original material uses Apache-2.0. The [third-party notices](NOTICE) document source terms.
+## Find and install a workflow
+
+Say you have a discrete Generalized Notation Notation (GNN) model and want to check it before inference. Use the route command to find the task, read the skill, then preview and install it in your own project.
+
+```sh
+aii-skills route "validate a discrete GNN model" --explain
+aii-skills show aii-validate-gnn
+aii-skills export --target codex --out ./model-project --skill aii-validate-gnn --dry-run
+aii-skills export --target codex --out ./model-project --skill aii-validate-gnn
+```
+
+The export includes the skill's required prerequisites. Open or restart the agent in `model-project` to discover it. From the project, ask the agent to validate the model and explain the parser result. The skill points to the upstream validator and records what its checks cover.
+
+| Target | Discovery directory |
+| --- | --- |
+| `codex` | `.agents/skills/` |
+| `claude` | `.claude/skills/` |
+| `portable` | `skills/` |
+
+Catalog lookup and export use bundled data offline. Individual workflows may require a specific toolchain, upstream checkout, or public input. Read the route and its prerequisites before running its commands.
+
+## Browse the four packs
+
+| Pack | Includes |
+| --- | --- |
+| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, modeling, compatibility, and artifact reproduction. |
+| [`applications`](definitions/applications/README.md) | Seeded games, federated belief aggregation, and synthetic ecological control. |
+| [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublication provenance, and finite evolutionary models. |
+| [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, and source credibility. |
+
+Export with no pack flags to install core. Select additional packs with repeated flags such as `--pack core --pack applications`. Use `aii-skills list --pack applications` to browse one pack. Each portable workflow has an entry-point `SKILL.md` and applicable license files. The current source also supplies local `references/` modules for specific commands, cases, and examples.
+
+## Read the evidence and manuscript
+
+A route identifies a relevant public procedure. A recorded check reports observations from a particular revision, input, and runtime. Read the supporting receipt before transferring a result to a new model, fixture, or environment. The [evidence guide](evidence/README.md) links to the ledger, replay instructions, and scope of recorded runs.
+
+The companion manuscript explains how the library connects tasks, skills, and evidence. Read the [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf), download the [offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip), or see the [current manuscript sources and render instructions](docs/manuscript/README.md).
+
+## Work from source
+
+```sh
+uv sync --locked
+uv run aii-skills list
+```
+
+| Directory | Purpose |
+| --- | --- |
+| [`definitions/`](definitions/README.md) | Author skill metadata, workflows, reference modules, and routing rules here. |
+| [`src/`](src/README.md) | CLI, installer, embedded catalog, and generated skill files. |
+| [`docs/`](docs/README.md) | User guides, maintainer references, and manuscript sources. |
+| [`evidence/`](evidence/README.md) | Public run records, replay recipes, and observed outputs. |
+| [`scripts/`](scripts/README.md) and [`tests/`](tests/README.md) | Generation, qualification, packaging, and regression checks. |
+
+See the [contributor guide](CONTRIBUTING.md) for the authoring and review workflow. Original material uses [Apache-2.0](LICENSE). The [third-party notices](NOTICE) identify source terms.
 
 ## Check the checkout
 
+Run from the repository root with the locked development environment.
+
 ```sh
-uv run python scripts/build_catalog.py --check
-uv run aii-skills verify --release
-uv run pytest
-uv run ruff check .
+uv lock --check
+uv run --locked python scripts/build_catalog.py --check
+uv run --locked python scripts/check_repository_docs.py
+uv run --locked python scripts/render_manuscript.py --check
+uv run --locked aii-skills verify --release
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy src
+uv run --locked pytest --cov=aii_skills
 ```
