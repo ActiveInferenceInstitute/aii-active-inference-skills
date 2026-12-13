@@ -1,3 +1,3 @@
-# From a run to a claim {-}
+# What the evidence covers {-}
 
-![The perception transfer record traces the selected exercises from a pinned source and fixture to the observed Gaussian and categorical results. It supports numerical agreement for those exercises.](../figures/run-to-claim.png){#fig:run-to-claim}
+![Counts distinguish retained checks, skills with a record, and route qualifications. The offline and connected language-trace routes illustrate why a receipt belongs to a specific route.](../figures/run-to-claim.png){#fig:run-to-claim}

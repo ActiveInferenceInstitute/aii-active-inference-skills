@@ -21,7 +21,7 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDes
     plt = importlib.import_module("matplotlib.pyplot")
     directory.mkdir(parents=True)
     colors = {"active": "#0E685F", "archived": "#1F4774", "self": "#8C421B"}
-    canvas = "#F6F8FC"
+    canvas = "#FFFFFF"
     ink = "#18263C"
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "text.color": ink})
 
@@ -100,11 +100,9 @@ def draw_figures(manuscript: Manuscript, directory: Path) -> dict[str, FigureDes
 
     descriptions = draw_graphical_abstracts(
         directory,
-        route=manuscript.gnn_route,
-        run=manuscript.gnn_run,
         skills=manuscript.skills,
-        learning_run=manuscript.learning_run,
-        lessons=manuscript.lessons,
+        profiles=manuscript.profiles,
+        runs=manuscript.runs,
     )
     descriptions.update(
         {
