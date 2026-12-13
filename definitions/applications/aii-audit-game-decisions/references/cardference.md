@@ -12,3 +12,9 @@ uv run --locked python -m gnn_cards.bench.compare --game kuhn \
 ```
 
 Retain the input, model and environment pins, numeric observations, and route outcome. Preserve per-deal pairs when recomputing intervals. Compare timings only after checking matching hardware, workload, warmup, legal actions, and timing scope.
+
+## Inspect the retained episode
+
+The catalogue receipt `card-replay` binds source `193612180aa939c694251c421fde23404876d015`, the seeded episode, the fixture digest, and the wheel identity. It records two legal GNN decisions, the first action `pass`, terminal digest `996ef500e64f01dd037a262d8302d55a68fdc53c7b18518dfdbf5387f8dec539`, and payoffs `{0: -1.0, 1: 1.0}`. Pair each recorded posterior with the policy ordering from the actual trace before comparing component values.
+
+A digest match and identical seat-indexed payoffs pass the terminal replay check. If the digest differs, use the earliest action or state difference to narrow the investigation. If one policy has missing episodes in a performance comparison, expose the unmatched deals and report how they affect the paired denominator.
