@@ -22,6 +22,12 @@ Use the pinned Active Inference Language Model source and its documented project
 
 Report the source revision, runtime, input mode, and run scope. Each execution establishes only the results observed for its specified instance. The project has separate environment, source, formal verification, corpus, and publication gates with their own qualification requirements. [AILM release checklist](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md)
 
+## Record one trace without transferring its claim
+
+For the local `science` demo, the retained decode has seven positions and top phones `S K IY AH N K EH`. Record the input characters, position indexes, top phones and their reported probabilities. Confirm the number of rows and label these values as model outputs for this word. A pronunciation accuracy estimate would need reference labels and a declared sample.
+
+For the connected reference, report only the events and inputs available in the separately scoped trace. Retain the count of uncovered words and their explicit loss status. Keep any verified offline result even when a connected trace is unavailable.
+
 ## First check
 
 For a first check, start with the retained offline receipt for `science` and label its grapheme-to-phoneme output separately from retained gate rows. If the user needs connected-runtime events, begin a separate scoped record using the connected reference and leave its status unknown until a matching trace is inspected.

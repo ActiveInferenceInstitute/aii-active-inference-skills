@@ -19,6 +19,12 @@ Start with the exact statement, figure label, or table cell. Record its manuscri
 
 Report the claim, exact source edition, evidence type, locator, checked conditions, and a plain-language assessment. Point to the first unresolved link when evidence is partial. A recommendation to rerun the result belongs in the next step, with the `aii-reproduce-artifact` if appropriate.
 
+## Follow one claim through a source boundary
+
+For a figure-caption claim, identify the caption's exact wording, then the registered figure or output and the input run behind its visible data. A matching registered artifact establishes what produced that figure. Check the measured population, units and comparison against the caption before deciding what it supports.
+
+Return a chain with a locator at each step, an explicit label for the evidence you inspected and the first missing or conflicting link. If the registry resolves a figure but the input run is absent, preserve the established figure identity and leave the numerical claim unresolved.
+
 ## First check
 
 Start with one figure caption and check the named quantity, units and conditions against the figure registry or retained run. Return the strongest source-supported wording. If there is no matching receipt, identify the missing link and report the supported attribution separately.

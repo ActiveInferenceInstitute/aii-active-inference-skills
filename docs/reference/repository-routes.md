@@ -144,6 +144,18 @@ Find the worked Bayes objective and identify the learner prerequisites it builds
 - **Requirements** — The public Skillference curriculum.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md)
 
+<a id="route-skills-qualify-learning-exercise"></a>
+
+### skills-qualify-learning-exercise
+
+Calculate a synthetic exercise independently and compare the answer key and observable scoring criteria. **Expected output** — Independently calculated values, comparison with the answer key, and a verdict on arithmetic and exercise scope. Separate report of observable checkpoints and any unmeasured outcomes.
+
+- **Access** — local. 30 minutes.
+- **Skills** — [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — A synthetic worksheet, answer key and stated objective.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills)
+
 <a id="route-start-gaussian-lab"></a>
 
 ### start-gaussian-lab
@@ -218,6 +230,42 @@ Apply the Institute readiness checker to the pinned public FEP Formal snapshot a
 - **Requirements** — Public FEP Formal and Institute standards revisions and uv.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/ISA.md)
 
+<a id="route-gnn-categorical-model-analysis"></a>
+
+### gnn-categorical-model-analysis
+
+Run categorical-gnn analyze actinf\_pomdp\_agent from the locked checkout and inspect the per-arithmetic theory verdicts. **Expected output** — Theory verdicts by arithmetic and a counterexample for any reported failing sequent.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-validate-gnn](../../src/aii_skills/data/skills/aii-validate-gnn/SKILL.md), [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned checkout with uv and the locked Python 3.14 environment.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-categorical/blob/f8aa7f372328054a85ead23ae86a330e4251f191/README.md)
+
+<a id="route-gnn-connector-dot-roundtrip"></a>
+
+### gnn-connector-dot-roundtrip
+
+Run the documented gnn-connector roundtrip dot.graph sample.dot example and review the fidelity and loss report. **Expected output** — A structural comparison, achieved fidelity level, and any losses reported at each stage.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Python 3.12 through 3.14 with the pinned connector installed, The small DOT fixture in the README.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-connector/blob/b23441bad67923ffe88e8929321f59476eff71ab/README.md)
+
+<a id="route-gnn-execute-two-state-admission"></a>
+
+### gnn-execute-two-state-admission
+
+Export the two\_state\_bistable source and record with gnn-models, then plan its observation-zero update for the PyMDP backend. **Expected output** — A planned admission receipt that binds the model, catalog, and observation. The native worker runs in a separate step.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md), [aii-compare-inference](../../src/aii_skills/data/skills/aii-compare-inference/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Linux with Python 3.14 or 3.15 and compatible gnn-execute and gnn-models installs.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/README.md)
+
 <a id="route-gnn-model-record-contract"></a>
 
 ### gnn-model-record-contract
@@ -230,6 +278,18 @@ Exercise the model-record schema and provenance using the recorded candidate whe
 - **Requirements** — The exact candidate source or installed wheel identified in the receipt.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/677207b09f88e02ec843f9927ffb5e037b0b1eaf/examples/model_records/incomplete.md)
 
+<a id="route-gnn-models-bistable-reference"></a>
+
+### gnn-models-bistable-reference
+
+Use gnn-models verify two\_state\_bistable and export its public model record from the same installed catalog. **Expected output** — The checked reference result and original record for the named model and catalog revision.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md), [aii-discrete-perception](../../src/aii_skills/data/skills/aii-discrete-perception/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Linux with Python 3.14 or 3.15 and the pinned gnn-models package, or its locked source checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-models/blob/07787fd681e856cdb6abaf07339103f81b7ae53c/README.md)
+
 <a id="route-gnn-native-transition-axes"></a>
 
 ### gnn-native-transition-axes
@@ -241,6 +301,18 @@ Compare PyMDP and RxInfer filtering on the same model and detect a swapped actio
 - **Evidence** — Recorded pass · [gnn-transition-axis-parity](catalog-evidence.md#run-gnn-transition-axis-parity).
 - **Requirements** — Pinned GNN, PyMDP, and native Julia environments listed in the replay.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/input/gnn_files/discrete/two_state_bistable.md)
+
+<a id="route-gnn-router-weighted-beliefs"></a>
+
+### gnn-router-weighted-beliefs
+
+Validate the thermometers fixture and route the documented message batch, then inspect label alignment and reduction. **Expected output** — The aligned weighted mixture and its two contributor evidence IDs and delivery digest.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned router checkout and installed Python 3.14 or later CLI, The thermometer topology and messages included in the checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md)
 
 <a id="route-gnn-strict-parser"></a>
 
@@ -313,6 +385,66 @@ Validate the checked-in HMM or trace the host-only resource model to a verified 
 - **Evidence** — Reference only.
 - **Requirements** — Git checkout with uv and the locked project environment.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md)
+
+<a id="route-repo-1493329809"></a>
+
+### gnn-models
+
+Find the matching source and record for one catalog model and identify the reference comparison and digests. **Expected output** — An exact model ID with source and record identities and its stated rational comparison.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-models/blob/07787fd681e856cdb6abaf07339103f81b7ae53c/docs/reference/catalog.md)
+
+<a id="route-repo-1493329889"></a>
+
+### gnn-router
+
+Read how a public GNN model record binds a declared variable to a named routing port. **Expected output** — A cited binding between a model source and record, participant, variable, and port contract.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/docs/protocol.md)
+
+<a id="route-repo-1493329985"></a>
+
+### gnn-execute
+
+Inspect the plan, native run, and offline verification receipt contracts for a pinned GNN model. **Expected output** — The source and record binding, observation selector, and distinction between admission and numerical agreement in a receipt.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md), [aii-compare-inference](../../src/aii_skills/data/skills/aii-compare-inference/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/docs/contract.md)
+
+<a id="route-repo-1494358581"></a>
+
+### gnn-connector
+
+Identify the compatible converter, input format, and fidelity report for a documented local conversion. **Expected output** — A conversion plan naming the format IDs, the emitted artifact, and the reported scope of fidelity.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-connector/blob/b23441bad67923ffe88e8929321f59476eff71ab/docs/first_use.md)
+
+<a id="route-repo-1494358870"></a>
+
+### gnn-categorical
+
+Read the claim register and distinguish verified model families from the stated limits of the categorical construction. **Expected output** — A cited scope note identifying the mathematical claim and the model family it covers.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-categorical/blob/f8aa7f372328054a85ead23ae86a330e4251f191/docs/claims.md)
 
 <a id="route-repo-401134746"></a>
 
@@ -532,6 +664,18 @@ Run the public spatial example and check the H3 cell and free-energy decompositi
 - **Requirements** — The pinned GEO-INFER ACT and SPACE environment.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-INTRA/docs/getting_started/first_analysis.md)
 
+<a id="route-gnn-viz-structural-trace-report"></a>
+
+### gnn-viz-structural-trace-report
+
+Use gnn-viz trace on the packaged beacon-trace fixture and review the offline delivery table. **Expected output** — An offline report with a delivery table, contributor lineage, and matching input and artifact metadata.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Linux with Python 3.14 or 3.15 and the pinned gnn-viz checkout, A fresh output path and a browser to inspect the generated HTML.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/README.md)
+
 <a id="route-repo-1273321413"></a>
 
 ### on\_policy\_distillation
@@ -640,6 +784,18 @@ Find the deposited study companion and identify the aggregate measurements avail
 - **Requirements** — Browser and access to the linked public deposit.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md)
 
+<a id="route-repo-1493330170"></a>
+
+### gnn-viz
+
+Choose the offline report input format and identify the files and provenance preserved in its manifest. **Expected output** — A report plan naming the input schema, output files, and the scope of the supplied trace or belief data.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/docs/usage.md)
+
 <a id="route-repo-401134882"></a>
 
 ### ants
@@ -689,6 +845,18 @@ Locate a GNN interoperability example and identify its spatial resolution and mo
 - [Pinned source](https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/docs/guides/gnn-interoperability.md)
 
 ## Research and audit
+
+<a id="route-gnn-orchestrate-structural-trace"></a>
+
+### gnn-orchestrate-structural-trace
+
+Use the trace command on a retained coordinator journal and inspect the resulting structural event sequence. **Expected output** — The selected run’s structural trace, with workflow and journal digests and contributing sources for deliveries.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Linux with Python 3.14 or 3.15, the pinned coordinator, matching router, and access to a retained local journal.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md)
 
 <a id="route-metaanalysis-nanopublication"></a>
 
@@ -750,6 +918,18 @@ Read the readiness criteria and find the disposition for one public repository. 
 - **Requirements** — Browser or Git checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/standards/README.md)
 
+<a id="route-repo-1493330073"></a>
+
+### gnn-orchestrate
+
+Read the structural trace format and identify the provenance fields retained for a call and delivery. **Expected output** — An inventory of workflow and journal digests, participant ticks, and delivery lineage supported by this trace format.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or Git checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md)
+
 <a id="route-repo-343477486"></a>
 
 ### Active\_Inference\_Ontology
@@ -785,6 +965,18 @@ Inspect the data contract and identify the schema fields for one ontology entity
 - **Evidence** — Reference only.
 - **Requirements** — Browser or Git checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/AEOS/blob/69d254a14685f3934b64a2a9127667ec3c1e95b7/docs/data-contract.md)
+
+<a id="route-skills-audit-route-evidence"></a>
+
+### skills-audit-route-evidence
+
+Check a named task profile's scoped run bindings and recompute qualification. **Expected output** — Route-by-route report with pinned source, runtime, bound run IDs and observed outcomes. Recomputed qualification and the smallest evidence gap that affects the requested claim.
+
+- **Access** — local. 15 minutes.
+- **Skills** — [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — An installed Skills catalogue or reviewed local checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills)
 
 ## Maintain the ecosystem
 
@@ -906,6 +1098,18 @@ Turn a reviewed public workflow into a portable skill draft. **Expected output**
 - **Skills** — [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md).
 - **Evidence** — Reference only.
 - **Requirements** — A Skills checkout, the local CLI, and a reviewed public source.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills)
+
+<a id="route-skills-plan-repository-bundle"></a>
+
+### skills-plan-repository-bundle
+
+Preview an exact repository skill bundle and report direct skills, prerequisites and destination status. **Expected output** — Direct skills, required prerequisite skills and route qualifications for the named repository. Per-path export status and a verified staged bundle or documented conflicts.
+
+- **Access** — local. 15 minutes.
+- **Skills** — [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — An installed Skills catalogue or reviewed local checkout and a staging destination.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills)
 
 ## Historical repositories

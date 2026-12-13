@@ -6,22 +6,27 @@ description: "Explain why a simulated chess or card agent chose a legal action. 
 
 # Audit a simulated game decision
 
-Use this workflow for a legal action, confidence, or policy comparison in a public game simulation. Select the game and model profile before interpreting a score. A Chessference analysis describes one position. A Cardference replay describes one deal. A paired benchmark estimates a contrast on its declared set of deals.
+Use this workflow to check whether the emitted score explains a legal action in a public game simulation. Use Chessference for a fixed full-board position and Cardference for a seeded episode. Use a paired benchmark only when the question concerns policy performance on a defined set of deals. The discrete-perception prerequisite helps distinguish a posterior over states from a probability over candidate policies.
 
 ## Procedure
 
-1. Freeze the position or deal, seat or player, model variant, and runtime. For a comparison, pair the same deals and rules across policies.
-2. Confirm legal actions and terminal status where available. Preserve the sign and scope of the emitted scores before explaining the selected action.
-3. Retain source, fixture, traces and budget alongside model-specific measurements. Match hardware, workload and timing scope when comparing speed.
+1. Freeze the source revision, lockfile or wheel identities, model variant, seat or player, and FEN or deal identifier. For cards also record the root seed, partner policy, and game rules. Match those identities before comparing an observation to a retained run.
+2. Check the acting player, selected action against the legal set, and the normalization of each reported posterior over its declared support. Preserve the objective's sign and the enabled terms. Reconstruct a score from the exposed components before interpreting a preference for a move.
+3. For a replay, compare recorded and replayed terminal status, state digest, and payoffs. For a comparison, run both policies on identical deals and declared seats. Retain all pairs, including failed or missing runs, so the denominator and exclusions can be reviewed.
+4. Report the earliest failed check and its expected and observed values. If the action trace is incomplete, identify which terms or legal alternatives are missing before interpreting the choice.
 
 ## First check
 
-Start with the fixed-FEN Chessference case or the single Kuhn deal in the linked references. Return the selected action, its legal-action check, and the corresponding trace row. If the rules, seat, or position differ, qualify the single replay first and defer the paired comparison.
+For the fixed Chessference FEN in the reference, the retained `chess-decision` run evaluated 20 legal moves and chose `a1a8` with expected free energy close to `1.9715181794` and zero recorded decomposition residual. The retained `card-replay` run used Kuhn deal 0 and seed 7, selected `pass` first, and replayed the recorded terminal digest with seat-indexed payoffs −1 and +1. These observations cover their declared model and fixtures.
+
+## Return a record
+
+Give the source revision, fixture identity, objective sign, selected action with its legal set, and the relevant score components or trace rows. Add the posterior check and either terminal replay evidence or a paired comparison with its sample size and timing boundaries. State which of those checks were observed, failed, or remain unavailable.
 
 ## Choose a reference
 
-- [Audit a Chessference position](references/chessference.md). Inspect a legal move and reconstruct its policy scores under the declared full-board model.
-- [Replay a Cardference deal or compare paired policies](references/cardference.md). Check a single Kuhn deal’s replay or compare agents across declared identical deals.
+- [Audit a Chessference position](references/chessference.md). Inspect the legal move set and reconstruct model-specific scores.
+- [Replay a Cardference deal or compare paired policies](references/cardference.md). Keep a seeded terminal replay separate from paired performance evaluation.
 
 ## Inputs
 

@@ -18,6 +18,12 @@ Compare a specific numerical quantity such as a posterior vector for an identica
 
 Record which model and outputs each path actually used, the absolute or relative difference, maximum difference for vector quantities, the preselected threshold, and any skips. Report the PyMDP and RxInfer exercises as distinct comparisons unless you run both on a single shared model with comparable outputs. The same numerical result on a controlled fixture supports agreement for the checked quantities and inputs. The [downstream adoption guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md) describes different proof obligations for a runtime import, a compiled artifact, and a structural declaration.
 
+## Check that the comparison can detect an error
+
+The retained transition-axis case compares PyMDP and RxInfer to an analytic left-state posterior of approximately `0.800000`, `0.368421` and `0.865065` on the same observation and action tape. The largest reported backend difference is about `7.4e-8`, below the declared absolute tolerance of `1e-6`. Swapped action slices preserve normalization while breaking agreement with the analytic trajectory.
+
+Report one comparison row per observation with its action boundary, the ordered state labels, analytic target, backend values and differences. Include the maximum error and what the negative control detected. If the action tape, array orientation or state labels differ, resolve the alignment before reporting numeric agreement.
+
 ## First check
 
 For a first single-runtime check, compare the RxInfer coin-flip posterior to the fixture’s analytic Beta parameters. Report the observed parameters and comparison tolerance. If the inputs, priors, or axis order cannot be matched, stop the cross-runtime claim and identify which single-runtime comparison remains supported.

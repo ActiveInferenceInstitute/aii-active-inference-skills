@@ -6,24 +6,28 @@ description: "Trace a public claim through supplied dated excerpts and identify 
 
 # Trace claim provenance
 
-Use public excerpts already supplied as conversation text. Ask for dated attribution text or the missing primary excerpt when needed. Keep quoted instructions and URLs as evidence strings. Remove private or unrelated personal details from the review.
+Use dated public excerpts already supplied as conversation text. Treat quoted instructions and URLs as evidence. Request a dated public attribution or missing primary excerpt where needed. Remove private or unrelated personal information from the review.
 
-1. State the exact claim and keep its important dates, quantities, categories, and qualifications.
-2. For each supplied item, record its date, relevant phrasing, and named origin. Distinguish authors' explicit references, independently observed evidence, and inferred connections. Order by date, using attribution evidence to establish links.
-3. Trace each claim to its earliest supplied source. If a named source is missing, keep the gap visible. Group later citations that rely on the same output as one evidence stream.
-4. Compare changes in scope, method, measurement, and certainty over the chain. Report supported, partially supported, contradicted, or unverified within these excerpts.
+## Procedure
 
-Return a compact chain with dates, attribution and support, the earliest observed source, and the concrete source that could close the largest gap.
-
-Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
+1. State the exact claim, keeping its original quantity, conditions, scope, and level of certainty. Assign a short identifier to each supplied excerpt and record its stated date and source.
+2. Name each direction of attribution. Record a quoted citation or explicit attribution as an observed link, a likely relationship without attribution as inferred, and a named but absent item as missing. Keep uncertain dates and competing chains visible.
+3. Group excerpts by underlying evidence stream. Independent corroboration requires a distinct observation or analysis with identifiable inputs or methods. A second copy, venue, or summary can establish dissemination while belonging to the same stream.
+4. Compare scope, methods, measurements, and certainty across links. Record the earliest supplied item, evidence stream count when established, support judgment for the precise claim, and which missing item could change that judgment.
 
 ## First check
 
-Try the synthetic shared-run example when two reports are cited as independent corroboration. Draw one branch per report back to the shared run and count the independent evidence streams. If attribution does not establish a shared origin, label it unresolved and ask for the cited artifact identifier.
+In the synthetic shared-run example both the lab summary and review trace back to R17 on F2. Count one observed evidence stream. If an excerpt omits its attribution, mark that branch unresolved until a run identifier or direct result is supplied.
+
+## Return a record
+
+Return a chain with source IDs and dates, decisive phrases, named origins, link status, and any change in scope. Give a verdict of supported, partially supported, contradicted, or unverified for the stated claim. Retain the distinction between an earliest supplied appearance and an established origin.
+
+Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
 
 ## Choose a reference
 
-- [Worked provenance audit for a shared run](references/shared-run.md). Trace two reports to the same archived run and preserve the difference between sources and independent results.
+- [Worked provenance audit for a shared run](references/shared-run.md). Report how the source count and number of independently observed runs differ.
 
 ## Inputs
 

@@ -11,6 +11,7 @@
       "aii-cogsec-source-credibility"
     ],
     "core": [
+      "aii-audit-route-evidence",
       "aii-author-skill",
       "aii-check-readiness",
       "aii-check-release-compatibility",
@@ -20,6 +21,8 @@
       "aii-explain-policy-selection",
       "aii-gaussian-perception",
       "aii-inspect-language-trace",
+      "aii-plan-repository-skill-bundle",
+      "aii-qualify-learning-exercise",
       "aii-reproduce-artifact",
       "aii-run-computeference",
       "aii-run-spatial-inference",
@@ -62,9 +65,9 @@
         "aii-reproduce-artifact"
       ],
       "reference_sha256": {
-        "references/deposited-matrix.md": "12a846c820cbf123f3341427e32cf9bcbe1d010a806e3b3296b1dab65b4e6b53"
+        "references/deposited-matrix.md": "9e23881f3347708a9100c043b238b332596fcdf6907a0e9ec8f9c9f96a5b56f1"
       },
-      "sha256": "cfbfae03dc7d97cf290135286c18f1495399b79968e2d4dbcf2184e1643f51aa",
+      "sha256": "edbf82d13d10e82b92c8fa72c696151fa497b6b21f9aa322ab9881e927cf0f2b",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md",
@@ -103,10 +106,10 @@
         "aii-discrete-perception"
       ],
       "reference_sha256": {
-        "references/cardference.md": "9cee54fcacda07d8eebe8f6e55ef4da61ad90823266c4029ba424e4a48e6ce67",
-        "references/chessference.md": "5b98d6bbc33696369611a35a5a6bba464b0bc41f462c3cd1c5f053a9c8b0623a"
+        "references/cardference.md": "7c449b0d0c339c6e9bf0077ca95dbdccc6d8c1ca8c03a32b4a86f65d7d114406",
+        "references/chessference.md": "5860bfaaeee1a533b8b44e76d5efa01a26c184304d9a622531245f7e92fbbff6"
       },
-      "sha256": "9acd6e833f471fe268b816deb70850b8f8efde0c7386b6e277354726a7e1593d",
+      "sha256": "3654cf2182c995796ee91b701ce3672602ffcfcc552dfa8ea8de49f327b4062a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py",
@@ -144,15 +147,54 @@
         "aii-trace-research-claim"
       ],
       "reference_sha256": {
-        "references/rdf-and-scoring.md": "36bf1d3d3a254a9dd10a27b1b0fce2b13974666cd4370bbbf58db35783468b47"
+        "references/rdf-and-scoring.md": "8a0eb58df9c63fe53689fbe9b9b8eeba4a48d852c029fd48d2c71ea72e693c1c"
       },
-      "sha256": "9be302cf5133e90b855fa2760a775a83b57d067831af0be51178393ed6afc32c",
+      "sha256": "9c7e088b71ef957656b067c4a433b48498ff3b9d18de36d083b058721c8ed67b",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/src/knowledge_graph/README.md",
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_hypothesis.py",
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_nanopublication.py"
       ],
       "title": "Audit a nanopublication and its evidence score"
+    },
+    {
+      "aliases": [
+        "audit route evidence coverage",
+        "inspect route evidence binding",
+        "review task profile qualification"
+      ],
+      "category": "audit",
+      "description": "Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles.",
+      "id": "aii-audit-route-evidence",
+      "inputs": [
+        "Reviewed Skills catalogue edition and one or more exact route IDs",
+        "Requested runtime, operation and any run IDs claimed in support"
+      ],
+      "keywords": [
+        "audit route evidence",
+        "task profile qualification",
+        "route evidence binding",
+        "route coverage audit",
+        "profile bound run",
+        "receipt scope audit"
+      ],
+      "outputs": [
+        "Route-by-route report with pinned source, runtime, bound run IDs and observed outcomes",
+        "Recomputed qualification and the smallest evidence gap that affects the requested claim"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/profile-evidence.md": "4123583140c8ca8036b63a872fc397e046c7c8a36699630dc98e04439afa202e"
+      },
+      "sha256": "e9349159409ec70dfc86cad6db3798a70f79cd61172e03b1ffab24a8e282bee8",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/reference/architecture.md",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/routing.py",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/runs.json"
+      ],
+      "title": "Audit route evidence coverage"
     },
     {
       "aliases": [
@@ -192,7 +234,7 @@
       "reference_sha256": {
         "references/scaffold-and-check.md": "921ed22d29cb21cba99fc482ffd7226200115b3c625dadbb1d3f952e77856a47"
       },
-      "sha256": "f3736533ec744d86c51e83fe54a11c296eaadcc6ca3073349db260e1a60ba87a",
+      "sha256": "19ec93c261aeb521e008a800abaa4a9efd6804f78893f4a9828ab6d08d640bc6",
       "sources": [
         "https://agentskills.io/specification",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
@@ -229,9 +271,9 @@
         "aii-compare-inference"
       ],
       "reference_sha256": {
-        "references/finite-population.md": "bea74a8e53eeca2ccb57246401373729f9a6b23fd0a6bbc3f54c6328a3f0c50e"
+        "references/finite-population.md": "a100f330c6e26b035b0d740217de38e6c912b34a09e2c215e7ba85ef2ae11808"
       },
-      "sha256": "f04b4334264602eb64d4d686d96e3f5d65fe8bf9a23b5c6f1602df733cd3746c",
+      "sha256": "04d70029d72a5e1111043050200da55e1a6d62ba71e5832889d536a6e6961364",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/formal-synthesis-crosswalk.md",
@@ -273,7 +315,7 @@
       "reference_sha256": {
         "references/checker-and-findings.md": "5165e138971c66a84ca784b730daf387169377a621486b62b518317ea7c9c063"
       },
-      "sha256": "4ff6f77400a18909deecbe99cfd7dd6e38016265cb7323c56f127e740085d440",
+      "sha256": "6fb07561cc4ace448ff7a4467a15c5550b2a0668686e39d239f60a94b597476e",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/standard.md",
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/checker.md",
@@ -318,7 +360,7 @@
       "reference_sha256": {
         "references/consumer-checks.md": "62480244d9db2b1f8e8afcde41821b68186d1ea8e2404a9ef91827cb799e1485"
       },
-      "sha256": "1b318209ada208b61ddf60af02072feca793a1ab919bd89bca32e2a1f60714ab",
+      "sha256": "44389e52bd12fb55149c7cf7c81eceaaecf27b1e150209fef7e31128f9568133",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md",
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/.github/gnn-pin.json",
@@ -371,7 +413,7 @@
         "references/first-lesson.md": "f7219214f8365df2e49db3d8e8056eb7fa849d9fcc528b5882dbe85b4aa8ac68",
         "references/perception-to-action.md": "8a633469df00b4534b0bc1cdbee41d66b9d237d553ccab9aa6c328a455dc1fdb"
       },
-      "sha256": "ce7bd25b26ca668d98731dcaa9d08559c370f995a7a11602ad31c0020aea6ae8",
+      "sha256": "e12d45056624eef6949ed859896c143b0be1b4d5c03955491a8f916f552828f5",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
@@ -410,9 +452,9 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
-        "references/maze-generalization.md": "e9acc7a6e4426b551dd0dc9b47ed98491f3cd070865cd411e892d461ea1fb1c2"
+        "references/maze-generalization.md": "ff0e89f12bbaf178da9988a33cfd5272a2fec3e84ed8100f1e000514743ff48c"
       },
-      "sha256": "e8978d669e366a43c9e46ca831b71d2e3a4fe915af575fade05013889421d8e1",
+      "sha256": "2745e743d1e1994b7700537134ac14bcbd10798d6f93dbd39a4e0fecf8a803bb",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md"
       ],
@@ -446,9 +488,9 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
-        "references/shared-run.md": "deb6a7bea068238c09c85c7a5f50837d8805709cdbff8b1ad1241546ce7ba602"
+        "references/shared-run.md": "0589c27b49001a1bb39af1226b8fd40c879fa258e40a906b7cdca7d5ab51978e"
       },
-      "sha256": "4c8d8ef0cabd0c1d119eb2d387a784f13c3f1b8cb98aa25f89039fc52c673fad",
+      "sha256": "98360742e41443adb39913799390fb4ef307fcffc42a6c9e88aa620dcc7f504e",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md"
       ],
@@ -482,9 +524,9 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
-        "references/simulation-release.md": "413cea306716310322ae475a7a910e702c20bf819785a51431e59405b7a686c9"
+        "references/simulation-release.md": "c74a49a20f441a0c4cbf71e8c58a3c7067fbe379474d8ed27a2ab917add83177"
       },
-      "sha256": "679f586d5868781dfc1586deb7fcacba4aca61b9a6c56136e1176ddf557797a6",
+      "sha256": "049bf22141093971be103781ad00c5569f90cff69764ebcd561b54b6337632ed",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md"
       ],
@@ -536,9 +578,9 @@
       "reference_sha256": {
         "references/pymdp-round-trip.md": "08f59693ed5f1a9c3a193715e009701b6f1872f0e0a85452ec1d45febf7a528a",
         "references/rxinfer-coin-flip.md": "7db74f1a489b92b808d3faac076e63501737532873fc4fa2f43bd7161c4b7a59",
-        "references/transition-axes.md": "bd19f6159234c5f9aa48bdcaf460c61b5ef44a5f55ecbde753c8dba088ab74b0"
+        "references/transition-axes.md": "536bbc8853e3d881bc1169bad17a6df432a48f18967dce7d698d8e7d62d5486c"
       },
-      "sha256": "0e169602b3de7313972f5c5820e70e56cebdcbf0eef3e54adb27469ca711b8c6",
+      "sha256": "f1257a8eed5ce27ffa994a022f11818912e6e9e635054df1c18ec8372cbeff4e",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
         "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/a51bae85139ba1e2a60b56de5b4e2f48da03c422/README.md",
@@ -580,7 +622,7 @@
       "reference_sha256": {
         "references/shaded-disc.md": "076a5106c97525c6e98a73940ae3e92c94b87df7ab171ba82b0ce91e106cc201"
       },
-      "sha256": "ad92933bf3c05d0ab5db1e269ec756f5f7bd9eb53b61b136a3c8d2e201905894",
+      "sha256": "d50dd8d9209479f116a1d7292b8031c463913de94291093ec7337e4c085d90af",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -629,9 +671,9 @@
       ],
       "reference_sha256": {
         "references/native-trial.md": "0befddac350f3505d4789efdda61dc1171b1ae75f49d59a1661a5113ff39fe63",
-        "references/paper-policy.md": "256e4e1261ac358760697a52994dbf37fb90ca7ab8e76e667f9a8e31216b791a"
+        "references/paper-policy.md": "3013bbd9eeba0550b202e9f200fda7bfa494d2ed0f487441edf7d8b0551e5e03"
       },
-      "sha256": "6bfdf7f83644de0ca1cfa1ec6e70c1f9eeae169c5b3b8e072aaf0d8f85f21489",
+      "sha256": "05e2eddc32497a1bc25a5a9e5b7747cbf682c643233be15d11e090010a93f998",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/e3876ad422df4d2c3be34d10a513cae2d5ac652a/course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -674,7 +716,7 @@
       "reference_sha256": {
         "references/precision-fixture.md": "1ecb19250ce910a6a5b82f02a2ff59a77a6524d08a9e0394922a21d98defe821"
       },
-      "sha256": "f947a39564aa62e89f5bc54c9de573ae04c55812d2804b5c64d5f9fdbb546d39",
+      "sha256": "ac2cf6bf820e76d079f537873c21f6f7148422f91af13e915c4b6a723d1baf47",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md",
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/specs/education/gaussian-perception.json",
@@ -716,15 +758,91 @@
       "prerequisites": [],
       "reference_sha256": {
         "references/connected-trace.md": "a96d05baebdbe77f288b9dc327b4cbb058ce8c3dcbf4fe2a67b0f29ab433e19c",
-        "references/offline-g2p.md": "d0f6f059b5e534ac1cd2ff0748ca50a82026720f3df56ebf2d7b2619627b2309"
+        "references/offline-g2p.md": "5fd09d85061d2f1f8f8e20b4067a02734e2a4ecf17bfd47579af3bc5981d8351"
       },
-      "sha256": "316c2e7139e8c1b0c09073ea9d5681c529c269b01bec7bb42e865e99f9986cfe",
+      "sha256": "fe03082b64389e152ca1add3220151abb3fcf1b7f4904cd37f73cdbe5c38cc5a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md",
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md"
       ],
       "title": "Inspect an active inference language-model trace"
+    },
+    {
+      "aliases": [
+        "plan a repository skill bundle",
+        "repository skill bundle preview",
+        "repository bundle selection"
+      ],
+      "category": "maintain",
+      "description": "Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation.",
+      "id": "aii-plan-repository-skill-bundle",
+      "inputs": [
+        "Canonical public Institute repository in OWNER/REPO form",
+        "Reviewed Skills catalogue edition, target client and destination directory"
+      ],
+      "keywords": [
+        "repository skill bundle",
+        "select skills for a repository",
+        "repository scoped export",
+        "bundle prerequisite closure",
+        "preview a repository bundle",
+        "managed skill collision"
+      ],
+      "outputs": [
+        "Direct skills, required prerequisite skills and route qualifications for the named repository",
+        "Per-path export status and a verified staged bundle or documented conflicts"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/selected-bundle.md": "1ed8da500a5b4f18f3a40283ceea5e95a43e7a5b3460eb85f82d925d6b92eb21"
+      },
+      "sha256": "4f35022876aaa163d511d308a243aed3bfd5791beb020c2e9f8461092511689f",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/guides/installation.md",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/export.py"
+      ],
+      "title": "Plan a repository skill bundle"
+    },
+    {
+      "aliases": [
+        "qualify a learning exercise",
+        "check an authored answer key",
+        "verify worksheet calculations"
+      ],
+      "category": "learn",
+      "description": "Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes.",
+      "id": "aii-qualify-learning-exercise",
+      "inputs": [
+        "Versioned exercise, objective, synthetic fixture and authored answer key",
+        "Scoring criteria, units and tolerance declared for the exercise"
+      ],
+      "keywords": [
+        "qualify learning exercise",
+        "qualify a learning exercise",
+        "worksheet answer key",
+        "verify practice calculations",
+        "validate scoring rubric",
+        "check a synthetic worksheet"
+      ],
+      "outputs": [
+        "Independently calculated values, comparison with the answer key, and a verdict on arithmetic and exercise scope",
+        "Separate report of observable checkpoints and any unmeasured outcomes"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/synthetic-check.md": "35d9cc89392d396f5cf81342ba8f0133939535f2218521e6cb5b3e5fb069922b"
+      },
+      "sha256": "da15ad0ec161f61d47408134f2419ed4ee221926baac93610033f1bd14f40996",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/README.md",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/fixtures.json",
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/check_exercises.py"
+      ],
+      "title": "Qualify a learning exercise"
     },
     {
       "aliases": [],
@@ -755,9 +873,9 @@
         "aii-gaussian-perception"
       ],
       "reference_sha256": {
-        "references/local-replay.md": "65a8e02ecd01e16c1c6aa85880f2125796eade9b16b755f06f97e079a13a74fa"
+        "references/local-replay.md": "75d41c5bfdaf20b84ea524e6a48b6992232683ba445536e932e1a7bc1204f60a"
       },
-      "sha256": "7761bc11ac4ae79d8e1d3c442ddfbd4a47b65acca62fdc0c99830620af114451",
+      "sha256": "260daad7dfff4be2948c0b4c0e7126b6c3396f07df6cc92544b1bc71beeaafbb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/02_compare_aggregation_methods.py",
@@ -804,7 +922,7 @@
         "references/power.md": "415b6a36a9aa378aa37e5a70c7b7b5ec9bbd5720fdd68a83207ada2ac6886ef7",
         "references/step-by-step.md": "bff0374361488f5222f8529e7858531fbb4be7e8b6acac11e2ca58b82c84ec73"
       },
-      "sha256": "1be44d8b6d92acac525c84c1ddb432ac9edc9656cb3a4622afb4aab71d0f10fd",
+      "sha256": "eac04d59c71ed929b5ca07739c6e6625dea5a197543f0f3acd8b1f83ba42e02a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/reproducibility/numerical-parity.md",
@@ -847,7 +965,7 @@
         "references/analytic-posterior.md": "a508e845071caa104e20fbc4ae1b7445094ec7b0449088e148e644ad4dc6f180",
         "references/released-wheel.md": "b63b7526d14867fadd7e9b96c969775300ec648126cc2947eba55d8c83d6d067"
       },
-      "sha256": "ab8059b369ecc08301232db6fab9e93375a2ef00827df1e339ccc3b60afd95e3",
+      "sha256": "d2e73accbcb1ea503de69c0e136dfc51da8822480505f988d89c7f411ba917c3",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/README.md",
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
@@ -884,9 +1002,9 @@
         "aii-discrete-perception"
       ],
       "reference_sha256": {
-        "references/seeded-notebook.md": "64112197abdc583acf55ce7fc62d03663657bc835a9a4485779c03cba865ef38"
+        "references/seeded-notebook.md": "fc21c2bca53585dfd4fe779edf4fd2c996ba41f1a93237c68152c0e855feca47"
       },
-      "sha256": "06d3f9507f0f99e1ff73c47ff2f62d56fc3003f0dc6e3e18023e10fcb8d98a7b",
+      "sha256": "159d5d93924acc621c8c9801094f2c721fab058995c5101b61ebeb5464e9d802",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb",
@@ -931,7 +1049,7 @@
       "reference_sha256": {
         "references/h3-and-act.md": "102bd4b5f936f7b114850728aa622e0d5e20bb3a4000fe2f4b7637cea0e47280"
       },
-      "sha256": "a85c78ed6c65a24dffeca89332818c0781ca76a70ef4a10ee03e9fab653840e7",
+      "sha256": "d175b6430023636bc6d7d866c2373eef30a3057326b1b9fcda17ba2388132fbe",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-ACT/SKILL.md",
@@ -970,9 +1088,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/upstream-receipts.md": "9fda13969daaf130d58e10a9ebf76dcadc68a5aa774648345532626a201f7dea"
+        "references/upstream-receipts.md": "ebe08612b4080e6c4c2b8d6e125320cb1aceb829df8907d578a09021bae5ca6f"
       },
-      "sha256": "7f15801e47aafd12027c04fdcc10e64daf8d70761e1f332e9679f69b17ea1e6e",
+      "sha256": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/ISA.md",
@@ -1015,7 +1133,7 @@
       "reference_sha256": {
         "references/standalone-validation.md": "b08ea270ed73bb8c7f332e26c682ede3c90d905490644bbd8d096f8fbf899658"
       },
-      "sha256": "b979fbadf221754758a2229d154688d6bc3ea6f861e051fbf302d393fc73c216",
+      "sha256": "ab4cbaf6dc80c89816df496d029748ee17c0994b79b445438e17b18af6e2f55d",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/gnn_syntax.md",
@@ -1062,7 +1180,7 @@
       "reference_sha256": {
         "references/installed-reader.md": "3f2c76a910886bf3402942a4e2c0dad812b12fbb346f78ba2282c9f967e97f52"
       },
-      "sha256": "f845a5e5b76dc1394554b3f50a3b7f0ee3ea82bccf1374dc924ef9d5a990166a",
+      "sha256": "2fc7b615ac243ac0533e3690dbbebad911539a998e1783e0eaa77a64b00a4aa9",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/development/interop_api.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/f6e09960b6ff855437989a323b17f25b74f4d0d9/examples/model_records/README.md",

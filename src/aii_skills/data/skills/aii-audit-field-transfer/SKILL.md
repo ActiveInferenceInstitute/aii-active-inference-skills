@@ -6,23 +6,26 @@ description: "Verify the FieldShifter Zenodo deposit and recalculate ordered-pai
 
 # Audit FieldShifter’s public aggregate evidence
 
-Obtain the original study ZIP from the versioned Zenodo record. Work with original bytes in your own analysis workspace. The repository rights notice reserves the original manuscript, figures and study material. Cite the deposit and retain derived totals and digests in the audit.
+Use this skill to verify a scope-limited result from the original, versioned FieldShifter study ZIP. Follow the artifact-reproduction prerequisite to bind the archive and its matrix before analyzing either. Work from original bytes in a separate workspace and cite the deposit. The companion repository's rights notice reserves the manuscript, figures, and original study material. Retain derived counts, digests, and method details in the audit.
 
 ## Procedure
 
-1. Verify the versioned ZIP and raw matrix digest. Distinguish study revision from the repository checkout.
-2. Check ordered pair coverage, counts for each stage, and one length summary over its exact deposited population.
-3. Retain the sample definition, units, aggregation method, tolerance, and observed totals.
-
-Treat stored text artifact hashes as identifiers. Use the public numerical fields for the audit. External model execution and regeneration of the underlying grant or dissertation drafts require separate access and evidence.
+1. Record the versioned deposit DOI, ZIP name, byte size, and SHA-256. Hash the raw matrix member before parsing or reserializing it and compare with the evidence member. If either check fails, return that mismatch and hold the aggregate conclusion.
+2. Enumerate the field IDs and construct their full ordered Cartesian product. Check repeated, missing, unexpected, and diagonal pairs against that roster. Count each stage separately using the same completion rule as the deposited evidence.
+3. Match rows by the ordered pair key, then extract dissertation and grant word counts from the same row. Record any excluded or missing values and the resulting matched denominator. Recompute Pearson correlation at full available precision and compare using the deposit's rounding.
+4. Keep the study revision, archive digest, raw matrix digest, and companion code revision distinct. Check text hashes as stored identifiers. The aggregate workflow needs public numeric fields and no generation calls.
 
 ## First check
 
-For an aggregate audit, start with the deposited matrix and compare the verified archive and matrix digests, the 961 ordered pairs including 31 diagonal pairs, and the rounded correlation of 0.24. If either digest disagrees, stop and record the mismatching member before examining the totals.
+The `field-aggregate` receipt reports 31 fields, 961 unique ordered pairs, 31 diagonal pairs, and 961 completed rows at each of four stages. Pearson correlation of matched dissertation and grant word counts was `0.24090223421677023`, which rounds to the deposited `0.24`. Use the reference for the archive and matrix identities before comparing a new observation.
+
+## Return a record
+
+Include the DOI and identities, roster size, missing and duplicate keys, each stage's expected and observed completion count, and the recomputed statistic with units, matching rule, denominator, and precision. This verifies an aggregate for the deposited rows. Draft regeneration, evidence of writing quality, and causal claims require separate studies and permissions.
 
 ## Choose a reference
 
-- [Audit the deposited transfer matrix](references/deposited-matrix.md). Open for the inspected archive digest, member paths, and pair-count checks.
+- [Audit the deposited transfer matrix](references/deposited-matrix.md). Locate the exact members, digests, pair checks, and expected aggregate.
 
 ## Inputs
 
