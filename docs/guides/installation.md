@@ -18,6 +18,16 @@ aii-skills verify
 
 The route ranker matches names, descriptions, and declared terms. Start with the highest-scoring tasks, then check prerequisites and evidence. An empty result means the catalog had no matching route for the supplied terms.
 
+## Read a skill reference in this checkout
+
+Use this command to read a reference from the current checkout without exporting a skill. The CLI verifies the packaged reference against the catalog. Use the reference filename without `.md`.
+
+```sh
+uv run --locked aii-skills show aii-compare-inference --reference rxinfer-coin-flip
+```
+
+Use the [offline explorer](../reference/README.md#open-the-offline-explorer) for route and skill lookup without a configured CLI installation.
+
 ## Install into a client project
 
 ```sh

@@ -21,4 +21,6 @@ Choose a path based on the output you want to produce. The catalog links to auth
 
 Instructors can pause after any stage. Give the learner the transfer prompt before showing the check values, then record a prediction, calculation, and explanation. The fixed [transfer exercise](../../evidence/learning-v02/README.md) provides an independent worked check and scoring rubric. Its computed results qualify the fixtures. Human learning outcomes need a separate assessment.
 
+Use the [worked visual exercises](worked-visuals.md) for a prediction, numeric check, and discussion prompt at each stage.
+
 For course design, map the task and observed result to the upstream objective and prerequisite IDs. Use `courses` for curriculum definitions and Active Skillference for learner progression. Browse the repository routes for domain-specific practice. [Education workflow](https://github.com/ActiveInferenceInstitute/courses/blob/main/docs/workflows/education.md) · [Active Skillference](https://github.com/ActiveInferenceInstitute/Active_Skillference)
