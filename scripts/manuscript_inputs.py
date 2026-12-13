@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from manuscript_plates import GNN_ROUTE, GNN_RUN, PLATES
+from manuscript_skill_inventory import inventory_markdown, pack_matrix, skill_inventory
 from worked_visuals import FIXTURE, OBSERVATIONS, LessonFigures, load_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +42,7 @@ class Manuscript:
     repositories: list[dict]
     runs: list[dict]
     skills: list[dict]
+    profiles: list[dict]
     gnn_route: dict
     gnn_run: dict
     learning_run: dict
@@ -220,6 +222,7 @@ def load_manuscript() -> Manuscript:
     }:
         raise ValueError("update the skill packaging plate when the pack roster changes")
     profiles = verified_profiles(routes, runs, skills, repositories)
+    inventory = skill_inventory(skills, profiles, runs)
     qualified = sum(profile["qualification"] == "pass" for profile in profiles)
     gnn_route, gnn_run = strict_parser_example(routes, runs, skills)
     learning_run, lessons = retained_lessons(inputs, runs)
@@ -251,6 +254,9 @@ def load_manuscript() -> Manuscript:
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_SUMMARY": evidence_summary(runs, profiles, skills),
         "SKILL_COUNT": str(len(skills)),
+        "REFERENCE_FILE_COUNT": str(sum(len(row["references"]) for row in inventory)),
+        "PACK_MATRIX": pack_matrix(inventory),
+        "SKILL_INVENTORY": inventory_markdown(inventory),
         "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
         "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
         "GNN_COMMAND": gnn_run["command"],
@@ -319,6 +325,7 @@ def load_manuscript() -> Manuscript:
         "scripts/manuscript_inputs.py",
         "scripts/manuscript_figures.py",
         "scripts/manuscript_plates.py",
+        "scripts/manuscript_skill_inventory.py",
         "scripts/worked_visuals.py",
         "src/aii_skills/catalog.py",
         "src/aii_skills/routing.py",
@@ -327,20 +334,30 @@ def load_manuscript() -> Manuscript:
         path = ROOT / name
         inputs[path] = path.read_bytes()
     return Manuscript(
-        contents,
-        repositories,
-        runs,
-        skills,
-        gnn_route,
-        gnn_run,
-        learning_run,
-        lessons,
-        cover,
-        {
+        contents=contents,
+        repositories=repositories,
+        runs=runs,
+        skills=skills,
+        profiles=profiles,
+        gnn_route=gnn_route,
+        gnn_run=gnn_run,
+        learning_run=learning_run,
+        lessons=lessons,
+        cover=cover,
+        json_assets={
             **{path.name: inputs[path] for path in (CATALOGUE, EVIDENCE, ROUTES, SKILLS)},
             "learning-fixtures.json": inputs[FIXTURE],
             "learning-observed.json": inputs[OBSERVATIONS],
+            "skill-inventory.json": (
+                json.dumps(
+                    {"schema": "aii-skills-manuscript-inventory/v1", "skills": inventory},
+                    ensure_ascii=False,
+                    indent=2,
+                    sort_keys=True,
+                )
+                + "\n"
+            ).encode("utf-8"),
         },
-        version,
-        {str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
+        version=version,
+        inputs={str(path.relative_to(ROOT)): digest(data) for path, data in sorted(inputs.items())},
     )
