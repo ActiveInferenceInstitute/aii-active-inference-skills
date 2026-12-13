@@ -1,3 +1,3 @@
-# From a question to a workflow {-}
+# The skill catalog at a glance {-}
 
-![A GNN validation question leads to a task route, a portable skill, and a pinned strict-parser procedure. The retained run reports a valid discrete model with {{GNN_VARIABLES}} variables and {{GNN_CONNECTIONS}} connections.](../figures/question-to-workflow.png){#fig:question-to-workflow}
+![All {{SKILL_COUNT}} skills are grouped by pack. Each entry names a task and a representative output.](../figures/question-to-workflow.png){#fig:question-to-workflow}

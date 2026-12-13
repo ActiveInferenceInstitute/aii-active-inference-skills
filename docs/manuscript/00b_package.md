@@ -1,3 +1,3 @@
-# How the skill packs connect {-}
+# Two ways to compose skills {-}
 
-![The map groups {{SKILL_COUNT}} skills by pack. Arrowheads lead to the pack containing the prerequisite. Counts inside each pack show links between skills in the same pack.](../figures/portable-skill.png){#fig:portable-skill}
+![Declared prerequisites support two workflows: validating a model before comparing inference, and tracing a claim before auditing field-transfer evidence.](../figures/portable-skill.png){#fig:portable-skill}
