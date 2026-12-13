@@ -28,8 +28,8 @@ from manuscript_inputs import (
     TOKEN,
     Manuscript,
     digest,
+    load_manuscript,
 )
-from manuscript_inputs import load_manuscript as load_manuscript
 from manuscript_plates import PLATES, FigureDescription
 
 OUTPUT = ROOT / "dist" / "manuscript"

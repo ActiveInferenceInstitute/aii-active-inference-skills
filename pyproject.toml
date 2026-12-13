@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "aii-active-inference-skills"
-version = "0.2.0"
+version = "0.3.0"
 description = "Portable skills for learning, teaching, applying, and auditing active inference"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -44,7 +44,16 @@ target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+extend-select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Keep the published replay script byte-for-byte intact.
+"scripts/qualify_applications.py" = ["ISC004", "PLW1510", "SIM117"]
+# Invalid data is deliberately reported through the existing ValueError paths.
+"scripts/manuscript_inputs.py" = ["TRY004"]
+"src/aii_skills/export.py" = ["TRY004"]
+"src/aii_skills/intake.py" = ["TRY004"]
+"src/aii_skills/inventory.py" = ["TRY004"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

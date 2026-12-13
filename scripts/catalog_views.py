@@ -115,11 +115,15 @@ def markdown_routes(view: CatalogView) -> str:
         "",
         "<!-- Generated from the validated catalog by scripts/build_catalog.py. -->",
         "",
-        "Choose a route by goal. Each entry gives its expected output, access requirements, "
-        "supporting skills, and evidence for the selected source revision.",
+        (
+            "Choose a route by goal. Each entry gives its expected output, access requirements, "
+            "supporting skills, and evidence for the selected source revision."
+        ),
         "",
-        "A reference-only route points to a public procedure. It has no linked observation. "
-        "An unspecified runtime or duration needs checking in the source.",
+        (
+            "A reference-only route points to a public procedure. It has no linked observation. "
+            "An unspecified runtime or duration needs checking in the source."
+        ),
         "",
         " · ".join(
             f"[{title}](#{title.lower().replace(' ', '-')})" for title in CATEGORY_TITLES.values()
@@ -185,14 +189,20 @@ def markdown_evidence(view: CatalogView) -> str:
         "",
         "<!-- Generated from the validated catalog by scripts/build_catalog.py. -->",
         "",
-        f"{passing_routes} of {routes} routes have a recorded pass in their linked observations. "
-        f"The ledger has {records} runs associated with {covered_skills} of {len(view.skills)} skills.",
+        (
+            f"{passing_routes} of {routes} routes have a recorded pass in their linked observations. "
+            f"The ledger has {records} runs associated with {covered_skills} of {len(view.skills)} skills."
+        ),
         "",
-        "The ledger tracks observations at a specific revision, input, command, and runtime. "
-        "Use the result for that scope. A skill can reference a published method without having a recorded run.",
+        (
+            "The ledger tracks observations at a specific revision, input, command, and runtime. "
+            "Use the result for that scope. A skill can reference a published method without having a recorded run."
+        ),
         "",
-        "[Browse routes](repository-routes.md) · [Full machine-readable ledger](../../evidence/runs.json) "
-        "· [Replay guide](../../evidence/README.md)",
+        (
+            "[Browse routes](repository-routes.md) · [Full machine-readable ledger](../../evidence/runs.json) "
+            "· [Replay guide](../../evidence/README.md)"
+        ),
         "",
         "## Skills by pack",
     ]
