@@ -172,8 +172,9 @@ def draw_guide_figures(lessons: LessonFigures, target: Path) -> None:
     fig.subplots_adjust(bottom=0.26)
     save(fig, "categorical-observations")
 
+    costs = " and ".join(f"{cost:g}" for cost in lessons.policy_costs)
     fig, ax = panel(
-        "Policy precision", "The expected costs stay fixed across all three checked points"
+        "Policy precision", f"Expected costs stay fixed at {costs} across the three points"
     )
     levels = [row["policy_precision"] for row in lessons.policy]
     for index, color, marker in ((0, TEAL, "o"), (1, OCHRE, "s")):
