@@ -56,7 +56,8 @@ The selector uses the repository entry and its task profiles, then includes thei
 For a rollout, start with a list of eligible public `OWNER/REPO` names reviewed against the current organization inventory. Generate each bundle in its own directory before changing any destination checkout.
 
 ```sh
-stage=$(mktemp -d)
+stage=$(mktemp -d) || exit 1
+stage=$(cd "$stage" && pwd -P) || exit 1
 while IFS= read -r repository; do
   [ -n "$repository" ] || continue
   bundle=$(mktemp -d "$stage/bundle.XXXXXX") || exit 1
