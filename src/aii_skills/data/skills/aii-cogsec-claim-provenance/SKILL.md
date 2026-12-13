@@ -17,6 +17,10 @@ Return a compact chain with dates, attribution and support, the earliest observe
 
 Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md). Apache-2.0. The Institute adaptation adds active inference examples and a distinct skill identifier.
 
+## First check
+
+Try the synthetic shared-run example when two reports are cited as independent corroboration. Draw one branch per report back to the shared run and count the independent evidence streams. If attribution does not establish a shared origin, label it unresolved and ask for the cited artifact identifier.
+
 ## Choose a reference
 
 - [Worked provenance audit for a shared run](references/shared-run.md). Trace two reports to the same archived run and preserve the difference between sources and independent results.
