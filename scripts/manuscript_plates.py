@@ -37,7 +37,7 @@ SKILL_COPY = {
     ),
     "aii-compare-inference": ("Compare inference results", "Input alignment and tolerance"),
     "aii-inspect-language-trace": (
-        "Inspect a language-model trace",
+        "Inspect a language trace",
         "Forecast and observation events",
     ),
     "aii-run-computeference": (
