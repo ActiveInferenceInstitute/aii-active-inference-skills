@@ -57,3 +57,20 @@ def test_maintained_guide_links_are_checked(monkeypatch, tmp_path):
     guide.write_text("## A worked case\n[Jump](#a-worked-case)\n", encoding="utf-8")
     _, issues = checker.verify(tmp_path)
     assert issues == []
+
+
+def test_missing_fixture_for_unavailable_record_is_visible(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    projections = importlib.import_module("catalog_views")
+    explorer = importlib.import_module("build_skill_explorer")
+    catalog = Catalog(ROOT / "src/aii_skills/data")
+    record = {**catalog.runs[0], "id": "unavailable-fixture", "status": "unavailable"}
+    record.pop("fixture_sha256")
+    catalog.runs.append(record)
+    assert catalog.verify()["runs"]["unavailable"] == 1
+
+    view = projections.project(catalog, ROOT)
+    unavailable = projections.markdown_evidence(view).split("### unavailable-fixture", 1)[1]
+    assert "SHA-256 `Not recorded`" in unavailable
+    html_record = explorer.explorer_html(view, "test").split('id="run-unavailable-fixture"', 1)[1]
+    assert "Fixture SHA-256</strong> · <code>Not recorded</code>" in html_record

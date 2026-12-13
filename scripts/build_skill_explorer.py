@@ -28,7 +28,7 @@ STYLE = """
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 main, .wrap { width: min(100% - 2.5rem, 80rem); margin: auto; }
-a { color: var(--teal); text-underline-offset: .19em; }
+a { color: var(--teal); overflow-wrap: anywhere; text-underline-offset: .19em; }
 :focus-visible { outline: 3px solid #ba4c09; outline-offset: 3px; }
 .skip { position: absolute; left: .75rem; transform: translateY(-200%); padding: .5rem; background: white; }
 .skip:focus { transform: translateY(0); z-index: 1; }
@@ -208,6 +208,7 @@ def _skill_cards(view: CatalogView) -> str:
 def _run_cards(view: CatalogView) -> str:
     cards = []
     for run in view.runs:
+        fixture = run.get("fixture_sha256") or "Not recorded"
         cards.append(
             f'<article id="run-{_text(run["id"])}"><h3>{_text(run["id"])}</h3>'
             f"<p>{QUALIFICATIONS[run['status']]} · {_links([run['skill_id']], 'skill')}</p>"
@@ -217,7 +218,7 @@ def _run_cards(view: CatalogView) -> str:
             f"<p><strong>Runtime</strong> · {_text(run['runtime'])}</p>"
             f"<p><strong>Command</strong> · <code>{_text(run['command'])}</code></p>"
             f"<p><strong>Revision</strong> · <code>{_text(run['revision'])}</code></p>"
-            f"<p><strong>Fixture SHA-256</strong> · <code>{_text(run['fixture_sha256'])}</code></p>"
+            f"<p><strong>Fixture SHA-256</strong> · <code>{_text(fixture)}</code></p>"
             f'<p><a href="{_text(run["pinned_url"])}" rel="noreferrer">Pinned public source or deposit</a></p>'
             f'<p><a href="https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/main/'
             f'{_text(run["replay_guide"])}" rel="noreferrer">Replay guide</a></p>'
