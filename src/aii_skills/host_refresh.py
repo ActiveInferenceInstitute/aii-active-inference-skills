@@ -22,6 +22,7 @@ from aii_skills.export import (
     _reject_symlinks,
     export_skills,
 )
+from aii_skills.host_guides import align_reader_guide
 from aii_skills.intake import validate_sources
 
 _SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
@@ -222,11 +223,10 @@ def _new_receipt(
 
 
 def _updated_guide(
-    content: bytes, old_commit: str, catalog_commit: str, prefix: str, added: list[dict]
+    guide: str, old_commit: str, catalog_commit: str, prefix: str, added: list[dict]
 ) -> bytes:
     source = f"{_SOURCE_URL}/tree/"
     old_link, new_link = source + old_commit, source + catalog_commit
-    guide = content.decode()
     for length in (12, 40):
         label = re.compile(
             rf"(?<![a-zA-Z0-9])(?P<tick>`?){old_commit[:length]}(?P=tick)\]\({re.escape(old_link)}\)"
@@ -366,6 +366,7 @@ def plan_refresh(
     ):
         raise ValueError("The index already contains changes to the existing bundle")
 
+    guide_review = {}
     with tempfile.TemporaryDirectory(prefix="aii-host-refresh-") as temporary:
         scratch = Path(temporary).resolve()
         export_skills(
@@ -386,12 +387,17 @@ def plan_refresh(
         }
         if (host / guide_path).exists(follow_symlinks=False):
             before[guide_path] = _read_base(host, guide_path, tracked)
+            guide = before[guide_path].decode()
+            if public:
+                prior_selection = receipt.get("selection", receipt)
+                guide, review = align_reader_guide(guide, prior_selection, selection, catalog.by_id)
+                guide_review = {"path": guide_path, **review} if review else {}
             after[guide_path] = _updated_guide(
-                before[guide_path],
+                guide,
                 old_commit,
                 catalog_commit,
                 f"{relative.name}/" if private else "",
-                added,
+                [] if public and guide_review.get("skills") == "unsupported" else added,
             )
         changed, patch = _review_patch(scratch, host, before, after)
     return {
@@ -401,6 +407,7 @@ def plan_refresh(
         "catalog_commit": catalog_commit,
         "skill_ids": sorted(selected_ids),
         "changed_paths": changed,
+        **({"guide_review": guide_review} if guide_review else {}),
     }, patch
 
 
