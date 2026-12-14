@@ -20,6 +20,10 @@ These units have different denominators. Skill counts describe breadth of the ca
 
 The selected CPU language-model run illustrates how a numerical output can carry several distinct claims. The trace for the letters of “science” records the top inferred phone and its probability at each input position. The values show differences in model confidence across the positions of one word. A pronunciation score, model calibration estimate, or generalization result would need labeled data and a separately defined sampling and comparison procedure. The connected language workflow is a reference-only profile. The offline word trace cannot supply the missing connected result.
 
+```{=latex}
+\clearpage
+```
+
 ![Top inferred phone and probability at each position of the recorded language-model trace.](../figures/language-trace.png){#fig:language-trace width=88%}
 
 ```{=latex}
