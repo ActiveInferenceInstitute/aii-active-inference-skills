@@ -13,7 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from manuscript_plates import GNN_ROUTE, GNN_RUN, PLATES
-from manuscript_skill_inventory import inventory_markdown, pack_matrix, skill_inventory
+from manuscript_skill_inventory import inventory_markdown, pack_groups, pack_matrix, skill_inventory
+from visual_theme import RED
 from worked_visuals import FIXTURE, OBSERVATIONS, LessonFigures, load_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -246,13 +247,6 @@ def load_manuscript() -> Manuscript:
     routes = read_records(inputs[ROUTES], "aii-routes/v1", "routes", "id")
     language_trace(runs)
     skills = read_records(inputs[SKILLS], "aii-skills/v1", "skills", "id")
-    if {skill["pack"] for skill in skills} != {
-        "core",
-        "applications",
-        "research-audit",
-        "cogsec-evidence",
-    }:
-        raise ValueError("update the skill packaging plate when the pack roster changes")
     profiles = verified_profiles(routes, runs, skills, repositories)
     inventory = skill_inventory(skills, profiles, runs)
     qualified = sum(profile["qualification"] == "pass" for profile in profiles)
@@ -286,6 +280,8 @@ def load_manuscript() -> Manuscript:
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_SUMMARY": evidence_summary(runs, profiles, skills),
         "SKILL_COUNT": str(len(skills)),
+        "PACK_COUNT": str(len(pack_groups(skills))),
+        "LINK_COLOR_HEX": RED[1:],
         "REFERENCE_FILE_COUNT": str(sum(len(row["references"]) for row in inventory)),
         "PACK_MATRIX": pack_matrix(inventory),
         "SKILL_INVENTORY": inventory_markdown(inventory),

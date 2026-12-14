@@ -74,3 +74,35 @@ def test_missing_fixture_for_unavailable_record_is_visible(monkeypatch):
     assert "SHA-256 `Not recorded`" in unavailable
     html_record = explorer.explorer_html(view, "test").split('id="run-unavailable-fixture"', 1)[1]
     assert "Fixture SHA-256</strong> · <code>Not recorded</code>" in html_record
+
+
+def test_manuscript_and_explorer_share_contrast_and_keyboard_styles(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    explorer = importlib.import_module("build_skill_explorer")
+    renderer = importlib.import_module("render_manuscript")
+    palette = importlib.import_module("visual_theme")
+
+    def luminance(color):
+        scaled = (int(color[index : index + 2], 16) / 255 for index in (1, 3, 5))
+        linear = (
+            value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+            for value in scaled
+        )
+        return sum(
+            weight * value for weight, value in zip((0.2126, 0.7152, 0.0722), linear, strict=True)
+        )
+
+    for foreground in (palette.BLACK, palette.GRAY, palette.RED):
+        for background in (palette.WHITE, palette.PALE):
+            assert (luminance(background) + 0.05) / (luminance(foreground) + 0.05) >= 4.5
+
+    original = "<head><style>a { color: #5b6ee0; } code span.at { color: #1f6f8b; }</style></head>"
+    manuscript = renderer.publication_html_theme(original)
+    assert "#5b6ee0" not in manuscript and "#1f6f8b" not in manuscript
+    assert "code.sourceCode span { color: var(--ink); }" in manuscript
+    assert "code.sourceCode span.co { color: var(--muted); }" in manuscript
+    assert ".toc a, #TOC a, #TOC a:not(:hover)" in manuscript
+    for page in (explorer.STYLE, manuscript):
+        assert palette.HTML_PALETTE in page
+        assert "text-decoration: underline" in page
+        assert ":focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }" in page
