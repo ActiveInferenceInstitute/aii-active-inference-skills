@@ -33,7 +33,7 @@ from manuscript_inputs import (
     load_manuscript,
 )
 from manuscript_plates import PLATES, FigureDescription
-from visual_theme import BLACK, PALE, RED, RULE, WHITE
+from visual_theme import HTML_PALETTE, RED
 
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
@@ -146,13 +146,25 @@ def publication_html_theme(html: str) -> str:
 
     html = re.sub(r"<style>.*?</style>", style, html, flags=re.DOTALL)
     theme = (
-        "<style>\n"
-        f":root {{ color-scheme: only light; color: {BLACK}; background: {WHITE};\n"
-        f"  --brand-1: {RED}; --web-bg: {WHITE}; --web-surface: {WHITE};\n"
-        f"  --web-text: {BLACK}; --web-border: {RULE}; }}\n"
-        f"::selection {{ background: {RED}; color: {WHITE}; }}\n"
-        f"pre.sourceCode {{ background: {PALE}; color: {BLACK}; }}\n"
-        "</style>\n"
+        "<style>"
+        + HTML_PALETTE
+        + """
+:root {
+  color: var(--ink); background: var(--paper);
+  --brand-1: var(--accent); --web-bg: var(--paper); --web-surface: var(--paper);
+  --web-text: var(--ink); --web-border: var(--line);
+}
+/* Pandoc suppresses contents link underlines unless they are hovered. */
+.toc a, #TOC a, #TOC a:not(:hover) {
+  color: var(--accent); text-decoration: underline;
+}
+code { color: var(--ink); }
+pre.sourceCode { background: var(--surface); color: var(--ink); }
+code.sourceCode span { color: var(--ink); }
+code.sourceCode span.kw { color: var(--accent); }
+code.sourceCode span.co { color: var(--muted); }
+</style>
+"""
     )
     if html.count("</head>") != 1:
         raise ValueError("could not identify the Template HTML head")

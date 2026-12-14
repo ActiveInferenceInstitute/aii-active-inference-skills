@@ -1,4 +1,4 @@
-# Worked uses across the four packs {#sec:workflows}
+# Four worked uses of the skills {#sec:workflows}
 
 These cases start from a question a reader can ask of the library. The first three use retained, revision-bound computations. The fourth is a worked interpretation of synthetic excerpts to show the output expected from the evidence-audit skills.
 
