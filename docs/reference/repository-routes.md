@@ -249,8 +249,8 @@ Run categorical-gnn analyze actinf\_pomdp\_agent from the locked checkout and in
 Run the documented gnn-connector roundtrip dot.graph sample.dot example and review the fidelity and loss report. **Expected output** — A structural comparison, achieved fidelity level, and any losses reported at each stage.
 
 - **Access** — local. Duration unspecified.
-- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
-- **Evidence** — Reference only.
+- **Skills** — [aii-check-gnn-roundtrip-fidelity](../../src/aii_skills/data/skills/aii-check-gnn-roundtrip-fidelity/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Recorded pass · [gnn-dot-roundtrip-controls](catalog-evidence.md#run-gnn-dot-roundtrip-controls).
 - **Requirements** — Python 3.12 through 3.14 with the pinned connector installed, The small DOT fixture in the README.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-connector/blob/b23441bad67923ffe88e8929321f59476eff71ab/README.md)
 
@@ -261,8 +261,8 @@ Run the documented gnn-connector roundtrip dot.graph sample.dot example and revi
 Export the two\_state\_bistable source and record with gnn-models, then plan its observation-zero update for the PyMDP backend. **Expected output** — A planned admission receipt that binds the model, catalog, and observation. The native worker runs in a separate step.
 
 - **Access** — local. Duration unspecified.
-- **Skills** — [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md), [aii-compare-inference](../../src/aii_skills/data/skills/aii-compare-inference/SKILL.md).
-- **Evidence** — Reference only.
+- **Skills** — [aii-qualify-gnn-native-execution](../../src/aii_skills/data/skills/aii-qualify-gnn-native-execution/SKILL.md), [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md), [aii-compare-inference](../../src/aii_skills/data/skills/aii-compare-inference/SKILL.md).
+- **Evidence** — Recorded pass · [gnn-two-state-admission-controls](catalog-evidence.md#run-gnn-two-state-admission-controls).
 - **Requirements** — Linux with Python 3.14 or 3.15 and compatible gnn-execute and gnn-models installs.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/README.md)
 
@@ -309,8 +309,8 @@ Compare PyMDP and RxInfer filtering on the same model and detect a swapped actio
 Validate the thermometers fixture and route the documented message batch, then inspect label alignment and reduction. **Expected output** — The aligned weighted mixture and its two contributor evidence IDs and delivery digest.
 
 - **Access** — local. Duration unspecified.
-- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
-- **Evidence** — Reference only.
+- **Skills** — [aii-check-gnn-belief-routing](../../src/aii_skills/data/skills/aii-check-gnn-belief-routing/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Recorded pass · [gnn-router-thermometer-controls](catalog-evidence.md#run-gnn-router-thermometer-controls).
 - **Requirements** — The pinned router checkout and installed Python 3.14 or later CLI, The thermometer topology and messages included in the checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md)
 
@@ -671,8 +671,8 @@ Run the public spatial example and check the H3 cell and free-energy decompositi
 Use gnn-viz trace on the packaged beacon-trace fixture and review the offline delivery table. **Expected output** — An offline report with a delivery table, contributor lineage, and matching input and artifact metadata.
 
 - **Access** — local. Duration unspecified.
-- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
-- **Evidence** — Reference only.
+- **Skills** — [aii-review-gnn-structural-trace](../../src/aii_skills/data/skills/aii-review-gnn-structural-trace/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Recorded pass · [gnn-viz-beacon-trace-controls](catalog-evidence.md#run-gnn-viz-beacon-trace-controls).
 - **Requirements** — Linux with Python 3.14 or 3.15 and the pinned gnn-viz checkout, A fresh output path and a browser to inspect the generated HTML.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/README.md)
 
@@ -853,7 +853,7 @@ Locate a GNN interoperability example and identify its spatial resolution and mo
 Use the trace command on a retained coordinator journal and inspect the resulting structural event sequence. **Expected output** — The selected run’s structural trace, with workflow and journal digests and contributing sources for deliveries.
 
 - **Access** — local. Duration unspecified.
-- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Skills** — [aii-review-gnn-structural-trace](../../src/aii_skills/data/skills/aii-review-gnn-structural-trace/SKILL.md), [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md), [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
 - **Evidence** — Reference only.
 - **Requirements** — Linux with Python 3.14 or 3.15, the pinned coordinator, matching router, and access to a retained local journal.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md)

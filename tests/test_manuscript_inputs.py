@@ -126,3 +126,33 @@ def test_atlas_summarizes_catalog_growth_and_the_inventory_lists_every_skill(mon
     inventory_text = projection.inventory_markdown(inventory)
     assert "## Extensions" in inventory_text
     assert all(f"`{skill['id']}`" in inventory_text for skill in skills)
+
+
+def test_offline_bundle_carries_newcm_font_attribution_and_terms(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    inputs = importlib.import_module("manuscript_inputs")
+    renderer = importlib.import_module("render_manuscript")
+    manuscript = inputs.load_manuscript()
+    template = tmp_path / "template"
+    for name in (
+        "infrastructure/rendering/assets/fonts/liberation/OFL.txt",
+        "node_modules/mathjax/LICENSE",
+    ):
+        license_path = template / name
+        license_path.parent.mkdir(parents=True, exist_ok=True)
+        license_path.write_text(name, encoding="utf-8")
+
+    licenses = tmp_path / "bundle-licenses"
+    renderer.copy_bundle_licenses(licenses, template)
+    for name, source in inputs.MANUSCRIPT_LICENSES.items():
+        assert (licenses / name).read_bytes() == source.read_bytes()
+        assert manuscript.inputs[str(source.relative_to(inputs.ROOT))] == inputs.digest(
+            source.read_bytes()
+        )
+
+    notice = (licenses / "mathjax-newcm-notice.txt").read_text(encoding="utf-8")
+    assert "Antonis Tsolomitis" in notice and "MathJax, Inc." in notice
+    assert "GUST Font License" in (licenses / "gust-font-license.txt").read_text(encoding="utf-8")
+    assert "LPPL Version 1.3c" in (licenses / "lppl-1.3c.txt").read_text(encoding="utf-8")
+    assert (licenses / "liberation-ofl.txt").is_file()
+    assert (licenses / "mathjax-apache-2.0.txt").is_file()

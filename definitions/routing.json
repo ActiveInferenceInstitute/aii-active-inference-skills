@@ -138,6 +138,34 @@
       "qualify a learning exercise",
       "check an authored answer key",
       "verify worksheet calculations"
+    ],
+    "aii-check-gnn-roundtrip-fidelity": [
+      "gnn connector",
+      "dot graph roundtrip",
+      "l1 graph fidelity",
+      "connector stage losses",
+      "graph interchange"
+    ],
+    "aii-qualify-gnn-native-execution": [
+      "gnn execute",
+      "native worker admission",
+      "two state bistable admission",
+      "plan pymdp update",
+      "execution receipt"
+    ],
+    "aii-check-gnn-belief-routing": [
+      "gnn router thermometer",
+      "weighted belief routing",
+      "reorder probability labels",
+      "label aligned mixture",
+      "deterministic deliveries"
+    ],
+    "aii-review-gnn-structural-trace": [
+      "gnn orchestrate trace",
+      "coordinator journal trace",
+      "beacon trace report",
+      "structural run export",
+      "gnn delivery lineage"
     ]
   },
   "routes": [
@@ -171,6 +199,7 @@
       "id": "gnn-connector-dot-roundtrip",
       "repository": "ActiveInferenceInstitute/gnn-connector",
       "skills": [
+        "aii-check-gnn-roundtrip-fidelity",
         "aii-reproduce-artifact"
       ],
       "path": "README.md",
@@ -187,7 +216,9 @@
         "graph conversion fidelity",
         "connector loss report"
       ],
-      "evidence": [],
+      "evidence": [
+        "gnn-dot-roundtrip-controls"
+      ],
       "prerequisites": [
         "Python 3.12 through 3.14 with the pinned connector installed",
         "The small DOT fixture in the README"
@@ -197,6 +228,7 @@
       "id": "gnn-execute-two-state-admission",
       "repository": "ActiveInferenceInstitute/gnn-execute",
       "skills": [
+        "aii-qualify-gnn-native-execution",
         "aii-validate-gnn-model-record",
         "aii-compare-inference"
       ],
@@ -214,7 +246,9 @@
         "categorical worker admission",
         "gnn execution receipt"
       ],
-      "evidence": [],
+      "evidence": [
+        "gnn-two-state-admission-controls"
+      ],
       "prerequisites": [
         "Linux with Python 3.14 or 3.15 and compatible gnn-execute and gnn-models installs"
       ]
@@ -249,6 +283,7 @@
       "id": "gnn-orchestrate-structural-trace",
       "repository": "ActiveInferenceInstitute/gnn-orchestrate",
       "skills": [
+        "aii-review-gnn-structural-trace",
         "aii-trace-research-claim",
         "aii-reproduce-artifact"
       ],
@@ -276,6 +311,7 @@
       "id": "gnn-router-weighted-beliefs",
       "repository": "ActiveInferenceInstitute/gnn-router",
       "skills": [
+        "aii-check-gnn-belief-routing",
         "aii-reproduce-artifact"
       ],
       "path": "README.md",
@@ -292,7 +328,9 @@
         "reorder probability labels",
         "deterministic deliveries"
       ],
-      "evidence": [],
+      "evidence": [
+        "gnn-router-thermometer-controls"
+      ],
       "prerequisites": [
         "The pinned router checkout and installed Python 3.14 or later CLI",
         "The thermometer topology and messages included in the checkout"
@@ -302,6 +340,7 @@
       "id": "gnn-viz-structural-trace-report",
       "repository": "ActiveInferenceInstitute/gnn-viz",
       "skills": [
+        "aii-review-gnn-structural-trace",
         "aii-reproduce-artifact"
       ],
       "path": "README.md",
@@ -319,7 +358,9 @@
         "offline gnn visualization",
         "delivery table lineage"
       ],
-      "evidence": [],
+      "evidence": [
+        "gnn-viz-beacon-trace-controls"
+      ],
       "prerequisites": [
         "Linux with Python 3.14 or 3.15 and the pinned gnn-viz checkout",
         "A fresh output path and a browser to inspect the generated HTML"
