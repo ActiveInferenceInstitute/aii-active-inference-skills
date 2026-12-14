@@ -62,3 +62,67 @@ def test_inventory_covers_every_skill_and_does_not_transfer_profile_evidence(mon
     assert not connected["evidence"]
     assert language["checks"] == [{"id": "ailm-public-quickstart", "status": "pass"}]
     assert "scripts/manuscript_skill_inventory.py" in manuscript.inputs
+
+
+def test_atlas_summarizes_catalog_growth_and_the_inventory_lists_every_skill(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    plates = importlib.import_module("manuscript_plates")
+    projection = importlib.import_module("manuscript_skill_inventory")
+    manuscript = importlib.import_module("manuscript_inputs").load_manuscript()
+    pack_sizes = {
+        "core": 24,
+        "applications": 9,
+        "research-audit": 9,
+        "cogsec-evidence": 9,
+        "extensions": 6,
+    }
+    skills = [
+        {**manuscript.skills[0], "id": f"growth-fixture-{pack}-{index}", "pack": pack}
+        for pack, count in pack_sizes.items()
+        for index in range(count)
+    ]
+    messages = []
+
+    class RecordedPlate:
+        def __init__(self, kicker, title, premise, *, height):
+            messages.append(title)
+
+        def text(self, x, y, message, **kwargs):
+            messages.append(message)
+
+        def rule(self, *args, **kwargs):
+            pass
+
+        vertical = bar = rule
+
+        def save(self, directory, name):
+            assert directory == tmp_path
+            assert name == "question-to-workflow"
+
+    monkeypatch.setattr(plates, "Plate", RecordedPlate)
+    summary = plates._atlas(tmp_path, skills)
+    assert summary["alt_text"].startswith("An atlas summarizes 57 skills across 5 packs")
+    assert "Core contains 24 skills" in summary["long_description"]
+    assert "Applications contains 9 skills" in summary["long_description"]
+    assert "Research audit contains 9 skills" in summary["long_description"]
+    assert "CogSec evidence (9), Extensions (6)" in summary["long_description"]
+    assert {"24 skills", "9 skills", "15 skills", "2 packs in this group"}.issubset(messages)
+
+    long_pack = "long-lived-research-methods-and-reproducibility-audit"
+    four_packs = [
+        {**manuscript.skills[0], "id": f"growth-fixture-{pack}", "pack": pack}
+        for pack in ("core", "applications", "research-audit", long_pack)
+    ]
+    messages.clear()
+    four_pack_summary = plates._atlas(tmp_path, four_packs)
+    assert "LONG LIVED RESEARCH ME…" in messages
+    assert (
+        "Long lived research methods and reproducibility audit"
+        in (four_pack_summary["long_description"])
+    )
+
+    inventory = projection.skill_inventory(skills, [], [])
+    assert "| Extensions | 6 |" in projection.pack_matrix(inventory)
+    inventory_text = projection.inventory_markdown(inventory)
+    assert "## Extensions" in inventory_text
+    assert all(f"`{skill['id']}`" in inventory_text for skill in skills)

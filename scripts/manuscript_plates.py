@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 from typing import TypedDict
 
+from manuscript_skill_inventory import pack_groups
 from visual_theme import BLACK, GRAY, PALE, RED, RULE, WHITE
 
 PLATES = {
@@ -16,76 +17,32 @@ PLATES = {
 }
 GNN_ROUTE = "gnn-strict-parser"
 GNN_RUN = "gnn-strict-validation"
-PACK_LABELS = {
-    "core": "Core",
-    "applications": "Applications",
-    "research-audit": "Research audit",
-    "cogsec-evidence": "CogSec evidence",
+WORKFLOW_LABELS = {
+    "aii-validate-gnn": "Validate a GNN model",
+    "aii-compare-inference": "Compare inference results",
+    "aii-trace-research-claim": "Trace a research claim",
+    "aii-reproduce-artifact": "Reproduce an artifact",
+    "aii-audit-field-transfer": "Audit field-transfer evidence",
 }
 
-# Short editorial labels and outputs. The manifest supplies the roster, pack,
-# prerequisite relationships, and the full skill names and outputs.
-SKILL_COPY = {
-    "aii-choose-learning-path": ("Choose a learning path", "Lesson sequence and checkpoint"),
-    "aii-gaussian-perception": ("Explain Gaussian perception", "Hand check of mean and precision"),
-    "aii-discrete-perception": ("Run discrete perception", "Observed and edited belief traces"),
-    "aii-explain-policy-selection": ("Explain policy selection", "Normalized policy comparison"),
-    "aii-validate-gnn": ("Validate a GNN model", "Strict parser and type diagnostics"),
-    "aii-validate-gnn-model-record": (
-        "Validate a GNN model record",
-        "Digest, read and gate outcomes",
-    ),
-    "aii-compare-inference": ("Compare inference results", "Input alignment and tolerance"),
-    "aii-inspect-language-trace": (
-        "Inspect a language trace",
-        "Forecast and observation events",
-    ),
-    "aii-run-computeference": (
-        "Run Computeference",
-        "Model status and analytic posterior",
-    ),
-    "aii-run-spatial-inference": ("Run spatial inference", "H3 cell and free-energy terms"),
-    "aii-trace-research-claim": ("Trace a research claim", "Versioned source-to-claim trail"),
-    "aii-reproduce-artifact": ("Reproduce an artifact", "Integrity, replay and render verdicts"),
-    "aii-check-readiness": ("Check repository readiness", "Tier and criterion report"),
-    "aii-check-release-compatibility": (
-        "Check release compatibility",
-        "Consumer compatibility matrix",
-    ),
-    "aii-author-skill": ("Author a reusable skill", "Manifest, workflow and source decision"),
-    "aii-audit-route-evidence": ("Audit route evidence", "Profile and receipt coverage"),
-    "aii-plan-repository-skill-bundle": (
-        "Plan a repository bundle",
-        "Scoped export and conflict plan",
-    ),
-    "aii-qualify-learning-exercise": (
-        "Qualify a learning exercise",
-        "Checked answer and tolerance",
-    ),
-    "aii-audit-game-decisions": (
+# Short captions for representative tasks. The atlas checks each ID against its pack.
+ATLAS_EXAMPLES = {
+    "core": ("aii-validate-gnn", "Validate a GNN model", "Parser and type diagnostics"),
+    "applications": (
+        "aii-audit-game-decisions",
         "Audit game decisions",
         "Legal policies and terminal replay",
     ),
-    "aii-replay-federated-beliefs": (
-        "Replay federated beliefs",
-        "Consensus and solver diagnostics",
-    ),
-    "aii-run-ecological-control": ("Run ecological control", "Seeded state and control trajectory"),
-    "aii-audit-field-transfer": (
+    "research-audit": (
+        "aii-audit-field-transfer",
         "Audit field-transfer evidence",
-        "Matrix hash and recomputed statistic",
+        "Matrix digest and recomputed statistic",
     ),
-    "aii-audit-nanopublications": ("Audit a nanopublication", "RDF graphs and a checked score"),
-    "aii-check-finite-evolution": ("Check finite evolution", "Probability and moment checks"),
-    "aii-cogsec-citation-integrity": (
+    "cogsec-evidence": (
+        "aii-cogsec-citation-integrity",
         "Audit citation integrity",
         "Assertion-level support verdicts",
     ),
-    "aii-cogsec-claim-provenance": (
-        "Trace claim provenance",
-        "Observed, inferred and missing links",
-    ),
-    "aii-cogsec-source-credibility": ("Assess source credibility", "Source and claim judgments"),
 }
 
 
@@ -143,70 +100,66 @@ class Plate:
 
 
 def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
-    roster = {skill["id"]: skill for skill in skills}
-    if roster.keys() != SKILL_COPY.keys():
-        raise ValueError("refresh the skill atlas labels for the changed catalog roster")
-    by_pack = {
-        pack: [slug for slug in SKILL_COPY if roster[slug]["pack"] == pack] for pack in PACK_LABELS
-    }
-    if len(by_pack["core"]) > 18 or any(
-        len(group) > 3 for pack, group in by_pack.items() if pack != "core"
-    ):
-        raise ValueError("refresh the skill atlas layout for the changed pack sizes")
+    groups = pack_groups(skills)
+    cards = [(label, rows, ATLAS_EXAMPLES.get(key)) for key, label, rows in groups[:4]]
+    omitted = groups[3:] if len(groups) > 4 else []
+    if omitted:
+        cards[3] = ("Additional packs", [row for _, _, rows in omitted for row in rows], None)
+
     plate = Plate(
         "Skill atlas",
-        f"{len(skills)} skills and their outputs",
-        "Core methods cover learning, modeling, and research. Optional packs extend specific tasks.",
+        f"{len(skills)} skills across {len(groups)} packs",
+        "Pack sizes, declared prerequisites, and sample outputs help readers choose a starting point.",
         height=7.25,
     )
-    plate.vertical(66, 74.5, 10.0)
-    core = by_pack["core"]
-    plate.text(3.5, 74.1, f"CORE  /  {len(core)} SKILLS", size=11.8, weight="bold", color=RED)
-    plate.rule(3.5, 63.5, 70.3, color=RED, width=0.8)
-    rows_per_column = math.ceil(len(core) / 2)
-    row_step = min(7.45, 54 / max(1, rows_per_column - 1))
-    for index, slug in enumerate(core):
-        column, row = divmod(index, rows_per_column)
-        x, y = (3.5, 34.7)[column], 67.2 - row_step * row
-        _atlas_row(plate, x, y, slug)
-        if row + 1 < rows_per_column and index + 1 < len(core):
-            plate.rule(x, x + 28.7, y - row_step + 1.2, width=0.45)
-
-    for pack, y in (("applications", 74.1), ("research-audit", 51.8), ("cogsec-evidence", 29.5)):
-        x = 68.5
-        label = PACK_LABELS[pack]
-        group = by_pack[pack]
-        plate.text(x, y, f"{label.upper()}  /  {len(group)}", size=11.3, weight="bold", color=RED)
-        plate.rule(x, 96.5, y - 3.8, color=RED, width=0.8)
-        for row, slug in enumerate(group):
-            _atlas_row(plate, x, y - 6.5 - 4.9 * row, slug)
+    plate.vertical(50, 72.5, 11.5)
+    plate.rule(3.5, 96.5, 41.2)
+    descriptions = []
+    for index, (label, rows, example) in enumerate(cards):
+        row, column = divmod(index, 2)
+        x, y = (3.5, 53.0)[column], (72.5, 37)[row]
+        count = len(rows)
+        needs_prerequisites = sum(bool(skill["prerequisites"]) for skill in rows)
+        prerequisite_summary = f"{needs_prerequisites} with declared prerequisites"
+        heading = label.upper()
+        if len(heading) > 23:
+            heading = heading[:22].rstrip() + "…"
+        plate.text(x, y, heading, size=11.2, weight="bold", color=RED)
+        plate.text(
+            x, y - 4.2, f"{count} {'skill' if count == 1 else 'skills'}", size=21, weight="bold"
+        )
+        plate.text(x, y - 10.6, prerequisite_summary, size=10.5, color=GRAY)
+        plate.bar(x, y - 15.3, 40, count / len(skills))
+        description = f"{label} contains {count} skills, {prerequisite_summary}."
+        if example and any(skill["id"] == example[0] for skill in rows):
+            _, task, output = example
+            plate.text(x, y - 19.0, task, size=12.1, weight="bold")
+            plate.text(x, y - 23.1, f"Output: {output}", size=10.5, color=GRAY)
+            description += f" Example task: {task}. Output: {output}."
+        elif omitted and index == 3:
+            plate.text(x, y - 19.0, f"{len(omitted)} packs in this group", size=12.1, weight="bold")
+            description += (
+                " Includes "
+                + ", ".join(f"{name} ({len(members)})" for _, name, members in omitted)
+                + "."
+            )
+        descriptions.append(description)
     plate.rule(3.5, 96.5, 7.5)
     plate.text(
         3.5,
         5.3,
-        "Each row names a skill and a representative output. Full identifiers appear in the catalog.",
+        "Bars show each pack’s share of the catalog. The structured inventory lists every skill and output.",
         size=9.5,
         color=GRAY,
     )
     plate.save(directory, "question-to-workflow")
-    descriptions = []
-    for pack, label in PACK_LABELS.items():
-        group = by_pack[pack]
-        members = " ".join(
-            f"{roster[slug]['title']} ({slug}) yields a result such as “{SKILL_COPY[slug][1]}”."
-            for slug in group
-        )
-        descriptions.append(f"{label} contains {len(group)} skills. {members}")
     return {
-        "alt_text": f"An atlas lists all {len(skills)} skills across four packs, each with an example output.",
+        "alt_text": (
+            f"An atlas summarizes {len(skills)} skills across {len(groups)} packs "
+            "with skill counts, prerequisite counts, and example outputs."
+        ),
         "long_description": " ".join(descriptions),
     }
-
-
-def _atlas_row(plate: Plate, x: float, y: float, slug: str) -> None:
-    label, output = SKILL_COPY[slug]
-    plate.text(x, y, label, size=11.4, weight="bold")
-    plate.text(x, y - 2.58, output, size=9.4, color=GRAY)
 
 
 def _recorded_run(profiles: dict, route: str, run: str) -> dict:
@@ -281,7 +234,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         3.5,
         66.7,
         "Required skill",
-        SKILL_COPY[parser][0],
+        WORKFLOW_LABELS[parser],
         f"Check a discrete specification with a strict parser.\nRecorded fixture has {parser_metrics['variables']} variables and {parser_metrics['connections']} connections.",
     )
     _workflow_node(
@@ -289,7 +242,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         3.5,
         49.2,
         "Selected skill",
-        SKILL_COPY[comparison][0],
+        WORKFLOW_LABELS[comparison],
         "Align tensor axes and observations, then compare\nPyMDP and RxInfer with an analytic posterior.",
         prerequisite=True,
     )
@@ -307,7 +260,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         53,
         66.7,
         "Required skill",
-        SKILL_COPY[trace][0],
+        WORKFLOW_LABELS[trace],
         "Identify a claim, its source and its scope.",
     )
     _workflow_node(
@@ -315,7 +268,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         53,
         49.2,
         "Required skill",
-        SKILL_COPY[replay][0],
+        WORKFLOW_LABELS[replay],
         "Recover the fixture and verify its identity.",
         prerequisite=True,
     )
@@ -324,7 +277,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         53,
         31.7,
         "Selected skill",
-        SKILL_COPY[audit][0],
+        WORKFLOW_LABELS[audit],
         f"The deposit contains {audit_metrics['unique_pairs']:,} ordered pairs, including\n{audit_metrics['diagonal_pairs']} diagonal pairs. Recomputed Pearson r = {correlation:.4f}.",
         prerequisite=True,
     )

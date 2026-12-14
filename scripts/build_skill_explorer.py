@@ -15,24 +15,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from catalog_views import QUALIFICATIONS, CatalogView, project  # noqa: E402
+from visual_theme import HTML_PALETTE  # noqa: E402
 
 from aii_skills.catalog import Catalog  # noqa: E402
 
-STYLE = """
-:root {
-  color-scheme: light; --ink: #171717; --muted: #4d4d4d; --paper: #fff;
-  --surface: #f5f5f5; --line: #d1d1d1; --accent: #a31522;
-  font: 100%/1.55 system-ui, sans-serif;
-}
+STYLE = (
+    HTML_PALETTE
+    + """
+:root { font: 100%/1.55 system-ui, sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 main, .wrap { width: min(100% - 2.5rem, 80rem); margin: auto; }
-a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .19em; }
-a:hover { text-decoration-thickness: .13em; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-::selection { color: var(--paper); background: var(--accent); }
-.skip { position: absolute; left: .75rem; transform: translateY(-200%); padding: .5rem; background: white; }
+a { overflow-wrap: anywhere; }
+.skip { position: absolute; left: .75rem; transform: translateY(-200%); padding: .5rem; background: var(--paper); }
 .skip:focus { transform: translateY(0); z-index: 1; }
 header { padding: 2.7rem 0 2.3rem; border-top: .25rem solid var(--accent);
   border-bottom: 1px solid var(--line); }
@@ -46,7 +42,7 @@ h4 { margin: 1.2rem 0 .3rem; }
 main > section { margin: 3rem 0; scroll-margin-top: 1.5rem; }
 .deck { color: var(--muted); max-width: 75ch; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; padding: 0; }
-.metrics div { background: white; border: 1px solid var(--line); padding: 1rem; }
+.metrics div { background: var(--paper); border: 1px solid var(--line); padding: 1rem; }
 .metrics dt { font-weight: bold; }
 .metrics dd { margin: .2rem 0 0; color: var(--muted); }
 .metrics strong { display: block; font-size: 1.85rem; color: var(--accent); }
@@ -59,7 +55,7 @@ select { background: var(--paper); color: inherit; accent-color: var(--accent); 
 button { background: var(--ink); border-color: var(--ink); color: var(--paper); cursor: pointer; }
 button:hover { background: var(--accent); border-color: var(--accent); }
 .table-region { overflow: auto; }
-table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; background: white; }
+table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; background: var(--paper); }
 caption { text-align: left; padding: 0 0 .6rem; font-weight: bold; }
 th, td { vertical-align: top; padding: .75rem; border-bottom: 1px solid var(--line); }
 thead th { background: var(--surface); }
@@ -72,7 +68,7 @@ details { margin-top: .45rem; }
 summary { cursor: pointer; font-weight: 620; }
 .details-note { margin: .55rem 0; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
-article { background: white; border: 1px solid var(--line); padding: 1rem; overflow-wrap: anywhere; }
+article { background: var(--paper); border: 1px solid var(--line); padding: 1rem; overflow-wrap: anywhere; }
 article p { margin: .55rem 0; }
 article ul { padding-inline-start: 1.2rem; margin: .25rem 0 .7rem; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: var(--surface); }
@@ -90,6 +86,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; backgroun
   header nav, .filters { display: none; } .table-region { overflow: visible; }
 }
 """
+)
 
 INTERACTION = r"""
 const form = document.getElementById("filters");
