@@ -10,7 +10,7 @@ $$
 q_t(s) =
 \frac{A_{o_t s}\sum_{s'} B^{a_{t-1}}_{ss'}q_{t-1}(s')}
      {\sum_{u} A_{o_t u}\sum_{s'} B^{a_{t-1}}_{us'}q_{t-1}(s')}.
-$$
+$$ {#eq:controlled-bayes-filter}
 
 Here $q_t$ denotes the finite-state filtering posterior under this convention. The equation defines the comparison in @sec:workflows. It requires state and observation labels, a declared tensor order, a prior, an observation tape, and the actions associated with successive transitions. Normalization is only one check. A permutation can preserve normalization and change the interpretation of every column. Comparing exact or independently computed posterior entries exposes additional errors.
 
