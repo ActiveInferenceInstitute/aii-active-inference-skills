@@ -2,7 +2,7 @@
 
 <!-- Generated from the validated catalog by scripts/build_catalog.py. -->
 
-26 of 101 routes have a recorded pass in their linked observations. The ledger has 29 runs associated with 22 of 31 skills.
+26 of 101 routes have a recorded pass in their linked observations. The ledger has 38 runs associated with 31 of 31 skills.
 
 The ledger tracks observations at a specific revision, input, command, and runtime. Use the result for that scope. A skill can reference a published method without having a recorded run.
 
@@ -18,32 +18,32 @@ The ledger tracks observations at a specific revision, input, command, and runti
 
 ### cogsec-evidence
 
-- [aii-cogsec-citation-integrity](../../src/aii_skills/data/skills/aii-cogsec-citation-integrity/SKILL.md) · Audit whether a citation supports a sentence by comparing its wording, quantities, scope, and attribution with supplied public excerpts. Use for manuscript edits, quote checking, and numerical citation review. No linked run in this ledger.
-- [aii-cogsec-claim-provenance](../../src/aii_skills/data/skills/aii-cogsec-claim-provenance/SKILL.md) · Trace a public claim through supplied dated excerpts and identify its earliest observed source, changes in wording, and independent or shared evidence. Use for repeated research findings and claims of replication. No linked run in this ledger.
-- [aii-cogsec-source-credibility](../../src/aii_skills/data/skills/aii-cogsec-source-credibility/SKILL.md) · Assess a public source's reliability and the strength of its specific claim as separate judgments using supplied excerpts. Use when evaluating publication evidence, research claims, or apparently corroborating sources. No linked run in this ledger.
+- [aii-cogsec-citation-integrity](../../src/aii_skills/data/skills/aii-cogsec-citation-integrity/SKILL.md) · Audit whether a citation supports a sentence by comparing its wording, quantities, scope, and attribution with supplied public excerpts. Use for manuscript edits, quote checking, and numerical citation review. Recorded runs · [maze-weight-control](catalog-evidence.md#run-maze-weight-control)
+- [aii-cogsec-claim-provenance](../../src/aii_skills/data/skills/aii-cogsec-claim-provenance/SKILL.md) · Trace a public claim through supplied dated excerpts and identify its earliest observed source, changes in wording, and independent or shared evidence. Use for repeated research findings and claims of replication. Recorded runs · [source-stream-control](catalog-evidence.md#run-source-stream-control)
+- [aii-cogsec-source-credibility](../../src/aii_skills/data/skills/aii-cogsec-source-credibility/SKILL.md) · Assess a public source's reliability and the strength of its specific claim as separate judgments using supplied excerpts. Use when evaluating publication evidence, research claims, or apparently corroborating sources. Recorded runs · [setup-outcome-control](catalog-evidence.md#run-setup-outcome-control)
 
 ### core
 
-- [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md) · Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles. No linked run in this ledger.
-- [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md) · Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim. No linked run in this ledger.
+- [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md) · Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles. Recorded runs · [route-revision-control](catalog-evidence.md#run-route-revision-control)
+- [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md) · Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim. Recorded runs · [portable-author-control](catalog-evidence.md#run-portable-author-control)
 - [aii-check-gnn-belief-routing](../../src/aii_skills/data/skills/aii-check-gnn-belief-routing/SKILL.md) · Validate a GNN router topology, independently reproduce its label-aligned weighted belief, and trace a delivery back to the contributing evidence. Recorded runs · [gnn-router-thermometer-controls](catalog-evidence.md#run-gnn-router-thermometer-controls)
 - [aii-check-gnn-roundtrip-fidelity](../../src/aii_skills/data/skills/aii-check-gnn-roundtrip-fidelity/SKILL.md) · Check whether a pinned GNN connector preserves DOT graph structure and account for stage losses separately from visual or byte fidelity. Recorded runs · [gnn-dot-roundtrip-controls](catalog-evidence.md#run-gnn-dot-roundtrip-controls)
 - [aii-check-readiness](../../src/aii_skills/data/skills/aii-check-readiness/SKILL.md) · Measure documentation, agent, repository metadata, and local gate readiness for a public Institute repository using the organization standard. Recorded runs · [fep-formal-institute-readiness](catalog-evidence.md#run-fep-formal-institute-readiness)
-- [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md) · Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update. No linked run in this ledger.
+- [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md) · Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update. Recorded runs · [router-wheel-control](catalog-evidence.md#run-router-wheel-control)
 - [aii-choose-learning-path](../../src/aii_skills/data/skills/aii-choose-learning-path/SKILL.md) · Choose an Active Inference course level, find a short beginner activity that needs no install, or plan a perception-to-action study sequence for a learner, class, or reading group. Recorded runs · [learning-perception-transfer](catalog-evidence.md#run-learning-perception-transfer)
 - [aii-compare-inference](../../src/aii_skills/data/skills/aii-compare-inference/SKILL.md) · Check whether a PyMDP round trip, RxInfer calculation, or another active inference implementation agrees with a reference on the same declared model and observations. Recorded runs · [gnn-transition-axis-parity](catalog-evidence.md#run-gnn-transition-axis-parity), [pymdp-gnn-belief-parity](catalog-evidence.md#run-pymdp-gnn-belief-parity), [pymdp-gnn-publish](catalog-evidence.md#run-pymdp-gnn-publish), [rxinfer-coin-flip](catalog-evidence.md#run-rxinfer-coin-flip)
 - [aii-discrete-perception](../../src/aii_skills/data/skills/aii-discrete-perception/SKILL.md) · Use the Step-by-Step shaded-disc lesson to calculate a categorical Bayes update, change one observation in a model copy, and explain the trace difference. Recorded runs · [step-by-step-shaded-disc](catalog-evidence.md#run-step-by-step-shaded-disc)
 - [aii-explain-policy-selection](../../src/aii_skills/data/skills/aii-explain-policy-selection/SKILL.md) · Teach or work a College 101 exercise on expected free energy, exploration versus exploitation, policy precision, or how posterior policy probabilities determine action probabilities. Recorded runs · [college101-policy-selection](catalog-evidence.md#run-college101-policy-selection), [college101-worksheet-merged](catalog-evidence.md#run-college101-worksheet-merged), [step-by-step-policy-trace](catalog-evidence.md#run-step-by-step-policy-trace)
 - [aii-gaussian-perception](../../src/aii_skills/data/skills/aii-gaussian-perception/SKILL.md) · Compute and explain a Gaussian Bayesian percept, compare prior and sensory precision, or distinguish surprisal from variational free energy in the START lab. Recorded runs · [start-gaussian](catalog-evidence.md#run-start-gaussian)
 - [aii-inspect-language-trace](../../src/aii_skills/data/skills/aii-inspect-language-trace/SKILL.md) · Run the offline AILM demo or connected language runtime and interpret trace events, local predictions, and out-of-vocabulary handling. Recorded runs · [ailm-public-quickstart](catalog-evidence.md#run-ailm-public-quickstart)
-- [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md) · Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation. No linked run in this ledger.
+- [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md) · Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation. Recorded runs · [repository-preview-control](catalog-evidence.md#run-repository-preview-control)
 - [aii-qualify-gnn-native-execution](../../src/aii_skills/data/skills/aii-qualify-gnn-native-execution/SKILL.md) · Bind an original two-state GNN model record to a native worker admission plan, then verify optional local execution against an independent posterior. Recorded runs · [gnn-two-state-admission-controls](catalog-evidence.md#run-gnn-two-state-admission-controls)
-- [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md) · Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes. No linked run in this ledger.
+- [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md) · Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes. Recorded runs · [sequential-learning-control](catalog-evidence.md#run-sequential-learning-control)
 - [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md) · Verify a public artifact against an archive or rerun a source-bound scientific build to reproduce a figure, manuscript, or numerical output. Recorded runs · [fep-formal-catalogue](catalog-evidence.md#run-fep-formal-catalogue), [power-reference-example](catalog-evidence.md#run-power-reference-example)
 - [aii-review-gnn-structural-trace](../../src/aii_skills/data/skills/aii-review-gnn-structural-trace/SKILL.md) · Inspect a GNN coordinator's structural trace and cross-check offline delivery lineage and report metadata before sharing scope-limited provenance. Recorded runs · [gnn-viz-beacon-trace-controls](catalog-evidence.md#run-gnn-viz-beacon-trace-controls)
 - [aii-run-computeference](../../src/aii_skills/data/skills/aii-run-computeference/SKILL.md) · Install the public Active Computeference release, validate its bundled GNN models, or run its pure analytic Bayesian examples on offline inputs. Recorded runs · [computeference-public-quickstart](catalog-evidence.md#run-computeference-public-quickstart)
 - [aii-run-spatial-inference](../../src/aii_skills/data/skills/aii-run-spatial-inference/SKILL.md) · Index a public or synthetic location with H3, run a categorical GEO-INFER belief update, or inspect a spatial free-energy decomposition. Recorded runs · [geo-public-quickstart](catalog-evidence.md#run-geo-public-quickstart)
-- [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md) · Audit a quantitative claim, theorem, figure, or reported count by following it from a versioned paper to its supporting data, code, declaration, or primary source. No linked run in this ledger.
+- [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md) · Audit a quantitative claim, theorem, figure, or reported count by following it from a versioned paper to its supporting data, code, declaration, or primary source. Recorded runs · [attribution-count-control](catalog-evidence.md#run-attribution-count-control)
 - [aii-validate-gnn](../../src/aii_skills/data/skills/aii-validate-gnn/SKILL.md) · Strictly validate or type-check a Generalized Notation Notation model, resolve model-kind and parser-version mismatches, or distinguish validation from backend execution. Recorded runs · [gnn-strict-validation](catalog-evidence.md#run-gnn-strict-validation)
 - [aii-validate-gnn-model-record](../../src/aii_skills/data/skills/aii-validate-gnn-model-record/SKILL.md) · Check the GNN model-record JSON product at a pinned reader revision. Verify the source digest, packaged schema when advertised, readability, compliance, type checking, and extraction metadata. Recorded runs · [gnn-model-record-installed-wheel](catalog-evidence.md#run-gnn-model-record-installed-wheel)
 
@@ -65,6 +65,17 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Expected** — Read eight retained gate rows, cross-check the Stage 1 baseline against its ledger, and perform live CPU inference for all seven letter positions of 'science'.
 - **Observed** — Read 8 retained gate rows with Stage 1 ledger agreement. Live Stage 2B trace for science produced top phones S K IY AH N K EH over 7 positions.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/active_inference_language_model/tree/4362573bdd4f6738f06b634a0e70f180d3b8062d) · [Replay guide](../../evidence/application/README.md)
+
+<a id="run-attribution-count-control"></a>
+
+### attribution-count-control
+
+- **Skill and status** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `292ebe04668832f7aed8e9db033b2bdee89d4615683d076eebb076799ebe78b2`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python scripts/replay\_controls.py --sources /path/to/ActiveInferenceInstitute.
+- **Expected** — Count records, unique assertions and distinct papers separately in the pinned attribution data.
+- **Observed** — The census recovered 2,561 records and 2,561 assertions from 1,071 papers. Counts alone do not establish independent replications.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
 
 <a id="run-card-replay"></a>
 
@@ -286,6 +297,17 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Observed** — Alternate Gaussian means, uncertainties, categorical evidence, and both posterior vectors agreed with the independent fixture within 1e-12.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/Start/tree/01c1af532416a4519daa5186b1f609bdba87f33e) · [Replay guide](../../evidence/learning-v02/README.md)
 
+<a id="run-maze-weight-control"></a>
+
+### maze-weight-control
+
+- **Skill and status** — [aii-cogsec-citation-integrity](../../src/aii_skills/data/skills/aii-cogsec-citation-integrity/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python scripts/replay\_claim\_controls.py.
+- **Expected** — Compare equally weighted mazes with pooled trials. Withhold the estimate without counts.
+- **Observed** — Synthetic unequal trials gave 13/20 per maze and 3/4 per trial. Both equal-trial estimates were 9/10. Missing counts gave no estimate.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
+
 <a id="run-nanopublication"></a>
 
 ### nanopublication
@@ -296,6 +318,17 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Expected** — Trace a retained DOI to the exact RDF primary-source link and four named graphs. Compare the citation-weighted score with independent arithmetic and distinguish balanced from empty zero scores.
 - **Observed** — A retained assertion resolves to DOI 10.1109/LRA.2025.3636032 with recorded attribution and four named graphs. The weighted score was 0.22336711705247547. Balanced and empty cases had counts two and zero.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/tree/65088ea45924297694ff65d5e838540fdd381d27) · [Replay guide](../../evidence/application-v02/README.md)
+
+<a id="run-portable-author-control"></a>
+
+### portable-author-control
+
+- **Skill and status** — [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `8b424eed8363acc28180dc0362a5e1bae9d8500a49f06e12f9e9395a64a6a879`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python -m pytest -q -o addopts= tests/test\_author.py.
+- **Expected** — Keep dry runs empty, export a reviewed reference and preserve existing files on conflicts.
+- **Observed** — The reviewed draft preserved the reference bytes. Invalid inputs, a symbolic link and a collision were refused in temporary projects.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
 
 <a id="run-power-reference-example"></a>
 
@@ -330,6 +363,39 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Observed** — Validation passed for GNN v6.0.0 pin with A (3, 3), B (3, 3, 3), and C/D/E (3,). B uses next-state, previous-state, action order.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/pymdp/tree/1c160ae37133c4002689d1334ff69696354995fd) · [Replay guide](../../evidence/model/README.md)
 
+<a id="run-repository-preview-control"></a>
+
+### repository-preview-control
+
+- **Skill and status** — [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `17ed2665ccb4eed60e5f3af959fe4942860e585b6ba1855105d26278e14afd30`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python -m pytest -q -o addopts= tests/test\_repository\_export.py::test\_repository\_export\_installs\_declared\_workflows\_and\_scopes\_evidence.
+- **Expected** — Select two direct skills plus two prerequisites for Active\_Cardference. Write nothing in preview.
+- **Observed** — Preview and installation agreed on all four skills in a disposable project. The unrelated skill remained intact.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
+
+<a id="run-route-revision-control"></a>
+
+### route-revision-control
+
+- **Skill and status** — [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `5961247ad93bc76eda86c9d86d7999765e4f8f8decb607419afdee1a81385274`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python -m pytest -q -o addopts= tests/test\_routing.py::test\_route\_evidence\_stays\_with\_the\_executed\_profile.
+- **Expected** — Only the executed offline language profile carries its receipt. Reject a mismatched revision.
+- **Observed** — Offline had one linked run, connected had none and the modified revision failed verification. No new language model run.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
+
+<a id="run-router-wheel-control"></a>
+
+### router-wheel-control
+
+- **Skill and status** — [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `e458a96595744d28c207769bda8125302a3f105f` · SHA-256 `8b4c9e2757a5d89ae5c09ca2255d1a5c880ba05013b0631ef5b1f76daf87dab4`.
+- **Runtime and command** — Linux x86\_64, CPython 3.14.10 and 3.15.2, locally built wheels in separate environments · python examples/acceptance/demonstrate.py evidence --output OUTPUT.
+- **Expected** — At both router revisions observe five deliveries, posterior (1/9, 8/9) and mixture (7/30, 23/30) with the same coordinator fixture.
+- **Observed** — Four isolated installed pairs matched within 1e-12 and returned identical JSON. This checks one valid fixture across source builds with the same package version. No published release was tested.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/tree/e458a96595744d28c207769bda8125302a3f105f) · [Replay guide](../../evidence/README.md)
+
 <a id="run-rxinfer-coin-flip"></a>
 
 ### rxinfer-coin-flip
@@ -340,6 +406,39 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Expected** — Message-passing posterior agrees with the Beta-Bernoulli conjugate mean and SD to 1e-12, and its 95% credible interval contains the fixed true bias 0.75.
 - **Observed** — 500 observations, 371 successes. Inferred and analytic mean 0.7400793650793651; SD 0.01951703487781785; 95% credible interval \[0.70094837, 0.77740577\].
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/tree/a51bae85139ba1e2a60b56de5b4e2f48da03c422) · [Replay guide](../../evidence/model/README.md)
+
+<a id="run-sequential-learning-control"></a>
+
+### sequential-learning-control
+
+- **Skill and status** — [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `292ebe04668832f7aed8e9db033b2bdee89d4615683d076eebb076799ebe78b2`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python scripts/replay\_controls.py --sources /path/to/ActiveInferenceInstitute.
+- **Expected** — Check the conditional probability of a second observation against the joint probability of both.
+- **Observed** — In the learning fixture the first evidence was 7/20, the next conditional was 15/28 and the joint was 3/16. The final left belief was 1/5.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
+
+<a id="run-setup-outcome-control"></a>
+
+### setup-outcome-control
+
+- **Skill and status** — [aii-cogsec-source-credibility](../../src/aii_skills/data/skills/aii-cogsec-source-credibility/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python scripts/replay\_claim\_controls.py.
+- **Expected** — Separate documentation of setup from a quantitative comparison and an explicit decision threshold.
+- **Observed** — Only the synthetic table supported a difference of 1/50 across two environments. Both cases lacked a threshold decision.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
+
+<a id="run-source-stream-control"></a>
+
+### source-stream-control
+
+- **Skill and status** — [aii-cogsec-claim-provenance](../../src/aii_skills/data/skills/aii-cogsec-claim-provenance/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `457569ea302bb8e776fa773e4202cda7a6b93f58` · SHA-256 `b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c`.
+- **Runtime and command** — CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment · python scripts/replay\_claim\_controls.py.
+- **Expected** — Group repeated reports of one synthetic run, retain a contrasting run and isolate unattributed text.
+- **Observed** — Three references resolved to R17. R18 used a different scope. The unattributed copy contributed no independent observation.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58) · [Replay guide](../../evidence/README.md)
 
 <a id="run-start-gaussian"></a>
 

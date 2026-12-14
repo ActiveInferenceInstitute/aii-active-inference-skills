@@ -1,0 +1,150 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "route-revision-control",
+      "skill_id": "aii-audit-route-evidence",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python -m pytest -q -o addopts= tests/test_routing.py::test_route_evidence_stays_with_the_executed_profile",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Only the executed offline language profile carries its receipt. Reject a mismatched revision.",
+      "fixture_sha256": "5961247ad93bc76eda86c9d86d7999765e4f8f8decb607419afdee1a81385274",
+      "observed": "Offline had one linked run, connected had none and the modified revision failed verification. No new language model run.",
+      "metrics": {
+        "offline": 1,
+        "connected": 0
+      }
+    },
+    {
+      "id": "portable-author-control",
+      "skill_id": "aii-author-skill",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python -m pytest -q -o addopts= tests/test_author.py",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Keep dry runs empty, export a reviewed reference and preserve existing files on conflicts.",
+      "fixture_sha256": "8b424eed8363acc28180dc0362a5e1bae9d8500a49f06e12f9e9395a64a6a879",
+      "observed": "The reviewed draft preserved the reference bytes. Invalid inputs, a symbolic link and a collision were refused in temporary projects.",
+      "metrics": {
+        "references": 1
+      }
+    },
+    {
+      "id": "repository-preview-control",
+      "skill_id": "aii-plan-repository-skill-bundle",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python -m pytest -q -o addopts= tests/test_repository_export.py::test_repository_export_installs_declared_workflows_and_scopes_evidence",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Select two direct skills plus two prerequisites for Active_Cardference. Write nothing in preview.",
+      "fixture_sha256": "17ed2665ccb4eed60e5f3af959fe4942860e585b6ba1855105d26278e14afd30",
+      "observed": "Preview and installation agreed on all four skills in a disposable project. The unrelated skill remained intact.",
+      "metrics": {
+        "direct": 2,
+        "prerequisites": 2
+      }
+    },
+    {
+      "id": "maze-weight-control",
+      "skill_id": "aii-cogsec-citation-integrity",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python scripts/replay_claim_controls.py",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Compare equally weighted mazes with pooled trials. Withhold the estimate without counts.",
+      "fixture_sha256": "b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c",
+      "observed": "Synthetic unequal trials gave 13/20 per maze and 3/4 per trial. Both equal-trial estimates were 9/10. Missing counts gave no estimate.",
+      "metrics": {
+        "weight_gap": 0.1
+      }
+    },
+    {
+      "id": "source-stream-control",
+      "skill_id": "aii-cogsec-claim-provenance",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python scripts/replay_claim_controls.py",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Group repeated reports of one synthetic run, retain a contrasting run and isolate unattributed text.",
+      "fixture_sha256": "b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c",
+      "observed": "Three references resolved to R17. R18 used a different scope. The unattributed copy contributed no independent observation.",
+      "metrics": {
+        "r17_mentions": 3,
+        "unattributed": 1
+      }
+    },
+    {
+      "id": "setup-outcome-control",
+      "skill_id": "aii-cogsec-source-credibility",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python scripts/replay_claim_controls.py",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Separate documentation of setup from a quantitative comparison and an explicit decision threshold.",
+      "fixture_sha256": "b8bb79abf1fc6de637f57a0844f3c7a705c7b8af86617b3194cabdc26458335c",
+      "observed": "Only the synthetic table supported a difference of 1/50 across two environments. Both cases lacked a threshold decision.",
+      "metrics": {
+        "environments": 2,
+        "threshold_decisions": 0
+      }
+    },
+    {
+      "id": "sequential-learning-control",
+      "skill_id": "aii-qualify-learning-exercise",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python scripts/replay_controls.py --sources /path/to/ActiveInferenceInstitute",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Check the conditional probability of a second observation against the joint probability of both.",
+      "fixture_sha256": "292ebe04668832f7aed8e9db033b2bdee89d4615683d076eebb076799ebe78b2",
+      "observed": "In the learning fixture the first evidence was 7/20, the next conditional was 15/28 and the joint was 3/16. The final left belief was 1/5.",
+      "metrics": {
+        "observations": 2
+      }
+    },
+    {
+      "id": "attribution-count-control",
+      "skill_id": "aii-trace-research-claim",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "revision": "457569ea302bb8e776fa773e4202cda7a6b93f58",
+      "command": "python scripts/replay_controls.py --sources /path/to/ActiveInferenceInstitute",
+      "runtime": "CPython 3.14.10 and 3.15.2, macOS arm64, locked development environment",
+      "expected": "Count records, unique assertions and distinct papers separately in the pinned attribution data.",
+      "fixture_sha256": "292ebe04668832f7aed8e9db033b2bdee89d4615683d076eebb076799ebe78b2",
+      "observed": "The census recovered 2,561 records and 2,561 assertions from 1,071 papers. Counts alone do not establish independent replications.",
+      "metrics": {
+        "records": 2561,
+        "assertions": 2561,
+        "papers": 1071
+      }
+    },
+    {
+      "id": "router-wheel-control",
+      "skill_id": "aii-check-release-compatibility",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-orchestrate/tree/e458a96595744d28c207769bda8125302a3f105f",
+      "revision": "e458a96595744d28c207769bda8125302a3f105f",
+      "command": "python examples/acceptance/demonstrate.py evidence --output OUTPUT",
+      "runtime": "Linux x86_64, CPython 3.14.10 and 3.15.2, locally built wheels in separate environments",
+      "expected": "At both router revisions observe five deliveries, posterior (1/9, 8/9) and mixture (7/30, 23/30) with the same coordinator fixture.",
+      "fixture_sha256": "8b4c9e2757a5d89ae5c09ca2255d1a5c880ba05013b0631ef5b1f76daf87dab4",
+      "observed": "Four isolated installed pairs matched within 1e-12 and returned identical JSON. This checks one valid fixture across source builds with the same package version. No published release was tested.",
+      "metrics": {
+        "baseline_router": "1ca5a3d24f1899546cbad8dae2c164d67920c721",
+        "candidate_router": "9083644c8a249dc9451edfccf683be69a947e4e2",
+        "result_sha256": "8ada6e0ae589bb5feb5c5994b9654a66061d34dc3debb3dce0ee38fd3216fc78",
+        "absolute_tolerance": 1e-12,
+        "deliveries": 5
+      }
+    }
+  ]
+}
