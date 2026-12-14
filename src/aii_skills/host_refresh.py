@@ -22,6 +22,7 @@ from aii_skills.export import (
     _reject_symlinks,
     export_skills,
 )
+from aii_skills.host_evidence import declaration, guide_rows, pin_preview
 from aii_skills.intake import validate_sources
 
 _SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
@@ -322,7 +323,19 @@ def plan_refresh(
     receipt_path = str(private_receipt if private else public_receipt)
     guide_path = str((relative.parent if private else relative) / "README.md")
     manifest_path = str(relative / _MANIFEST)
-    tracked = _tracked_files(host, {bundle, receipt_path, guide_path})
+    pin_path = str(PurePosixPath(guide_path).with_name("refresh-pins.json"))
+    tracked = _tracked_files(host, {bundle, receipt_path, guide_path, pin_path})
+    config = None
+    if pin_path in tracked or (host / pin_path).exists(follow_symlinks=False):
+        config = declaration(_read_base(host, pin_path, tracked))
+        validator = _bundle_path(config["path"])
+        if validator.is_relative_to(relative) or str(validator) in {
+            pin_path,
+            guide_path,
+            receipt_path,
+        }:
+            raise ValueError("Declare a separate host validation file outside the payload")
+        tracked.update(_tracked_files(host, {str(validator)}))
     prior_receipt = _read_base(host, receipt_path, tracked)
     manifest = _read_base(host, manifest_path, tracked)
     receipt = _read_json(host / receipt_path)
@@ -337,7 +350,9 @@ def plan_refresh(
         raise ValueError("Invalid prior catalog revision in the bundle receipt")
     guides = _guides(receipt.get("host_guides", {}), prior)
     before = {manifest_path: manifest, receipt_path: prior_receipt}
-    owned = set(before)
+    owned = {*before, pin_path}
+    if config:
+        owned.add(config["path"])
     for slug, files in prior.items():
         expected = {**files, **guides.get(slug, {})}
         if not _matches(root / slug, expected):
@@ -384,10 +399,31 @@ def plan_refresh(
             )
             or before[receipt_path],
         }
+        pins = {"status": "undeclared"}
+        if config:
+            path = config["path"]
+            before[path] = _read_base(host, path, tracked)
+            pins, after[path] = pin_preview(
+                config,
+                before[path],
+                {
+                    "manifest": (manifest, next_manifest),
+                    "receipt": (prior_receipt, after[receipt_path]),
+                },
+            )
+        status = "absent"
         if (host / guide_path).exists(follow_symlinks=False):
             before[guide_path] = _read_base(host, guide_path, tracked)
-            after[guide_path] = _updated_guide(
+            status, rows = guide_rows(
                 before[guide_path],
+                bundle,
+                receipt.get("selection", receipt),
+                selection,
+                before,
+                after,
+            )
+            after[guide_path] = _updated_guide(
+                rows,
                 old_commit,
                 catalog_commit,
                 f"{relative.name}/" if private else "",
@@ -401,6 +437,8 @@ def plan_refresh(
         "catalog_commit": catalog_commit,
         "skill_ids": sorted(selected_ids),
         "changed_paths": changed,
+        "host_pins": pins,
+        "reader_rows": status,
     }, patch
 
 
