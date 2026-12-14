@@ -18,3 +18,7 @@ Mark funding or author interests as unknown if the excerpts omit a disclosure. I
 ## Separate auditable setup from supported performance
 
 One synthetic release discloses its exact lockfile, seed, input table and command. Another source cites that release as proof of generalization to a new environment. The first establishes strong procedure transparency for that fixture. The second requires a distinct test environment, outcome and comparison baseline. Report what each source contributes to the precise claim.
+
+## Check a comparative claim with a partial evaluation
+
+Extend the example with a held-out accuracy table for the proposed simulator, with environment-level counts and no baseline. This supports the observed accuracy in those environments. The claim that it outperforms existing approaches needs an applicable comparator under the same split, measurement and cases. Keep the table and metric as evidence of the measured result and identify the missing baseline for the stronger claim.

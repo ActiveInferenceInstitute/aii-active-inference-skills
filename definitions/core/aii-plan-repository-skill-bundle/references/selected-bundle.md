@@ -21,3 +21,7 @@ For an authorized staged installation, repeat the reviewed command without `--dr
 ## When a destination contains local material
 
 Preview a second install over the same managed bundle and find one unchanged item, one proposed managed update, and any local skill that has no matching published ID. Compare their ownership and actual digests. If a managed reference was edited in place, stop before replacing it and document its path and difference. Record repository and skill IDs independently of the install folder.
+
+## Check an upgrade that keeps all selected IDs
+
+Record a previous receipt and a preview from a new catalogue edition for the same repository. Compare the direct and prerequisite IDs, the individual path digests, and the selected catalogue identity separately. Equal IDs mean the selection is stable. A changed reference digest still needs a managed update and verification. If the destination's actual digest differs from its last receipt, preserve the local edit and review the difference before applying an upgrade.

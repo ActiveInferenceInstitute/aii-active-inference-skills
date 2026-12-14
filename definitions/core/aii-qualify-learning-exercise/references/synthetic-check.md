@@ -32,3 +32,7 @@ Award one point each for the first update, the conditional prediction, the joint
 - Each state assigns the sequence likelihood 3/16. The final left mass is 1/5.
 
 Using the original prior twice gives 13/20 for the second prediction. The distinction tests whether the answer carries information forward. A correct key alone gives no evidence of learning by a person.
+
+## Check measurement language in the key
+
+For variance 0.125 in the second Gaussian setting, the corresponding standard deviation is about 0.353553. Check which quantity the exercise requests before applying the tolerance or judging the answer. A response can therefore receive credit for the mean and for the direction of change while giving the wrong requested measure of width. Fix ambiguous key labels before interpreting a learner's rubric result.
