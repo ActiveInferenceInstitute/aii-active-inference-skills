@@ -1,4 +1,4 @@
-"""Review host-owned digest declarations and regenerate only known reader rows."""
+"""Review host-owned digest declarations without executing native validators."""
 
 from __future__ import annotations
 
@@ -6,9 +6,6 @@ import ast
 import hashlib
 import json
 import re
-
-HEADER = "| Skill | Observable output | Role |\n| --- | --- | --- |\n"
-WORKFLOWS = "\n## Choose a workflow\n\n"
 
 
 def _distinct(pairs: list[tuple]) -> dict:
@@ -42,13 +39,11 @@ def declaration(data: bytes) -> dict:
     return doc
 
 
-def _assignment(text: str, fmt: str, field: str, value: str) -> tuple[int, int]:
-    """Find one literal declaration. Do not reformat or run a validator."""
+def _validate_pin(text: str, fmt: str, field: str, value: str) -> None:
     if fmt == "json-fields":
         raw = json.loads(text, object_pairs_hook=_distinct)
         if not isinstance(raw, dict) or raw.get(field) != value:
             raise ValueError(f"Missing or stale host pin: {field}")
-        pattern = rf'"{field}"\s*:\s*"({value})"'
     else:
         try:
             tree = ast.parse(text)
@@ -75,6 +70,14 @@ def _assignment(text: str, fmt: str, field: str, value: str) -> tuple[int, int]:
             or assignments[0].value.value != value
         ):
             raise ValueError(f"Missing or stale host pin: {field}")
+
+
+def _assignment(text: str, fmt: str, field: str, value: str) -> tuple[int, int]:
+    """Find one supported literal for a verified top-level declaration."""
+    _validate_pin(text, fmt, field, value)
+    if fmt == "json-fields":
+        pattern = rf'"{field}"\s*:\s*"({value})"'
+    else:
         pattern = rf"""(?m)^{field}[ \t]*=[ \t]*["']({value})["'][ \t]*(?:#.*)?\r?$"""
     matches = list(re.finditer(pattern, text))
     if len(matches) != 1:
@@ -92,6 +95,13 @@ def pin_preview(
         start, end = _assignment(text, config["format"], field, old)
         text = text[:start] + new + text[end:]
         pins[kind] = {"field": field, "previous": old, "candidate": new}
+    for pin in pins.values():
+        try:
+            _validate_pin(text, config["format"], pin["field"], pin["candidate"])
+        except ValueError as error:
+            raise ValueError(
+                f"Host pin patch does not match the top-level field: {pin['field']}"
+            ) from error
     result = text.encode()
     return {
         "status": "review" if result != content else "unchanged",
@@ -99,63 +109,3 @@ def pin_preview(
         "command": config["command"],
         "pins": pins,
     }, result
-
-
-def _route(row: dict) -> str:
-    runs = ", ".join(f"`{name}`" for name in row["run_ids"])
-    evidence = f"Recorded run IDs {runs}." if runs else "Documentary route."
-    return (
-        f"- [{row['route_id']}]({row['url']}) uses `{row['runtime'] or 'unspecified runtime'}`. "
-        f"Catalogue status `{row['qualification']}`. {evidence}\n"
-    )
-
-
-def _rows(selection: dict, files: dict[str, bytes], bundle: str) -> str:
-    rows = []
-    direct = selection["direct_skills"]
-    for slug in sorted(direct + selection["prerequisite_skills"]):
-        path = f"{slug}/SKILL.md"
-        text = files[f"{bundle}/{path}"].decode()
-        title = re.search(r"(?m)^# (.+)$", text)
-        output = re.search(r"(?m)^## Expected outputs\n\n- (.+)$", text)
-        if not title or not output:
-            raise ValueError("Unknown portable skill format")
-        role = "Task skill" if slug in direct else "Prerequisite"
-        rows.append(f"| [{title[1]}]({path}) | {output[1]} | {role} |\n")
-    return "".join(rows)
-
-
-def guide_rows(
-    content: bytes,
-    bundle: str,
-    previous: dict,
-    selection: dict,
-    before: dict[str, bytes],
-    after: dict[str, bytes],
-) -> tuple[str, bytes]:
-    """Match old generated rows against both the receipt and the verified payload."""
-    guide = content.decode()
-    if not selection:
-        return "explicit-selection", content
-    if guide.count(HEADER) != 1 or guide.count(WORKFLOWS) != 1:
-        return "review-format", content
-    try:
-        old_skills, new_skills = _rows(previous, before, bundle), _rows(selection, after, bundle)
-        old_routes, new_routes = ("".join(map(_route, s["routes"])) for s in (previous, selection))
-    except TypeError, KeyError, ValueError:
-        return "review-format", content
-    for heading, old, new in [
-        (HEADER, old_skills, new_skills),
-        (WORKFLOWS, old_routes, new_routes),
-    ]:
-        prefix, _, body = guide.partition(heading)
-        if (
-            not old
-            or not body.startswith(old)
-            or not body[len(old) :].startswith("\n")
-            or prefix.count("```") % 2
-            or prefix.count("~~~") % 2
-        ):
-            return "review-format", content
-        guide = prefix + heading + new + body[len(old) :]
-    return ("updated" if guide != content.decode() else "unchanged"), guide.encode()
