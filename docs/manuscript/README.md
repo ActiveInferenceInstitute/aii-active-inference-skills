@@ -12,7 +12,7 @@ The public release includes a [published PDF](https://github.com/ActiveInference
 | 4 | [Evidence coverage](00c_evidence.md) | What retained checks cover and how to read that scope |
 | 5 | [Written abstract](00_abstract.md) | The library's scope, contribution, and evidence limits |
 
-Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of every skill. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
+Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of every skill. The [background](01_context.md) grounds the filtering example in active inference and message passing. The [evidence synthesis](04_evidence.md) explains the catalogue denominators, and the [evaluation protocol](06_limitations.md) specifies outcomes for future retrieval, execution, and transfer studies. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
 
 ## Check and render
 

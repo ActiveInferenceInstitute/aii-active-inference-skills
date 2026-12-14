@@ -1,6 +1,6 @@
 # Structured inventory of the skill library {#sec:inventory}
 
-The inventory enumerates every distributed skill. The fields are projected from the validated package catalogue and run ledger. Observable outputs are what the skill asks a user to produce or inspect. Retained checks are counted by their declared skill owner. A count of zero means that this release has no check owned by that skill. It does not imply that the skill failed or that no associated task profile has evidence. A direct prerequisite is another skill that the export will include. External inputs and tool requirements remain in the individual profiles and reference modules.
+The inventory enumerates every distributed skill. The fields are projected from the validated package catalogue and run ledger. Observable outputs are what the skill asks a user to produce or inspect. Retained checks are counted by their declared skill owner. A count of zero means that this release has no check owned by that skill. It does not imply that the skill failed or that no associated task profile has evidence. Profile evidence counts associated profiles by their own qualification. A profile can appear under several skills, so adding these counts would double count it. A direct prerequisite is another skill that the export will include. External inputs and tool requirements remain in the individual profiles and reference modules.
 
 {{PACK_MATRIX}}
 

@@ -53,6 +53,8 @@ def test_inventory_covers_every_skill_and_does_not_transfer_profile_evidence(mon
         len(skill["reference_sha256"]) for skill in manuscript.skills
     )
     assert all(f"`{skill_id}`" in manuscript.contents["07_skill_inventory.md"] for skill_id in rows)
+    assert "**Required inputs.**" in manuscript.contents["07_skill_inventory.md"]
+    assert "**Profile evidence.**" in manuscript.contents["07_skill_inventory.md"]
 
     language = rows["aii-inspect-language-trace"]
     connected = next(
@@ -126,6 +128,22 @@ def test_atlas_summarizes_catalog_growth_and_the_inventory_lists_every_skill(mon
     inventory_text = projection.inventory_markdown(inventory)
     assert "## Extensions" in inventory_text
     assert all(f"`{skill['id']}`" in inventory_text for skill in skills)
+
+
+def test_boundary_matrix_requires_a_passing_receipt_for_each_case(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    inputs = importlib.import_module("manuscript_inputs")
+    manuscript = inputs.load_manuscript()
+    run_id = "gnn-two-state-admission-controls"
+    rendered = manuscript.contents["03_workflows.md"]
+    assert f"`{run_id}`" in rendered
+    assert "No worker was invoked" in rendered
+
+    runs = [
+        {**row, "status": "unavailable"} if row["id"] == run_id else row for row in manuscript.runs
+    ]
+    with pytest.raises(ValueError, match=run_id):
+        inputs.boundary_case_matrix(runs)
 
 
 def test_offline_bundle_carries_newcm_font_attribution_and_terms(monkeypatch, tmp_path):
