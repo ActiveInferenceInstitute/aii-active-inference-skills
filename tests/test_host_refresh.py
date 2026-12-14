@@ -301,7 +301,7 @@ def test_new_skill_collision_blocked_then_adds_without_claiming_local_skill(tmp_
         ),
     ],
 )
-@pytest.mark.parametrize("edited", ["unmodified", "rows", "install"])
+@pytest.mark.parametrize("edited", ["unmodified", "rows", "install", "comment", "fenced"])
 def test_generated_reader_rows_follow_route_evidence(
     tmp_path, host_name, new_skill, first_route, other_route, run, edited
 ):
@@ -351,19 +351,33 @@ def test_generated_reader_rows_follow_route_evidence(
         "| --- | --- | --- |\r\n"
         + "\r\n".join(table)
         + f"\r\n\r\n## Choose a workflow\r\n\r\n{first}\r\n{other}\r\n\r\n{prose}"
-        "\r\n```md\r\n## Choose a workflow\r\n```\r\n"
+        "\r\n```md\r\n## Choose a workflow\r\n<!--\r\n```\r\n"
         f"\r\n## Install or refresh\r\n\r\n{install}\r\n"
     )
+    if edited == "comment":
+        guide_text = f"<!-- preserved reader guide\r\n{guide_text}-->\r\n{prose}"
+    elif edited == "fenced":
+        guide_text = f"~~~~markdown\r\n{guide_text}~~~~\r\n{prose}"
     guide.write_bytes(guide_text.encode())
     head = commit(host)
     report, patch = plan_refresh(catalog, host, "skills", repo, head, NEW)
     assert guide.read_bytes() == guide_text.encode()
     git(host, "apply", "--index", "-p2", "-", patch=patch)
     contents = guide.read_bytes()
-    new_install = install if edited == "install" else install.replace(OLD, NEW)
+    hidden = edited in {"comment", "fenced"}
+    new_install = install if hidden or edited == "install" else install.replace(OLD, NEW)
     assert new_install.encode() in contents
     assert prose.encode() in contents
-    if edited == "rows":
+    if hidden:
+        assert report["guide_review"] == {
+            "path": "skills/README.md",
+            "skills": "missing",
+            "routes": "missing",
+            "install": "missing",
+        }
+        assert "skills/README.md" not in report["changed_paths"]
+        assert contents == guide_text.encode()
+    elif edited == "rows":
         assert report["guide_review"] == {
             "path": "skills/README.md",
             "skills": "unsupported",

@@ -12,6 +12,7 @@ _ROUTE_HEADER = "## Choose a workflow"
 _INSTALL_HEADER = "## Install or refresh"
 _CATALOG_SOURCE = "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/"
 _FENCE = re.compile(r" {0,3}(`{3,}|~{3,})(.*)")
+_COMMENT_TOKEN = re.compile(r"<!--|-->")
 _LINK = re.compile(r"https://github\.com/[^\s()<>]+")
 _CODE = re.compile(r"[^`\r\n]+")
 
@@ -82,15 +83,21 @@ def _install_rows(revision: str, repository: str) -> list[str]:
 def _heading_positions(lines: list[str], heading: str) -> list[int]:
     positions = []
     fence = ""
+    comment = False
     for index, line in enumerate(lines):
-        if match := _FENCE.fullmatch(line):
+        if not comment and (match := _FENCE.fullmatch(line)):
             marker, rest = match.groups()
             if not fence:
                 fence = marker
             elif marker[0] == fence[0] and len(marker) >= len(fence) and not rest.strip():
                 fence = ""
-        elif not fence and line == heading:
+            continue
+        if fence:
+            continue
+        if not comment and line == heading:
             positions.append(index)
+        for token in _COMMENT_TOKEN.finditer(line):
+            comment = token[0] == "<!--"
     return positions
 
 
@@ -131,9 +138,9 @@ def align_reader_guide(
     plain = [line.rstrip("\r\n") for line in lines]
     repository = str(selection.get("repository", "")).rsplit("/", 1)[-1]
     title = f"# Active Inference Skills for {repository}"
-    generated = any(
-        _heading_positions(plain, heading) for heading in (title, _SKILL_HEADER, _ROUTE_HEADER)
-    )
+    # A preserved example may contain exact markers but has no active rows to replace.
+    # Keep it out of the legacy broad source-pin update as well.
+    generated = any(heading in plain for heading in (title, _SKILL_HEADER, _ROUTE_HEADER))
     if not generated:
         return content, {"skills": "missing", "routes": "missing"}, False
 
