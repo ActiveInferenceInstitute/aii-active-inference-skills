@@ -21,3 +21,7 @@ A repository readiness check addresses its declared standards and gates. A sourc
 ## When a sibling profile has the only pass
 
 Compare the offline G2P and connected language trace profiles on the same catalog edition. Resolve the run IDs from each route separately. A CPU pronunciation observation supports the recorded word, positions, and locked runtime. The connected route stays reference-only until its own run is present. Return both route IDs and the exact gap rather than reporting the repository as qualified.
+
+## Check a different request against the same passing profile
+
+Keep the offline G2P profile and its bound result fixed. If the request is to estimate accuracy over a new set of words, retain the recorded qualification and add a separate gap for the sample, reference pronunciations, and evaluation method. Return a row for the catalogue qualification and a row describing how much of the new request the receipt can answer. Neither row needs a new route status.

@@ -12,7 +12,7 @@ Use the installed catalogue or a reviewed local Skills checkout. Identify the ex
 
 ## First check
 
-Preview FEP Evolution and inspect how the finite-population skill brings in the comparison and GNN validation prerequisites. Report direct selection and transitive prerequisites separately. Installation establishes the procedures and local modules available to the client. Route qualification still depends on the associated receipts.
+Preview FEP Evolution in a clean staging directory and return direct skills, added prerequisites, and managed paths. Then inspect an installation containing a modified managed reference. Preserve the edited file and report its conflict against the prior receipt. A new edition with unchanged selection still requires checking managed byte changes and the new installation receipt.
 
 ## Choose a reference
 

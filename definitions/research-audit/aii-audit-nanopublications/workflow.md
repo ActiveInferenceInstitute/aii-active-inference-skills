@@ -11,7 +11,7 @@ Use the pinned public Meta-Analysis checkout and retained assertion ledger. Use 
 
 ## First check
 
-The retained `nanopublication` receipt identifies DOI `10.1109/LRA.2025.3636032`, its extraction attribution, four named graphs, and a primary-source edge. The independently checked synthetic fixture yields a weighted score near `0.2233671171`. Its balanced and empty cases both have score zero, with two and zero assertions respectively.
+Check the assertion's graph links and extract the specific DOI used for provenance. Return a separate arithmetic verdict on the controlled score. A balanced two-assertion fixture and an empty fixture both score zero. Keep counts and weighting mode with each score, and leave source support open until the relevant passage has been inspected.
 
 ## Return a record
 

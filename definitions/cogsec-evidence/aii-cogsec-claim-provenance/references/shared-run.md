@@ -23,3 +23,7 @@ A claim such as “posterior 0.80 on all fixtures” would expand the scope from
 ## Compare a versioned result with a summary copy
 
 Suppose a report attributes result R17 to fixture F2, and a later article repeats R17. Group both under one observed evidence stream. If a third source reports R18 on a different fixture, record the two identifiable streams and compare the actual scopes before calling them corroborating observations. Leave an unattributed copy unresolved.
+
+## Identify a possible independent replication
+
+Extend the synthetic review with a conclusion attributed to R21. If its fixture, source, and results are missing, record R21 as a second named observation with unresolved independence. If it retraces R17's stored outputs, count one evidence stream. If it documents a distinct execution with identifiable methods and results, record what it independently tests and whether that scope matches F2. Document which supplied passage decides between the two cases.

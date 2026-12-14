@@ -17,7 +17,7 @@ Return the proposed intent, a nearby request that should select another skill, t
 
 ## First check
 
-Use a disposable draft around the Gaussian precision exercise for the scaffold check. Preview the manifest, folder guides, workflow, and linked reference, then verify that the user can identify the expected output. If the source path or its terms cannot be verified, keep the draft out of the release and request a reviewed source.
+Preview a draft for the existing Gaussian precision exercise. Compare its expected outputs against the installed Gaussian skill before adding an entry. If both return the same prediction and calculation, improve the existing procedure or its references. For a genuinely distinct operation, return the source and rights decision, the new output, a nearby request routed elsewhere, and the standalone export check.
 
 ## Choose a reference
 
