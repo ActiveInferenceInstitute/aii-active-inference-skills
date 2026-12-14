@@ -7,6 +7,7 @@ import pytest
 
 from aii_skills.catalog import Catalog
 from aii_skills.export import export_skills
+from aii_skills.host_guides import align_reader_guide
 from aii_skills.host_refresh import _publish_patch, plan_refresh
 from aii_skills.intake import validate_sources
 
@@ -68,6 +69,7 @@ def fixture(tmp_path, kind, *, subset=False, repository=REPOSITORY, new_route_sk
     host = tmp_path / "checkout"
     host.mkdir()
     git(host, "init", "--quiet")
+    git(host, "config", "core.autocrlf", "false")
     git(host, "remote", "add", "origin", f"git@github.com:{repository}.git")
     base = {"legacy": "docs", "wrapped": "", "explicit": "institute-skills"}[kind]
     parent = host / base
@@ -299,7 +301,7 @@ def test_new_skill_collision_blocked_then_adds_without_claiming_local_skill(tmp_
         ),
     ],
 )
-@pytest.mark.parametrize("edited", [False, True])
+@pytest.mark.parametrize("edited", ["unmodified", "rows", "install"])
 def test_generated_reader_rows_follow_route_evidence(
     tmp_path, host_name, new_skill, first_route, other_route, run, edited
 ):
@@ -313,16 +315,36 @@ def test_generated_reader_rows_follow_route_evidence(
     first += " Catalogue status `reference`. Documentary route."
     other = f"- [{other_route}]({routes[other_route]['url']}) uses `unspecified runtime`."
     other += " Catalogue status `reference`. Documentary route."
-    if edited:
+    if edited == "rows":
         first += " The host reviews this route before use."
     table = []
     for slug in sorted(prior["direct_skills"] + prior["prerequisite_skills"]):
         skill = catalog.by_id[slug]
         role = "Task skill" if slug in prior["direct_skills"] else "Prerequisite"
         table.append(f"| [{skill['title']}]({slug}/SKILL.md) | {skill['outputs'][0]} | {role} |")
-    if edited:
+    if edited == "rows":
         table[0] = table[0].replace(" | ", " | Host note on ", 1)
-    prose = "### Local notes\r\n\r\nRehearse this workflow with a colleague.  \r\n"
+    prose = (
+        "### Local notes\r\n\r\nRehearse this workflow with a colleague.  \r\n"
+        f"The [historical source]({SOURCE_URL}/tree/{OLD}) documents the earlier rehearsal.\r\n"
+        "\r\n```sh\r\n"
+        f'test "$(git -C "$skills_source" rev-parse HEAD)" = "{OLD}"\r\n'
+        "```\r\n"
+    )
+    install = (
+        f"Use the [pinned Active Inference Skills source]({SOURCE_URL}/tree/{OLD}) "
+        "with Python 3.14 or 3.15. Set the source and destination to your checkouts. "
+        "Review the dry run before installing in a project.\r\n\r\n"
+        "```sh\r\n"
+        "skills_source=/path/to/aii-active-inference-skills\r\n"
+        "project=/path/to/agent-project\r\n"
+        f'test "$(git -C "$skills_source" rev-parse HEAD)" = "{OLD}" && \\\r\n'
+        'PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \\\r\n'
+        f'  --target codex --out "$project" --repository {repo} --dry-run\r\n'
+        "```\r\n"
+    )
+    if edited == "install":
+        install = install.replace("Review the dry run", "Review the dry run with a maintainer")
     guide_text = (
         f"# Active Inference Skills for {host_name}\r\n\r\n"
         "| Skill | Observable output | Role |\r\n"
@@ -330,33 +352,40 @@ def test_generated_reader_rows_follow_route_evidence(
         + "\r\n".join(table)
         + f"\r\n\r\n## Choose a workflow\r\n\r\n{first}\r\n{other}\r\n\r\n{prose}"
         "\r\n```md\r\n## Choose a workflow\r\n```\r\n"
+        f"\r\n## Install or refresh\r\n\r\n{install}\r\n"
     )
     guide.write_bytes(guide_text.encode())
     head = commit(host)
     report, patch = plan_refresh(catalog, host, "skills", repo, head, NEW)
     assert guide.read_bytes() == guide_text.encode()
     git(host, "apply", "--index", "-p2", "-", patch=patch)
-    if edited:
+    contents = guide.read_bytes()
+    new_install = install if edited == "install" else install.replace(OLD, NEW)
+    assert new_install.encode() in contents
+    assert prose.encode() in contents
+    if edited == "rows":
         assert report["guide_review"] == {
             "path": "skills/README.md",
             "skills": "unsupported",
             "routes": "unsupported",
         }
-        assert guide.read_bytes() == guide_text.encode()
+        assert contents == guide_text.replace(install, new_install).encode()
     else:
-        assert "guide_review" not in report
+        if edited == "install":
+            assert report["guide_review"] == {"path": "skills/README.md", "install": "unsupported"}
+        else:
+            assert "guide_review" not in report
         expected = first.replace(
             "`reference`. Documentary route", f"`pass`. Recorded run IDs `{run}`"
         )
-        contents = guide.read_bytes()
         assert expected.encode() + b"\r\n" in contents
         assert other.encode() + b"\r\n" in contents
-        assert prose.encode() in contents
         assert f"]({new_skill}/SKILL.md)".encode() in contents
         assert b"Additional procedures" not in contents
         next_head = commit(host)
         next_report, next_patch = plan_refresh(catalog, host, "skills", repo, next_head, NEW)
         assert next_report["changed_paths"] == [] and next_patch == b""
+        assert next_report.get("guide_review") == report.get("guide_review")
     updated_routes = {
         route["route_id"]: route for route in read_json(receipt)["selection"]["routes"]
     }
@@ -373,6 +402,22 @@ def test_missing_generated_reader_blocks_are_reported(tmp_path):
         "skills": "missing",
         "routes": "missing",
     }
+
+
+@pytest.mark.parametrize("title", ["New | skill", "New [linked] skill", "New skill]"])
+def test_ambiguous_markdown_skill_title_refuses_generated_row_replacement(title):
+    slug = "aii-test-procedure"
+    selection = {"direct_skills": [slug], "prerequisite_skills": [], "routes": []}
+    content = (
+        "| Skill | Observable output | Role |\n"
+        "| --- | --- | --- |\n"
+        f"| [{title}]({slug}/SKILL.md) | Output | Task skill |\n"
+    )
+    guide, review, generated = align_reader_guide(
+        content, selection, selection, {slug: {"title": title, "outputs": ["Output"]}}, (NEW, NEW)
+    )
+    assert generated and review["skills"] == "unsupported"
+    assert guide == content
 
 
 @pytest.mark.parametrize(
