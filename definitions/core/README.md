@@ -20,3 +20,15 @@ The default pack connects beginner exercises, native modeling tools, artifact ve
 - [Trace a research claim to its evidence](aii-trace-research-claim/README.md)
 - [Validate a GNN model](aii-validate-gnn/README.md)
 - [Validate a GNN model record](aii-validate-gnn-model-record/README.md)
+
+## Inspect model semantics and results
+
+- [Check GNN round-trip fidelity](aii-check-gnn-roundtrip-fidelity/README.md)
+- [Check GNN belief routing](aii-check-gnn-belief-routing/README.md)
+- [Qualify native GNN execution](aii-qualify-gnn-native-execution/README.md)
+- [Review a GNN structural trace](aii-review-gnn-structural-trace/README.md)
+- [Check a Bayes normalizer](aii-check-bayes-normalizer/README.md)
+- [Check a variational bound](aii-check-variational-bound/README.md)
+- [Audit expected free energy terms](aii-audit-efe-terms/README.md)
+- [Check a categorical sequent verdict](aii-check-categorical-sequent/README.md)
+- [Audit independence in a policy ensemble](aii-audit-policy-ensemble/README.md)
