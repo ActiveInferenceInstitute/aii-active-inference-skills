@@ -265,6 +265,8 @@ def _review_patch(
                 destination.write_bytes(files[path])
     patch = _git(
         scratch,
+        "-c",
+        "core.autocrlf=false",
         "diff",
         "--no-index",
         "--binary",
@@ -388,16 +390,19 @@ def plan_refresh(
         if (host / guide_path).exists(follow_symlinks=False):
             before[guide_path] = _read_base(host, guide_path, tracked)
             guide = before[guide_path].decode()
+            generated = False
             if public:
                 prior_selection = receipt.get("selection", receipt)
-                guide, review = align_reader_guide(guide, prior_selection, selection, catalog.by_id)
+                guide, review, generated = align_reader_guide(
+                    guide, prior_selection, selection, catalog.by_id, (old_commit, catalog_commit)
+                )
                 guide_review = {"path": guide_path, **review} if review else {}
-            after[guide_path] = _updated_guide(
-                guide,
-                old_commit,
-                catalog_commit,
-                f"{relative.name}/" if private else "",
-                [] if public and guide_review.get("skills") == "unsupported" else added,
+            after[guide_path] = (
+                guide.encode()
+                if generated
+                else _updated_guide(
+                    guide, old_commit, catalog_commit, f"{relative.name}/" if private else "", added
+                )
             )
         changed, patch = _review_patch(scratch, host, before, after)
     return {
