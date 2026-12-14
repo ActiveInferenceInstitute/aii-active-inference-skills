@@ -278,7 +278,7 @@ def boundary_case_matrix(runs: list[dict]) -> str:
     return "\n".join([*rows, "", f"Run IDs in row order are {run_ids}."])
 
 
-def load_manuscript() -> Manuscript:
+def load_manuscript(source_revision: str = "main") -> Manuscript:
     inputs = {
         file: file.read_bytes()
         for file in (PROJECT, CATALOGUE, EVIDENCE, ROUTES, SKILLS, FIXTURE, OBSERVATIONS)
@@ -327,7 +327,7 @@ def load_manuscript() -> Manuscript:
         "LINK_COLOR_HEX": RED[1:],
         "REFERENCE_FILE_COUNT": str(sum(len(row["references"]) for row in inventory)),
         "PACK_MATRIX": pack_matrix(inventory),
-        "SKILL_INVENTORY": inventory_markdown(inventory),
+        "SKILL_INVENTORY": inventory_markdown(inventory, source_revision),
         "GNN_VARIABLES": str(gnn_run["metrics"]["variables"]),
         "GNN_CONNECTIONS": str(gnn_run["metrics"]["connections"]),
         "GNN_COMMAND": gnn_run["command"],
@@ -401,6 +401,7 @@ def load_manuscript() -> Manuscript:
         "scripts/manuscript_inputs.py",
         "scripts/manuscript_figures.py",
         "scripts/manuscript_plates.py",
+        "scripts/manuscript_cover.py",
         "scripts/manuscript_skill_inventory.py",
         "scripts/visual_theme.py",
         "scripts/worked_visuals.py",
