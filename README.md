@@ -1,6 +1,6 @@
 # Active Inference Skills
 
-Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 31 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 43 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
 
 | What do you want to do? | Start here |
 | --- | --- |
@@ -76,10 +76,10 @@ Filter routes by pack, runtime, and evidence status. Follow a route into its ski
 
 | Pack | Includes |
 | --- | --- |
-| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, modeling, artifact reproduction, compatibility, route evidence, and repository bundles. |
-| [`applications`](definitions/applications/README.md) | Seeded games, federated belief aggregation, and synthetic ecological control. |
-| [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublication provenance, and finite evolutionary models. |
-| [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, and source credibility. |
+| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, GNN modeling, mathematical checks, and repository bundles. |
+| [`applications`](definitions/applications/README.md) | Seeded games, federated beliefs, ecological control, power replays, and waypoint trace audits. |
+| [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublications, finite evolutionary models, source pins, figures, and evidence impact. |
+| [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, source credibility, and version DOI verification. |
 
 Export with no pack flags to install core. Select additional packs with repeated flags such as `--pack core --pack applications`. Use `aii-skills list --pack applications` to browse one pack. Each portable workflow has an entry-point `SKILL.md` and applicable license files. The current source also supplies local `references/` modules for specific commands, cases, and examples.
 
