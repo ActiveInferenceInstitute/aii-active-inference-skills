@@ -24,6 +24,7 @@ from urllib.parse import unquote, urlsplit
 from manuscript_figures import draw_figures, write_json
 from manuscript_inputs import (
     COVER,
+    MANUSCRIPT_LICENSES,
     ROOT,
     TEMPLATE_COMMIT,
     TEMPLATE_VERSION,
@@ -364,6 +365,19 @@ def source_state() -> dict[str, str | bool | None]:
     }
 
 
+def copy_bundle_licenses(directory: Path, template_dir: Path) -> None:
+    """Distribute the notices and exact license texts for the local assets."""
+    template_fonts = template_dir / "infrastructure" / "rendering" / "assets" / "fonts"
+    sources = {
+        **MANUSCRIPT_LICENSES,
+        "liberation-ofl.txt": template_fonts / "liberation" / "OFL.txt",
+        "mathjax-apache-2.0.txt": template_dir / "node_modules" / "mathjax" / "LICENSE",
+    }
+    directory.mkdir()
+    for name, source in sources.items():
+        shutil.copy2(source, directory / name)
+
+
 def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bool | None]) -> None:
     rendering = load_template(template_dir)
     for tool in ("pandoc", "pandoc-crossref", PDF_COMPILER, "bibtex"):
@@ -428,24 +442,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         )
         prepare_offline_html(bundle / "web" / "index.html", author)
         shutil.copytree(figures, bundle / "figures")
-        licenses = bundle / "licenses"
-        licenses.mkdir()
-        shutil.copy2(ROOT / "LICENSE", licenses / "institute-apache-2.0.txt")
-        shutil.copy2(ROOT / "NOTICE", licenses / "institute-notice.txt")
-        shutil.copy2(
-            template_dir
-            / "infrastructure"
-            / "rendering"
-            / "assets"
-            / "fonts"
-            / "liberation"
-            / "OFL.txt",
-            licenses / "liberation-ofl.txt",
-        )
-        shutil.copy2(
-            template_dir / "node_modules" / "mathjax" / "LICENSE",
-            licenses / "mathjax-apache-2.0.txt",
-        )
+        copy_bundle_licenses(bundle / "licenses", template_dir)
         for name, data in manuscript.json_assets.items():
             (bundle / name).write_bytes(data)
         pages = verify_bundle(bundle, manuscript, figure_descriptions, cover_alt, author)
