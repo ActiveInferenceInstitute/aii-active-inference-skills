@@ -121,7 +121,10 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
         count = len(rows)
         needs_prerequisites = sum(bool(skill["prerequisites"]) for skill in rows)
         prerequisite_summary = f"{needs_prerequisites} with declared prerequisites"
-        plate.text(x, y, label.upper(), size=11.2, weight="bold", color=RED)
+        heading = label.upper()
+        if len(heading) > 23:
+            heading = heading[:22].rstrip() + "…"
+        plate.text(x, y, heading, size=11.2, weight="bold", color=RED)
         plate.text(
             x, y - 4.2, f"{count} {'skill' if count == 1 else 'skills'}", size=21, weight="bold"
         )

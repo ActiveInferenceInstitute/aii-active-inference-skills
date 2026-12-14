@@ -108,6 +108,19 @@ def test_atlas_summarizes_catalog_growth_and_the_inventory_lists_every_skill(mon
     assert "CogSec evidence (9), Extensions (6)" in summary["long_description"]
     assert {"24 skills", "9 skills", "15 skills", "2 packs in this group"}.issubset(messages)
 
+    long_pack = "long-lived-research-methods-and-reproducibility-audit"
+    four_packs = [
+        {**manuscript.skills[0], "id": f"growth-fixture-{pack}", "pack": pack}
+        for pack in ("core", "applications", "research-audit", long_pack)
+    ]
+    messages.clear()
+    four_pack_summary = plates._atlas(tmp_path, four_packs)
+    assert "LONG LIVED RESEARCH ME…" in messages
+    assert (
+        "Long lived research methods and reproducibility audit"
+        in (four_pack_summary["long_description"])
+    )
+
     inventory = projection.skill_inventory(skills, [], [])
     assert "| Extensions | 6 |" in projection.pack_matrix(inventory)
     inventory_text = projection.inventory_markdown(inventory)
