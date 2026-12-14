@@ -53,7 +53,7 @@
       "skills": [
         "aii-trace-research-claim"
       ],
-      "task": "Run aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index."
+      "task": "Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index."
     },
     {
       "aliases": [
