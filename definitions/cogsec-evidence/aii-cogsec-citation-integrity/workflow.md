@@ -22,3 +22,5 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked citation audit for a maze result](references/maze-generalization.md). Compare the supplied table with a manuscript sentence and propose a bounded revision.
+
+- [Check a per-maze claim](references/per-maze-claims.md). Use this contrast when checking the nearby claim.
