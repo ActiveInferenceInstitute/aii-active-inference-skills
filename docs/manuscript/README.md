@@ -6,13 +6,13 @@ The public release includes a [published PDF](https://github.com/ActiveInference
 
 | PDF page | Source | What it shows |
 | --- | --- | --- |
-| 1 | [Cover illustration](assets/cover.png) and [publication settings](config.yaml) | Four kinds of work enter a stack of portable procedures and produce an inspectable record |
+| 1 | [Cover illustration](assets/cover.png) and [publication settings](config.yaml) | A perception–action loop leads from specification to trace and a scoped claim |
 | 2 | [Skill atlas](00a_workflow.md) | Pack sizes, declared prerequisites, and examples of what each pack produces |
 | 3 | [Workflow comparison](00b_package.md) | How two task requests select, compose, and hand off different skills |
-| 4 | [Evidence coverage](00c_evidence.md) | What retained checks cover and how to read that scope |
+| 4 | [Evidence coverage](00c_evidence.md) | How to read the ledger denominators, distinguish trace routes and follow a changed premise |
 | 5 | [Written abstract](00_abstract.md) | The library's scope, contribution, and evidence limits |
 
-Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, references, and recorded checks of every skill. The [background](01_context.md) grounds the filtering example in active inference and message passing. The [evidence synthesis](04_evidence.md) explains the catalogue denominators, and the [evaluation protocol](06_limitations.md) specifies outcomes for future retrieval, execution, and transfer studies. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time.
+Continue with [library design](02_design.md), [worked cases](03_workflows.md), and the [skill-by-skill inventory](07_skill_inventory.md) for the inputs, outputs, prerequisites, linked routes and recorded checks of every skill. The [background](01_context.md) grounds the filtering example in active inference and message passing. The [evidence synthesis](04_evidence.md) explains the catalogue denominators, and the [evaluation protocol](06_limitations.md) specifies outcomes for future retrieval, execution, and transfer studies. The [run ledger](../../evidence/runs.json) carries the records underlying the selected figures. The [plate source](../../scripts/manuscript_plates.py) generates their images and descriptions at render time. The [cover source](../../scripts/manuscript_cover.py) regenerates the authored cover with the same plotting environment.
 
 ## Check and render
 
@@ -32,6 +32,8 @@ npm exec --yes --package npm@11.20.0 -- npm ci --ignore-scripts --prefix ../temp
 ```
 
 The builder stages the sources and figures, then runs Template's native PDF and HTML writers. It verifies the first five PDF pages, the tagged figure descriptions, and the author details and local resources in the HTML. Open `dist/manuscript/web/index.html` with `web/` and `figures/` kept together. The bundle includes the PDF, the full run ledger, catalog and route snapshots, a machine-readable `skill-inventory.json`, the retained learning fixture and observation, and licenses. See the [worked visual guide](../guides/worked-visuals.md) to interpret the three learning examples. The render receipt records the source revision, toolchain, and SHA-256 hashes of inputs and artifacts.
+
+For an archived edition, set Template's `publication.version_doi` and `version_record` to the edition record, and `publication.doi` to the concept DOI when assigned. Rendering checks the resulting PDF and HTML links and records the identifiers in the receipt. Confirm public resolution against the archived artifact manifest as part of the edition's release review.
 
 To enable the local MathJax speech worker in Chromium when reviewing the offline HTML, serve the extracted bundle on loopback and open `http://127.0.0.1:8000/web/index.html`. The worker uses files from the bundle.
 
