@@ -240,6 +240,40 @@ def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt
         )
 
 
+def verify_pdf_image_bounds(pdf) -> None:
+    """Check the page-level image placements emitted by the pinned PDF renderer."""
+    for number, page in enumerate(pdf.pages, 1):
+        resources = page["/Resources"].get("/XObject", {})
+        images = {name for name in resources if resources[name].get("/Subtype") == "/Image"}
+        if not images:
+            continue
+        left, bottom, right, top = page.cropbox
+        transform = (1, 0, 0, 1, 0, 0)
+        saved = []
+        for arguments, operator in page.get_contents().operations:
+            if operator == b"q":
+                saved.append(transform)
+            elif operator == b"Q":
+                transform = saved.pop()
+            elif operator == b"cm":
+                a, b, c, d, e, f = arguments
+                x, y, z, w, tx, ty = transform
+                transform = (
+                    a * x + b * z,
+                    a * y + b * w,
+                    c * x + d * z,
+                    c * y + d * w,
+                    e * x + f * z + tx,
+                    e * y + f * w + ty,
+                )
+            elif operator == b"Do" and arguments[0] in images:
+                a, b, c, d, e, f = transform
+                xs = (e, e + a, e + c, e + a + c)
+                ys = (f, f + b, f + d, f + b + d)
+                if min(xs) < left or max(xs) > right or min(ys) < bottom or max(ys) > top:
+                    raise ValueError(f"PDF page {number} has an image outside the visible page")
+
+
 def verify_bundle(
     bundle: Path,
     manuscript: Manuscript,
@@ -253,6 +287,7 @@ def verify_bundle(
     if len(pdf.pages) < 5:
         raise ValueError("PDF does not contain the cover, three plates, and the written abstract")
     verify_pdf_figure_tags(pdf, figures, cover_alt)
+    verify_pdf_image_bounds(pdf)
     raw_pages = [page.extract_text() for page in pdf.pages]
     page_text = [" ".join(text.split()) for text in raw_pages]
     if pdf.metadata.author != author.name:

@@ -96,16 +96,25 @@ def inventory_markdown(inventory: list[dict]) -> str:
             counts = Counter(run["status"] for run in row["checks"])
             verdicts = [f"{counts[state]} {state}" for state in OUTCOMES if counts[state]]
             checked = ", ".join(verdicts) or "No skill-owned check in the ledger"
-            outputs = "; ".join(markdown_text(out) for out in row["outputs"])
+            inputs = ". ".join(markdown_text(item).rstrip(".") for item in row["inputs"])
+            outputs = ". ".join(markdown_text(item).rstrip(".") for item in row["outputs"])
+            linked = sum(profile["qualification"] == "pass" for profile in row["profiles"])
+            profiles = (
+                f"{linked} of {len(row['profiles'])} associated profiles pass"
+                if row["profiles"]
+                else "No associated task profile"
+            )
             cards.append(f"### {markdown_text(row['title'])}")
             cards.append(
                 "\n".join(
                     (
                         f"`{row['id']}`  ",
                         f"**Task.** {markdown_text(row['description'])}  ",
+                        f"**Required inputs.** {inputs}.  ",
                         f"**Observable output.** {outputs}.  ",
                         f"**Declared skill prerequisites.** {prerequisites}.  ",
-                        f"**References.** {len(row['references'])}. **Retained checks.** {checked}.",
+                        f"**Profile evidence.** {profiles}.  ",
+                        f"**References.** {len(row['references'])}. **Skill-owned checks.** {checked}.",
                     )
                 )
             )
