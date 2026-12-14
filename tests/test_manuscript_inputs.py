@@ -174,3 +174,16 @@ def test_offline_bundle_carries_newcm_font_attribution_and_terms(monkeypatch, tm
     assert "LPPL Version 1.3c" in (licenses / "lppl-1.3c.txt").read_text(encoding="utf-8")
     assert (licenses / "liberation-ofl.txt").is_file()
     assert (licenses / "mathjax-apache-2.0.txt").is_file()
+
+
+def test_offline_mathjax_loads_dynamic_fonts_from_the_document(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    prefix = 'dynamicPrefix: "assets/mathjax-4.0.0/newcm/chtml/dynamic"'
+    resolved = renderer.resolve_dynamic_fonts(f"{{{prefix}}}")
+    assert resolved == (
+        '{dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href}'
+    )
+    for invalid in ("", prefix + prefix, prefix.replace("assets/", "https://example.org/")):
+        with pytest.raises(ValueError, match="dynamic"):
+            renderer.resolve_dynamic_fonts(invalid)
