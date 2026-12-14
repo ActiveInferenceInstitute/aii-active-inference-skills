@@ -30,3 +30,14 @@ Qualification summarizes the outcomes of the run IDs bound to that profile. A fa
 A request to check numeric agreement across two discrete inference engines should return an inference comparison profile and the prerequisite model check. The comparison needs the labelled arrays and a fixed action and observation sequence. A user who only has a model source can select the parser route and stop at structural acceptance. A user who has the checked tape can compare posterior entries against their independent finite-state baseline. Profile selection therefore determines the outcome to audit before the first command is run.
 
 Sources remain owned and licensed upstream. The library records revisions and paths, distinguishes references from locally adapted or redistributed material, and retains notices. The CogSec evidence pack extends this same discipline to citation support, claim provenance, and credibility [@cogsecevidence]. Reviewers should check the substantive match between the command, expected result, and claim in addition to checking manifest integrity.
+
+## Scientific decisions and the artifacts that expose them
+
+| Scientific decision | Record at the handoff | Observable check |
+|:---|:---|:---|
+| Define the generative model | State and outcome labels, action order, tensor shapes and prior | Validate declarations and compare named dimensions against an independent fixture |
+| Update a belief given a cue | Prior, cue likelihood, predictive normalizer and named posterior | Replay the conditioning step, retaining the normalizer and posterior separately |
+| Compare future policies | Horizon, ordered policies, named objective terms, preferences and precision | Hold the policy set fixed while varying one declared parameter |
+| Review the downstream claim | Result identity, criterion, data and model dependencies, and citation links | Replay exactly one changed dependency and inspect which conclusions require review |
+
+This sequence is a practical decomposition. An artifact can support a narrower claim at any stage. Keeping the predictive normalizer alongside the posterior is especially valuable because two models can agree after normalization while assigning different probability to the observed cue. The Homeward review in @sec:workflows follows that difference through an evidence record.
