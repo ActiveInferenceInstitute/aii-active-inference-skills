@@ -172,6 +172,17 @@ code.sourceCode span.co { color: var(--muted); }
     return html.replace("</head>", f"{theme}</head>", 1)
 
 
+def resolve_dynamic_fonts(rendered: str) -> str:
+    """Resolve NewCM modules against the page, independently of the MathJax loader."""
+    path = '"assets/mathjax-4.0.0/newcm/chtml/dynamic"'
+    setting = f"dynamicPrefix: {path}"
+    if rendered.count(setting) != 1:
+        raise ValueError("expected one local dynamic font path from the pinned template")
+    # A relative component name is appended to the MathJax library directory,
+    # repeating assets/mathjax-4.0.0 when a glyph needs an extra module.
+    return rendered.replace(setting, f"dynamicPrefix: new URL({path}, document.baseURI).href")
+
+
 def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     """Check Template's local MathJax checksum and enable direct file opening."""
 
@@ -188,6 +199,7 @@ def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     rendered, substitutions = LOCAL_MATHJAX.subn(local_script, rendered)
     if substitutions != 1:
         raise ValueError("could not verify the one local MathJax resource")
+    rendered = resolve_dynamic_fonts(rendered)
     heading = f'<p class="author">{escape(author.name)}</p>'
     if rendered.count(heading) != 1:
         raise ValueError("could not identify the Template HTML author block")
