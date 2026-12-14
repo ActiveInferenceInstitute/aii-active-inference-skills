@@ -33,7 +33,8 @@ def _skill_rows(selection: dict, files: dict[str, bytes], bundle: str) -> list[s
     return rows
 
 
-def _route_rows(selection: dict) -> list[str]:
+def _route_rows(selection: dict, *, legacy: bool = False) -> list[str]:
+    heading = "Catalogue status" if legacy else "Catalog status"
     rows = []
     seen = set()
     if not isinstance(selection.get("routes"), list):
@@ -56,7 +57,7 @@ def _route_rows(selection: dict) -> list[str]:
         seen.add(label)
         detail = ", ".join(f"`{run}`" for run in runs)
         suffix = f"Recorded run IDs {detail}." if detail else "Documentary route."
-        rows.append(f"- [{label}]({url}) uses `{runtime}`. Catalogue status `{status}`. {suffix}")
+        rows.append(f"- [{label}]({url}) uses `{runtime}`. {heading} `{status}`. {suffix}")
     return rows
 
 
@@ -154,9 +155,13 @@ def guide_rows(
             _skill_rows(previous, before, bundle),
             _skill_rows(selection, after, bundle),
         )
-        routes = _update_block(
-            candidate, _ROUTE_HEADER, _route_rows(previous), _route_rows(selection), gap=True
-        )
+        updated = _route_rows(selection)
+        routes = _update_block(candidate, _ROUTE_HEADER, _route_rows(previous), updated, gap=True)
+        # Match the complete prior template. Mixed wording or local notes need review.
+        if routes == "unsupported":
+            routes = _update_block(
+                candidate, _ROUTE_HEADER, _route_rows(previous, legacy=True), updated, gap=True
+            )
     except KeyError, TypeError, ValueError:
         skills, routes = "unsupported", "unsupported"
     review = {

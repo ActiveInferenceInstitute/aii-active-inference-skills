@@ -39,6 +39,8 @@ A failed planning run leaves the checkout untouched. If the host changes between
 
 Check `reader_rows` alongside the patch. The planner matches the skill table and the **Choose a workflow** list against the prior payload and selection. When both match, it derives titles, the first expected output, roles, URLs, runtime, qualification and recorded runs from the new export. A route can change from a documentary reference to a checked run while a second route stays documentary.
 
+Generated workflow rows now use `Catalog status` to meet the language model project's spelling check. An exact prior block using `Catalogue status` upgrades on refresh. A mixed block or a locally annotated row stays in place for review. Compare run identifiers and commands with the pinned evidence when checking wording changes.
+
 - `updated` or `unchanged` means the two generated sections were recognized. Review the changed rows against the new receipt.
 - `review-format` leaves these rows for a maintainer to reconcile. Check any locally edited evidence text before merging. Legacy guides keep their existing source revision and additional procedure link updates.
 - `absent` means there is no reader guide. `explicit-selection` means the selection has no repository route table.
