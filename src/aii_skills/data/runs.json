@@ -433,6 +433,25 @@
       "status": "pass"
     },
     {
+      "command": "gnn-connector roundtrip dot.graph sample.dot; gnn-connector import dot.graph styled.dot --loss connector-style-loss.json; gnn-connector roundtrip dot.graph styled.dot; gnn-connector roundtrip dot.graph malformed.dot",
+      "expected": "The two-node baseline and styled twin pass L1. The import records style loss and a malformed graph fails.",
+      "fixture_sha256": "f9cb7e58f5013ce93c8d95a7f46b9c10cd9d24b3d7ca1635b441e935853dfe68",
+      "id": "gnn-dot-roundtrip-controls",
+      "metrics": {
+        "baseline_exit": 0,
+        "level": "L1",
+        "malformed_exit": 1,
+        "style_exit": 0,
+        "style_loss": "color"
+      },
+      "observed": "Both structural comparisons report L1 with no differences. Import reported the loss of color. The malformed edge exited 1 with a parse diagnostic.",
+      "revision": "b23441bad67923ffe88e8929321f59476eff71ab",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-connector source CLI",
+      "skill_id": "aii-check-gnn-roundtrip-fidelity",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-connector/tree/b23441bad67923ffe88e8929321f59476eff71ab",
+      "status": "pass"
+    },
+    {
       "command": "python \"$SKILLS/evidence/model-v02/verify_record.py\" \"$GNN\" \"$INSTALLED_WHEEL_PREFIX\"",
       "expected": "Installed capability and schema IDs match. A compliant fixture exits 0, a readable incomplete fixture exits 1, and a missing input exits 1 with a separate error. Both readable records carry independently verified byte identities.",
       "fixture": "input/gnn_files/discrete/simple_mdp.md",
@@ -483,6 +502,27 @@
       "skill_id": "aii-validate-gnn-model-record",
       "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
       "source_tree": "53574c068341d43a77f2d40fc9f4532f89eb5353",
+      "status": "pass"
+    },
+    {
+      "command": "gnn-router validate examples/thermometers.json; gnn-router explain examples/thermometers.json --messages < examples/thermometer-messages.json; gnn-router route examples/thermometers.json < examples/thermometer-messages.json",
+      "expected": "The destination receives a 3:1 mixture aligned to cold, warm with two contributors. Reordering an input preserves the belief and duplicate labels are rejected.",
+      "fixture_sha256": "0565078775a60b0766c24f7ea550424dc576118584dc69ada991642e1aba9f8b",
+      "id": "gnn-router-thermometer-controls",
+      "metrics": {
+        "contributors": 2,
+        "delivery_id": "sha256:83a0f1ab8ee29c029bff39afb400fc657b5c5f2005ae0a9d732dd171f1deb91c",
+        "duplicate_label_exit": 2,
+        "mixture": [
+          0.75,
+          0.25
+        ]
+      },
+      "observed": "The mixture matched (0.75, 0.25), the two contributor IDs persisted through reorder, and exact replay matched the delivery digest. Duplicate labels exited 2.",
+      "revision": "41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-router source CLI",
+      "skill_id": "aii-check-gnn-belief-routing",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-router/tree/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
       "status": "pass"
     },
     {
@@ -582,6 +622,50 @@
       "runtime": "Linux x86_64, CPython 3.14.10, PyMDP 1.0.5, CPU JAX 0.12.1, Julia 1.13.3, GNN's pinned RxInfer 6.1.0",
       "skill_id": "aii-compare-inference",
       "source": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "status": "pass"
+    },
+    {
+      "command": "gnn-execute plan record.json --source model.md --catalog catalog.json --backend pymdp --observation 0; repeat for observation 1, out-of-range observation 2, and altered source bytes",
+      "expected": "Two-state plans bind the exact exported model and expected posterior. Reject a mismatched source and out-of-range observation.",
+      "fixture_sha256": "4c5d690755c1986c2a292648c5b44e3d0a80730d6a939855291c303ec2121798",
+      "id": "gnn-two-state-admission-controls",
+      "metrics": {
+        "backend": "pymdp",
+        "models_revision": "07787fd681e856cdb6abaf07339103f81b7ae53c",
+        "negative_exit": 2,
+        "observation_one": [
+          0.2,
+          0.8
+        ],
+        "observation_zero": [
+          0.8,
+          0.2
+        ],
+        "runtime_scope": "planner only"
+      },
+      "observed": "Both plans bound all three inputs. The planned posterior matched finite Bayes for each observation; each negative control exited 2. No worker was invoked.",
+      "revision": "3b26a3f93fe602fbca75062df69f22ed5569d2cc",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-execute source CLI",
+      "skill_id": "aii-qualify-gnn-native-execution",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-execute/tree/3b26a3f93fe602fbca75062df69f22ed5569d2cc",
+      "status": "pass"
+    },
+    {
+      "command": "gnn-viz trace examples/beacon-trace.json --out build/beacon; repeat with a different run ID and invalid schema in fresh output paths",
+      "expected": "Raw fixture and report agree on four deliveries across three ticks, including input and output digests and contributor evidence IDs.",
+      "fixture_sha256": "be11f7f703cc220535dd508c9a2d2a8a9fba541e4beda78e601a955dbbd41c4d",
+      "id": "gnn-viz-beacon-trace-controls",
+      "metrics": {
+        "deliveries": 4,
+        "invalid_schema_exit": 2,
+        "ticks": 3,
+        "verified_artifacts": 5
+      },
+      "observed": "Verified four delivery rows across three ticks and all five artifact digests. Relabelling preserved counts and changed the bound input. Invalid schema exited 2. This checks the public visualizer fixture.",
+      "revision": "e751f89d80c50beb675455053b910375d66f1868",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-viz source CLI",
+      "skill_id": "aii-review-gnn-structural-trace",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-viz/tree/e751f89d80c50beb675455053b910375d66f1868",
       "status": "pass"
     },
     {

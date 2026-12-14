@@ -2,7 +2,7 @@
 
 <!-- Generated from the validated catalog by scripts/build_catalog.py. -->
 
-22 of 91 routes have a recorded pass in their linked observations. The ledger has 25 runs associated with 18 of 27 skills.
+26 of 91 routes have a recorded pass in their linked observations. The ledger has 29 runs associated with 22 of 31 skills.
 
 The ledger tracks observations at a specific revision, input, command, and runtime. Use the result for that scope. A skill can reference a published method without having a recorded run.
 
@@ -26,6 +26,8 @@ The ledger tracks observations at a specific revision, input, command, and runti
 
 - [aii-audit-route-evidence](../../src/aii_skills/data/skills/aii-audit-route-evidence/SKILL.md) · Audit an Active Inference Skills task profile and check whether its bound receipts support the advertised route qualification. Compare route IDs, exact revisions, runtimes and run outcomes without transferring evidence between adjacent profiles. No linked run in this ledger.
 - [aii-author-skill](../../src/aii_skills/data/skills/aii-author-skill/SKILL.md) · Turn an existing public Institute workflow into an installable agent skill, choose reference versus adaptation terms, or validate a proposed manifest, prerequisite, source pin, and evidence claim. No linked run in this ledger.
+- [aii-check-gnn-belief-routing](../../src/aii_skills/data/skills/aii-check-gnn-belief-routing/SKILL.md) · Validate a GNN router topology, independently reproduce its label-aligned weighted belief, and trace a delivery back to the contributing evidence. Recorded runs · [gnn-router-thermometer-controls](catalog-evidence.md#run-gnn-router-thermometer-controls)
+- [aii-check-gnn-roundtrip-fidelity](../../src/aii_skills/data/skills/aii-check-gnn-roundtrip-fidelity/SKILL.md) · Check whether a pinned GNN connector preserves DOT graph structure and account for stage losses separately from visual or byte fidelity. Recorded runs · [gnn-dot-roundtrip-controls](catalog-evidence.md#run-gnn-dot-roundtrip-controls)
 - [aii-check-readiness](../../src/aii_skills/data/skills/aii-check-readiness/SKILL.md) · Measure documentation, agent, repository metadata, and local gate readiness for a public Institute repository using the organization standard. Recorded runs · [fep-formal-institute-readiness](catalog-evidence.md#run-fep-formal-institute-readiness)
 - [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md) · Review a new GNN or Institute software release against an importing repo, find pin drift, and qualify compatible consumer runtimes before recommending an update. No linked run in this ledger.
 - [aii-choose-learning-path](../../src/aii_skills/data/skills/aii-choose-learning-path/SKILL.md) · Choose an Active Inference course level, find a short beginner activity that needs no install, or plan a perception-to-action study sequence for a learner, class, or reading group. Recorded runs · [learning-perception-transfer](catalog-evidence.md#run-learning-perception-transfer)
@@ -35,8 +37,10 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - [aii-gaussian-perception](../../src/aii_skills/data/skills/aii-gaussian-perception/SKILL.md) · Compute and explain a Gaussian Bayesian percept, compare prior and sensory precision, or distinguish surprisal from variational free energy in the START lab. Recorded runs · [start-gaussian](catalog-evidence.md#run-start-gaussian)
 - [aii-inspect-language-trace](../../src/aii_skills/data/skills/aii-inspect-language-trace/SKILL.md) · Run the offline AILM demo or connected language runtime and interpret trace events, local predictions, and out-of-vocabulary handling. Recorded runs · [ailm-public-quickstart](catalog-evidence.md#run-ailm-public-quickstart)
 - [aii-plan-repository-skill-bundle](../../src/aii_skills/data/skills/aii-plan-repository-skill-bundle/SKILL.md) · Select and preview the skill bundle for an exact public Institute repository. Inspect task profiles, prerequisite closure, export layout and managed-file conflicts before staging an installation. No linked run in this ledger.
+- [aii-qualify-gnn-native-execution](../../src/aii_skills/data/skills/aii-qualify-gnn-native-execution/SKILL.md) · Bind an original two-state GNN model record to a native worker admission plan, then verify optional local execution against an independent posterior. Recorded runs · [gnn-two-state-admission-controls](catalog-evidence.md#run-gnn-two-state-admission-controls)
 - [aii-qualify-learning-exercise](../../src/aii_skills/data/skills/aii-qualify-learning-exercise/SKILL.md) · Review a synthetic active inference exercise, its stated objective, and answer key. Independently calculate the worked values, verify tolerance and scoring criteria, and report fixture validity separately from learner outcomes. No linked run in this ledger.
 - [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md) · Verify a public artifact against an archive or rerun a source-bound scientific build to reproduce a figure, manuscript, or numerical output. Recorded runs · [fep-formal-catalogue](catalog-evidence.md#run-fep-formal-catalogue), [power-reference-example](catalog-evidence.md#run-power-reference-example)
+- [aii-review-gnn-structural-trace](../../src/aii_skills/data/skills/aii-review-gnn-structural-trace/SKILL.md) · Inspect a GNN coordinator's structural trace and cross-check offline delivery lineage and report metadata before sharing scope-limited provenance. Recorded runs · [gnn-viz-beacon-trace-controls](catalog-evidence.md#run-gnn-viz-beacon-trace-controls)
 - [aii-run-computeference](../../src/aii_skills/data/skills/aii-run-computeference/SKILL.md) · Install the public Active Computeference release, validate its bundled GNN models, or run its pure analytic Bayesian examples on offline inputs. Recorded runs · [computeference-public-quickstart](catalog-evidence.md#run-computeference-public-quickstart)
 - [aii-run-spatial-inference](../../src/aii_skills/data/skills/aii-run-spatial-inference/SKILL.md) · Index a public or synthetic location with H3, run a categorical GEO-INFER belief update, or inspect a spatial free-energy decomposition. Recorded runs · [geo-public-quickstart](catalog-evidence.md#run-geo-public-quickstart)
 - [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md) · Audit a quantitative claim, theorem, figure, or reported count by following it from a versioned paper to its supporting data, code, declaration, or primary source. No linked run in this ledger.
@@ -194,6 +198,17 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Observed** — H3 89283082803ffff, action survey, normalized beliefs. F 0.918079690, complexity 0.022730255, accuracy -0.895349435, residual 0.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/GEO_INFER/tree/c105c88f22e72c63eaaf9d9a08befb03a2064151) · [Replay guide](../../evidence/application/README.md)
 
+<a id="run-gnn-dot-roundtrip-controls"></a>
+
+### gnn-dot-roundtrip-controls
+
+- **Skill and status** — [aii-check-gnn-roundtrip-fidelity](../../src/aii_skills/data/skills/aii-check-gnn-roundtrip-fidelity/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `b23441bad67923ffe88e8929321f59476eff71ab` · SHA-256 `f9cb7e58f5013ce93c8d95a7f46b9c10cd9d24b3d7ca1635b441e935853dfe68`.
+- **Runtime and command** — CPython 3.14.10, Darwin arm64, pinned gnn-connector source CLI · gnn-connector roundtrip dot.graph sample.dot; gnn-connector import dot.graph styled.dot --loss connector-style-loss.json; gnn-connector roundtrip dot.graph styled.dot; gnn-connector roundtrip dot.graph malformed.dot.
+- **Expected** — The two-node baseline and styled twin pass L1. The import records style loss and a malformed graph fails.
+- **Observed** — Both structural comparisons report L1 with no differences. Import reported the loss of color. The malformed edge exited 1 with a parse diagnostic.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/gnn-connector/tree/b23441bad67923ffe88e8929321f59476eff71ab) · [Replay guide](../../evidence/README.md)
+
 <a id="run-gnn-model-record-installed-wheel"></a>
 
 ### gnn-model-record-installed-wheel
@@ -204,6 +219,17 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Expected** — Installed capability and schema IDs match. A compliant fixture exits 0, a readable incomplete fixture exits 1, and a missing input exits 1 with a separate error. Both readable records carry independently verified byte identities.
 - **Observed** — Installed wheel exits 0, 1, and 1 for the three fixtures. The schema accepted the two readable records. The missing path reported FileNotFoundError with no source or model record. The archive installation reported a null VCS commit.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/677207b09f88e02ec843f9927ffb5e037b0b1eaf) · [Replay guide](../../evidence/model-v02/README.md)
+
+<a id="run-gnn-router-thermometer-controls"></a>
+
+### gnn-router-thermometer-controls
+
+- **Skill and status** — [aii-check-gnn-belief-routing](../../src/aii_skills/data/skills/aii-check-gnn-belief-routing/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0` · SHA-256 `0565078775a60b0766c24f7ea550424dc576118584dc69ada991642e1aba9f8b`.
+- **Runtime and command** — CPython 3.14.10, Darwin arm64, pinned gnn-router source CLI · gnn-router validate examples/thermometers.json; gnn-router explain examples/thermometers.json --messages \< examples/thermometer-messages.json; gnn-router route examples/thermometers.json \< examples/thermometer-messages.json.
+- **Expected** — The destination receives a 3:1 mixture aligned to cold, warm with two contributors. Reordering an input preserves the belief and duplicate labels are rejected.
+- **Observed** — The mixture matched (0.75, 0.25), the two contributor IDs persisted through reorder, and exact replay matched the delivery digest. Duplicate labels exited 2.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/gnn-router/tree/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0) · [Replay guide](../../evidence/README.md)
 
 <a id="run-gnn-strict-validation"></a>
 
@@ -226,6 +252,28 @@ The ledger tracks observations at a specific revision, input, command, and runti
 - **Expected** — After strict extraction and canonical axis permutation, both native filters match the exact three-step trajectory within 1e-6. Swapping the two action slices preserves normalization but changes the inferred trajectory by more than 0.1.
 - **Observed** — Analytic left-state posteriors 0.800000, 0.368421, 0.865065. Maximum absolute backend difference 7.4e-08. Both backend trajectories detect the action swap with error above 0.2255.
 - [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/574a43ed25670d52e1e6c0a8418ab25cb2f47041) · [Replay guide](../../evidence/model-v02/README.md)
+
+<a id="run-gnn-two-state-admission-controls"></a>
+
+### gnn-two-state-admission-controls
+
+- **Skill and status** — [aii-qualify-gnn-native-execution](../../src/aii_skills/data/skills/aii-qualify-gnn-native-execution/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `3b26a3f93fe602fbca75062df69f22ed5569d2cc` · SHA-256 `4c5d690755c1986c2a292648c5b44e3d0a80730d6a939855291c303ec2121798`.
+- **Runtime and command** — CPython 3.14.10, Darwin arm64, pinned gnn-execute source CLI · gnn-execute plan record.json --source model.md --catalog catalog.json --backend pymdp --observation 0; repeat for observation 1, out-of-range observation 2, and altered source bytes.
+- **Expected** — Two-state plans bind the exact exported model and expected posterior. Reject a mismatched source and out-of-range observation.
+- **Observed** — Both plans bound all three inputs. The planned posterior matched finite Bayes for each observation; each negative control exited 2. No worker was invoked.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/gnn-execute/tree/3b26a3f93fe602fbca75062df69f22ed5569d2cc) · [Replay guide](../../evidence/README.md)
+
+<a id="run-gnn-viz-beacon-trace-controls"></a>
+
+### gnn-viz-beacon-trace-controls
+
+- **Skill and status** — [aii-review-gnn-structural-trace](../../src/aii_skills/data/skills/aii-review-gnn-structural-trace/SKILL.md) · Recorded pass.
+- **Revision and fixture** — `e751f89d80c50beb675455053b910375d66f1868` · SHA-256 `be11f7f703cc220535dd508c9a2d2a8a9fba541e4beda78e601a955dbbd41c4d`.
+- **Runtime and command** — CPython 3.14.10, Darwin arm64, pinned gnn-viz source CLI · gnn-viz trace examples/beacon-trace.json --out build/beacon; repeat with a different run ID and invalid schema in fresh output paths.
+- **Expected** — Raw fixture and report agree on four deliveries across three ticks, including input and output digests and contributor evidence IDs.
+- **Observed** — Verified four delivery rows across three ticks and all five artifact digests. Relabelling preserved counts and changed the bound input. Invalid schema exited 2. This checks the public visualizer fixture.
+- [Pinned public source or deposit](https://github.com/ActiveInferenceInstitute/gnn-viz/tree/e751f89d80c50beb675455053b910375d66f1868) · [Replay guide](../../evidence/README.md)
 
 <a id="run-learning-perception-transfer"></a>
 
