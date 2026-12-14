@@ -12,3 +12,4 @@ Run these entry points from the repository root.
 | [render_manuscript.py](render_manuscript.py) | Build the current [manuscript](../docs/manuscript/README.md) with its pinned Template toolchain. |
 | [qualify_applications.py](qualify_applications.py), [qualify_applications_v02.py](qualify_applications_v02.py) | Run selected public [evidence recipes](../evidence/README.md). |
 | [replay_controls.py](replay_controls.py) | Verify [four comparisons](../evidence/controls/README.md) from local public Git objects without importing upstream code. |
+| [replay_claim_controls.py](replay_claim_controls.py) | Replay [citation, attribution and evaluation exercises](../evidence/controls/claims.md) using only local synthetic data. |
