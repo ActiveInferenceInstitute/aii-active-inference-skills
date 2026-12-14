@@ -212,6 +212,20 @@ def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     html.write_text(publication_html_theme(rendered), encoding="utf-8")
 
 
+def pdf_document_element(tree: dict) -> dict:
+    """Require one Document parent for the cover, plates, and body."""
+
+    def resolve(value):
+        return value.get_object() if hasattr(value, "get_object") else value
+
+    child = resolve(tree.get("/K"))
+    if isinstance(child, list):
+        child = resolve(child[0]) if len(child) == 1 else None
+    if not isinstance(child, dict) or child.get("/S") != "/Document":
+        raise ValueError("PDF structure must have exactly one Document element at the root")
+    return child
+
+
 def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt: str) -> None:
     root = pdf.root_object
     marked = root["/MarkInfo"].get("/Marked") if "/MarkInfo" in root else None
@@ -226,7 +240,7 @@ def verify_pdf_figure_tags(pdf, figures: dict[str, FigureDescription], cover_alt
         }
     )
     found = []
-    nodes = [root["/StructTreeRoot"]]
+    nodes = [pdf_document_element(root["/StructTreeRoot"])]
     while nodes:
         node = nodes.pop().get_object()
         if isinstance(node, list):

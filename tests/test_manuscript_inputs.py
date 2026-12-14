@@ -187,3 +187,18 @@ def test_offline_mathjax_loads_dynamic_fonts_from_the_document(monkeypatch):
     for invalid in ("", prefix + prefix, prefix.replace("assets/", "https://example.org/")):
         with pytest.raises(ValueError, match="dynamic"):
             renderer.resolve_dynamic_fonts(invalid)
+
+
+def test_pdf_requires_all_plate_and_body_tags_below_one_document(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    plate = {"/S": "/text-minipage"}
+    body = {"/S": "/text-block"}
+    document = {"/S": "/Document", "/K": [plate, body]}
+    for children in (document, [document]):
+        assert renderer.pdf_document_element({"/K": children}) is document
+    with pytest.raises(ValueError, match="one Document"):
+        renderer.pdf_document_element({})
+    for children in ([], [document, plate, body], [plate], body, None):
+        with pytest.raises(ValueError, match="one Document"):
+            renderer.pdf_document_element({"/K": children})
