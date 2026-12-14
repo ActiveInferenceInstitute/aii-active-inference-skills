@@ -1,0 +1,21 @@
+{
+  "exercises_at": "9e35c0c4c175c4a115715c9c65b42409db934257",
+  "scope": "Structured synthetic fixtures, with a constructed R18 example. No external source evaluation or human assessment.",
+  "command": "uv run --locked python -B scripts/replay_claim_controls.py",
+  "runtime": [
+    "CPython 3.14.10",
+    "CPython 3.15.2"
+  ],
+  "host": "Darwin arm64",
+  "status": "matched",
+  "sha256": {
+    "definitions/cogsec-evidence/aii-cogsec-citation-integrity/references/maze-generalization.md": "603c53d997c4cfaa20ab90972ab3879c96748b4a88f3571bd71c9515413eb820",
+    "definitions/cogsec-evidence/aii-cogsec-claim-provenance/references/shared-run.md": "cc514c94d0b4219ad7deaf72851c98eb23a0b98487c4f222efadae59b0645357",
+    "definitions/cogsec-evidence/aii-cogsec-source-credibility/references/simulation-release.md": "ffe655cbccf08acc2c8690cb82cab754351b0cba5ac3bee772a4fa1a058f7e7a",
+    "evidence/controls/claim-expected.json": "098c255b60b194c65ff848a75e76236221034f8a9c4ecbe89a6112eec2ba8edd",
+    "evidence/controls/claim-inputs.json": "ae775cb3873ed1c47c947de87bb57e0df1c881c08c78bb706bf8496bea3df347",
+    "evidence/controls/claim-observed.json": "a152c5a704881e032c8a0af88635181e80fdb90bbb75bc308f67e4e4e9c02cef",
+    "scripts/replay_claim_controls.py": "37cb9d598f9adea1c3f54a5b76603e5fa6e48b52ed0027cc89f151f02925bbb7",
+    "uv.lock": "a6b70f693a3350bebe74c89a181c6c59076603f4d9df16a0c40e1bbe872246d7"
+  }
+}

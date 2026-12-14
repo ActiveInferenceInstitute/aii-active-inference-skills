@@ -1,0 +1,46 @@
+{
+  "citation": {
+    "equal_trials": {
+      "per_maze": "9/10",
+      "per_trial": "9/10"
+    },
+    "missing_table": null,
+    "unequal_trials": {
+      "per_maze": "13/20",
+      "per_trial": "3/4"
+    }
+  },
+  "credibility": {
+    "setup_only": {
+      "difference": null,
+      "environments": null,
+      "meets_threshold": null,
+      "setup_documented": true
+    },
+    "with_table": {
+      "difference": "1/50",
+      "environments": 2,
+      "meets_threshold": null,
+      "setup_documented": true
+    }
+  },
+  "provenance": {
+    "conflicts": [],
+    "scope_changes": [
+      "other"
+    ],
+    "streams": {
+      "R17": [
+        "lab",
+        "review",
+        "run"
+      ],
+      "R18": [
+        "other"
+      ]
+    },
+    "unattributed": [
+      "copy"
+    ]
+  }
+}

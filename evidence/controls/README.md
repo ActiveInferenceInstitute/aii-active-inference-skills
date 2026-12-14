@@ -27,3 +27,9 @@ The game profile and score are historical observations from the [game run record
 The Institute’s [GNN export](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e84e9d83830a208d5ce20198702f80db3361c5c1) and the [Meta-Analysis project](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/tree/65088ea45924297694ff65d5e838540fdd381d27) supply the numerical model and provenance records. See the [GNN license](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/LICENSE) and [Meta-Analysis attribution terms](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/LICENSE). Only derived comparisons, counts and identifiers are retained here. Rights in the underlying papers remain separate.
 
 [The execution record](run.json) lists the tested commands, runtimes, runner digest and input identities. These are local controls. They leave historical release observations and route eligibility unchanged.
+
+## When does a second report add evidence?
+
+Try the [three synthetic claim exercises](claims.md) with only this checkout.
+Change the trial counts, attribution or evaluation table. Check which
+conclusions change, then compare the results with the separate answer key.
