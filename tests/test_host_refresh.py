@@ -397,6 +397,18 @@ def test_pin_replacement_must_update_the_effective_top_level_field(tmp_path, fmt
     assert git(host, "diff", "--cached") == b""
 
 
+def reader_table(root, data):
+    selection = data["selection"]
+    lines = ["| Skill | Observable output | Role |", "| --- | --- | --- |"]
+    for name in sorted(data["selected_ids"]):
+        skill = (root / name / "SKILL.md").read_text()
+        title = next(line[2:] for line in skill.splitlines() if line.startswith("# "))
+        output = skill.split("## Expected outputs\n\n- ")[1].splitlines()[0]
+        role = "Task skill" if name in selection["direct_skills"] else "Prerequisite"
+        lines.append(f"| [{title}]({name}/SKILL.md) | {output} | {role} |")
+    return lines
+
+
 @pytest.mark.parametrize("edited", [False, True])
 def test_keep_reader_evidence_consistent(tmp_path, edited):
     catalog, host, root, receipt, guide, slug, _ = fixture(tmp_path, "wrapped")
@@ -405,13 +417,7 @@ def test_keep_reader_evidence_consistent(tmp_path, edited):
     first, second = selection["routes"]
     first.update(qualification="reference", run_ids=[])
     write_json(receipt, data)
-    lines = ["| Skill | Observable output | Role |", "| --- | --- | --- |"]
-    for name in sorted(data["selected_ids"]):
-        skill = (root / name / "SKILL.md").read_text()
-        title = next(line[2:] for line in skill.splitlines() if line.startswith("# "))
-        output = skill.split("## Expected outputs\n\n- ")[1].splitlines()[0]
-        role = "Task skill" if name in selection["direct_skills"] else "Prerequisite"
-        lines.append(f"| [{title}]({name}/SKILL.md) | {output} | {role} |")
+    lines = reader_table(root, data)
     old = f"- [{first['route_id']}]({first['url']}) uses `local`. Catalogue status `reference`. Documentary route."
     if edited:
         old += " Local annotation."
@@ -434,12 +440,13 @@ def test_keep_reader_evidence_consistent(tmp_path, edited):
     git(host, "apply", "--index", "-p2", "-", patch=patch)
     assert (root / slug / "README.md").read_bytes() == local
     actual = guide.read_text()
-    assert actual.endswith(unchanged + "\n\n## Local details\n\nHost prose.\n")
+    expected = unchanged if edited else unchanged.replace("Catalogue status", "Catalog status")
+    assert actual.endswith(expected + "\n\n## Local details\n\nHost prose.\n")
     if edited:
         assert old in actual
     else:
         assert old not in actual
-        assert "Catalogue status `pass`. Recorded run IDs `card-replay`." in actual
+        assert "Catalog status `pass`. Recorded run IDs `card-replay`." in actual
         second_report, diff = plan(catalog, host, root, commit(host))
         assert second_report["reader_rows"] == "unchanged" and not diff
 
@@ -530,8 +537,10 @@ def test_refresh_preserves_crlf_gnn_reader_guides(tmp_path, host_name, new_skill
     if layout == "active":
         assert report["reader_rows"] == "updated" and "reader_guide_review" not in report
         assert f"]({new_skill}/SKILL.md)".encode() in actual
-        assert f"Catalogue status `pass`. Recorded run IDs `{run}`.".encode() in actual
-        assert f"{unchanged_route}\r\n".encode() in actual
+        assert f"Catalog status `pass`. Recorded run IDs `{run}`.".encode() in actual
+        assert (
+            unchanged_route.replace("Catalogue status", "Catalog status") + "\r\n"
+        ).encode() in actual
         expected_install = "\r\n".join(install_lines).replace(OLD, NEW).encode()
         assert expected_install in actual
     else:
@@ -580,3 +589,41 @@ def test_reject_reassigned_python_pin(tmp_path):
     validator.write_text(validator.read_text() + 'SELECTION_SHA256: str = "override"\n')
     with pytest.raises(ValueError, match="stale|Ambiguous"):
         plan(catalog, host, root, commit(host))
+
+
+@pytest.mark.parametrize("mixed", [False, True])
+def test_language_bundle_preserves_evidence_and_upgrades_only_complete_route_blocks(
+    tmp_path, mixed
+):
+    repo = "ActiveInferenceInstitute/active_inference_language_model"
+    catalog, host, root, receipt, guide, _, _ = fixture(tmp_path, "wrapped", repository=repo)
+    data = read_json(receipt)
+    rows = reader_table(root, data)
+    rows.extend(["", "## Choose a workflow", ""])
+    for route in data["selection"]["routes"]:
+        runtime = route["runtime"] or "unspecified runtime"
+        label = "Catalog" if mixed and route["run_ids"] else "Catalogue"
+        suffix = (
+            "Recorded run IDs `ailm-public-quickstart`."
+            if route["run_ids"]
+            else "Documentary route."
+        )
+        rows.append(
+            f"- [{route['route_id']}]({route['url']}) uses `{runtime}`. {label} status `{route['qualification']}`. {suffix}"
+        )
+    before = "\n".join(rows) + "\n"
+    guide.write_text(before)
+    report, patch = plan_refresh(catalog, host, "skills", repo, commit(host), NEW)
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    if mixed:
+        assert report["reader_rows"] == "review-format"
+        assert guide.read_text() == before
+        return
+    assert report["reader_rows"] == "updated"
+    assert guide.read_text() == before.replace("Catalogue status", "Catalog status")
+    for path in root.rglob("*.md"):
+        assert "catalogue" not in path.read_text().lower(), path
+    example = (root / "aii-trace-research-claim/references/upstream-receipts.md").read_text()
+    assert "evidence/runs.json#L274-L308" in example and "zero Lean topics" in example
+    second, diff = plan_refresh(catalog, host, "skills", repo, commit(host), NEW)
+    assert second["reader_rows"] == "unchanged" and not diff
