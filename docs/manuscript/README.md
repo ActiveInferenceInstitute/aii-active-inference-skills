@@ -38,3 +38,29 @@ To enable the local MathJax speech worker in Chromium when reviewing the offline
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/manuscript
 ```
+
+## Check the PDF structure after rendering
+
+The builder requires one document element containing the cover, all three
+plates and the body. Each of the six figures must retain its authored
+description in reading order. A tagging flag alone cannot reveal whether
+plates and body text accidentally became siblings of the document.
+
+Inspect the delivered edition with Poppler after a renderer change. Keep
+the listing separate from the PDF and review any diagnostics on standard
+error.
+
+```sh
+pdfinfo -struct dist/manuscript/active-inference-skills.pdf > dist/structure.txt
+```
+
+The [PDF preamble](preamble.md) accounts for the renderer placing each
+plate in a minipage inside a horizontal box. There is no outer paragraph
+for that minipage to close. Paragraph tagging resumes inside the plate.
+The replay steps have decimal markers and the bibliography has no visible
+markers. Review these list attributes again when adding a new list style.
+
+Compare selectable text, page images, bookmark destinations and the six
+figure descriptions against the previous edition. Check the headings,
+links and mathematics with an assistive reader. A clean structure listing
+cannot establish the quality of the reading experience.
