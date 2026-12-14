@@ -194,6 +194,66 @@ Change a shaded-disc observation and compare the baseline and alternate posterio
 
 ## Model and implement
 
+<a id="route-audit-efe-terms-worked-procedure"></a>
+
+### audit-efe-terms-worked-procedure
+
+Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set. **Expected output** — Per-policy reconciliation with the documented score and a ranking change under a named ablation
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-audit-efe-terms](../../src/aii_skills/data/skills/aii-audit-efe-terms/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — A frozen scored candidate table and the exact scorer profile.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md)
+
+<a id="route-audit-policy-ensemble-worked-procedure"></a>
+
+### audit-policy-ensemble-worked-procedure
+
+Check the independence baseline for a two-stream joint policy posterior by reconstructing its marginals and dependence on the declared support. **Expected output** — Joint and marginal probabilities with a measured departure from the product of marginals
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-audit-policy-ensemble](../../src/aii_skills/data/skills/aii-audit-policy-ensemble/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Normalized joint policy tables with identical row and column labels.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/policy_entanglement/blob/8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee/docs/CONCEPTS.md)
+
+<a id="route-check-bayes-normalizer-worked-procedure"></a>
+
+### check-bayes-normalizer-worked-procedure
+
+Calculate the prior predictive probability of a categorical observation and test whether matching posteriors conceal a change in evidence. **Expected output** — Prior predictive cue probability and a posterior over the same ordered states
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-check-bayes-normalizer](../../src/aii_skills/data/skills/aii-check-bayes-normalizer/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — State-aligned prior and likelihood values, or the pinned Homeward source for inspection.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/tests/export/cascadia/smith_river_homing.geo-infer.json)
+
+<a id="route-check-categorical-sequent-worked-procedure"></a>
+
+### check-categorical-sequent-worked-procedure
+
+Interpret a categorical GNN sequent verdict for the declared arithmetic using a boundary counterexample and the matching claim register. **Expected output** — Arithmetic- and model-scoped verdict with a checked witness or theorem locator
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-check-categorical-sequent](../../src/aii_skills/data/skills/aii-check-categorical-sequent/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Declared arithmetic, formula and finite case or a pinned claim-register entry.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-categorical/blob/f8aa7f372328054a85ead23ae86a330e4251f191/docs/claims.md)
+
+<a id="route-check-variational-bound-worked-procedure"></a>
+
+### check-variational-bound-worked-procedure
+
+Evaluate the discrete variational free-energy identity on fixed observations and test the gap above marginal surprisal. **Expected output** — Free energy, marginal surprisal, divergence and the identity residual in one log base
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-check-variational-bound](../../src/aii_skills/data/skills/aii-check-variational-bound/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Small finite joint and variational distributions, state labels, and the log-base convention.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md)
+
 <a id="route-computeference-host-only"></a>
 
 ### computeference-host-only
@@ -592,6 +652,18 @@ Inspect the retained offline gate table and run a fresh CPU grapheme-to-phoneme 
 - **Requirements** — AILM's pinned public checkout, locked CPU environment, and bundled fixture.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md)
 
+<a id="route-audit-waypoint-trace-worked-procedure"></a>
+
+### audit-waypoint-trace-worked-procedure
+
+Trace a synthetic waypoint result through its fixture observations, chosen actions and stopping condition using local records. **Expected output** — Event lineage with missing, repeated and out-of-order records identified
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-audit-waypoint-trace](../../src/aii_skills/data/skills/aii-audit-waypoint-trace/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Local fixture trace and the manifest recording the trace lane and expected terminal event.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/active_fractal_rabbit/blob/66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2/docs/guides/quickstart.md)
+
 <a id="route-biofirm-synthetic-notebook"></a>
 
 ### biofirm-synthetic-notebook
@@ -699,6 +771,18 @@ Use gnn-viz trace on the packaged beacon-trace fixture and review the offline de
 - **Evidence** — Recorded pass · [gnn-viz-beacon-trace-controls](catalog-evidence.md#run-gnn-viz-beacon-trace-controls).
 - **Requirements** — Linux with Python 3.14 or 3.15 and the pinned gnn-viz checkout, A fresh output path and a browser to inspect the generated HTML.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/README.md)
+
+<a id="route-plan-policy-power-replay-worked-procedure"></a>
+
+### plan-policy-power-replay-worked-procedure
+
+Plan a bounded active-inference power simulation and verify that the reported decision rate uses the intended independent repetitions and success rule. **Expected output** — Replay plan and policy-wise decision counts with denominators and missingness
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-plan-policy-power-replay](../../src/aii_skills/data/skills/aii-plan-policy-power-replay/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned fast reference profile or a synthetic table with declared repetition IDs and a terminal success rule.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/examples/01_reference_power.py)
 
 <a id="route-repo-1273321413"></a>
 
@@ -918,6 +1002,18 @@ Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evi
 - **Requirements** — The pinned aii-evidence checkout with uv and Python 3.11 or later, The bundled public Homeward claim records.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md)
 
+<a id="route-audit-figure-derivation-worked-procedure"></a>
+
+### audit-figure-derivation-worked-procedure
+
+Verify that a rendered figure, plotted table and specification are bound to the same trusted numerical inputs and generation manifest. **Expected output** — Verification table for input, data, figure and specification identities
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-audit-figure-derivation](../../src/aii_skills/data/skills/aii-audit-figure-derivation/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — A locally available figure bundle with its build manifest, source data and accessible outputs.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md)
+
 <a id="route-gnn-orchestrate-structural-trace"></a>
 
 ### gnn-orchestrate-structural-trace
@@ -929,6 +1025,18 @@ Use the trace command on a retained coordinator journal and inspect the resultin
 - **Evidence** — Reference only.
 - **Requirements** — Linux with Python 3.14 or 3.15, the pinned coordinator, matching router, and access to a retained local journal.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md)
+
+<a id="route-index-evidence-impact-worked-procedure"></a>
+
+### index-evidence-impact-worked-procedure
+
+Identify the claims and derived artefacts that require review after a source changes, following declared necessary dependency links. **Expected output** — Changed records and necessary dependents with review paths
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-index-evidence-impact](../../src/aii_skills/data/skills/aii-index-evidence-impact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Versioned claim data or the pinned Homeward example and its declared relationship types.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md)
 
 <a id="route-metaanalysis-nanopublication"></a>
 
@@ -953,6 +1061,18 @@ Replay the small seeded reference power example and inspect its policy and repli
 - **Evidence** — Recorded pass · [power-reference-example](catalog-evidence.md#run-power-reference-example).
 - **Requirements** — The public fixture and exact runtime listed in the linked replay receipt.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/examples/01_reference_power.py)
+
+<a id="route-preflight-mathematical-edition-worked-procedure"></a>
+
+### preflight-mathematical-edition-worked-procedure
+
+Check a prepared mathematical edition for duplicate labels, missing references, and unresolved targets before rendering. **Expected output** — A source-location index for statements, valid references and edition blockers
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-preflight-mathematical-edition](../../src/aii_skills/data/skills/aii-preflight-mathematical-edition/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Trusted finite Markdown manuscript and its edition label rules.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-publish/blob/077b877b2be72bd6bf791c0a5f3e8071feb71d13/README.md)
 
 <a id="route-repo-1204226043"></a>
 
@@ -1073,6 +1193,30 @@ Check a named task profile's scoped run bindings and recompute qualification. **
 - **Evidence** — Reference only.
 - **Requirements** — An installed Skills catalogue or reviewed local checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills)
+
+<a id="route-verify-pinned-sources-worked-procedure"></a>
+
+### verify-pinned-sources-worked-procedure
+
+Verify that public source pins resolve to the exact byte digests declared for an auditable claim, with local immutable Git objects. **Expected output** — Per-source object resolution and digest disposition
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-verify-pinned-sources](../../src/aii_skills/data/skills/aii-verify-pinned-sources/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Locally available pinned Git source blobs and their declared SHA-256 map.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md)
+
+<a id="route-verify-version-doi-worked-procedure"></a>
+
+### verify-version-doi-worked-procedure
+
+Verify that a public version DOI resolves to one identified release whose archived file bytes match its manifest. **Expected output** — Version DOI, concept DOI when available, record ID, metadata match and file-digest comparison
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-verify-version-doi](../../src/aii_skills/data/skills/aii-verify-version-doi/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Public archive record and a manifest for the exact release being cited.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/761c730cfb47d6cc0b775033f49716ba019447a8/docs/reference/release.md)
 
 ## Maintain the ecosystem
 

@@ -17,7 +17,7 @@ Audit a cited sentence from public passages supplied as conversation text. Treat
 
 ## First check
 
-In the synthetic maze example, adding the supplied successes and trials gives 27 of 30 under observation model O1. The same table leaves generalization beyond the three mazes unresolved. Produce separate findings for the numerical claim and the generalization claim.
+Audit the maze claim against its supplied table. Report the 27 of 30 pooled result under O1 and issue a separate finding for the broader generalization. Now check a sentence that says each maze achieved 90%. Compare the per-maze counts before deciding whether the table contradicts that wording. When only pooled counts are supplied, leave the per-maze claim unresolved.
 
 ## Return a record
 
@@ -28,6 +28,8 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked citation audit for a maze result](references/maze-generalization.md). Compare the supplied table with a manuscript sentence and propose a bounded revision.
+
+- [Check a per-maze claim](references/per-maze-claims.md). Use this contrast when checking the nearby claim.
 
 ## Inputs
 
