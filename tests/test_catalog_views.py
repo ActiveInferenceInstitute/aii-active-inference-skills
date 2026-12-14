@@ -115,7 +115,8 @@ def test_unfiltered_workflow_links_include_packs_without_routes(monkeypatch):
     explorer = importlib.import_module("build_skill_explorer")
     view = projections.project(Catalog(ROOT / "src/aii_skills/data"), ROOT)
     view = replace(
-        view, routes=tuple(route for route in view.routes if "cogsec-evidence" not in route["packs"])
+        view,
+        routes=tuple(route for route in view.routes if "cogsec-evidence" not in route["packs"]),
     )
     page = explorer.explorer_html(view, "test")
     for pack in view.packs:
