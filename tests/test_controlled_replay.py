@@ -108,7 +108,7 @@ def test_observed_results_and_run_record_are_bound_to_local_inputs(controls):
     import json
     from hashlib import sha256
 
-    record = json.loads((ROOT / "evidence/controls/run.json").read_bytes())
+    record = json.loads((ROOT / "evidence/controls/run-v0.4.0.json").read_bytes())
     for path, digest in record["local_sha256"].items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
     assert record["upstream"] == [

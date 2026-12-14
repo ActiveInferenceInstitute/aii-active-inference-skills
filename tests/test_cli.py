@@ -28,6 +28,7 @@ def test_catalog_order_and_pack_selection(capsys):
         "aii-cogsec-citation-integrity",
         "aii-cogsec-claim-provenance",
         "aii-cogsec-source-credibility",
+        "aii-verify-version-doi",
     }
     assert {row["pack"] for row in skills} >= {
         "applications",
@@ -169,13 +170,23 @@ def test_optional_export_preserves_license_and_attribution(capsys, tmp_path):
     staged = _json_command(
         capsys, "export", "--target", "claude", "--out", str(tmp_path), "--pack", "cogsec-evidence"
     )
-    assert staged["new"] == 3
+    assert staged["new"] == 4
     root = tmp_path / ".claude/skills"
     upstream_license = (Catalog().data_dir / "upstream/cogsec-evidence/LICENSE").read_bytes()
-    for directory in sorted(path for path in root.iterdir() if path.is_dir()):
-        assert directory.name.startswith("aii-cogsec-")
+    directories = {path.name for path in root.iterdir() if path.is_dir()}
+    assert directories == {
+        "aii-cogsec-citation-integrity",
+        "aii-cogsec-claim-provenance",
+        "aii-cogsec-source-credibility",
+        "aii-verify-version-doi",
+    }
+    for name in sorted(directories - {"aii-verify-version-doi"}):
+        directory = root / name
         assert (directory / "UPSTREAM-LICENSE").read_bytes() == upstream_license
         assert "CogSecSkills contributors" in (directory / "SKILL.md").read_text(encoding="utf-8")
+    original = root / "aii-verify-version-doi"
+    assert (original / "LICENSE").read_bytes() == (Catalog().data_dir / "LICENSE").read_bytes()
+    assert not (original / "UPSTREAM-LICENSE").exists()
 
 
 def test_core_adaptation_exports_its_mit_license(capsys, tmp_path):
