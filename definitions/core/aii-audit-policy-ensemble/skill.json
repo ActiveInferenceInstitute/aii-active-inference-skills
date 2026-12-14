@@ -1,0 +1,22 @@
+{
+  "id": "aii-audit-policy-ensemble",
+  "title": "Audit finite policy coupling",
+  "description": "Check the independence baseline for a two-stream joint policy posterior by reconstructing its marginals and dependence on the declared support.",
+  "category": "model",
+  "keywords": [
+    "measure finite policy coupling against the product of marginals",
+    "audit finite policy coupling"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Normalized joint policy table, two state-label orders and the coupling convention",
+    "A matched independent comparison or zero-coupling specification"
+  ],
+  "outputs": [
+    "Joint and marginal probabilities with a measured departure from the product of marginals",
+    "Support and independence caveats for the finite posterior"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/policy_entanglement/blob/8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee/docs/CONCEPTS.md"
+  ]
+}

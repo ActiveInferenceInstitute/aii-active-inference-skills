@@ -193,5 +193,77 @@
     "prompt": "Review a GNN orchestrate structural trace, beacon trace report and GNN delivery lineage from a coordinator journal.",
     "nearby": "aii-trace-research-claim",
     "nearby_prompt": "Trace a research claim to the deposited artifact and upstream receipts for a provenance audit."
+  },
+  {
+    "skill": "aii-check-bayes-normalizer",
+    "prompt": "Help me compare cue probability with a Bayes normalizer.",
+    "nearby": "aii-discrete-perception",
+    "nearby_prompt": "Calculate discrete Bayes in the shaded disc lesson for a new categorical sensor observation."
+  },
+  {
+    "skill": "aii-check-variational-bound",
+    "prompt": "Help me verify the variational gap identity.",
+    "nearby": "aii-compare-inference",
+    "nearby_prompt": "Compare inference results across PyMDP and RxInfer on a shared observation action trace with swapped tensor axes."
+  },
+  {
+    "skill": "aii-audit-efe-terms",
+    "prompt": "Help me audit a signed EFE term decomposition.",
+    "nearby": "aii-audit-game-decisions",
+    "nearby_prompt": "Check a Chessference FEN for its legal move and policy posterior."
+  },
+  {
+    "skill": "aii-check-categorical-sequent",
+    "prompt": "Help me check a finite categorical sequent countermodel.",
+    "nearby": "aii-validate-gnn",
+    "nearby_prompt": "Validate GNN parser syntax using the strict parser to check a GNN specification."
+  },
+  {
+    "skill": "aii-audit-policy-ensemble",
+    "prompt": "Help me measure finite policy coupling against the product of marginals.",
+    "nearby": "aii-compare-inference",
+    "nearby_prompt": "Compare inference results across PyMDP and RxInfer on a shared observation action trace with swapped tensor axes."
+  },
+  {
+    "skill": "aii-plan-policy-power-replay",
+    "prompt": "Help me plan a seeded policy power replay by trial denominator.",
+    "nearby": "aii-reproduce-artifact",
+    "nearby_prompt": "Reproduce a published artifact from a pinned release, compare artifact digests and record output files."
+  },
+  {
+    "skill": "aii-audit-waypoint-trace",
+    "prompt": "Help me audit a fixture waypoint trace for event lineage.",
+    "nearby": "aii-review-gnn-structural-trace",
+    "nearby_prompt": "Review a GNN orchestrate structural trace, beacon trace report and GNN delivery lineage from a coordinator journal."
+  },
+  {
+    "skill": "aii-index-evidence-impact",
+    "prompt": "Help me index evidence change impact through necessary premises.",
+    "nearby": "aii-trace-research-claim",
+    "nearby_prompt": "Trace a research claim to the deposited artifact and upstream receipts for a provenance audit."
+  },
+  {
+    "skill": "aii-verify-pinned-sources",
+    "prompt": "Help me verify pinned claim sources against Git object bytes.",
+    "nearby": "aii-trace-research-claim",
+    "nearby_prompt": "Trace a research claim to the deposited artifact and upstream receipts for a provenance audit."
+  },
+  {
+    "skill": "aii-preflight-mathematical-edition",
+    "prompt": "Help me preflight a mathematical edition for statement labels.",
+    "nearby": "aii-reproduce-artifact",
+    "nearby_prompt": "Reproduce a published artifact from a pinned release, compare artifact digests and record output files."
+  },
+  {
+    "skill": "aii-audit-figure-derivation",
+    "prompt": "Help me audit a figure derivation against input and output digests.",
+    "nearby": "aii-reproduce-artifact",
+    "nearby_prompt": "Reproduce a published artifact from a pinned release, compare artifact digests and record output files."
+  },
+  {
+    "skill": "aii-verify-version-doi",
+    "prompt": "Help me verify a version DOI against a published artifact manifest.",
+    "nearby": "aii-cogsec-citation-integrity",
+    "nearby_prompt": "Audit citation integrity for whether an article citation supports the quoted claim and preserves the citation context."
   }
 ]
