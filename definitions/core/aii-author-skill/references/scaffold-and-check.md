@@ -26,3 +26,7 @@ Run the same command without `--dry-run` after reviewing the destination. Edit i
 ## When two names describe one operation
 
 Try the same real request against the proposed workflow and its nearest existing skill. If the input, action and success check are shared, add a route or reference module to the existing skill. An alias may help route common wording but should still select the same ID. Retain a second skill when it needs a distinct permission boundary, support matrix or acceptance record. Use the neighboring skill as a negative routing example.
+
+## Test discovery in a fresh export
+
+Use an empty destination and retain the installed skill's trigger description, entrypoint and linked reference listing. Try two task descriptions that differ in the requested output. “Explain why the Gaussian mean moves” should point to the existing lab. “Check whether an initial lesson fits a twenty-minute offline session” should point to learning-path selection. If the wording routes both tasks to one draft, revise the trigger before sharing it.
