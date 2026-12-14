@@ -1,0 +1,22 @@
+{
+  "id": "aii-preflight-mathematical-edition",
+  "title": "Preflight a mathematical edition",
+  "description": "Check a prepared mathematical edition for duplicate labels, missing references, and unresolved targets before rendering.",
+  "category": "audit",
+  "keywords": [
+    "preflight a mathematical edition for statement labels",
+    "preflight a mathematical edition"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Trusted manuscript sources in edition order and the label convention",
+    "Reference index and declared scope of required labels"
+  ],
+  "outputs": [
+    "A source-location index for statements, valid references and edition blockers",
+    "Separate record of omitted render, proof and bibliography checks"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-publish/blob/077b877b2be72bd6bf791c0a5f3e8071feb71d13/README.md"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aii-check-categorical-sequent",
+  "title": "Check a finite categorical sequent",
+  "description": "Interpret a categorical GNN sequent verdict for the declared arithmetic using a boundary counterexample and the matching claim register.",
+  "category": "model",
+  "keywords": [
+    "check a finite categorical sequent countermodel",
+    "check a finite categorical sequent"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Pinned sequent, typed carrier, premises and conclusion",
+    "Verdict, counterexample or named theorem for the intended scope"
+  ],
+  "outputs": [
+    "Arithmetic- and model-scoped verdict with a checked witness or theorem locator",
+    "Separate dispositions for a finite instance and a claim proved for a class of models"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/gnn-categorical/blob/f8aa7f372328054a85ead23ae86a330e4251f191/docs/claims.md"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aii-audit-efe-terms",
+  "title": "Audit expected-free-energy terms",
+  "description": "Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set.",
+  "category": "model",
+  "keywords": [
+    "audit a signed EFE term decomposition",
+    "audit expected-free-energy terms"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Frozen candidate actions and their predictions",
+    "Signed scoring equation and before-and-after component values"
+  ],
+  "outputs": [
+    "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+    "An explicit record of disabled, zero-valued and unavailable terms"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md"
+  ]
+}
