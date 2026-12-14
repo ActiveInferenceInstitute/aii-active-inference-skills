@@ -196,6 +196,102 @@
     },
     {
       "aliases": [
+        "audit a signed EFE term decomposition"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [],
+      "expected": "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+      "id": "audit-efe-terms-worked-procedure",
+      "path": "docs/theory.md",
+      "prerequisites": [
+        "A frozen scored candidate table and the exact scorer profile"
+      ],
+      "repository": "ActiveInferenceInstitute/Active_Chessference",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-efe-terms"
+      ],
+      "task": "Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set."
+    },
+    {
+      "aliases": [
+        "audit a figure derivation against input and output digests"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Verification table for input, data, figure and specification identities",
+      "id": "audit-figure-derivation-worked-procedure",
+      "path": "README.md",
+      "prerequisites": [
+        "A locally available figure bundle with its build manifest, source data and accessible outputs"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-visualize",
+      "revision": "ca218e3a2160955c3c9bd07b132f4b7ac8453231",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-figure-derivation"
+      ],
+      "task": "Verify that a rendered figure, plotted table and specification are bound to the same trusted numerical inputs and generation manifest."
+    },
+    {
+      "aliases": [
+        "measure finite policy coupling against the product of marginals"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [],
+      "expected": "Joint and marginal probabilities with a measured departure from the product of marginals",
+      "id": "audit-policy-ensemble-worked-procedure",
+      "path": "docs/CONCEPTS.md",
+      "prerequisites": [
+        "Normalized joint policy tables with identical row and column labels"
+      ],
+      "repository": "ActiveInferenceInstitute/policy_entanglement",
+      "revision": "8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-policy-ensemble"
+      ],
+      "task": "Check the independence baseline for a two-stream joint policy posterior by reconstructing its marginals and dependence on the declared support."
+    },
+    {
+      "aliases": [
+        "audit a fixture waypoint trace for event lineage"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Event lineage with missing, repeated and out-of-order records identified",
+      "id": "audit-waypoint-trace-worked-procedure",
+      "path": "docs/guides/quickstart.md",
+      "prerequisites": [
+        "Local fixture trace and the manifest recording the trace lane and expected terminal event"
+      ],
+      "repository": "ActiveInferenceInstitute/active_fractal_rabbit",
+      "revision": "66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2",
+      "runtime": "local",
+      "skills": [
+        "aii-audit-waypoint-trace"
+      ],
+      "task": "Trace a synthetic waypoint result through its fixture observations, chosen actions and stopping condition using local records."
+    },
+    {
+      "aliases": [
         "ecological control",
         "biofirm notebook",
         "synthetic control"
@@ -251,6 +347,78 @@
         "aii-audit-game-decisions"
       ],
       "task": "Replay a seeded Kuhn episode and verify the terminal payout and legal decisions."
+    },
+    {
+      "aliases": [
+        "compare cue probability with a Bayes normalizer"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [],
+      "expected": "Prior predictive cue probability and a posterior over the same ordered states",
+      "id": "check-bayes-normalizer-worked-procedure",
+      "path": "tests/export/cascadia/smith_river_homing.geo-infer.json",
+      "prerequisites": [
+        "State-aligned prior and likelihood values, or the pinned Homeward source for inspection"
+      ],
+      "repository": "ActiveInferenceInstitute/Generalized_Notation_Notation",
+      "revision": "e84e9d83830a208d5ce20198702f80db3361c5c1",
+      "runtime": "local",
+      "skills": [
+        "aii-check-bayes-normalizer"
+      ],
+      "task": "Calculate the prior predictive probability of a categorical observation and test whether matching posteriors conceal a change in evidence."
+    },
+    {
+      "aliases": [
+        "check a finite categorical sequent countermodel"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [],
+      "expected": "Arithmetic- and model-scoped verdict with a checked witness or theorem locator",
+      "id": "check-categorical-sequent-worked-procedure",
+      "path": "docs/claims.md",
+      "prerequisites": [
+        "Declared arithmetic, formula and finite case or a pinned claim-register entry"
+      ],
+      "repository": "ActiveInferenceInstitute/gnn-categorical",
+      "revision": "f8aa7f372328054a85ead23ae86a330e4251f191",
+      "runtime": "local",
+      "skills": [
+        "aii-check-categorical-sequent"
+      ],
+      "task": "Interpret a categorical GNN sequent verdict for the declared arithmetic using a boundary counterexample and the matching claim register."
+    },
+    {
+      "aliases": [
+        "verify the variational gap identity"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "model",
+      "evidence": [],
+      "expected": "Free energy, marginal surprisal, divergence and the identity residual in one log base",
+      "id": "check-variational-bound-worked-procedure",
+      "path": "README.md",
+      "prerequisites": [
+        "Small finite joint and variational distributions, state labels, and the log-base convention"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-visualize",
+      "revision": "ca218e3a2160955c3c9bd07b132f4b7ac8453231",
+      "runtime": "local",
+      "skills": [
+        "aii-check-variational-bound"
+      ],
+      "task": "Evaluate the discrete variational free-energy identity on fixed observations and test the gap above marginal surprisal."
     },
     {
       "aliases": [
@@ -840,6 +1008,30 @@
     },
     {
       "aliases": [
+        "index evidence change impact through necessary premises"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Changed records and necessary dependents with review paths",
+      "id": "index-evidence-impact-worked-procedure",
+      "path": "README.md",
+      "prerequisites": [
+        "Versioned claim data or the pinned Homeward example and its declared relationship types"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-evidence",
+      "revision": "06f6617c8aff1a2fbf625a419daf0e8dd2398edb",
+      "runtime": "local",
+      "skills": [
+        "aii-index-evidence-impact"
+      ],
+      "task": "Identify the claims and derived artefacts that require review after a source changes, following declared necessary dependency links."
+    },
+    {
+      "aliases": [
         "nanopublication provenance",
         "rdf evidence",
         "balance of assertions"
@@ -869,6 +1061,30 @@
     },
     {
       "aliases": [
+        "plan a seeded policy power replay by trial denominator"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Replay plan and policy-wise decision counts with denominators and missingness",
+      "id": "plan-policy-power-replay-worked-procedure",
+      "path": "examples/01_reference_power.py",
+      "prerequisites": [
+        "The pinned fast reference profile or a synthetic table with declared repetition IDs and a terminal success rule"
+      ],
+      "repository": "ActiveInferenceInstitute/active_inference_power",
+      "revision": "291d701449020475e95c704a82a17a44b6e448ea",
+      "runtime": "local",
+      "skills": [
+        "aii-plan-policy-power-replay"
+      ],
+      "task": "Plan a bounded active-inference power simulation and verify that the reported decision rate uses the intended independent repetitions and success rule."
+    },
+    {
+      "aliases": [
         "power reference example",
         "seeded power analysis"
       ],
@@ -894,6 +1110,30 @@
         "aii-reproduce-artifact"
       ],
       "task": "Replay the small seeded reference power example and inspect its policy and replication counts."
+    },
+    {
+      "aliases": [
+        "preflight a mathematical edition for statement labels"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "A source-location index for statements, valid references and edition blockers",
+      "id": "preflight-mathematical-edition-worked-procedure",
+      "path": "README.md",
+      "prerequisites": [
+        "Trusted finite Markdown manuscript and its edition label rules"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-publish",
+      "revision": "077b877b2be72bd6bf791c0a5f3e8071feb71d13",
+      "runtime": "local",
+      "skills": [
+        "aii-preflight-mathematical-edition"
+      ],
+      "task": "Check a prepared mathematical edition for duplicate labels, missing references, and unresolved targets before rendering."
     },
     {
       "aliases": [
@@ -2462,6 +2702,54 @@
         "aii-discrete-perception"
       ],
       "task": "Change a shaded-disc observation and compare the baseline and alternate posterior."
+    },
+    {
+      "aliases": [
+        "verify pinned claim sources against Git object bytes"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Per-source object resolution and digest disposition",
+      "id": "verify-pinned-sources-worked-procedure",
+      "path": "README.md",
+      "prerequisites": [
+        "Locally available pinned Git source blobs and their declared SHA-256 map"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-config",
+      "revision": "ddd4deff759261422808647a03f7a43c109ec025",
+      "runtime": "local",
+      "skills": [
+        "aii-verify-pinned-sources"
+      ],
+      "task": "Verify that public source pins resolve to the exact byte digests declared for an auditable claim, with local immutable Git objects."
+    },
+    {
+      "aliases": [
+        "verify a version DOI against a published artifact manifest"
+      ],
+      "audiences": [
+        "advanced",
+        "researcher"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Version DOI, concept DOI when available, record ID, metadata match and file-digest comparison",
+      "id": "verify-version-doi-worked-procedure",
+      "path": "docs/reference/release.md",
+      "prerequisites": [
+        "Public archive record and a manifest for the exact release being cited"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+      "revision": "761c730cfb47d6cc0b775033f49716ba019447a8",
+      "runtime": "local",
+      "skills": [
+        "aii-verify-version-doi"
+      ],
+      "task": "Verify that a public version DOI resolves to one identified release whose archived file bytes match its manifest."
     }
   ],
   "schema": "aii-routes/v1"

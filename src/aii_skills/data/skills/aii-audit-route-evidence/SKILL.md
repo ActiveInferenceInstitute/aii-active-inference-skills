@@ -18,7 +18,7 @@ Use this workflow when deciding whether a catalogue route's recorded evidence co
 
 ## First check
 
-Compare `ailm-offline-g2p` and `ailm-connected-trace`. The recorded offline decode supports only the offline route at its recorded revision and input. The connected profile has instructions and no bound receipt in the reviewed catalogue. A connected trace needs its own corresponding evidence.
+Compare the offline G2P profile with the connected trace profile and record the exact route and each bound receipt. Then keep the offline route ID and change the requested input from its recorded word to an arbitrary corpus. Preserve the catalogue qualification at its recorded scope and return an evidence gap for the requested corpus. There is no need to downgrade or borrow a sibling's result.
 
 ## Choose a reference
 

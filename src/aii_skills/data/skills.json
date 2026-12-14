@@ -2,21 +2,29 @@
   "packs": {
     "applications": [
       "aii-audit-game-decisions",
+      "aii-audit-waypoint-trace",
+      "aii-plan-policy-power-replay",
       "aii-replay-federated-beliefs",
       "aii-run-ecological-control"
     ],
     "cogsec-evidence": [
       "aii-cogsec-citation-integrity",
       "aii-cogsec-claim-provenance",
-      "aii-cogsec-source-credibility"
+      "aii-cogsec-source-credibility",
+      "aii-verify-version-doi"
     ],
     "core": [
+      "aii-audit-efe-terms",
+      "aii-audit-policy-ensemble",
       "aii-audit-route-evidence",
       "aii-author-skill",
+      "aii-check-bayes-normalizer",
+      "aii-check-categorical-sequent",
       "aii-check-gnn-belief-routing",
       "aii-check-gnn-roundtrip-fidelity",
       "aii-check-readiness",
       "aii-check-release-compatibility",
+      "aii-check-variational-bound",
       "aii-choose-learning-path",
       "aii-compare-inference",
       "aii-discrete-perception",
@@ -36,12 +44,44 @@
     ],
     "research-audit": [
       "aii-audit-field-transfer",
+      "aii-audit-figure-derivation",
       "aii-audit-nanopublications",
-      "aii-check-finite-evolution"
+      "aii-check-finite-evolution",
+      "aii-index-evidence-impact",
+      "aii-preflight-mathematical-edition",
+      "aii-verify-pinned-sources"
     ]
   },
   "schema": "aii-skills/v1",
   "skills": [
+    {
+      "aliases": [],
+      "category": "model",
+      "description": "Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set.",
+      "id": "aii-audit-efe-terms",
+      "inputs": [
+        "Frozen candidate actions and their predictions",
+        "Signed scoring equation and before-and-after component values"
+      ],
+      "keywords": [
+        "audit a signed EFE term decomposition",
+        "audit expected-free-energy terms"
+      ],
+      "outputs": [
+        "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+        "An explicit record of disabled, zero-valued and unavailable terms"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "19b0603e9f44d648d04b0313ded2b0dd08e4fc2dffe02c85aa24d8a1258400f3"
+      },
+      "sha256": "47c4288909cf7c36319e420009a2984930c9dacc7dc0b830026362112121bb40",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md"
+      ],
+      "title": "Audit expected-free-energy terms"
+    },
     {
       "aliases": [],
       "category": "audit",
@@ -69,15 +109,43 @@
         "aii-reproduce-artifact"
       ],
       "reference_sha256": {
-        "references/deposited-matrix.md": "5646dc15dadba6394c7a0b0cd17db0a4d5b8c10e52946ce0ad331776b2e14ab9"
+        "references/deposited-matrix.md": "ccc96cf2f4122b2fac1483049ea52b0cc3c4bfa09728a48853072d693ac8aed2"
       },
-      "sha256": "edbf82d13d10e82b92c8fa72c696151fa497b6b21f9aa322ab9881e927cf0f2b",
+      "sha256": "b4ea47ae6cb098dc4c56adb1a8f2a227bf95125e13412df5d12a1233c0160d88",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/README.md",
         "https://github.com/ActiveInferenceInstitute/FieldShifter/blob/8ec2501ba25c100b8163cd53c2376c3b4da65789/RIGHTS.md",
         "https://doi.org/10.5281/zenodo.24878255"
       ],
       "title": "Audit FieldShifter’s public aggregate evidence"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Verify that a rendered figure, plotted table and specification are bound to the same trusted numerical inputs and generation manifest.",
+      "id": "aii-audit-figure-derivation",
+      "inputs": [
+        "Figure, plotted values, figure specification and build manifest",
+        "Original pinned input and declared units and axes"
+      ],
+      "keywords": [
+        "audit a figure derivation against input and output digests",
+        "audit a figure derivation"
+      ],
+      "outputs": [
+        "Verification table for input, data, figure and specification identities",
+        "An explicit numerical or interpretation check only for the quantities tested"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "0c2a2d3008d89ff560b94964a1b5d97df840df84e0573168892d84f85320e7bc"
+      },
+      "sha256": "859a9d4cd28e15e67ac144d878dd9e1817db11a13eb2d450531f94d06abf1110",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md"
+      ],
+      "title": "Audit a figure derivation"
     },
     {
       "aliases": [],
@@ -110,10 +178,10 @@
         "aii-discrete-perception"
       ],
       "reference_sha256": {
-        "references/cardference.md": "42473486c3062ddf5a726077e76fcc6af2c63f11677f7a8ef352634680203011",
+        "references/cardference.md": "cb44a926726a0c6088cc0e40dc9e41215f0e8a9bd23b12271ee58e475c41ef67",
         "references/chessference.md": "ff8822b68e03923f0fec0bea0b7786e305e4581822062f43d40082f26feab610"
       },
-      "sha256": "3654cf2182c995796ee91b701ce3672602ffcfcc552dfa8ea8de49f327b4062a",
+      "sha256": "508db059b4617e25bff6ebf2fe73ae0a578fc1af74f3f95d517e2267320dfa42",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py",
@@ -151,15 +219,43 @@
         "aii-trace-research-claim"
       ],
       "reference_sha256": {
-        "references/rdf-and-scoring.md": "e5737c9f1a4890dd63231688ebae3a8bab427ea7254e4a566d840bcc5fd794cf"
+        "references/rdf-and-scoring.md": "bdebe219422d44296137c8952bf96be71da51effe386e150c222c4f8843b5c65"
       },
-      "sha256": "9c7e088b71ef957656b067c4a433b48498ff3b9d18de36d083b058721c8ed67b",
+      "sha256": "602f8a2e6741e4969f40032ba47e6f345aeae57a96d07c26a88bb43cb78feccf",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/src/knowledge_graph/README.md",
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_hypothesis.py",
         "https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/tests/knowledge_graph/test_nanopublication.py"
       ],
       "title": "Audit a nanopublication and its evidence score"
+    },
+    {
+      "aliases": [],
+      "category": "model",
+      "description": "Check the independence baseline for a two-stream joint policy posterior by reconstructing its marginals and dependence on the declared support.",
+      "id": "aii-audit-policy-ensemble",
+      "inputs": [
+        "Normalized joint policy table, two state-label orders and the coupling convention",
+        "A matched independent comparison or zero-coupling specification"
+      ],
+      "keywords": [
+        "measure finite policy coupling against the product of marginals",
+        "audit finite policy coupling"
+      ],
+      "outputs": [
+        "Joint and marginal probabilities with a measured departure from the product of marginals",
+        "Support and independence caveats for the finite posterior"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "024bedc02daa6bc944a853d90d6a2f06f7479ca82b0c2a5e4f859bca17d103db"
+      },
+      "sha256": "e1dfd5b8c811895ba07ad2bfd211ff0e3a9bfff88b3701f96663936cb73bb009",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/policy_entanglement/blob/8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee/docs/CONCEPTS.md"
+      ],
+      "title": "Audit finite policy coupling"
     },
     {
       "aliases": [
@@ -189,9 +285,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/profile-evidence.md": "38df3dd896988b243cbd547fdd31baf0246844bee241d444d3c1279fcdc6b229"
+        "references/profile-evidence.md": "78a3946c73345cd9a5b5186b97b69e7883e65653de0461a00759003b7b485a03"
       },
-      "sha256": "e9349159409ec70dfc86cad6db3798a70f79cd61172e03b1ffab24a8e282bee8",
+      "sha256": "accda544a558824c58d4088fc6c62940222d08e009071a89b0b98871a755e6c9",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/docs/reference/architecture.md",
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/src/aii_skills/catalog.py",
@@ -199,6 +295,34 @@
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/runs.json"
       ],
       "title": "Audit route evidence coverage"
+    },
+    {
+      "aliases": [],
+      "category": "apply",
+      "description": "Trace a synthetic waypoint result through its fixture observations, chosen actions and stopping condition using local records.",
+      "id": "aii-audit-waypoint-trace",
+      "inputs": [
+        "One retained fixture lane, seed, manifest and ordered synthetic events",
+        "Expected terminal event and links from actions to consumed observations"
+      ],
+      "keywords": [
+        "audit a fixture waypoint trace for event lineage",
+        "audit a fixture waypoint trace"
+      ],
+      "outputs": [
+        "Event lineage with missing, repeated and out-of-order records identified",
+        "A claim scoped to the fixture lane and retained states"
+      ],
+      "pack": "applications",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "3cef3f1368be92a37b108ede3ca3a6fee28913091db1efa79e1b6a78609767c5"
+      },
+      "sha256": "6d68498253e271788e661f71e1388db6620cf7c139783f648c5fb9fe681eb5a6",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/active_fractal_rabbit/blob/66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2/docs/guides/quickstart.md"
+      ],
+      "title": "Audit a fixture waypoint trace"
     },
     {
       "aliases": [
@@ -236,15 +360,71 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/scaffold-and-check.md": "43e1f7feeb0e953145adb22c4598a1208f75e162ec30eb736e346da2d20a42b5"
+        "references/scaffold-and-check.md": "a97e15a68bcae3c9ef612cef886c1f803292eb7ca0809f99c5a61d2e62dec1c4"
       },
-      "sha256": "19ec93c261aeb521e008a800abaa4a9efd6804f78893f4a9828ab6d08d640bc6",
+      "sha256": "1069a916e5ab7d965ae5ee6ca8c3471ebbbba70498a0f4fa9c01b19cfd1ddf09",
       "sources": [
         "https://agentskills.io/specification",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md"
       ],
       "title": "Author a reusable Institute skill"
+    },
+    {
+      "aliases": [],
+      "category": "model",
+      "description": "Calculate the prior predictive probability of a categorical observation and test whether matching posteriors conceal a change in evidence.",
+      "id": "aii-check-bayes-normalizer",
+      "inputs": [
+        "Named states with a normalized prior",
+        "A named cue and its conditional likelihood in each state"
+      ],
+      "keywords": [
+        "compare cue probability with a Bayes normalizer",
+        "check a bayes normalizer"
+      ],
+      "outputs": [
+        "Prior predictive cue probability and a posterior over the same ordered states",
+        "An impossible-cue or prior-mismatch diagnostic"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "14cd752fd3011fb9cb16acab6bf83bedbda4469c7003dfbfa991702c10f59466"
+      },
+      "sha256": "efad46daa8e759fd65bb356499140fd7ac95dc1a8912bdbbbb3297b90e3b5ae1",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/tests/export/cascadia/smith_river_homing.geo-infer.json"
+      ],
+      "title": "Check a Bayes normalizer"
+    },
+    {
+      "aliases": [],
+      "category": "model",
+      "description": "Interpret a categorical GNN sequent verdict for the declared arithmetic using a boundary counterexample and the matching claim register.",
+      "id": "aii-check-categorical-sequent",
+      "inputs": [
+        "Pinned sequent, typed carrier, premises and conclusion",
+        "Verdict, counterexample or named theorem for the intended scope"
+      ],
+      "keywords": [
+        "check a finite categorical sequent countermodel",
+        "check a finite categorical sequent"
+      ],
+      "outputs": [
+        "Arithmetic- and model-scoped verdict with a checked witness or theorem locator",
+        "Separate dispositions for a finite instance and a claim proved for a class of models"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "33d2a95d4cbed9415e07155652034de600e63153908f9cba6fa72fcbda7746f6"
+      },
+      "sha256": "16b34b37169a4acd4b44dc9878eefbb416b9d381a923ed196e2430f029ba6ee2",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/gnn-categorical/blob/f8aa7f372328054a85ead23ae86a330e4251f191/docs/claims.md"
+      ],
+      "title": "Check a finite categorical sequent"
     },
     {
       "aliases": [],
@@ -275,9 +455,9 @@
         "aii-compare-inference"
       ],
       "reference_sha256": {
-        "references/finite-population.md": "3169c89ddbfdc9dd87e9df2b73ac9cf3e076dfa2b54ef755fb1a8e1456688285"
+        "references/finite-population.md": "d597c4729ffaf1535bc9300d6c16deccc6f3e91d129bb2457b89404658764644"
       },
-      "sha256": "04d70029d72a5e1111043050200da55e1a6d62ba71e5832889d536a6e6961364",
+      "sha256": "99c32f713db41ba8dd15209cd00ac06d51a6023a10120f397e91e624933d2c75",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/tests/test_synthesis_finite_population.py",
         "https://github.com/ActiveInferenceInstitute/FEP_Evolution/blob/d17fa377da6127a43fcd21a81638bbfe37209493/docs/reproduction/formal-synthesis-crosswalk.md",
@@ -314,9 +494,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/thermometer-mixture.md": "12268850ef640dc30cc24e75161eb02c9b1a5d48018b49c5f6132fe1e1ffd45e"
+        "references/thermometer-mixture.md": "1aaefe7430e7961ae3bd420dd7074241d520ec1095aeeba52b27d88f3f8e2e84"
       },
-      "sha256": "cccdad541e4470fb1472a756bf6c234b1892ba5e1700b25ad70f12c15a7757ad",
+      "sha256": "aa84c8c8a30746cc75d28cd7de68782d791b2d08ad3d8aa18993a0638f879286",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md"
       ],
@@ -351,9 +531,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/dot-fidelity.md": "901e041151422c0f2cb50e89dcb59c0c84927f88ba21894d6dd43dd58c274e2b"
+        "references/dot-fidelity.md": "2d1ea597f4e0d9ed67466fac4afd8c87ac35013d830cf399822b67911e83f2ac"
       },
-      "sha256": "5ae3419b12a531715552fa9c9560863232c7853c87b94e99202221644d010e96",
+      "sha256": "592f2f1e6c9b7e5232ced31f60e09eeede9e6820ba53ceb5012f6e5e4321601b",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-connector/blob/b23441bad67923ffe88e8929321f59476eff71ab/README.md"
       ],
@@ -391,9 +571,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/checker-and-findings.md": "9f1789e89611c1e073473bb26030b5978d187a3ec451dfedbd104de18ee32fe2"
+        "references/checker-and-findings.md": "0a6975157194298f6a621e2157f643e43ea16bd8bf601e99fd89fffaaebbfeb2"
       },
-      "sha256": "6fb07561cc4ace448ff7a4467a15c5550b2a0668686e39d239f60a94b597476e",
+      "sha256": "a79eda61d3acf765be0e30226f21e9b0bd9c0610d5e4985947098fd28d0b4640",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/standard.md",
         "https://github.com/ActiveInferenceInstitute/.github/blob/4c20bcb63022cff16614cc6568ce71f4a2b8f4a6/docs/reference/checker.md",
@@ -436,9 +616,9 @@
         "aii-validate-gnn"
       ],
       "reference_sha256": {
-        "references/consumer-checks.md": "9bc6becd3ddb1f3f5162fe82da224751358c1561dc7f1d6c66887f4898948949"
+        "references/consumer-checks.md": "610cd350b4a800b1decf3ee0a97c256d4f3ec3dd2d1210e05b6b04a2e87f7db7"
       },
-      "sha256": "44389e52bd12fb55149c7cf7c81eceaaecf27b1e150209fef7e31128f9568133",
+      "sha256": "103cf2a9824adfee5f3963d6da4c052e831af070645b7280dd00eeb376aeb6f6",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/downstream_adoption.md",
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/.github/gnn-pin.json",
@@ -447,6 +627,34 @@
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md"
       ],
       "title": "Check release and consumer compatibility"
+    },
+    {
+      "aliases": [],
+      "category": "model",
+      "description": "Evaluate the discrete variational free-energy identity on fixed observations and test the gap above marginal surprisal.",
+      "id": "aii-check-variational-bound",
+      "inputs": [
+        "Joint masses for the fixed observation",
+        "A normalized variational probability vector with explicit support"
+      ],
+      "keywords": [
+        "verify the variational gap identity",
+        "check a variational bound"
+      ],
+      "outputs": [
+        "Free energy, marginal surprisal, divergence and the identity residual in one log base",
+        "Support mismatch diagnostic"
+      ],
+      "pack": "core",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "2e75a24e928d42e6921f322fd91fc8122e8e331270d8bb3e5f3c8b4672a731ba"
+      },
+      "sha256": "2a3098e99317373c1c0c9954f944f3dccfb5acd9d8906133291f55c7b5944509",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md"
+      ],
+      "title": "Check a variational bound"
     },
     {
       "aliases": [
@@ -488,10 +696,10 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/first-lesson.md": "3723c27a104af015a08f5420c7cd6520d2d3f3a46193512be9bc53959f5f84e7",
+        "references/first-lesson.md": "1b14f89aa97b9a418020876abdd38b7f19bd3aff93f4a4824bc04e8f435624f8",
         "references/perception-to-action.md": "8a633469df00b4534b0bc1cdbee41d66b9d237d553ccab9aa6c328a455dc1fdb"
       },
-      "sha256": "e12d45056624eef6949ed859896c143b0be1b4d5c03955491a8f916f552828f5",
+      "sha256": "d096b99c726c8b2baca99150c4f9c5bdb3ff0d21654eb2138f60519a3942cc3f",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/docs/workflows/education.md",
         "https://github.com/ActiveInferenceInstitute/courses/blob/86eeddc24e8ce491a628be59a5ed732ede608d2e/software/docs/COURSE_CATALOG.md",
@@ -530,9 +738,10 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
-        "references/maze-generalization.md": "603c53d997c4cfaa20ab90972ab3879c96748b4a88f3571bd71c9515413eb820"
+        "references/maze-generalization.md": "603c53d997c4cfaa20ab90972ab3879c96748b4a88f3571bd71c9515413eb820",
+        "references/per-maze-claims.md": "c244965057c4333b29a9d8910c1e2ddaa38ef29a304af37370625b83b86327ea"
       },
-      "sha256": "2745e743d1e1994b7700537134ac14bcbd10798d6f93dbd39a4e0fecf8a803bb",
+      "sha256": "b27c059a6f3c222f8b5037ced6fb7c8346c85e523f2870702795655057da1722",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/citation-integrity/SKILL.md"
       ],
@@ -566,9 +775,10 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
+        "references/independent-replication.md": "316b6c35d23ce2d76b9c47d74c7f9e9b0517849e199305dd95fefda8d96a545d",
         "references/shared-run.md": "cc514c94d0b4219ad7deaf72851c98eb23a0b98487c4f222efadae59b0645357"
       },
-      "sha256": "98360742e41443adb39913799390fb4ef307fcffc42a6c9e88aa620dcc7f504e",
+      "sha256": "6b69c678c8a5a73ab926017c9e1d73523f95dab59131c7e4721ff0fc93df04f3",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/claim-provenance/SKILL.md"
       ],
@@ -602,9 +812,10 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
+        "references/partial-evaluation.md": "865b6b24609453d0341603543ac8732fe00a57d5aadf32cb2a805e21b02c4e5b",
         "references/simulation-release.md": "ffe655cbccf08acc2c8690cb82cab754351b0cba5ac3bee772a4fa1a058f7e7a"
       },
-      "sha256": "049bf22141093971be103781ad00c5569f90cff69764ebcd561b54b6337632ed",
+      "sha256": "f8d17c70944260b0c4e3e129181a51608acec2989ecca073e2e9b1aa079d1c10",
       "sources": [
         "https://github.com/docxology/CogSecSkills/blob/e0cc0cc811b9123daeced207217a461dc5d19e53/plugins/cogsec-evidence/skills/source-credibility/SKILL.md"
       ],
@@ -655,10 +866,10 @@
       ],
       "reference_sha256": {
         "references/pymdp-round-trip.md": "08f59693ed5f1a9c3a193715e009701b6f1872f0e0a85452ec1d45febf7a528a",
-        "references/rxinfer-coin-flip.md": "7db74f1a489b92b808d3faac076e63501737532873fc4fa2f43bd7161c4b7a59",
+        "references/rxinfer-coin-flip.md": "cf6356c8b72eb1b2dc666ec145b20c5ac285ed552362bec39683203f91fbc035",
         "references/transition-axes.md": "77c006fb0a16c6076bfa75bddd4d69e5a270d8bbdae60a4a2f4ac83d6a375437"
       },
-      "sha256": "f1257a8eed5ce27ffa994a022f11818912e6e9e635054df1c18ec8372cbeff4e",
+      "sha256": "d9df378f692cbc41bfead15becfcb1f1cf52ad8786196c659d100074aec1e25c",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/pymdp/blob/1c160ae37133c4002689d1334ff69696354995fd/docs-mkdocs/guides/gnn-interoperability.md",
         "https://github.com/ActiveInferenceInstitute/ActInf_RxInfer/blob/a51bae85139ba1e2a60b56de5b4e2f48da03c422/README.md",
@@ -698,9 +909,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/shaded-disc.md": "d4609003409759a414e4840681c8b8e24e27ab6e6128445a5f511b29603c055c"
+        "references/shaded-disc.md": "bd12e9195beb9228a3be0e330ece5c28205edfc51c548dcf063f9e626af18714"
       },
-      "sha256": "d50dd8d9209479f116a1d7292b8031c463913de94291093ec7337e4c085d90af",
+      "sha256": "b4c8765023253c043cde05770b63ac293c10657d4fc0fca7fc4d65b9df7f3de8",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -749,9 +960,9 @@
       ],
       "reference_sha256": {
         "references/native-trial.md": "0befddac350f3505d4789efdda61dc1171b1ae75f49d59a1661a5113ff39fe63",
-        "references/paper-policy.md": "607a8ef91b8a590104b8b06a4f01a19328db726893cd8a54ac89b2a298d1b3b4"
+        "references/paper-policy.md": "c2cbb69564a34c506a54fd575a52dff2300b1c558c6e9ff7393feeac5391e328"
       },
-      "sha256": "05e2eddc32497a1bc25a5a9e5b7747cbf682c643233be15d11e090010a93f998",
+      "sha256": "c425137eafe664e55eb568ceb8c8456b424535ba7903dbe409226b1b8eb2b905",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/courses/blob/e3876ad422df4d2c3be34d10a513cae2d5ac652a/course_development/active_inference_101/03_mathematical_frameworks/05_action/lab.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/catalog/lessons.json",
@@ -792,15 +1003,43 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/precision-fixture.md": "71e2c85af0798a02f9641e3d690a798dd95ff031fb312207f25a3edbbdb5897f"
+        "references/precision-fixture.md": "899a4a40338ae673b5a6aea93fef2db408d933d7783eaa18531357035296a236"
       },
-      "sha256": "ac2cf6bf820e76d079f537873c21f6f7148422f91af13e915c4b6a723d1baf47",
+      "sha256": "2ca4b8f8df3aa9ea5a8bcebc6fce8c855b00257d4c5b22a3ff8254574ea53941",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/docs/guides/gaussian_perception_lab.md",
         "https://github.com/ActiveInferenceInstitute/Start/blob/01c1af532416a4519daa5186b1f609bdba87f33e/specs/education/gaussian-perception.json",
         "https://github.com/ActiveInferenceInstitute/cognitive/blob/ed2259834f590634ee69590824c0e89e2423dda3/knowledge_base/cognitive/variational_free_energy.md"
       ],
       "title": "Explain Gaussian perception and precision"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Identify the claims and derived artefacts that require review after a source changes, following declared necessary dependency links.",
+      "id": "aii-index-evidence-impact",
+      "inputs": [
+        "Versioned claim IDs, dependency types and the changed IDs",
+        "Pinned claim index input and its scope"
+      ],
+      "keywords": [
+        "index evidence change impact through necessary premises",
+        "index evidence change impact"
+      ],
+      "outputs": [
+        "Changed records and necessary dependents with review paths",
+        "A separate accounting for context citations and unresolved references"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "1f4b7ed33dfafc20df75331eaad9374c1b0465de5856cb257e03af0261c0846b"
+      },
+      "sha256": "12ccdbbb0a02e587774c8517faba6dd66abede39e62370f233adc2c0bdf8dc4f",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md"
+      ],
+      "title": "Index evidence change impact"
     },
     {
       "aliases": [
@@ -835,16 +1074,44 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/connected-trace.md": "5e77cfbd3a983e7facecff747c1e015ca3365256afd2ab980f938ac9a6071c33",
+        "references/connected-trace.md": "8322a66a2fc7acbe6b2b2d1c00d75ce1ff2a3985ba723e6dfb8ab452b0cf22d0",
         "references/offline-g2p.md": "d52c6c8c65f5e25f7f25e7bdb39ea24bd3596bf7efac2140af0b0043c95288d7"
       },
-      "sha256": "fe03082b64389e152ca1add3220151abb3fcf1b7f4904cd37f73cdbe5c38cc5a",
+      "sha256": "0219cb34376a95e095ead8e2f4676b8c33cc827742d7c6325f02c565df12b84a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/design/connected_runtime.md",
         "https://github.com/ActiveInferenceInstitute/active_inference_language_model/blob/4362573bdd4f6738f06b634a0e70f180d3b8062d/docs/method/release_checklist.md"
       ],
       "title": "Inspect an active inference language-model trace"
+    },
+    {
+      "aliases": [],
+      "category": "apply",
+      "description": "Plan a bounded active-inference power simulation and verify that the reported decision rate uses the intended independent repetitions and success rule.",
+      "id": "aii-plan-policy-power-replay",
+      "inputs": [
+        "Study profile, policies, root seed, repetitions and fixed horizon",
+        "Predeclared success rule and one terminal report per repeat"
+      ],
+      "keywords": [
+        "plan a seeded policy power replay by trial denominator",
+        "plan a seeded policy power replay"
+      ],
+      "outputs": [
+        "Replay plan and policy-wise decision counts with denominators and missingness",
+        "A report of design changes that would invalidate the comparison"
+      ],
+      "pack": "applications",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "7326dd1d2c69cf64581a4ad3d3d0778ea86aeb2103797800848cca99f8f0da8b"
+      },
+      "sha256": "9464403647da962887f4439ad7de278cb6724c779e9c9c3745eb9fa7dc2534c7",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/examples/01_reference_power.py"
+      ],
+      "title": "Plan a seeded policy power replay"
     },
     {
       "aliases": [
@@ -874,15 +1141,43 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/selected-bundle.md": "21f1e6bc67826a580841c402a7a9b9d0a20295191ec22da9ae975b9642a9f74d"
+        "references/selected-bundle.md": "b42d5d0c5957ba555b676eee7df6961a649a2b16a0fb155742f98240788583fe"
       },
-      "sha256": "3c0d45635df09604e9819975c205be8b025e4286ef92731d3f98f0ef8f4e9ec9",
+      "sha256": "9489bf4f349ac8d8f4152233726b06d5b63ce98ae9d77c437cba4b479e9e1a50",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/docs/guides/installation.md",
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/catalog.py",
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/e537c6a269b7e8fa91524a5032269271c8b5a5f2/src/aii_skills/cli.py"
       ],
       "title": "Plan a repository skill bundle"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Check a prepared mathematical edition for duplicate labels, missing references, and unresolved targets before rendering.",
+      "id": "aii-preflight-mathematical-edition",
+      "inputs": [
+        "Trusted manuscript sources in edition order and the label convention",
+        "Reference index and declared scope of required labels"
+      ],
+      "keywords": [
+        "preflight a mathematical edition for statement labels",
+        "preflight a mathematical edition"
+      ],
+      "outputs": [
+        "A source-location index for statements, valid references and edition blockers",
+        "Separate record of omitted render, proof and bibliography checks"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "19a8323f661fc5679e96349819dd5a20b0302176df02a3e4e71b8d5bcff59602"
+      },
+      "sha256": "156bcd704cdc5d9e6b08f2ba75c109e22afcbdec980bd3835172880a197cd964",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-publish/blob/077b877b2be72bd6bf791c0a5f3e8071feb71d13/README.md"
+      ],
+      "title": "Preflight a mathematical edition"
     },
     {
       "aliases": [
@@ -916,9 +1211,9 @@
         "aii-validate-gnn-model-record"
       ],
       "reference_sha256": {
-        "references/two-state-admission.md": "6f2f9e692df29484473a513e4a60f57ae965b50293a277f978718b4483d04c28"
+        "references/two-state-admission.md": "951d260edb033ba9b0e86dbceb8e391f71fccc7cc1fd35af9d9945a9afcf8407"
       },
-      "sha256": "8e1d0b1a90243577f8de83f81a5dde109a2f575bd75f8e8af44c445209ca856c",
+      "sha256": "e5d9c6361b5cd432cb1b7be4d50f3d6351c9235208eab66e719675281e2a64ef",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/README.md",
         "https://github.com/ActiveInferenceInstitute/gnn-models/blob/07787fd681e856cdb6abaf07339103f81b7ae53c/README.md"
@@ -953,9 +1248,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/synthetic-check.md": "d2c6dbc290774859316b767710209373e207c46bf7668ba4b51aafb482a9e0c2"
+        "references/synthetic-check.md": "ffbd5cf947eab756e3f28f5008a6a1f00ea5f73c18876b7b8f21dee8b727356a"
       },
-      "sha256": "da15ad0ec161f61d47408134f2419ed4ee221926baac93610033f1bd14f40996",
+      "sha256": "ce085c5c86914d36ac49005f0f754ce807388541723471e61889377944119245",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/README.md",
         "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/42fc7fab55144616457e82c4e5cfa20d7a72bc00/evidence/learning-v02/fixtures.json",
@@ -992,9 +1287,9 @@
         "aii-gaussian-perception"
       ],
       "reference_sha256": {
-        "references/local-replay.md": "30be77308eb06397e24e520bccf64c0a3f197dc00aa0796523f62e77cf6c8df0"
+        "references/local-replay.md": "76d1f7f2e4295d9ee41314f6c3299fbfa71dd3ce03466b9c704e6df01a0e68e7"
       },
-      "sha256": "260daad7dfff4be2948c0b4c0e7126b6c3396f07df6cc92544b1bc71beeaafbb",
+      "sha256": "48c30f7d6d0bc19336ae7a1df2c4a0163e5c87d0993c9453d1712515249a2118",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/README.md",
         "https://github.com/ActiveInferenceInstitute/Active_Fedference/blob/9480527e5b412264bfb84281f1cca21a0defe376/examples/02_compare_aggregation_methods.py",
@@ -1036,12 +1331,12 @@
         "aii-trace-research-claim"
       ],
       "reference_sha256": {
-        "references/computeference.md": "4d7a6766c6dd4551606e43f6974aab1eab7ebc12f4e4cd72da18e6333c488372",
+        "references/computeference.md": "ea9852a584283d3cc9b77e764cce258dd18e82cea696c14c85bbc204bb429ee1",
         "references/fep-evolution.md": "e5e68736c3c5cec060a4bced1a6a6de1f41943a54566e54d108d1369829b8265",
         "references/power.md": "415b6a36a9aa378aa37e5a70c7b7b5ec9bbd5720fdd68a83207ada2ac6886ef7",
         "references/step-by-step.md": "bff0374361488f5222f8529e7858531fbb4be7e8b6acac11e2ca58b82c84ec73"
       },
-      "sha256": "eac04d59c71ed929b5ca07739c6e6625dea5a197543f0f3acd8b1f83ba42e02a",
+      "sha256": "104b41dda15183f120e5914d7a586825415643d8c7f004189d394bdce4bac676",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md",
         "https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/docs/reproducibility/numerical-parity.md",
@@ -1079,9 +1374,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/structural-deliveries.md": "10eb76de3b733c2404831851d4868005adb5b15329115d3edcfa06883b279851"
+        "references/structural-deliveries.md": "fdb9b55f457be5b408be9a64f90d2875c8545778bd8a1522b8b379c68e7330ca"
       },
-      "sha256": "445dcabbcabf01265d9b5ff0763b0bc69bc5ad02fa39da5a04d2150cb7d0690f",
+      "sha256": "21197f37be8d31e9b24eb73082677ef662025ee99566988a066466075aeb85da",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md",
         "https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/README.md"
@@ -1119,10 +1414,10 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/analytic-posterior.md": "e9f398151afd0ead3a3144f8cbf3f6c79ecadf76ad668a93fbb149f70168a243",
+        "references/analytic-posterior.md": "4b633fda1ca3305510573eaf18fceaffa568a9ad2f0f4903a722c8a9acbb31c9",
         "references/released-wheel.md": "b63b7526d14867fadd7e9b96c969775300ec648126cc2947eba55d8c83d6d067"
       },
-      "sha256": "d2e73accbcb1ea503de69c0e136dfc51da8822480505f988d89c7f411ba917c3",
+      "sha256": "49b7081566b2af651b1f9675c58abb96cb0bf6a734893cd9bdd576a157a006f7",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/README.md",
         "https://github.com/ActiveInferenceInstitute/active-computeference/blob/9d9b017c8b035f0936f1922228960639e1ae249a/docs/tutorials/first-model.md",
@@ -1159,9 +1454,9 @@
         "aii-discrete-perception"
       ],
       "reference_sha256": {
-        "references/seeded-notebook.md": "9c40363af548a22cbd4cb0c1a4990274a09439278a0883227ff54848354f27ab"
+        "references/seeded-notebook.md": "2d8438c61059c243287bb28913b725fa5c06d190934aad6cd73f039378bb3ef1"
       },
-      "sha256": "159d5d93924acc621c8c9801094f2c721fab058995c5101b61ebeb5464e9d802",
+      "sha256": "6daeec922e080dae5bf56f6a4fde94c3e2240302fa1b9b9e376635eeaf117d3b",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
         "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb",
@@ -1204,9 +1499,9 @@
         "aii-discrete-perception"
       ],
       "reference_sha256": {
-        "references/h3-and-act.md": "6946230ee4c56c8707960d439ac526fd9416406983700136dade638d7aafe935"
+        "references/h3-and-act.md": "6c15b2904a7712db9f8a1c56f9088a771530789421d8c19473008211f0b1b8e2"
       },
-      "sha256": "d175b6430023636bc6d7d866c2373eef30a3057326b1b9fcda17ba2388132fbe",
+      "sha256": "4e6aaf76bcd542b57e1fb8205264040535da00c8cc2252fc4b79f89d2b697004",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-INTRA/docs/getting_started/first_analysis.md",
         "https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/GEO-INFER-ACT/SKILL.md",
@@ -1245,9 +1540,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/upstream-receipts.md": "37e74380d92bb5307eef209ff9b9ab36c182094660163e061dbdf3b593d12b42"
+        "references/upstream-receipts.md": "de5bf9c1b622fb4c72a27e547ed3164a2a3fd928863a1a7f39a11122b55cc622"
       },
-      "sha256": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
+      "sha256": "32c6df6fe686541b12a21a23ff375b9b838daff103e75455f071baca21e0ed67",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Skillference/blob/8d43314db5930f038a5e6cce377ec5884559c514/docs/guides/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/fep_formal/blob/2c013aaf8797791644d837c5d8396e446cf7b529/ISA.md",
@@ -1288,9 +1583,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/standalone-validation.md": "16bcd0d832c9b9dd824cde0ace0d253c564e1b35ddd865c9bd378e4f71eaf88b"
+        "references/standalone-validation.md": "c9d55ce5382c6748446a97ea867304efae1d798aad744e072ed69d4121ef3390"
       },
-      "sha256": "ab4cbaf6dc80c89816df496d029748ee17c0994b79b445438e17b18af6e2f55d",
+      "sha256": "a42d52d955a46c034d47f1260768f06e2e76358669ca701dde90ba4a8d85e12a",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/quickstart.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/gnn_syntax.md",
@@ -1335,15 +1630,73 @@
         "aii-validate-gnn"
       ],
       "reference_sha256": {
-        "references/installed-reader.md": "d257d8afc107c1f52a01b4fdf34bea345d9e6ba413ec01f4b29bcb319c38662d"
+        "references/installed-reader.md": "aee4d5e117256c946edb4143a6a32b21a4ea7d2a3fcf9bbd96230b7eda743184"
       },
-      "sha256": "2fc7b615ac243ac0533e3690dbbebad911539a998e1783e0eaa77a64b00a4aa9",
+      "sha256": "fafa93973730ec8a965b75c678694db3375bf385f84c1d0a881746d2de389927",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/development/interop_api.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/f6e09960b6ff855437989a323b17f25b74f4d0d9/examples/model_records/README.md",
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/pull/592"
       ],
       "title": "Validate a GNN model record"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Verify that public source pins resolve to the exact byte digests declared for an auditable claim, with local immutable Git objects.",
+      "id": "aii-verify-pinned-sources",
+      "inputs": [
+        "Claim-to-source map with repository identity, full commit, path and SHA-256",
+        "Local Git object stores that contain the public commits"
+      ],
+      "keywords": [
+        "verify pinned claim sources against Git object bytes",
+        "verify pinned claim sources"
+      ],
+      "outputs": [
+        "Per-source object resolution and digest disposition",
+        "An unresolved mapping list for missing objects or mismatches"
+      ],
+      "pack": "research-audit",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "de40497634c05519e008383c39127145b3943a1417b6eaf78b552934911c150b"
+      },
+      "sha256": "6c05934dc33ff6c560ffd4a5892eb07e9fbe4a444c5eb0e1fc6062a6c70f3f94",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md"
+      ],
+      "title": "Verify pinned claim sources"
+    },
+    {
+      "aliases": [],
+      "category": "audit",
+      "description": "Verify that a public version DOI resolves to one identified release whose archived file bytes match its manifest.",
+      "id": "aii-verify-version-doi",
+      "inputs": [
+        "Exact intended release version, revision and expected asset inventory",
+        "Public DOI landing record and read-only access to archived files"
+      ],
+      "keywords": [
+        "verify a version DOI against a published artifact manifest",
+        "verify a release version doi"
+      ],
+      "outputs": [
+        "Version DOI, concept DOI when available, record ID, metadata match and file-digest comparison",
+        "A disposition for reserved, mismatched or unverifiable records"
+      ],
+      "pack": "cogsec-evidence",
+      "prerequisites": [],
+      "reference_sha256": {
+        "references/worked-case.md": "525d3247c4e050ef4f03d87e8fe03d31e1852771b5f8441a6c0e715bffc8d9c5"
+      },
+      "sha256": "4d535f6f5e894da704f36bf41af16a5bde85c25151a7a4ecf60e0af380b82f36",
+      "sources": [
+        "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/761c730cfb47d6cc0b775033f49716ba019447a8/docs/reference/release.md",
+        "https://zenodo.org/help/versioning",
+        "https://help.zenodo.org/docs/deposit/about-records/"
+      ],
+      "title": "Verify a release version DOI"
     }
   ]
 }
