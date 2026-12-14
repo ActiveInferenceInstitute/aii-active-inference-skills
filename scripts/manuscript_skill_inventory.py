@@ -57,13 +57,24 @@ def skill_inventory(skills: list[dict], profiles: list[dict], runs: list[dict]) 
     return [row(skill) for skill in sorted(skills, key=lambda skill: skill["id"])]
 
 
+def pack_groups(rows: list[dict]) -> list[tuple[str, str, list[dict]]]:
+    """Keep familiar packs first and include every other populated pack."""
+    members: defaultdict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        members[row["pack"]].append(row)
+    return [
+        (key, PACKS.get(key, key.replace("-", " ").capitalize()), members[key])
+        for key in (*PACKS, *sorted(members.keys() - PACKS.keys()))
+        if key in members
+    ]
+
+
 def pack_matrix(inventory: list[dict]) -> str:
     lines = [
         "| Pack | Skills | References | Skills with checks | Checks |",
         "|:---|---:|---:|---:|---:|",
     ]
-    for key, label in PACKS.items():
-        rows = [row for row in inventory if row["pack"] == key]
+    for _, label, rows in pack_groups(inventory):
         references = sum(len(row["references"]) for row in rows)
         checked = sum(bool(row["checks"]) for row in rows)
         checks = sum(len(row["checks"]) for row in rows)
@@ -78,11 +89,9 @@ def markdown_text(value: str) -> str:
 def inventory_markdown(inventory: list[dict]) -> str:
     """Show the same fields per skill in a page-breakable layout for PDF and HTML."""
     groups = []
-    for key, label in PACKS.items():
+    for _, label, rows in pack_groups(inventory):
         cards = [f"## {label}"]
-        for row in inventory:
-            if row["pack"] != key:
-                continue
+        for row in rows:
             prerequisites = ", ".join(row["prerequisites"]) or "None from this library"
             counts = Counter(run["status"] for run in row["checks"])
             verdicts = [f"{counts[state]} {state}" for state in OUTCOMES if counts[state]]
