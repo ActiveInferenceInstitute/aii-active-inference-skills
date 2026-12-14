@@ -74,7 +74,7 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "19b0603e9f44d648d04b0313ded2b0dd08e4fc2dffe02c85aa24d8a1258400f3"
+        "references/worked-case.md": "6ee24ce608a51a55cfc216273e7f5133b9e86ae0827bd612b3aa06d89473fbc7"
       },
       "sha256": "47c4288909cf7c36319e420009a2984930c9dacc7dc0b830026362112121bb40",
       "sources": [
@@ -139,7 +139,7 @@
       "pack": "research-audit",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "0c2a2d3008d89ff560b94964a1b5d97df840df84e0573168892d84f85320e7bc"
+        "references/worked-case.md": "5c38530b79eae276fc9586a85f2fbdc07d560f2093a48c4543b08e7ce5cb03d6"
       },
       "sha256": "859a9d4cd28e15e67ac144d878dd9e1817db11a13eb2d450531f94d06abf1110",
       "sources": [
@@ -249,7 +249,7 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "024bedc02daa6bc944a853d90d6a2f06f7479ca82b0c2a5e4f859bca17d103db"
+        "references/worked-case.md": "bf04b47fe6adb035e2a92b64c2fe56420cad9f663c6489d0699270e5dc0f059b"
       },
       "sha256": "e1dfd5b8c811895ba07ad2bfd211ff0e3a9bfff88b3701f96663936cb73bb009",
       "sources": [
@@ -1688,7 +1688,7 @@
       "pack": "cogsec-evidence",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "525d3247c4e050ef4f03d87e8fe03d31e1852771b5f8441a6c0e715bffc8d9c5"
+        "references/worked-case.md": "7f1095fc5eb6df7a4719494dedb331f6121193120b28395cf98471a224b69d3f"
       },
       "sha256": "4d535f6f5e894da704f36bf41af16a5bde85c25151a7a4ecf60e0af380b82f36",
       "sources": [

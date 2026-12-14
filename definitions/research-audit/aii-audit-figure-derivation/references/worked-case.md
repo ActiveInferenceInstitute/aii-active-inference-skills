@@ -10,7 +10,9 @@ Replace the plotted values while leaving the figure untouched. A digest check of
 >>> declared = {name: sha256(blob).hexdigest() for name, blob in original.items()}
 >>> def mismatches(files):
 ...     actual = {name: sha256(blob).hexdigest() for name, blob in files.items()}
-...     return sorted(name for name in declared.keys() | actual.keys() if declared.get(name) != actual.get(name))
+...     return sorted(
+...         name for name in declared.keys() | actual.keys() if declared.get(name) != actual.get(name)
+...     )
 >>> mismatches(original)
 []
 >>> mismatches({**original, "table": b"x,y\n1,3\n"})

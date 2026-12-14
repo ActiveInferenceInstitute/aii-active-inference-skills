@@ -6,8 +6,19 @@ A concept identifier or an unpublished record fails even when the title and atta
 
 ```pycon
 >>> def verified(identifier, record, digest):
-...     return identifier == record["version_id"] and record["published"] and record["version"] == "4.0" and record["digest"] == digest
->>> record = {"version_id": "version-record", "concept_id": "concept-record", "published": True, "version": "4.0", "digest": "fixture-digest"}
+...     return (
+...         identifier == record["version_id"]
+...         and record["published"]
+...         and record["version"] == "4.0"
+...         and record["digest"] == digest
+...     )
+>>> record = {
+...     "version_id": "version-record",
+...     "concept_id": "concept-record",
+...     "published": True,
+...     "version": "4.0",
+...     "digest": "fixture-digest",
+... }
 >>> verified("version-record", record, "fixture-digest")
 True
 >>> verified("concept-record", record, "fixture-digest")

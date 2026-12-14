@@ -9,7 +9,11 @@ An analysis that compares marginal probabilities alone misses the change. The ma
 >>> def residual(table):
 ...     rows = [sum(row) for row in table]
 ...     cols = [sum(col) for col in zip(*table, strict=True)]
-...     return rows, cols, max(abs(table[i][j] - p * q) for i, p in enumerate(rows) for j, q in enumerate(cols))
+...     return (
+...         rows,
+...         cols,
+...         max(abs(table[i][j] - p * q) for i, p in enumerate(rows) for j, q in enumerate(cols)),
+...     )
 >>> independent = ((Q(1, 4), Q(1, 4)),) * 2
 >>> associated = ((Q(9, 20), Q(1, 20)), (Q(1, 20), Q(9, 20)))
 >>> a, b = residual(independent), residual(associated)
