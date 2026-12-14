@@ -22,7 +22,8 @@ from aii_skills.export import (
     _reject_symlinks,
     export_skills,
 )
-from aii_skills.host_evidence import declaration, guide_rows, pin_preview
+from aii_skills.host_evidence import declaration, pin_preview
+from aii_skills.host_guides import guide_rows
 from aii_skills.intake import validate_sources
 
 _SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
@@ -272,6 +273,8 @@ def _review_patch(
                     destination.chmod(0o755)
     patch = _git(
         scratch,
+        "-c",
+        "core.autocrlf=false",
         "diff",
         "--no-index",
         "--binary",
@@ -418,22 +421,28 @@ def plan_refresh(
                 },
             )
         status = "absent"
+        guide_review = None
         if (host / guide_path).exists(follow_symlinks=False):
             before[guide_path] = _read_base(host, guide_path, tracked)
-            status, rows = guide_rows(
+            status, rows, guide_review = guide_rows(
                 before[guide_path],
                 bundle,
                 receipt.get("selection", receipt),
                 selection,
                 before,
                 after,
+                (old_commit, catalog_commit),
             )
-            after[guide_path] = _updated_guide(
-                rows,
-                old_commit,
-                catalog_commit,
-                f"{relative.name}/" if private else "",
-                added,
+            after[guide_path] = (
+                rows
+                if guide_review is not None
+                else _updated_guide(
+                    rows,
+                    old_commit,
+                    catalog_commit,
+                    f"{relative.name}/" if private else "",
+                    added,
+                )
             )
         changed, patch = _review_patch(scratch, host, before, after)
     return {
@@ -445,6 +454,7 @@ def plan_refresh(
         "changed_paths": changed,
         "host_pins": pins,
         "reader_rows": status,
+        **({"reader_guide_review": {"path": guide_path, **guide_review}} if guide_review else {}),
     }, patch
 
 
