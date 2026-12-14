@@ -328,6 +328,7 @@ def pinned_fixture(tmp_path):
 
 def test_reviewed_host_pins(tmp_path):
     catalog, host, root, receipt, _config, validator = pinned_fixture(tmp_path)
+    validator.chmod(0o755)
     head = commit(host)
     old = digest(receipt)
     (host / "notes.md").write_text("Local note")
@@ -337,6 +338,8 @@ def test_reviewed_host_pins(tmp_path):
     assert old == pair["previous"] == digest(receipt) and old != pair["candidate"]
     assert "check.py" in report["changed_paths"] and pair["candidate"] not in validator.read_text()
     git(host, "apply", "--index", "-p2", "-", patch=patch)
+    assert b"100755" in patch
+    assert validator.stat().st_mode & 0o111
     assert digest(receipt) == pair["candidate"] and digest(receipt) in validator.read_text()
     assert digest(root / ".aii-skills-install.json") in validator.read_text()
     assert (host / "notes.md").read_text() == "Local note"

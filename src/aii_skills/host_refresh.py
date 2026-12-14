@@ -72,14 +72,18 @@ def _bundle_path(value: str) -> PurePosixPath:
     return path
 
 
-def _tracked_files(host: Path, prefixes: set[str]) -> dict[str, bytes]:
+def _tracked_files(
+    host: Path, prefixes: set[str], *, allow_executable: bool = False
+) -> dict[str, bytes]:
     records = _git(
         host, "--literal-pathspecs", "ls-tree", "-r", "-z", "HEAD", "--", *sorted(prefixes)
     )
     tracked = {}
     for record in records.rstrip(b"\0").split(b"\0"):
         header, _, path = record.partition(b"\t")
-        if header.startswith(b"100644 blob "):
+        if header.startswith(b"100644 blob ") or (
+            allow_executable and header.startswith(b"100755 blob ")
+        ):
             tracked[os.fsdecode(path)] = header.split()[-1]
     return tracked
 
@@ -264,6 +268,8 @@ def _review_patch(
                 destination = scratch / name / path
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_bytes(files[path])
+                if path in before and (host / path).stat().st_mode & 0o100:
+                    destination.chmod(0o755)
     patch = _git(
         scratch,
         "diff",
@@ -335,7 +341,7 @@ def plan_refresh(
             receipt_path,
         }:
             raise ValueError("Declare a separate host validation file outside the payload")
-        tracked.update(_tracked_files(host, {str(validator)}))
+        tracked.update(_tracked_files(host, {str(validator)}, allow_executable=True))
     prior_receipt = _read_base(host, receipt_path, tracked)
     manifest = _read_base(host, manifest_path, tracked)
     receipt = _read_json(host / receipt_path)
