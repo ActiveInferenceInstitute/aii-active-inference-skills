@@ -7,6 +7,7 @@ abstract starts on physical page 5. Template still supplies PDF bookmarks and
 HTML navigation.
 
 ```latex
+\usepackage[left=12mm,right=12mm,top=18mm,bottom=18mm]{geometry}
 % The native frontmatter writer emits the ToC command after processing this preamble.
 \AtBeginDocument{\expandafter\let\csname tableofcontents\endcsname\relax}
 % Keep displayed page numbers aligned with physical pages after the title page.
