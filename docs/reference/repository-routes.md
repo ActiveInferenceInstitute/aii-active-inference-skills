@@ -544,6 +544,30 @@ Fit a coin-flip model in Julia and check the resulting Beta posterior against co
 
 ## Apply active inference
 
+<a id="route-aii-publish-source-preflight"></a>
+
+### aii-publish-source-preflight
+
+Run aii-publish --check --require-labels against the trusted finite Markdown example. **Expected output** — Inspect the JSON navigation index for the source labels, statement numbering and link targets before rendering an edition.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned aii-publish checkout with uv, Python 3.11 or later, and Pandoc, Trusted Markdown sources in reading order.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-publish/blob/077b877b2be72bd6bf791c0a5f3e8071feb71d13/README.md)
+
+<a id="route-aii-visualize-verified-figure"></a>
+
+### aii-visualize-verified-figure
+
+Render and verify the variational-bound report from examples/bound.json and examples/bound.csv in a fresh directory. **Expected output** — Compare the report with the retained inputs. Check the manifest digests, row and mark counts, focus row, and keyboard access to the numerical table.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md), [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned aii-visualize checkout with uv and Python 3.11 or later, A fresh report directory and a browser to inspect the HTML.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md)
+
 <a id="route-ailm-connected-trace"></a>
 
 ### ailm-connected-trace
@@ -796,6 +820,30 @@ Choose the offline report input format and identify the files and provenance pre
 - **Requirements** — Browser or Git checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/docs/usage.md)
 
+<a id="route-repo-1495644982"></a>
+
+### aii-publish
+
+Follow a labelled mathematical statement from its authored source to an edition index. **Expected output** — Identify the stable source label and compare it with the number assigned in the edition.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or the pinned aii-publish checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-publish/blob/077b877b2be72bd6bf791c0a5f3e8071feb71d13/README.md)
+
+<a id="route-repo-1495645083"></a>
+
+### aii-visualize
+
+Read the variational-bound example and identify the data, figure specification, and generated files. **Expected output** — Locate the source CSV and its declared digest, the focus row, and the figures and tables for review.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-reproduce-artifact](../../src/aii_skills/data/skills/aii-reproduce-artifact/SKILL.md), [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or the pinned aii-visualize checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md)
+
 <a id="route-repo-401134882"></a>
 
 ### ants
@@ -845,6 +893,18 @@ Locate a GNN interoperability example and identify its spatial resolution and mo
 - [Pinned source](https://github.com/ActiveInferenceInstitute/GEO_INFER/blob/c105c88f22e72c63eaaf9d9a08befb03a2064151/docs/guides/gnn-interoperability.md)
 
 ## Research and audit
+
+<a id="route-aii-config-pinned-source-profile"></a>
+
+### aii-config-pinned-source-profile
+
+Check examples/energies.json, then verify its source references against the pinned local Git objects. **Expected output** — Inspect the verified source blobs, statement anchors and unresolved ontology terms. Retain the pinned revisions used by the check.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned aii-config checkout with uv and Python 3.11 or later, Local Git checkouts containing the revisions listed for the ontology, FEP Formal, GNN, and gnn-viz.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md)
 
 <a id="route-gnn-orchestrate-structural-trace"></a>
 
@@ -930,6 +990,18 @@ Read the structural trace format and identify the provenance fields retained for
 - **Requirements** — Browser or Git checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md)
 
+<a id="route-repo-1495649385"></a>
+
+### aii-config
+
+Trace a statement in the bundled profile to its work, source pin, and declared assumptions. **Expected output** — Identify the work, statement identifier, and pinned source revision, and distinguish unresolved term mappings.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or the pinned aii-config checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md)
+
 <a id="route-repo-343477486"></a>
 
 ### Active\_Inference\_Ontology
@@ -980,6 +1052,18 @@ Check a named task profile's scoped run bindings and recompute qualification. **
 
 ## Maintain the ecosystem
 
+<a id="route-aii-software-offline-inventory"></a>
+
+### aii-software-offline-inventory
+
+Run aii-software scan --files with examples/catalog.json and examples/toy to inspect the offline dependency comparison. **Expected output** — Check the scanned file and record counts, the range and exact-pin interpretations, and the proposal candidate from the simulated catalog.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned aii-software checkout with Git, uv, and Python 3.11 or later, The bundled toy inputs and simulated release catalog.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-software/blob/94d3c33cd2119229b9a470f83c881aded157ff5c/README.md)
+
 <a id="route-repo-1263332613"></a>
 
 ### institute\_website
@@ -1003,6 +1087,18 @@ Locate the relevant operating procedure for a Working Group contribution. **Expe
 - **Evidence** — Reference only.
 - **Requirements** — Browser or Git checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/Working_Groups/blob/5672c5f698e2a1e33cf6ca14c8ea64fcdc77f374/docs/governance/operating_procedures.md)
+
+<a id="route-repo-1495645159"></a>
+
+### aii-software
+
+Distinguish a recorded dependency constraint from a candidate in a curated release catalog. **Expected output** — Locate a recorded constraint, its source path, and the catalog comparison that informs review.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-check-release-compatibility](../../src/aii_skills/data/skills/aii-check-release-compatibility/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or the pinned aii-software checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-software/blob/94d3c33cd2119229b9a470f83c881aded157ff5c/README.md)
 
 <a id="route-repo-562914273"></a>
 

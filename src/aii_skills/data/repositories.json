@@ -409,6 +409,25 @@
       ]
     },
     {
+      "name": "ActiveInferenceInstitute/aii-config",
+      "id": 1495649385,
+      "default_branch": "main",
+      "revision": "ddd4deff759261422808647a03f7a43c109ec025",
+      "status": "active",
+      "category": "audit",
+      "description": "Source-pinned profiles linking scientific statements, assumptions, and manuscript inputs.",
+      "task": "Trace a statement in the bundled profile to its work, source pin, and declared assumptions.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-config checkout"
+      ],
+      "expected": "Identify the work, statement identifier, and pinned source revision, and distinguish unresolved term mappings.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
       "name": "ActiveInferenceInstitute/aii-org",
       "id": 1184581029,
       "default_branch": "main",
@@ -425,6 +444,64 @@
       "qualification": "reference",
       "skills": [
         "aii-choose-learning-path"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/aii-publish",
+      "id": 1495644982,
+      "default_branch": "main",
+      "revision": "077b877b2be72bd6bf791c0a5f3e8071feb71d13",
+      "status": "active",
+      "category": "apply",
+      "description": "Statement numbering, reference preflight, and edition output for ordered manuscript sources.",
+      "task": "Follow a labelled mathematical statement from its authored source to an edition index.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-publish checkout"
+      ],
+      "expected": "Identify the stable source label and compare it with the number assigned in the edition.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/aii-software",
+      "id": 1495645159,
+      "default_branch": "main",
+      "revision": "94d3c33cd2119229b9a470f83c881aded157ff5c",
+      "status": "active",
+      "category": "maintain",
+      "description": "Offline dependency inventories and reviewable Python pin proposals.",
+      "task": "Distinguish a recorded dependency constraint from a candidate in a curated release catalog.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-software checkout"
+      ],
+      "expected": "Locate a recorded constraint, its source path, and the catalog comparison that informs review.",
+      "qualification": "reference",
+      "skills": [
+        "aii-check-release-compatibility"
+      ]
+    },
+    {
+      "name": "ActiveInferenceInstitute/aii-visualize",
+      "id": 1495645083,
+      "default_branch": "main",
+      "revision": "ca218e3a2160955c3c9bd07b132f4b7ac8453231",
+      "status": "active",
+      "category": "apply",
+      "description": "Offline SVG and accessible HTML reports from digest-pinned numerical inputs.",
+      "task": "Read the variational-bound example and identify the data, figure specification, and generated files.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-visualize checkout"
+      ],
+      "expected": "Locate the source CSV and its declared digest, the focus row, and the figures and tables for review.",
+      "qualification": "reference",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-trace-research-claim"
       ]
     },
     {
