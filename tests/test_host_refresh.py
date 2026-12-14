@@ -302,3 +302,137 @@ def test_patch_conflicts_and_publication_failure_are_recoverable(tmp_path, monke
         _publish_patch(destination, b"unexpected", (host,))
     assert destination.read_bytes() == patch
     assert git(host, "diff", "--cached") == b""
+
+
+def pinned_fixture(tmp_path):
+    catalog, host, root, receipt, _guide, _slug, _ = fixture(tmp_path, "wrapped")
+    validator = host / "check.py"
+    validator.write_text(
+        f'SELECTION_SHA256 = "{digest(receipt)}"\n'
+        f'INSTALL_SHA256 = "{digest(root / ".aii-skills-install.json")}"\n'
+        'raise RuntimeError("The planner must never execute this program.")\n'
+    )
+    config = root / "refresh-pins.json"
+    write_json(
+        config,
+        {
+            "schema": "aii-host-pins/v1",
+            "path": "check.py",
+            "format": "python-constants",
+            "fields": {"manifest": "INSTALL_SHA256", "receipt": "SELECTION_SHA256"},
+            "command": ["python", "check.py"],
+        },
+    )
+    return catalog, host, root, receipt, config, validator
+
+
+def test_reviewed_host_pins(tmp_path):
+    catalog, host, root, receipt, _config, validator = pinned_fixture(tmp_path)
+    head = commit(host)
+    old = digest(receipt)
+    (host / "notes.md").write_text("Local note")
+    report, patch = plan(catalog, host, root, head)
+    assert report["host_pins"]["command"] == ["python", "check.py"]
+    pair = report["host_pins"]["pins"]["receipt"]
+    assert old == pair["previous"] == digest(receipt) and old != pair["candidate"]
+    assert "check.py" in report["changed_paths"] and pair["candidate"] not in validator.read_text()
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    assert digest(receipt) == pair["candidate"] and digest(receipt) in validator.read_text()
+    assert digest(root / ".aii-skills-install.json") in validator.read_text()
+    assert (host / "notes.md").read_text() == "Local note"
+    _, patch = plan(catalog, host, root, commit(host))
+    assert not patch
+
+
+def test_stale_or_undeclared_pin(tmp_path):
+    catalog, host, root, receipt, config, validator = pinned_fixture(tmp_path)
+    validator.write_text(validator.read_text().replace(digest(receipt), "0" * 64))
+    with pytest.raises(ValueError, match="stale"):
+        plan(catalog, host, root, commit(host))
+    config.unlink()
+    report, _ = plan(catalog, host, root, commit(host))
+    assert report["host_pins"] == {"status": "undeclared"}
+    assert "check.py" not in report["changed_paths"]
+
+
+@pytest.mark.parametrize("edited", [False, True])
+def test_keep_reader_evidence_consistent(tmp_path, edited):
+    catalog, host, root, receipt, guide, slug, _ = fixture(tmp_path, "wrapped")
+    data = read_json(receipt)
+    selection = data["selection"]
+    first, second = selection["routes"]
+    first.update(qualification="reference", run_ids=[])
+    write_json(receipt, data)
+    lines = ["| Skill | Observable output | Role |", "| --- | --- | --- |"]
+    for name in sorted(data["selected_ids"]):
+        skill = (root / name / "SKILL.md").read_text()
+        title = next(line[2:] for line in skill.splitlines() if line.startswith("# "))
+        output = skill.split("## Expected outputs\n\n- ")[1].splitlines()[0]
+        role = "Task skill" if name in selection["direct_skills"] else "Prerequisite"
+        lines.append(f"| [{title}]({name}/SKILL.md) | {output} | {role} |")
+    old = f"- [{first['route_id']}]({first['url']}) uses `local`. Catalogue status `reference`. Documentary route."
+    if edited:
+        old += " Local annotation."
+    unchanged = f"- [{second['route_id']}]({second['url']}) uses `unspecified runtime`. Catalogue status `reference`. Documentary route."
+    guide.write_text(
+        guide.read_text()
+        + "\n"
+        + "\n".join(lines)
+        + "\n\n## Choose a workflow\n\n"
+        + old
+        + "\n"
+        + unchanged
+        + "\n\n## Local details\n\nHost prose.\n"
+    )
+    prior = guide.read_text()
+    report, patch = plan(catalog, host, root, commit(host))
+    assert guide.read_text() == prior
+    assert report["reader_rows"] == ("review-format" if edited else "updated")
+    local = (root / slug / "README.md").read_bytes()
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    assert (root / slug / "README.md").read_bytes() == local
+    actual = guide.read_text()
+    assert actual.endswith(unchanged + "\n\n## Local details\n\nHost prose.\n")
+    if edited:
+        assert old in actual
+    else:
+        assert old not in actual
+        assert "Catalogue status `pass`. Recorded run IDs `card-replay`." in actual
+        second_report, diff = plan(catalog, host, root, commit(host))
+        assert second_report["reader_rows"] == "unchanged" and not diff
+
+
+def test_json_host_preserves_layout_and_rejects_ambiguity(tmp_path):
+    catalog, host, root, receipt, config, validator = pinned_fixture(tmp_path)
+    declaration = read_json(config)
+    declaration.update(format="json-fields", fields={"receipt": "digest"})
+    write_json(config, declaration)
+    prior = '{"digest" : "' + digest(receipt) + '", "note": "keep"}\r\n'
+    validator.write_bytes(prior.encode())
+    report, patch = plan(catalog, host, root, commit(host))
+    assert report["host_pins"]["status"] == "review"
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    assert (
+        validator.read_bytes()
+        == prior.replace(
+            report["host_pins"]["pins"]["receipt"]["previous"], digest(receipt)
+        ).encode()
+    )
+    validator.write_text('{"digest":"old","digest":"' + digest(receipt) + '"}')
+    with pytest.raises(ValueError, match="Duplicate"):
+        plan(catalog, host, root, commit(host))
+
+
+@pytest.mark.parametrize("path", ["../check.py", "skills/README.md", ".git/config", "untracked"])
+def test_host_pin_is_a_separate_tracked_host_file(tmp_path, path):
+    catalog, host, root, _receipt, config, _validator = pinned_fixture(tmp_path)
+    write_json(config, {**read_json(config), "path": path})
+    with pytest.raises(ValueError, match="bundle path|separate host|tracked regular"):
+        plan(catalog, host, root, commit(host))
+
+
+def test_reject_reassigned_python_pin(tmp_path):
+    catalog, host, root, _receipt, _config, validator = pinned_fixture(tmp_path)
+    validator.write_text(validator.read_text() + 'SELECTION_SHA256: str = "override"\n')
+    with pytest.raises(ValueError, match="stale|Ambiguous"):
+        plan(catalog, host, root, commit(host))

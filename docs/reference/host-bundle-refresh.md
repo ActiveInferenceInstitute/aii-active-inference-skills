@@ -34,3 +34,33 @@ Run the host’s native checks before proposing the change. Review the skill fil
 The planner stops at a missing or edited managed file, a changed host guide, an unexpected file inside a managed skill, an existing exporter transaction, a staged bundle edit, or a collision with a newly selected skill ID. Resolve the specific conflict in the host’s normal review workflow and rerun the preview from the resulting commit. Review any removal of a previously selected skill separately.
 
 A failed planning run leaves the checkout untouched. If the host changes between planning and staging, regenerate the patch from the newly reviewed base. The planner checks the Git patch against its worktree and index before saving it. Use the host’s normal Git recovery procedure if staging itself is interrupted.
+
+## Review workflow evidence in the reader guide
+
+Check `reader_rows` alongside the patch. The planner matches the skill table and the **Choose a workflow** list against the prior payload and selection. When both match, it derives titles, the first expected output, roles, URLs, runtime, qualification and recorded runs from the new export. A route can change from a documentary reference to a checked run while a second route stays documentary.
+
+- `updated` or `unchanged` means the two generated sections were recognized. Review the changed rows against the new receipt.
+- `review-format` leaves these rows for a maintainer to reconcile. Check any locally edited evidence text before merging. Existing source revision links and additional procedure links can still change.
+- `absent` means there is no reader guide. `explicit-selection` means the selection has no repository route table.
+
+Host-authored paragraphs and separately inventoried local guides remain with the host.
+
+## Declare host-owned digest pins
+
+If a native audit pins the manifest or selection receipt, commit a reviewed `refresh-pins.json` beside the bundle reader guide before previewing. For example, a repository with a public `skills/README.md` can add `skills/refresh-pins.json` with the following content.
+
+```json
+{
+  "schema": "aii-host-pins/v1",
+  "path": "tools/audit_folder_docs.py",
+  "format": "python-constants",
+  "fields": {"manifest": "INSTALL_SHA256", "receipt": "SELECTION_SHA256"},
+  "command": ["python", "tools/audit_folder_docs.py"]
+}
+```
+
+The path identifies one tracked regular file from the repository root, outside the payload. Declare either or both fields. Choose `python-constants` for unique top-level literal assignments or `json-fields` for unique top-level string entries. Use plain identifiers and lowercase SHA-256 hex strings. Unsupported syntax, stale digests, duplicate keys and local edits to the validator stop planning.
+
+Inspect each `host_pins.pins` pair. The previous digest must match the actual tracked bytes. The candidate reflects the exact proposed manifest or receipt. Status `review` includes the literal replacements in the patch. Status `unchanged` needs no pin change. Status `undeclared` means the planner has no authority to change a validator.
+
+The command is display-only. Read the native audit and review its command before running it in the staged host. Compare the staged changes, rerun the native audit and check that a modified portable file still fails in a disposable fixture. The planner never imports or executes host code.
