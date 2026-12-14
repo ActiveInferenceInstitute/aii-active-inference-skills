@@ -1,5 +1,7 @@
 # Recorded evidence and replay guides
 
+[Try four controlled comparisons](controls/README.md) to check sequential learning, game scoring, cue probabilities and paper attribution. Each exercise separates an answer key from the observation and includes a way to detect a wrong answer.
+
 Open [runs.json](runs.json) for the generated run register. Individual ledgers contain the observed values, expectation, source revision, runtime, and input digest. The catalog packages the same run register for offline inspection.
 
 Run commands from a fresh checkout of the recorded upstream revision. Commands that reference a runner in this repository take the upstream checkout as an explicit input. Inspect the command and its requirements before running it. Where the fixture is upstream, use the recorded path or command to recover it from the pinned revision. The package release verifies the records independently of upstream execution.

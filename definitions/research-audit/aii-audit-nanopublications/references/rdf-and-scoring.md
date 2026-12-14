@@ -20,3 +20,9 @@ For the independent synthetic calculation, give a supporting assertion confidenc
 ## Keep identifier provenance separate from claim support
 
 Compare two fixture nanopublications that both carry the same DOI. Validate each primary-source edge by its declared RDF predicate. If the public passage supports scope A and an assertion claims scope B, the source edge can remain valid while support for B is insufficient. Report identity, graph validity and support separately from either weighted score.
+
+## Distinguish assertions from independent sources
+
+Use the [pinned public export](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/output/data/nanopublications.jsonl). Verify SHA-256 `406d3aacac011516129bca132f07e5cfd3501c887fb8f832f02ed30b5f75f2c4` on the raw bytes. Require distinct nanopublication and assertion identifiers and a nonempty paper ID that agrees between assertion and provenance in each row.
+
+The 2,561 rows contain 2,561 distinct assertion identifiers and 1,071 distinct paper identifiers. Two assertions may share one paper. In a disposable pair, duplicate the assertion ID, then separately change one provenance paper ID. Each mutation should fail. Distinct paper identifiers alone cannot establish independent samples, correct attribution in the original publication or support for an extracted claim.

@@ -111,7 +111,7 @@
       ],
       "reference_sha256": {
         "references/cardference.md": "42473486c3062ddf5a726077e76fcc6af2c63f11677f7a8ef352634680203011",
-        "references/chessference.md": "5860bfaaeee1a533b8b44e76d5efa01a26c184304d9a622531245f7e92fbbff6"
+        "references/chessference.md": "ff8822b68e03923f0fec0bea0b7786e305e4581822062f43d40082f26feab610"
       },
       "sha256": "3654cf2182c995796ee91b701ce3672602ffcfcc552dfa8ea8de49f327b4062a",
       "sources": [
@@ -151,7 +151,7 @@
         "aii-trace-research-claim"
       ],
       "reference_sha256": {
-        "references/rdf-and-scoring.md": "25c3f417f199904e688776c5341f05f6596ab9dad4d2bee2bac221a4e27f889e"
+        "references/rdf-and-scoring.md": "e5737c9f1a4890dd63231688ebae3a8bab427ea7254e4a566d840bcc5fd794cf"
       },
       "sha256": "9c7e088b71ef957656b067c4a433b48498ff3b9d18de36d083b058721c8ed67b",
       "sources": [
@@ -656,7 +656,7 @@
       "reference_sha256": {
         "references/pymdp-round-trip.md": "08f59693ed5f1a9c3a193715e009701b6f1872f0e0a85452ec1d45febf7a528a",
         "references/rxinfer-coin-flip.md": "7db74f1a489b92b808d3faac076e63501737532873fc4fa2f43bd7161c4b7a59",
-        "references/transition-axes.md": "e79bc44dfa69b10829b90a7c89367a96b1c36712c66c9d7415a4a5d1ec7e6e63"
+        "references/transition-axes.md": "77c006fb0a16c6076bfa75bddd4d69e5a270d8bbdae60a4a2f4ac83d6a375437"
       },
       "sha256": "f1257a8eed5ce27ffa994a022f11818912e6e9e635054df1c18ec8372cbeff4e",
       "sources": [
@@ -953,7 +953,7 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/synthetic-check.md": "08c3c84f7aa3edb367d5d87d7f70c873e3d0aedf47e67639f21ed8015f684859"
+        "references/synthetic-check.md": "d2c6dbc290774859316b767710209373e207c46bf7668ba4b51aafb482a9e0c2"
       },
       "sha256": "da15ad0ec161f61d47408134f2419ed4ee221926baac93610033f1bd14f40996",
       "sources": [
