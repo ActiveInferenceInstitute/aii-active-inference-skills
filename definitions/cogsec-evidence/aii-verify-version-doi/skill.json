@@ -1,0 +1,24 @@
+{
+  "id": "aii-verify-version-doi",
+  "title": "Verify a release version DOI",
+  "description": "Verify that a public version DOI resolves to one identified release whose archived file bytes match its manifest.",
+  "category": "audit",
+  "keywords": [
+    "verify a version DOI against a published artifact manifest",
+    "verify a release version doi"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Exact intended release version, revision and expected asset inventory",
+    "Public DOI landing record and read-only access to archived files"
+  ],
+  "outputs": [
+    "Version DOI, concept DOI when available, record ID, metadata match and file-digest comparison",
+    "A disposition for reserved, mismatched or unverifiable records"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/blob/761c730cfb47d6cc0b775033f49716ba019447a8/docs/reference/release.md",
+    "https://zenodo.org/help/versioning",
+    "https://help.zenodo.org/docs/deposit/about-records/"
+  ]
+}
