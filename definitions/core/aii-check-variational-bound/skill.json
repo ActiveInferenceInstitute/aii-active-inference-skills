@@ -1,0 +1,22 @@
+{
+  "id": "aii-check-variational-bound",
+  "title": "Check a variational bound",
+  "description": "Evaluate the discrete variational free-energy identity on fixed observations and test the gap above marginal surprisal.",
+  "category": "model",
+  "keywords": [
+    "verify the variational gap identity",
+    "check a variational bound"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Joint masses for the fixed observation",
+    "A normalized variational probability vector with explicit support"
+  ],
+  "outputs": [
+    "Free energy, marginal surprisal, divergence and the identity residual in one log base",
+    "Support mismatch diagnostic"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md"
+  ]
+}

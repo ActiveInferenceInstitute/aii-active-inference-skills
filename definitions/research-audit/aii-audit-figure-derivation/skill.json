@@ -1,0 +1,22 @@
+{
+  "id": "aii-audit-figure-derivation",
+  "title": "Audit a figure derivation",
+  "description": "Verify that a rendered figure, plotted table and specification are bound to the same trusted numerical inputs and generation manifest.",
+  "category": "audit",
+  "keywords": [
+    "audit a figure derivation against input and output digests",
+    "audit a figure derivation"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Figure, plotted values, figure specification and build manifest",
+    "Original pinned input and declared units and axes"
+  ],
+  "outputs": [
+    "Verification table for input, data, figure and specification identities",
+    "An explicit numerical or interpretation check only for the quantities tested"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md"
+  ]
+}
