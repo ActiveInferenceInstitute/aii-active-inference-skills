@@ -2,7 +2,7 @@
 
 <!-- Generated from the validated catalog by scripts/build_catalog.py. -->
 
-26 of 91 routes have a recorded pass in their linked observations. The ledger has 29 runs associated with 22 of 31 skills.
+26 of 99 routes have a recorded pass in their linked observations. The ledger has 29 runs associated with 22 of 31 skills.
 
 The ledger tracks observations at a specific revision, input, command, and runtime. Use the result for that scope. A skill can reference a published method without having a recorded run.
 
