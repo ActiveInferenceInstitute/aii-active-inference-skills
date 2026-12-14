@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "aii-active-inference-skills"
-version = "0.3.0"
+version = "0.4.0"
 description = "Portable skills for learning, teaching, applying, and auditing active inference"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -26,6 +26,7 @@ module-name = "aii_skills"
 source-include = [
     "AGENTS.md",
     "CHANGELOG.md",
+    "CITATION.cff",
     "CONTRIBUTING.md",
     "src/AGENTS.md",
     "src/README.md",

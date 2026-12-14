@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
+- Added 12 focused workflows across the four packs and revised the existing 31. Each procedure connects a declared input, an output the reader can inspect, and a worked decision with a stop condition.
+- Reworked the manuscript, its original cover illustration, three graphical abstracts, and linked skill inventory. The PDF, offline manuscript, and explorer use the same catalog and scoped evidence.
 - Added four GNN skills for DOT fidelity, native execution admission, weighted belief routing, and structural trace review.
 - Added comparison and failure controls to the 27 existing skills. Recorded pinned CLI results for the GNN workflows and the public offline trace report.
 - Expanded the worked decisions, acceptance criteria, and output records in all 24 existing skills.
