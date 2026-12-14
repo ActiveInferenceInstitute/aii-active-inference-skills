@@ -314,9 +314,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/thermometer-mixture.md": "b4a5c9e7f187d0b66a9af32dd4802c35c674a3591a2133e255cebab31ea9d4b0"
+        "references/thermometer-mixture.md": "12268850ef640dc30cc24e75161eb02c9b1a5d48018b49c5f6132fe1e1ffd45e"
       },
-      "sha256": "d57ccd56c671f1e56ac5647e6203495eb4e333ba2466b9fc00bdffad2db33d69",
+      "sha256": "cccdad541e4470fb1472a756bf6c234b1892ba5e1700b25ad70f12c15a7757ad",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md"
       ],
@@ -918,7 +918,7 @@
       "reference_sha256": {
         "references/two-state-admission.md": "6f2f9e692df29484473a513e4a60f57ae965b50293a277f978718b4483d04c28"
       },
-      "sha256": "5d078516603d1d61c9ac71d61640eaf6fb8d6e393a35af676b9e8d6d92cf6427",
+      "sha256": "8e1d0b1a90243577f8de83f81a5dde109a2f575bd75f8e8af44c445209ca856c",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/README.md",
         "https://github.com/ActiveInferenceInstitute/gnn-models/blob/07787fd681e856cdb6abaf07339103f81b7ae53c/README.md"
