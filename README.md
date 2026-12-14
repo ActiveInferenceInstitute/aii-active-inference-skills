@@ -9,6 +9,15 @@ Find a public active inference workflow, install it in an agent project, and see
 | Apply a workflow to a concrete example | Explore the [applications pack](definitions/applications/README.md) for simulated games, federated beliefs, and seeded ecological control. |
 | Audit a claim, dataset, or reproducibility receipt | Use the [research audit](definitions/research-audit/README.md) and [CogSec evidence](definitions/cogsec-evidence/README.md) packs and consult the [recorded evidence](evidence/README.md). |
 
+## Choose a version
+
+| Goal | Use | How to check |
+| --- | --- | --- |
+| Install the published CLI, bundles or paper | [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0) | Compare the download with the release checksums and run `aii-skills --version` |
+| Try reference lookup, the offline explorer or repository-specific exports | [Current checkout](#work-from-source) | Run `uv run --locked aii-skills --version` at the repository root and record the Git commit |
+
+A checkout can be ahead of the published wheel. The [project metadata](pyproject.toml) identifies its version. Use the same CLI version for an export preview and the export itself. For an edited installation, compare against a fresh staging directory first.
+
 ## Install a release
 
 Use Python 3.14 or 3.15 and [uv](https://docs.astral.sh/uv/). Download the wheel from the [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0), compare its SHA-256 with `SHA256SUMS` from that release, and install it from the download directory.
@@ -82,9 +91,13 @@ The companion manuscript explains how the library connects tasks, skills, and ev
 
 ## Work from source
 
+Use a trusted clone with Python 3.14 or 3.15. This example reads the bundled coin-flip reference without installing an agent skill or running the upstream inference model.
+
 ```sh
 uv sync --locked
-uv run aii-skills list
+uv run --locked aii-skills --version
+uv run --locked aii-skills list
+uv run --locked aii-skills show aii-compare-inference --reference rxinfer-coin-flip
 ```
 
 | Directory | Purpose |
