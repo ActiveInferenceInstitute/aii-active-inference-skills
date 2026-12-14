@@ -19,6 +19,9 @@ authors:
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
+  doi: "10.5281/zenodo.25216383"
+  version_doi: "10.5281/zenodo.25216384"
+  version_record: "https://zenodo.org/records/25216384"
   transmission_bookends:
     enabled: false
 

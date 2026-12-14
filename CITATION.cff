@@ -7,3 +7,16 @@ authors:
 version: 0.4.0
 license: Apache-2.0
 repository-code: https://github.com/ActiveInferenceInstitute/aii-active-inference-skills
+preferred-citation:
+  type: article
+  title: "Active Inference Skills"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      affiliation: "Active Inference Institute, Crescent City, California, USA"
+      email: daniel@activeinference.institute
+      orcid: https://orcid.org/0000-0001-6232-9096
+  version: 0.4.0
+  year: 2026
+  doi: 10.5281/zenodo.25216384
+  url: https://zenodo.org/records/25216384

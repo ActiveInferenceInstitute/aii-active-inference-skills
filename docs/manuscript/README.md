@@ -2,7 +2,7 @@
 
 *A portable library for learning, modeling, application, and audit* describes the design of the reference library, the kinds of work each pack supports, and the evidence a reader needs to evaluate a result. This edition is authored by Daniel Ari Friedman, Active Inference Institute. [ORCID record](https://orcid.org/0000-0001-6232-9096)
 
-The public release includes a [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf) and [offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip). Build this edition using the instructions below.
+The [v0.4.0 Zenodo edition](https://doi.org/10.5281/zenodo.25216384) contains the PDF, offline HTML bundle, and file manifest. Build this edition using the instructions below. Cite the [exact edition DOI](https://doi.org/10.5281/zenodo.25216384) when referring to this version of the text or its artifacts.
 
 | PDF page | Source | What it shows |
 | --- | --- | --- |
