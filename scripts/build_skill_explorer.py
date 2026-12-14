@@ -54,6 +54,8 @@ select, button { min-height: 2.75rem; border: 1px solid var(--muted); padding: .
 select { background: var(--paper); color: inherit; accent-color: var(--accent); }
 button { background: var(--ink); border-color: var(--ink); color: var(--paper); cursor: pointer; }
 button:hover { background: var(--accent); border-color: var(--accent); }
+#workflow-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: .5rem 0 1.25rem; }
+#workflow-links a { font-weight: 600; text-underline-offset: .2em; }
 .table-region { overflow: auto; }
 table { width: 100%; min-width: 44rem; border-collapse: collapse; text-align: left; background: var(--paper); }
 caption { text-align: left; padding: 0 0 .6rem; font-weight: bold; }
@@ -96,6 +98,9 @@ function updateRoutes() {
   const pack = form.elements.pack.value;
   const runtime = form.elements.runtime.value;
   const qualification = form.elements.qualification.value;
+  for (const link of document.querySelectorAll("#workflow-links [data-pack]")) {
+    link.hidden = Boolean(pack) && link.dataset.pack !== pack;
+  }
   let shown = 0;
   let passing = 0;
   const runs = new Set();
@@ -112,7 +117,7 @@ function updateRoutes() {
   status.textContent = shown
     ? `${shown} of ${routes.length} routes match. ${passing} of these routes have a recorded pass.
          ${runs.size} distinct run records are linked.`.replace(/\s+/g, " ")
-    : `0 of ${routes.length} routes match. Clear the filters to show every route.`;
+    : `0 of ${routes.length} routes match. Browse the workflows below or clear the route filters.`;
 }
 form.addEventListener("change", updateRoutes);
 form.addEventListener("reset", () => setTimeout(updateRoutes, 0));
@@ -141,6 +146,17 @@ def _select(label: str, name: str, all_label: str, options: dict[str, str]) -> s
         f'<label>{label}<select name="{name}"><option value="">'
         f"{all_label}</option>{choices}</select></label>"
     )
+
+
+def _workflow_links(view: CatalogView) -> str:
+    """Count workflows independently of repository routes and retained runs."""
+    links = []
+    for label in view.packs:
+        count = sum(skill["pack"] == label for skill in view.skills)
+        noun = "workflow" if count == 1 else "workflows"
+        pack = _text(label)
+        links.append(f'<a href="#pack-{pack}" data-pack="{pack}">{pack} · {count} {noun}</a>')
+    return "".join(links)
 
 
 def _route_rows(view: CatalogView) -> str:
@@ -277,6 +293,8 @@ An unspecified runtime still needs checking in the source. Results apply to thei
 <form id="filters" hidden><fieldset class="filters"><legend>Filter the route table</legend>
 <div class="filter-row">{filters}<button type="reset">Clear filters</button></div></fieldset></form>
 <p id="filter-results" role="status" aria-live="polite">{len(view.routes)} routes shown.</p>
+<p>Workflows can exist without a repository route. Runtime and evidence filters apply only to the table.</p>
+<nav id="workflow-links" aria-label="Browse workflows by pack">{_workflow_links(view)}</nav>
 <div class="table-region" tabindex="0" role="region" aria-label="Route table">
 <table><caption>Public task profiles</caption>
 <thead><tr><th scope="col">Task</th><th scope="col">Runtime</th>
