@@ -22,3 +22,5 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked provenance audit for a shared run](references/shared-run.md). Report how the source count and number of independently observed runs differ.
+
+- [Examine a possible replication](references/independent-replication.md). Use this contrast when checking the nearby claim.
