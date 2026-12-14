@@ -1220,6 +1220,32 @@
         "The pinned aii-visualize checkout with uv and Python 3.11 or later",
         "A fresh report directory and a browser to inspect the HTML"
       ]
+    },
+    {
+      "id": "aii-evidence-offline-impact-index",
+      "repository": "ActiveInferenceInstitute/aii-evidence",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "path": "README.md",
+      "task": "Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index.",
+      "expected": "Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.",
+      "runtime": "local",
+      "audiences": [
+        "intermediate",
+        "researcher",
+        "maintainer"
+      ],
+      "aliases": [
+        "offline evidence impact index",
+        "trace downstream claim dependencies",
+        "distinguish premises from citations"
+      ],
+      "evidence": [],
+      "prerequisites": [
+        "The pinned aii-evidence checkout with uv and Python 3.11 or later",
+        "The bundled public Homeward claim records"
+      ]
     }
   ]
 }

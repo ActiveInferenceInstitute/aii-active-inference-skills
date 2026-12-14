@@ -428,6 +428,25 @@
       ]
     },
     {
+      "name": "ActiveInferenceInstitute/aii-evidence",
+      "id": 1496598715,
+      "default_branch": "main",
+      "revision": "06f6617c8aff1a2fbf625a419daf0e8dd2398edb",
+      "status": "active",
+      "category": "audit",
+      "description": "Offline dependency and change-impact indexes for versioned scientific claims.",
+      "task": "Read the Homeward example and distinguish a necessary premise from a contextual citation.",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-evidence checkout"
+      ],
+      "expected": "Identify a changed result, the records that depend on it, and a citation that does not propagate a review flag.",
+      "qualification": "reference",
+      "skills": [
+        "aii-trace-research-claim"
+      ]
+    },
+    {
       "name": "ActiveInferenceInstitute/aii-org",
       "id": 1184581029,
       "default_branch": "main",
