@@ -20,3 +20,15 @@ Record the fixture source, values, tolerance `1e-12`, result and scope. The nume
 ## Check the rubric against a plausible wrong answer
 
 For a two-state update with prior `[0.25, 0.75]` and observation likelihood `[0.8, 0.2]`, require the normalized posterior `[4/7, 3/7]` and its weights. An explanation that uses only the likelihood identifies the favored cue but misses the update objective. Mark the two rubric criteria separately so the next step addresses the actual gap.
+
+## Transfer the update to two observations
+
+Hold the state fixed. Start with left mass 1/5. A positive report has probability 3/4 on the left and 1/4 on the right. Two reports are independent conditional on the state. Observe positive, then negative. Predict the second report after the first and give the probability of the complete sequence.
+
+Award one point each for the first update, the conditional prediction, the joint probability and an explanation of why the final posterior returns to the prior. Require exact fractions or absolute error at most 1e−12. Score the explanation separately from the numbers.
+
+- The positive report has probability 7/20 and raises the left mass to 3/7.
+- The conditional probability of a negative report is 15/28. The sequence has probability 3/16.
+- Each state assigns the sequence likelihood 3/16. The final left mass is 1/5.
+
+Using the original prior twice gives 13/20 for the second prediction. The distinction tests whether the answer carries information forward. A correct key alone gives no evidence of learning by a person.

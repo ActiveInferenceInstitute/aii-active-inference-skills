@@ -1,0 +1,24 @@
+{
+  "game": {
+    "choice_vs_7_over_4": ["B", "B", "B", "A"],
+    "retained_cost": 1.9715181794422119,
+    "retained_move": "a1a8",
+    "synthetic": {"neither":"9/4","parameter":"15/8","state":"2","both":"13/8"}
+  },
+  "inference": {
+    "original": {
+      "reference": {"evidence":"57/128","posterior":["18/19","1/19"]},
+      "states": ["88281c3663fffff","88281c3667fffff"],
+      "weak": {"evidence":"19/128","posterior":["18/19","1/19"]}
+    },
+    "alternate": {
+      "reference": {"evidence":"3/80","posterior":["3/5","2/5"]},
+      "states": ["88281c3663fffff","88281cadb3fffff"],
+      "weak": {"evidence":"3/80","posterior":["1/5","4/5"]}
+    }
+  },
+  "learning": {
+    "first_evidence":"7/20","first_left":"3/7","second_given_first":"15/28","both":"3/16","final_left":"1/5"
+  },
+  "provenance": {"records":2561,"assertions":2561,"papers":1071}
+}
