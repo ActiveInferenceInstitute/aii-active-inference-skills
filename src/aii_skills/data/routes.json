@@ -29,6 +29,34 @@
     },
     {
       "aliases": [
+        "offline evidence impact index",
+        "trace downstream claim dependencies",
+        "distinguish premises from citations"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher",
+        "maintainer"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.",
+      "id": "aii-evidence-offline-impact-index",
+      "path": "README.md",
+      "prerequisites": [
+        "The pinned aii-evidence checkout with uv and Python 3.11 or later",
+        "The bundled public Homeward claim records"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-evidence",
+      "revision": "06f6617c8aff1a2fbf625a419daf0e8dd2398edb",
+      "runtime": "local",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index."
+    },
+    {
+      "aliases": [
         "manuscript source preflight",
         "stable statement labels",
         "numbered formalism references"
@@ -1624,6 +1652,27 @@
         "aii-trace-research-claim"
       ],
       "task": "Trace a statement in the bundled profile to its work, source pin, and declared assumptions."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-evidence",
+        "aii-evidence"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Identify a changed result, the records that depend on it, and a citation that does not propagate a review flag.",
+      "id": "repo-1496598715",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-evidence checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-evidence",
+      "revision": "06f6617c8aff1a2fbf625a419daf0e8dd2398edb",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Read the Homeward example and distinguish a necessary premise from a contextual citation."
     },
     {
       "aliases": [
