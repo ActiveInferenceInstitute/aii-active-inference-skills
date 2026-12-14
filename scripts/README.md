@@ -13,3 +13,8 @@ Run these entry points from the repository root.
 | [qualify_applications.py](qualify_applications.py), [qualify_applications_v02.py](qualify_applications_v02.py) | Run selected public [evidence recipes](../evidence/README.md). |
 | [replay_controls.py](replay_controls.py) | Verify [four comparisons](../evidence/controls/README.md) from local public Git objects without importing upstream code. |
 | [replay_claim_controls.py](replay_claim_controls.py) | Replay [citation, attribution and evaluation exercises](../evidence/controls/claims.md) using only local synthetic data. |
+
+In the offline explorer, use the workflow links below the filters to open
+a pack directly. The evidence review pack has three workflows and no
+repository routes. [Try its exercises](../evidence/controls/claims.md)
+from this checkout.
