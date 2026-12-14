@@ -21,7 +21,3 @@ If the table uses equal runs per maze, pooled and equal-weight maze success agre
 ## Check both aggregation rules
 
 In a separate synthetic table, one maze succeeds in 8 of 10 trials and another in 1 of 2. Pooling trials gives 9/12, or 75 percent. Giving each maze the same weight gives `(0.8 + 0.5)/2`, or 65 percent. Record which denominator the cited source declares before grading either number. Pause on a broader claim about unseen mazes until there is a matching observation.
-
-## Test a universal statement with the relevant rows
-
-Suppose D2 reads “The agent completed at least 90% of trials in each maze.” With T1 A1, maze B is a direct counterexample at 8/10. Grade the per-maze statement as contradicted and the pooled 90% statement as supported. A pooled-only excerpt would leave the per-maze finding unresolved. Preserve the applicable row in the record so a reader can repeat either judgment.

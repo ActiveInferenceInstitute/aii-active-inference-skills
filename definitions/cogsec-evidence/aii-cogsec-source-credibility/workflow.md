@@ -22,3 +22,5 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked credibility audit for a simulation release](references/simulation-release.md). Use separate records for source transparency and support for an evaluation claim.
+
+- [Judge a partial evaluation](references/partial-evaluation.md). Use this contrast when checking the nearby claim.
