@@ -11,8 +11,17 @@ gnn-router route examples/thermometers.json < examples/thermometer-messages.json
 Write each contribution as a label-to-probability map, reorder it to the
 destination labels, and compute the weighted normalized mixture manually.
 Check that the reported delivery includes both source evidence IDs. For a
-fixed exact batch, compare replays' delivery digests. Permute labels and
-associated probabilities together in one copy and compare the numeric
-result. Its input identity can change. Duplicate one label in another copy
-and check for structured rejection or exclusion of that invalid contribution.
-Record the observed behavior and the delivery evidence in both cases.
+fixed exact batch, compare replays' delivery digests.
+
+For the nearby control, copy the topology. Reverse the labels on the
+`indoor.belief` port to `["cold", "warm"]`. Copy the messages and reverse
+only the `reading-B` numeric payload to `[0.6, 0.4]` so the same values stay
+bound to the same labels. Route both copies together with
+`gnn-router route thermometers-reordered.json < thermometer-messages-reordered.json`.
+Check the same two contributors and destination belief `[0.75, 0.25]`. Its
+input identity can change.
+
+For the rejected control, copy the topology and set the `indoor.belief` labels
+to `["cold", "cold"]`. Run `gnn-router validate thermometers-duplicate.json`.
+The pinned command exits `2` and reports that labels must be unique nonempty
+strings. Retain that exit and diagnostic with the replay.

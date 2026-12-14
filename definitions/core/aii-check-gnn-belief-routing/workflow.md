@@ -7,7 +7,7 @@ Use this when several publishers contribute distributions to one declared destin
 1. Validate the topology at the pinned router revision. Identify the destination schema, source weight for each input, and contribution policy.
 2. Read the labelled inputs and convert each vector to destination order. For each destination category, sum weight times belief and divide by total weight; check normalization.
 3. Compare the independent values, contributor IDs, destination and delivery digest with the native output. Replay one identical input batch to check determinism.
-4. Run a representation control with labels and values moved together, and a rejected-input control with a repeated label. Record the observed routing outcome and source identity.
+4. Run a representation control with topology labels and corresponding message values moved together, and reject a topology with a repeated port label. Record the observed routing outcome and source identity.
 
 ## Boundary
 
