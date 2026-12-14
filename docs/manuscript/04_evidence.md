@@ -8,7 +8,7 @@ The snapshot contains **{{ACTIVE_COUNT}}** active, **{{ARCHIVED_COUNT}}** archiv
 \FloatBarrier
 ```
 
-## What a recorded check establishes for a skill, task profile and source revision
+## Recorded checks across skills, task profiles and source revisions
 
 The ledger contains **{{RUN_COUNT}}** checks owned by **{{EVIDENCED_SKILL_COUNT}}** unique skills. A pass means that the observed result met the expectation written for that check. The readiness example makes the distinction concrete. The retained check showed that two reports agreed byte for byte and successfully recorded a blocking gate outcome for the target repository. The check passing is compatible with the target repository failing its own readiness gate.
 
