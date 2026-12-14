@@ -906,6 +906,18 @@ Check examples/energies.json, then verify its source references against the pinn
 - **Requirements** — The pinned aii-config checkout with uv and Python 3.11 or later, Local Git checkouts containing the revisions listed for the ontology, FEP Formal, GNN, and gnn-viz.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md)
 
+<a id="route-aii-evidence-offline-impact-index"></a>
+
+### aii-evidence-offline-impact-index
+
+Run aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index. **Expected output** — Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.
+
+- **Access** — local. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — The pinned aii-evidence checkout with uv and Python 3.11 or later, The bundled public Homeward claim records.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md)
+
 <a id="route-gnn-orchestrate-structural-trace"></a>
 
 ### gnn-orchestrate-structural-trace
@@ -1001,6 +1013,18 @@ Trace a statement in the bundled profile to its work, source pin, and declared a
 - **Evidence** — Reference only.
 - **Requirements** — Browser or the pinned aii-config checkout.
 - [Pinned source](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md)
+
+<a id="route-repo-1496598715"></a>
+
+### aii-evidence
+
+Read the Homeward example and distinguish a necessary premise from a contextual citation. **Expected output** — Identify a changed result, the records that depend on it, and a citation that does not propagate a review flag.
+
+- **Access** — unspecified. Duration unspecified.
+- **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
+- **Evidence** — Reference only.
+- **Requirements** — Browser or the pinned aii-evidence checkout.
+- [Pinned source](https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md)
 
 <a id="route-repo-343477486"></a>
 
