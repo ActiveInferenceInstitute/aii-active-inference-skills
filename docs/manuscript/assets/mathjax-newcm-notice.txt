@@ -1,0 +1,17 @@
+MathJax New Computer Modern web fonts
+
+The offline HTML carries unmodified WOFF2 files from
+@mathjax/mathjax-newcm-font 4.0.0, selected by the pinned Template build.
+They appear at web/assets/mathjax-4.0.0/newcm/chtml/woff2/.
+
+The WOFF2 name tables identify Antonis Tsolomitis as the original
+copyright holder (2019–2021). The fonts that carry the MathJax adaptation
+notice identify MathJax, Inc. (2024). The glyphs are distributed under the
+GUST Font License (see gust-font-license.txt and lppl-1.3c.txt).
+The npm package declares Apache-2.0 for the JavaScript package
+(see mathjax-apache-2.0.txt).
+
+MathJax font documentation: https://docs.mathjax.org/en/v4.0/output/fonts.html
+Package source: https://github.com/mathjax/MathJax-fonts
+GUST Font License 1.0: https://www.tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+LaTeX Project Public License 1.3c: https://github.com/latex3/latex2e/blob/main/base/lppl.txt
