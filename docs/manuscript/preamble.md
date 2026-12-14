@@ -13,6 +13,15 @@ HTML navigation.
 % Keep displayed page numbers aligned with physical pages after the title page.
 \AddToHook{env/titlepage/after}{\setcounter{page}{2}}
 \AddToHookNext{cmd/section/before}{\thispagestyle{plain}}
+% The frontmatter minipages are inside horizontal boxes with no surrounding
+% paragraph to close. LaTeX restores paragraph tagging inside each minipage.
+\AddToHook{env/minipage/begin}{\ifinner\ifhmode\tagpdfparaOff\fi\fi}
+% The replay instructions use decimal numbers. The only unordered list in
+% this edition is the bibliography, whose entries have no printed marker.
+\tagpdfsetup{
+  role/new-attribute={enumerate}{/O /List /ListNumbering /Decimal},
+  role/new-attribute={itemize}{/O /List /ListNumbering /None}
+}
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{listings}
