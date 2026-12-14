@@ -1,6 +1,6 @@
 # Active Inference Skills
 
-Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 27 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 31 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
 
 | What do you want to do? | Start here |
 | --- | --- |

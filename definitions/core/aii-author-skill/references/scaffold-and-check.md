@@ -22,3 +22,7 @@ Run the same command without `--dry-run` after reviewing the destination. Edit i
 - Verify each source by commit and path. Use the catalogue source review for external pins and record the disposition for each imported source.
 - If you execute the exercise, preserve its exact inputs, versions, native status and observed output. Record expected results as expectations until observed. Unavailable tools remain explicit in the report.
 - Generate the catalogue from the authored files. Run its validation and export a copy to a fresh project. Where available, use the native discovery check to confirm the client reads the skill's name and description. Review generated changes and send the proposed addition through the repository's contribution process.
+
+## When two names describe one operation
+
+Try the same real request against the proposed workflow and its nearest existing skill. If the input, action and success check are shared, add a route or reference module to the existing skill. An alias may help route common wording but should still select the same ID. Retain a second skill when it needs a distinct permission boundary, support matrix or acceptance record. Use the neighboring skill as a negative routing example.

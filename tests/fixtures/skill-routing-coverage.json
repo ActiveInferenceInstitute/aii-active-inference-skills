@@ -169,5 +169,29 @@
     "prompt": "Qualify a learning exercise and verify worksheet calculations, the worksheet answer key and the scoring rubric.",
     "nearby": "aii-choose-learning-path",
     "nearby_prompt": "Plan a first lesson for a beginner who is new to active inference and needs an activity with no install."
+  },
+  {
+    "skill": "aii-check-gnn-belief-routing",
+    "prompt": "Check the GNN router thermometer weighted belief routing, align probability labels, and verify deterministic deliveries.",
+    "nearby": "aii-discrete-perception",
+    "nearby_prompt": "Calculate discrete Bayes in the shaded disc lesson for a new categorical sensor observation."
+  },
+  {
+    "skill": "aii-check-gnn-roundtrip-fidelity",
+    "prompt": "Check GNN connector DOT graph roundtrip fidelity L1 and its connector stage losses.",
+    "nearby": "aii-validate-gnn",
+    "nearby_prompt": "Validate GNN parser syntax using the strict parser to check a GNN specification."
+  },
+  {
+    "skill": "aii-qualify-gnn-native-execution",
+    "prompt": "Qualify GNN execute native worker admission for two state bistable and inspect the PyMDP plan execution receipt.",
+    "nearby": "aii-validate-gnn-model-record",
+    "nearby_prompt": "Verify the packaged JSON schema and source digest in the GNN model record produced by the installed reader."
+  },
+  {
+    "skill": "aii-review-gnn-structural-trace",
+    "prompt": "Review a GNN orchestrate structural trace, beacon trace report and GNN delivery lineage from a coordinator journal.",
+    "nearby": "aii-trace-research-claim",
+    "nearby_prompt": "Trace a research claim to the deposited artifact and upstream receipts for a provenance audit."
   }
 ]

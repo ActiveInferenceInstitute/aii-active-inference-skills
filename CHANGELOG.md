@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added four GNN skills for DOT fidelity, native execution admission, weighted belief routing, and structural trace review.
+- Added comparison and failure controls to the 27 existing skills. Recorded pinned CLI results for the GNN workflows and the public offline trace report.
 - Expanded the worked decisions, acceptance criteria, and output records in all 24 existing skills.
 - Added skills for planning repository bundles, auditing route evidence, and qualifying learning exercises.
 - Added repository-scoped exports with prerequisite resolution and repository-specific evidence summaries.

@@ -442,7 +442,9 @@
         "researcher"
       ],
       "category": "model",
-      "evidence": [],
+      "evidence": [
+        "gnn-dot-roundtrip-controls"
+      ],
       "expected": "A structural comparison, achieved fidelity level, and any losses reported at each stage.",
       "id": "gnn-connector-dot-roundtrip",
       "path": "README.md",
@@ -454,6 +456,7 @@
       "revision": "b23441bad67923ffe88e8929321f59476eff71ab",
       "runtime": "local",
       "skills": [
+        "aii-check-gnn-roundtrip-fidelity",
         "aii-reproduce-artifact"
       ],
       "task": "Run the documented gnn-connector roundtrip dot.graph sample.dot example and review the fidelity and loss report."
@@ -470,7 +473,9 @@
         "researcher"
       ],
       "category": "model",
-      "evidence": [],
+      "evidence": [
+        "gnn-two-state-admission-controls"
+      ],
       "expected": "A planned admission receipt that binds the model, catalog, and observation. The native worker runs in a separate step.",
       "id": "gnn-execute-two-state-admission",
       "path": "README.md",
@@ -481,6 +486,7 @@
       "revision": "3b26a3f93fe602fbca75062df69f22ed5569d2cc",
       "runtime": "local",
       "skills": [
+        "aii-qualify-gnn-native-execution",
         "aii-validate-gnn-model-record",
         "aii-compare-inference"
       ],
@@ -596,6 +602,7 @@
       "revision": "a47a2122231acc94d408333b28c2e6503c7bace2",
       "runtime": "local",
       "skills": [
+        "aii-review-gnn-structural-trace",
         "aii-trace-research-claim",
         "aii-reproduce-artifact"
       ],
@@ -613,7 +620,9 @@
         "researcher"
       ],
       "category": "model",
-      "evidence": [],
+      "evidence": [
+        "gnn-router-thermometer-controls"
+      ],
       "expected": "The aligned weighted mixture and its two contributor evidence IDs and delivery digest.",
       "id": "gnn-router-weighted-beliefs",
       "path": "README.md",
@@ -625,6 +634,7 @@
       "revision": "41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
       "runtime": "local",
       "skills": [
+        "aii-check-gnn-belief-routing",
         "aii-reproduce-artifact"
       ],
       "task": "Validate the thermometers fixture and route the documented message batch, then inspect label alignment and reduction."
@@ -671,7 +681,9 @@
         "maintainer"
       ],
       "category": "apply",
-      "evidence": [],
+      "evidence": [
+        "gnn-viz-beacon-trace-controls"
+      ],
       "expected": "An offline report with a delivery table, contributor lineage, and matching input and artifact metadata.",
       "id": "gnn-viz-structural-trace-report",
       "path": "README.md",
@@ -683,6 +695,7 @@
       "revision": "e751f89d80c50beb675455053b910375d66f1868",
       "runtime": "local",
       "skills": [
+        "aii-review-gnn-structural-trace",
         "aii-reproduce-artifact"
       ],
       "task": "Use gnn-viz trace on the packaged beacon-trace fixture and review the offline delivery table."

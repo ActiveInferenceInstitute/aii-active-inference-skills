@@ -1,0 +1,25 @@
+{
+  "id": "aii-check-gnn-belief-routing",
+  "title": "Check GNN belief routing",
+  "description": "Validate a GNN router topology, independently reproduce its label-aligned weighted belief, and trace a delivery back to the contributing evidence.",
+  "category": "model",
+  "keywords": [
+    "gnn router thermometer",
+    "weighted belief routing",
+    "reorder probability labels",
+    "label aligned mixture",
+    "deterministic deliveries"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Pinned router and public topology and messages",
+    "Expected output axis, labels, and source weights"
+  ],
+  "outputs": [
+    "Independent aligned mixture and checked contributor IDs",
+    "A deterministic delivery digest and a negative-input report"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md"
+  ]
+}

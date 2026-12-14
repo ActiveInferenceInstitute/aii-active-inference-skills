@@ -14,3 +14,7 @@ Request the held-out evaluation passage with the environment split, baseline, ac
 Suppose a second supplied excerpt identifies a held-out test on two simulated environments, mean accuracy `0.78`, and baseline `0.76`, with no uncertainty or additional environments. These invented exercise inputs would support a bounded descriptive statement about the two tested environments. “High accuracy” still needs a threshold and a generalization claim needs broader evaluation evidence. Two summaries quoting that table remain one measurement stream.
 
 Mark funding or author interests as unknown if the excerpts omit a disclosure. If a disclosure is supplied, record the relevant relationship separately from whether the comparison supports the claim.
+
+## Separate auditable setup from supported performance
+
+One synthetic release discloses its exact lockfile, seed, input table and command. Another source cites that release as proof of generalization to a new environment. The first establishes strong procedure transparency for that fixture. The second requires a distinct test environment, outcome and comparison baseline. Report what each source contributes to the precise claim.

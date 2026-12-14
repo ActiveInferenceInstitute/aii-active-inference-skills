@@ -1,0 +1,29 @@
+{
+  "id": "aii-qualify-gnn-native-execution",
+  "title": "Qualify GNN native execution",
+  "description": "Bind an original two-state GNN model record to a native worker admission plan, then verify optional local execution against an independent posterior.",
+  "category": "model",
+  "keywords": [
+    "gnn execute",
+    "native worker admission",
+    "two state bistable admission",
+    "plan pymdp update",
+    "execution receipt"
+  ],
+  "prerequisites": [
+    "aii-validate-gnn-model-record"
+  ],
+  "inputs": [
+    "Pinned Linux gnn-models and gnn-execute installations",
+    "Original model, record, catalog bytes and observation",
+    "Approved compatible local worker for execution"
+  ],
+  "outputs": [
+    "Plan bound to input identities and backend",
+    "Native receipt and analytic comparison when the worker actually runs"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/gnn-execute/blob/3b26a3f93fe602fbca75062df69f22ed5569d2cc/README.md",
+    "https://github.com/ActiveInferenceInstitute/gnn-models/blob/07787fd681e856cdb6abaf07339103f81b7ae53c/README.md"
+  ]
+}

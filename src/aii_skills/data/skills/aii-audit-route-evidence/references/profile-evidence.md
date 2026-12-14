@@ -17,3 +17,7 @@ aii-skills show ailm-connected-trace --json
 For a second catalogue edition, repeat the comparison and record the change in revision or run association. Use exact IDs and distinguish unavailable execution, a failed bound check and an unqualified reference. If a claimed receipt appears only under the skill inventory, inspect the route evidence IDs before asserting coverage.
 
 A repository readiness check addresses its declared standards and gates. A source-citation audit asks whether a passage supports a claim. This procedure checks the binding and relevance of the task profile's recorded evidence.
+
+## When a sibling profile has the only pass
+
+Compare the offline G2P and connected language trace profiles on the same catalog edition. Resolve the run IDs from each route separately. A CPU pronunciation observation supports the recorded word, positions, and locked runtime. The connected route stays reference-only until its own run is present. Return both route IDs and the exact gap rather than reporting the repository as qualified.

@@ -16,3 +16,7 @@ uv run --locked python -m pytest -q \
 The `nanopublication` receipt at `65088ea45924297694ff65d5e838540fdd381d27` lists `nanopub:39807e325794`, assertion `llm_doi:10.1109/LRA.2025.3636032_FEP_UNIVERSALITY`, and extraction attribution `pipeline_2.0.6:v2.0.6`. It verifies an exact `prov:hadPrimarySource` edge and the four populated graph roles. Record the source proposition as unverified if the text supporting the relation is unavailable.
 
 For the independent synthetic calculation, give a supporting assertion confidence 1.0 with 10 citations, and an opposing assertion confidence 0.5 with 20 citations. Their weights are `log1p(10)` and `0.5 × log1p(20)`. The difference divided by their sum gives about `0.2233671171`. Replacing the opposing weight with one equal to the supporting weight yields a balanced zero with two assertions. An empty input yields a zero with no assertions. List those different counts and attach the fixture, hypothesis, and weighting scheme to the numerical observation.
+
+## Keep identifier provenance separate from claim support
+
+Compare two fixture nanopublications that both carry the same DOI. Validate each primary-source edge by its declared RDF predicate. If the public passage supports scope A and an assertion claims scope B, the source edge can remain valid while support for B is insufficient. Report identity, graph validity and support separately from either weighted score.

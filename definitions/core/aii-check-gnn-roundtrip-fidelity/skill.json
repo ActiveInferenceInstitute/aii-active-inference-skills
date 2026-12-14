@@ -1,0 +1,25 @@
+{
+  "id": "aii-check-gnn-roundtrip-fidelity",
+  "title": "Check GNN roundtrip fidelity",
+  "description": "Check whether a pinned GNN connector preserves DOT graph structure and account for stage losses separately from visual or byte fidelity.",
+  "category": "model",
+  "keywords": [
+    "gnn connector",
+    "dot graph roundtrip",
+    "l1 graph fidelity",
+    "connector stage losses",
+    "graph interchange"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Pinned connector and declared DOT capabilities",
+    "Original, styled, and malformed DOT fixtures"
+  ],
+  "outputs": [
+    "Fidelity and loss report with one verdict per comparison",
+    "Input digests and original CLI outcomes"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/gnn-connector/blob/b23441bad67923ffe88e8929321f59476eff71ab/README.md"
+  ]
+}

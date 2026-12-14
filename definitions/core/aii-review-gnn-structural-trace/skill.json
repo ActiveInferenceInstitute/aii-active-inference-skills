@@ -1,0 +1,26 @@
+{
+  "id": "aii-review-gnn-structural-trace",
+  "title": "Review a GNN structural trace",
+  "description": "Inspect a GNN coordinator's structural trace and cross-check offline delivery lineage and report metadata before sharing scope-limited provenance.",
+  "category": "audit",
+  "keywords": [
+    "gnn orchestrate trace",
+    "coordinator journal trace",
+    "beacon trace report",
+    "structural run export",
+    "gnn delivery lineage"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Pinned coordinator and local journal or public synthetic trace",
+    "Pinned offline trace visualizer and a fresh output directory"
+  ],
+  "outputs": [
+    "Trace summary by tick and delivery plus contributor and digest checks",
+    "Scoped report and sharing decision for exposed metadata"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/gnn-orchestrate/blob/a47a2122231acc94d408333b28c2e6503c7bace2/docs/traces.md",
+    "https://github.com/ActiveInferenceInstitute/gnn-viz/blob/e751f89d80c50beb675455053b910375d66f1868/README.md"
+  ]
+}
