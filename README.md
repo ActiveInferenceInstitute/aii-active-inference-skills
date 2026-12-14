@@ -85,6 +85,8 @@ Export with no pack flags to install core. Select additional packs with repeated
 
 ## Read the evidence and manuscript
 
+[Try four controlled comparisons](evidence/controls/README.md) to check sequential learning, game scoring, cue probabilities and paper attribution. Each exercise separates an answer key from the observation and includes a way to detect a wrong answer.
+
 A route identifies a relevant public procedure. A recorded check reports observations from a particular revision, input, and runtime. Read the supporting receipt before transferring a result to a new model, fixture, or environment. The [evidence guide](evidence/README.md) links to the ledger, replay instructions, and scope of recorded runs.
 
 The companion manuscript explains how the library connects tasks, skills, and evidence. Read the [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf), download the [offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip), or see the [current manuscript sources and render instructions](docs/manuscript/README.md).

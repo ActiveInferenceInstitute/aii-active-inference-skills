@@ -1,0 +1,39 @@
+{
+  "command": "uv run --locked python -B scripts/replay_controls.py --sources /path/to/ActiveInferenceInstitute",
+  "expected": "evidence/controls/expected.json",
+  "observed": "evidence/controls/observed.json",
+  "status": "matched",
+  "runtime": [
+    "CPython 3.14.10",
+    "CPython 3.15.2"
+  ],
+  "host": "Darwin arm64",
+  "git": "git version 2.56.1",
+  "local_sha256": {
+    "scripts/replay_controls.py": "86816d57ade3a88fdad805a35d2f7f24c4f88adbc8cefdd4d637660dc507c070",
+    "evidence/controls/expected.json": "f359e6b42125e546bdf8633d45e7f684e84581cdc2cd5b4dbefa7af5d9dcea51",
+    "evidence/controls/observed.json": "8dec3904e137ee83f3d3def09dbb1e20a90c59c5aeff3292c6e1c73429d9f306",
+    "evidence/application-v02/chess-decision.json": "b5ce62124e01b44240d6048fb9d847e355f6c465f7cc15736a3eab8f8e43d32c",
+    "uv.lock": "a6b70f693a3350bebe74c89a181c6c59076603f4d9df16a0c40e1bbe872246d7"
+  },
+  "upstream": [
+    {
+      "repo": "Generalized_Notation_Notation",
+      "revision": "e84e9d83830a208d5ce20198702f80db3361c5c1",
+      "path": "tests/export/cascadia/smith_river_homing.geo-infer.json",
+      "sha256": "8217ca5703bf7198748d490e1e18e5f9db12a9626d500d82913172d1b5885a13"
+    },
+    {
+      "repo": "Active_Chessference",
+      "revision": "3c19fe9d064980dacaff1fcbcc83cdec0c03f479",
+      "path": "src/gnn_chess/aif/efe.py",
+      "sha256": "42b3610ed3498249cb3c1b0c532113f71b857d0569c554de1be339f445bcfa49"
+    },
+    {
+      "repo": "act_inf_metaanalysis",
+      "revision": "65088ea45924297694ff65d5e838540fdd381d27",
+      "path": "output/data/nanopublications.jsonl",
+      "sha256": "406d3aacac011516129bca132f07e5cfd3501c887fb8f832f02ed30b5f75f2c4"
+    }
+  ]
+}
