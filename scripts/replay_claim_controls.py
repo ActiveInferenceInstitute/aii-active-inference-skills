@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "evidence/controls"
+RECEIPT = "claim-run-v0.4.0.json"
 INPUTS = {
     "scripts/replay_claim_controls.py",
     "evidence/controls/claim-inputs.json",
@@ -167,7 +168,7 @@ def load(path):
 
 
 def verify():
-    record = load(DATA / "claim-run.json")
+    record = load(DATA / RECEIPT)
     if set(record["sha256"]) != INPUTS:
         raise ValueError("incomplete digest list")
     for path, digest in record["sha256"].items():
