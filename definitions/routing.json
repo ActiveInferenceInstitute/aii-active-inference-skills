@@ -1228,7 +1228,7 @@
         "aii-trace-research-claim"
       ],
       "path": "README.md",
-      "task": "Run aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index.",
+      "task": "Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index.",
       "expected": "Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.",
       "runtime": "local",
       "audiences": [

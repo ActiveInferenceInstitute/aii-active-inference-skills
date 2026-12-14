@@ -910,7 +910,7 @@ Check examples/energies.json, then verify its source references against the pinn
 
 ### aii-evidence-offline-impact-index
 
-Run aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index. **Expected output** — Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.
+Run uv run --frozen aii-evidence index examples/homeward.json --changed weak/evidence@1 and inspect the offline impact index. **Expected output** — Check the review flags for the changed result, its dependent surprisal comparison and figure. Confirm that the independent location comparison and citation-only guide stay unflagged under the recorded dependencies.
 
 - **Access** — local. Duration unspecified.
 - **Skills** — [aii-trace-research-claim](../../src/aii_skills/data/skills/aii-trace-research-claim/SKILL.md).
