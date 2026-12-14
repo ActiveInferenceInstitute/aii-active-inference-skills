@@ -18,6 +18,10 @@ uv run --locked python -m aii_skills.host_refresh \
 
 Inspect the reported skill IDs and changed paths. A dry run reads both checkouts and verifies the patch in scratch. It requires no network and leaves the host’s files and index untouched. To save the checked patch, repeat the command with `--patch "$PATCH_PATH"` in place of `--dry-run`. Choose a new scratch path outside both checkouts. An unchanged bundle produces no patch.
 
+Public bundle guides can use the generated `Skill | Observable output | Role` table and `Choose a workflow` list. The planner verifies the existing rows against the prior selection receipt and the catalog values it can recognize, then renders the new rows from the next selection. This updates task roles, route links, runtime, qualification, and run IDs. It preserves surrounding prose and does not change separately inventoried skill guides.
+
+When `guide_review` appears, review the named guide sections before staging. A `missing` section uses a different guide layout or omits the generated rows. An `unsupported` section has edits, ambiguous formatting, or earlier values the planner cannot verify. The planner leaves such rows in place and still reports the independently verified bundle changes. Use the new selection receipt to review any guide changes separately.
+
 Review the saved patch and confirm the host still has the reported commit. Under the host’s usual lease or equivalent review workflow, check and stage the patch from the same checkout.
 
 ```sh

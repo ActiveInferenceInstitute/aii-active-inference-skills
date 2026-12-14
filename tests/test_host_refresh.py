@@ -63,16 +63,35 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def fixture(tmp_path, kind, *, subset=False):
+def fixture(tmp_path, kind, *, subset=False, repository=REPOSITORY, new_route_skill=None):
     catalog = Catalog()
     host = tmp_path / "checkout"
     host.mkdir()
     git(host, "init", "--quiet")
-    git(host, "remote", "add", "origin", f"git@github.com:{REPOSITORY}.git")
+    git(host, "remote", "add", "origin", f"git@github.com:{repository}.git")
     base = {"legacy": "docs", "wrapped": "", "explicit": "institute-skills"}[kind]
     parent = host / base
     root = parent / "skills"
-    skills, selection = catalog.repository_bundle(REPOSITORY)
+    skills, selection = catalog.repository_bundle(repository)
+    if new_route_skill:
+        skills = [skill for skill in skills if skill["id"] != new_route_skill]
+        selection = {
+            **selection,
+            "direct_skills": [
+                slug for slug in selection["direct_skills"] if slug != new_route_skill
+            ],
+            "routes": [
+                {
+                    **route,
+                    "qualification": "reference",
+                    "run_ids": [],
+                    "skills": [slug for slug in route["skills"] if slug != new_route_skill],
+                }
+                if new_route_skill in route["skills"]
+                else route
+                for route in selection["routes"]
+            ],
+        }
     if kind == "explicit":
         wanted = [skills[-1]["id"]]
         skills = catalog.selected([], wanted)
@@ -108,7 +127,7 @@ def fixture(tmp_path, kind, *, subset=False):
         receipt_path = root / "repository-selection.json"
         receipt = {
             "schema": "aii-host-skill-bundle/v1",
-            "host_repository": REPOSITORY,
+            "host_repository": repository,
             "host_baseline": "c" * 40,
             "skills_source": {"repository": SOURCE, "commit": OLD},
             "selected_ids": sorted(manifest["skills"]),
@@ -259,6 +278,101 @@ def test_new_skill_collision_blocked_then_adds_without_claiming_local_skill(tmp_
     git(host, "apply", "--index", "-p2", "-", patch=patch)
     assert f"]({new_skill}/SKILL.md)" in guide.read_text()
     assert (root / "local-procedure" / "untracked.txt").is_file()
+
+
+@pytest.mark.parametrize(
+    ("host_name", "new_skill", "first_route", "other_route", "run"),
+    [
+        (
+            "gnn-router",
+            "aii-check-gnn-belief-routing",
+            "gnn-router-weighted-beliefs",
+            "repo-1493329889",
+            "gnn-router-thermometer-controls",
+        ),
+        (
+            "gnn-viz",
+            "aii-review-gnn-structural-trace",
+            "gnn-viz-structural-trace-report",
+            "repo-1493330170",
+            "gnn-viz-beacon-trace-controls",
+        ),
+    ],
+)
+@pytest.mark.parametrize("edited", [False, True])
+def test_generated_reader_rows_follow_route_evidence(
+    tmp_path, host_name, new_skill, first_route, other_route, run, edited
+):
+    repo = f"ActiveInferenceInstitute/{host_name}"
+    catalog, host, _, receipt, guide, _, _ = fixture(
+        tmp_path, "wrapped", repository=repo, new_route_skill=new_skill
+    )
+    prior = read_json(receipt)["selection"]
+    routes = {route["route_id"]: route for route in prior["routes"]}
+    first = f"- [{first_route}]({routes[first_route]['url']}) uses `local`."
+    first += " Catalogue status `reference`. Documentary route."
+    other = f"- [{other_route}]({routes[other_route]['url']}) uses `unspecified runtime`."
+    other += " Catalogue status `reference`. Documentary route."
+    if edited:
+        first += " The host reviews this route before use."
+    table = []
+    for slug in sorted(prior["direct_skills"] + prior["prerequisite_skills"]):
+        skill = catalog.by_id[slug]
+        role = "Task skill" if slug in prior["direct_skills"] else "Prerequisite"
+        table.append(f"| [{skill['title']}]({slug}/SKILL.md) | {skill['outputs'][0]} | {role} |")
+    if edited:
+        table[0] = table[0].replace(" | ", " | Host note on ", 1)
+    prose = "### Local notes\r\n\r\nRehearse this workflow with a colleague.  \r\n"
+    guide_text = (
+        f"# Active Inference Skills for {host_name}\r\n\r\n"
+        "| Skill | Observable output | Role |\r\n"
+        "| --- | --- | --- |\r\n"
+        + "\r\n".join(table)
+        + f"\r\n\r\n## Choose a workflow\r\n\r\n{first}\r\n{other}\r\n\r\n{prose}"
+        "\r\n```md\r\n## Choose a workflow\r\n```\r\n"
+    )
+    guide.write_bytes(guide_text.encode())
+    head = commit(host)
+    report, patch = plan_refresh(catalog, host, "skills", repo, head, NEW)
+    assert guide.read_bytes() == guide_text.encode()
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    if edited:
+        assert report["guide_review"] == {
+            "path": "skills/README.md",
+            "skills": "unsupported",
+            "routes": "unsupported",
+        }
+        assert guide.read_bytes() == guide_text.encode()
+    else:
+        assert "guide_review" not in report
+        expected = first.replace(
+            "`reference`. Documentary route", f"`pass`. Recorded run IDs `{run}`"
+        )
+        contents = guide.read_bytes()
+        assert expected.encode() + b"\r\n" in contents
+        assert other.encode() + b"\r\n" in contents
+        assert prose.encode() in contents
+        assert f"]({new_skill}/SKILL.md)".encode() in contents
+        assert b"Additional procedures" not in contents
+        next_head = commit(host)
+        next_report, next_patch = plan_refresh(catalog, host, "skills", repo, next_head, NEW)
+        assert next_report["changed_paths"] == [] and next_patch == b""
+    updated_routes = {
+        route["route_id"]: route for route in read_json(receipt)["selection"]["routes"]
+    }
+    assert updated_routes[first_route]["qualification"] == "pass"
+    assert updated_routes[first_route]["run_ids"] == [run]
+    assert updated_routes[other_route] == routes[other_route]
+
+
+def test_missing_generated_reader_blocks_are_reported(tmp_path):
+    catalog, host, root, _, _, _, head = fixture(tmp_path, "legacy")
+    report, _ = plan(catalog, host, root, head)
+    assert report["guide_review"] == {
+        "path": "docs/skills/README.md",
+        "skills": "missing",
+        "routes": "missing",
+    }
 
 
 @pytest.mark.parametrize(
