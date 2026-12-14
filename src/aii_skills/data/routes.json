@@ -2,6 +2,116 @@
   "routes": [
     {
       "aliases": [
+        "profile source verification",
+        "trace equation source",
+        "pinned statement assumptions"
+      ],
+      "audiences": [
+        "researcher",
+        "maintainer"
+      ],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Inspect the verified source blobs, statement anchors and unresolved ontology terms. Retain the pinned revisions used by the check.",
+      "id": "aii-config-pinned-source-profile",
+      "path": "README.md",
+      "prerequisites": [
+        "The pinned aii-config checkout with uv and Python 3.11 or later",
+        "Local Git checkouts containing the revisions listed for the ontology, FEP Formal, GNN, and gnn-viz"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-config",
+      "revision": "ddd4deff759261422808647a03f7a43c109ec025",
+      "runtime": "local",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Check examples/energies.json, then verify its source references against the pinned local Git objects."
+    },
+    {
+      "aliases": [
+        "manuscript source preflight",
+        "stable statement labels",
+        "numbered formalism references"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher",
+        "maintainer"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Inspect the JSON navigation index for the source labels, statement numbering and link targets before rendering an edition.",
+      "id": "aii-publish-source-preflight",
+      "path": "README.md",
+      "prerequisites": [
+        "The pinned aii-publish checkout with uv, Python 3.11 or later, and Pandoc",
+        "Trusted Markdown sources in reading order"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-publish",
+      "revision": "077b877b2be72bd6bf791c0a5f3e8071feb71d13",
+      "runtime": "local",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Run aii-publish --check --require-labels against the trusted finite Markdown example."
+    },
+    {
+      "aliases": [
+        "offline dependency inventory",
+        "compare declared dependency pins",
+        "curated release catalog"
+      ],
+      "audiences": [
+        "intermediate",
+        "maintainer"
+      ],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "Check the scanned file and record counts, the range and exact-pin interpretations, and the proposal candidate from the simulated catalog.",
+      "id": "aii-software-offline-inventory",
+      "path": "README.md",
+      "prerequisites": [
+        "The pinned aii-software checkout with Git, uv, and Python 3.11 or later",
+        "The bundled toy inputs and simulated release catalog"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-software",
+      "revision": "94d3c33cd2119229b9a470f83c881aded157ff5c",
+      "runtime": "local",
+      "skills": [
+        "aii-check-release-compatibility"
+      ],
+      "task": "Run aii-software scan --files with examples/catalog.json and examples/toy to inspect the offline dependency comparison."
+    },
+    {
+      "aliases": [
+        "verify scientific figure bundle",
+        "trace figure to csv",
+        "accessible variational bound figure"
+      ],
+      "audiences": [
+        "intermediate",
+        "researcher"
+      ],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Compare the report with the retained inputs. Check the manifest digests, row and mark counts, focus row, and keyboard access to the numerical table.",
+      "id": "aii-visualize-verified-figure",
+      "path": "README.md",
+      "prerequisites": [
+        "The pinned aii-visualize checkout with uv and Python 3.11 or later",
+        "A fresh report directory and a browser to inspect the HTML"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-visualize",
+      "revision": "ca218e3a2160955c3c9bd07b132f4b7ac8453231",
+      "runtime": "local",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-trace-research-claim"
+      ],
+      "task": "Render and verify the variational-bound report from examples/bound.json and examples/bound.csv in a fresh directory."
+    },
+    {
+      "aliases": [
         "ailm connected",
         "connected trace",
         "shared prefix"
@@ -1429,6 +1539,91 @@
         "aii-trace-research-claim"
       ],
       "task": "Read the claim register and distinguish verified model families from the stated limits of the categorical construction."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-publish",
+        "aii-publish"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Identify the stable source label and compare it with the number assigned in the edition.",
+      "id": "repo-1495644982",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-publish checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-publish",
+      "revision": "077b877b2be72bd6bf791c0a5f3e8071feb71d13",
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "task": "Follow a labelled mathematical statement from its authored source to an edition index."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-visualize",
+        "aii-visualize"
+      ],
+      "audiences": [],
+      "category": "apply",
+      "evidence": [],
+      "expected": "Locate the source CSV and its declared digest, the focus row, and the figures and tables for review.",
+      "id": "repo-1495645083",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-visualize checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-visualize",
+      "revision": "ca218e3a2160955c3c9bd07b132f4b7ac8453231",
+      "skills": [
+        "aii-reproduce-artifact",
+        "aii-trace-research-claim"
+      ],
+      "task": "Read the variational-bound example and identify the data, figure specification, and generated files."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-software",
+        "aii-software"
+      ],
+      "audiences": [],
+      "category": "maintain",
+      "evidence": [],
+      "expected": "Locate a recorded constraint, its source path, and the catalog comparison that informs review.",
+      "id": "repo-1495645159",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-software checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-software",
+      "revision": "94d3c33cd2119229b9a470f83c881aded157ff5c",
+      "skills": [
+        "aii-check-release-compatibility"
+      ],
+      "task": "Distinguish a recorded dependency constraint from a candidate in a curated release catalog."
+    },
+    {
+      "aliases": [
+        "ActiveInferenceInstitute/aii-config",
+        "aii-config"
+      ],
+      "audiences": [],
+      "category": "audit",
+      "evidence": [],
+      "expected": "Identify the work, statement identifier, and pinned source revision, and distinguish unresolved term mappings.",
+      "id": "repo-1495649385",
+      "path": "README.md",
+      "prerequisites": [
+        "Browser or the pinned aii-config checkout"
+      ],
+      "repository": "ActiveInferenceInstitute/aii-config",
+      "revision": "ddd4deff759261422808647a03f7a43c109ec025",
+      "skills": [
+        "aii-trace-research-claim"
+      ],
+      "task": "Trace a statement in the bundled profile to its work, source pin, and declared assumptions."
     },
     {
       "aliases": [
