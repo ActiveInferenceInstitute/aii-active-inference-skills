@@ -40,10 +40,10 @@ A failed planning run leaves the checkout untouched. If the host changes between
 Check `reader_rows` alongside the patch. The planner matches the skill table and the **Choose a workflow** list against the prior payload and selection. When both match, it derives titles, the first expected output, roles, URLs, runtime, qualification and recorded runs from the new export. A route can change from a documentary reference to a checked run while a second route stays documentary.
 
 - `updated` or `unchanged` means the two generated sections were recognized. Review the changed rows against the new receipt.
-- `review-format` leaves these rows for a maintainer to reconcile. Check any locally edited evidence text before merging. Existing source revision links and additional procedure links can still change.
+- `review-format` leaves these rows for a maintainer to reconcile. Check any locally edited evidence text before merging. Legacy guides keep their existing source revision and additional procedure link updates.
 - `absent` means there is no reader guide. `explicit-selection` means the selection has no repository route table.
 
-Host-authored paragraphs and separately inventoried local guides remain with the host.
+For generated guides, the planner updates the catalog pin only in an exact **Install or refresh** template. `reader_guide_review` identifies sections that are missing or need a maintainer’s review. Commented and fenced examples, historical links, host-authored paragraphs, and separately inventoried local guides retain their bytes.
 
 ## Declare host-owned digest pins
 
@@ -61,6 +61,6 @@ If a native audit pins the manifest or selection receipt, commit a reviewed `ref
 
 The path identifies one tracked regular file from the repository root, outside the payload. Declare either or both fields. Choose `python-constants` for unique top-level literal assignments or `json-fields` for unique top-level string entries. Use plain identifiers and lowercase SHA-256 hex strings. Unsupported syntax, stale digests, duplicate keys and local edits to the validator stop planning.
 
-Inspect each `host_pins.pins` pair. The previous digest must match the actual tracked bytes. The candidate reflects the exact proposed manifest or receipt. Status `review` includes the literal replacements in the patch. Status `unchanged` needs no pin change. Status `undeclared` means the planner has no authority to change a validator.
+Inspect each `host_pins.pins` pair. The previous digest must match the actual tracked bytes. The candidate reflects the exact proposed manifest or receipt. The planner parses the candidate again and stops if the effective top-level pin differs from the proposed digest. Status `review` includes the literal replacements in the patch. Status `unchanged` needs no pin change. Status `undeclared` means the planner has no authority to change a validator.
 
 The command is display-only. Read the native audit and review its command before running it in the staged host. Compare the staged changes, rerun the native audit and check that a modified portable file still fails in a disposable fixture. The planner never imports or executes host code.

@@ -63,16 +63,36 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def fixture(tmp_path, kind, *, subset=False):
+def fixture(tmp_path, kind, *, subset=False, repository=REPOSITORY, new_route_skill=None):
     catalog = Catalog()
     host = tmp_path / "checkout"
     host.mkdir()
     git(host, "init", "--quiet")
-    git(host, "remote", "add", "origin", f"git@github.com:{REPOSITORY}.git")
+    git(host, "config", "core.autocrlf", "false")
+    git(host, "remote", "add", "origin", f"git@github.com:{repository}.git")
     base = {"legacy": "docs", "wrapped": "", "explicit": "institute-skills"}[kind]
     parent = host / base
     root = parent / "skills"
-    skills, selection = catalog.repository_bundle(REPOSITORY)
+    skills, selection = catalog.repository_bundle(repository)
+    if new_route_skill:
+        skills = [skill for skill in skills if skill["id"] != new_route_skill]
+        selection = {
+            **selection,
+            "direct_skills": [
+                slug for slug in selection["direct_skills"] if slug != new_route_skill
+            ],
+            "routes": [
+                {
+                    **route,
+                    "qualification": "reference",
+                    "run_ids": [],
+                    "skills": [slug for slug in route["skills"] if slug != new_route_skill],
+                }
+                if new_route_skill in route["skills"]
+                else route
+                for route in selection["routes"]
+            ],
+        }
     if kind == "explicit":
         wanted = [skills[-1]["id"]]
         skills = catalog.selected([], wanted)
@@ -108,7 +128,7 @@ def fixture(tmp_path, kind, *, subset=False):
         receipt_path = root / "repository-selection.json"
         receipt = {
             "schema": "aii-host-skill-bundle/v1",
-            "host_repository": REPOSITORY,
+            "host_repository": repository,
             "host_baseline": "c" * 40,
             "skills_source": {"repository": SOURCE, "commit": OLD},
             "selected_ids": sorted(manifest["skills"]),
@@ -358,6 +378,25 @@ def test_stale_or_undeclared_pin(tmp_path):
     assert "check.py" not in report["changed_paths"]
 
 
+@pytest.mark.parametrize("fmt", ["json-fields", "python-constants"])
+def test_pin_replacement_must_update_the_effective_top_level_field(tmp_path, fmt):
+    catalog, host, root, receipt, config, validator = pinned_fixture(tmp_path)
+    old = digest(receipt)
+    if fmt == "json-fields":
+        source = f'{{"\\u0064igest":"{old}","example":{{"digest":"{old}"}}}}\n'
+        field = "digest"
+    else:
+        source = f'PIN = ("{old}")\nEXAMPLE = """\nPIN = "{old}"\n"""\n'
+        field = "PIN"
+    write_json(config, {**read_json(config), "format": fmt, "fields": {"receipt": field}})
+    validator.write_text(source)
+    head = commit(host)
+    with pytest.raises(ValueError, match="top-level field"):
+        plan(catalog, host, root, head)
+    assert validator.read_text() == source
+    assert git(host, "diff", "--cached") == b""
+
+
 @pytest.mark.parametrize("edited", [False, True])
 def test_keep_reader_evidence_consistent(tmp_path, edited):
     catalog, host, root, receipt, guide, slug, _ = fixture(tmp_path, "wrapped")
@@ -403,6 +442,108 @@ def test_keep_reader_evidence_consistent(tmp_path, edited):
         assert "Catalogue status `pass`. Recorded run IDs `card-replay`." in actual
         second_report, diff = plan(catalog, host, root, commit(host))
         assert second_report["reader_rows"] == "unchanged" and not diff
+
+
+@pytest.mark.parametrize(
+    ("host_name", "new_skill", "run"),
+    [
+        ("gnn-router", "aii-check-gnn-belief-routing", "gnn-router-thermometer-controls"),
+        ("gnn-viz", "aii-review-gnn-structural-trace", "gnn-viz-beacon-trace-controls"),
+    ],
+)
+@pytest.mark.parametrize("layout", ["active", "comment", "fence"])
+def test_refresh_preserves_crlf_gnn_reader_guides(tmp_path, host_name, new_skill, run, layout):
+    repo = f"ActiveInferenceInstitute/{host_name}"
+    catalog, host, root, receipt, guide, _, _ = fixture(
+        tmp_path, "wrapped", repository=repo, new_route_skill=new_skill
+    )
+    prior = read_json(receipt)["selection"]
+    first, other = prior["routes"]
+    guide_lines = [
+        f"# Active Inference Skills for {host_name}",
+        "",
+        "| Skill | Observable output | Role |",
+        "| --- | --- | --- |",
+    ]
+    direct = prior["direct_skills"]
+    for slug in sorted(direct + prior["prerequisite_skills"]):
+        skill = (root / slug / "SKILL.md").read_text()
+        title = next(line[2:] for line in skill.splitlines() if line.startswith("# "))
+        output = skill.split("## Expected outputs\n\n- ")[1].splitlines()[0]
+        role = "Task skill" if slug in direct else "Prerequisite"
+        guide_lines.append(f"| [{title}]({slug}/SKILL.md) | {output} | {role} |")
+    old_route = (
+        f"- [{first['route_id']}]({first['url']}) uses `local`. "
+        "Catalogue status `reference`. Documentary route."
+    )
+    unchanged_route = (
+        f"- [{other['route_id']}]({other['url']}) uses `unspecified runtime`. "
+        "Catalogue status `reference`. Documentary route."
+    )
+    install_lines = [
+        (
+            f"Use the [pinned Active Inference Skills source]({SOURCE_URL}/tree/{OLD}) "
+            "with Python 3.14 or 3.15. Set the source and destination to your checkouts. "
+            "Review the dry run before installing in a project."
+        ),
+        "",
+        "```sh",
+        "skills_source=/path/to/aii-active-inference-skills",
+        "project=/path/to/agent-project",
+        f'test "$(git -C "$skills_source" rev-parse HEAD)" = "{OLD}" && \\',
+        'PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \\',
+        f'  --target codex --out "$project" --repository {repo} --dry-run',
+        "```",
+    ]
+    guide_lines.extend(
+        (
+            "",
+            "## Choose a workflow",
+            "",
+            old_route,
+            unchanged_route,
+            "",
+            "## Install or refresh",
+            "",
+        )
+    )
+    guide_lines.extend(install_lines)
+    if layout == "comment":
+        guide_lines = ["<!-- Preserved guide example", *guide_lines, "-->"]
+    elif layout == "fence":
+        guide_lines = ["~~~~md", *guide_lines, "~~~~"]
+    notes = (
+        "\r\n## Local notes\r\n\r\n"
+        f"Use this [historical source]({SOURCE_URL}/tree/{OLD}) for the old run.\r\n\r\n"
+        "```sh\r\n"
+        f'test "$(git -C "$skills_source" rev-parse HEAD)" = "{OLD}"\r\n'
+        "<!-- Example literal inside the shell block\r\n"
+        "```\r\n"
+    ).encode()
+    original = ("\r\n".join(guide_lines) + "\r\n").encode() + notes
+    guide.write_bytes(original)
+    report, patch = plan_refresh(catalog, host, "skills", repo, commit(host), NEW)
+    assert guide.read_bytes() == original
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    actual = guide.read_bytes()
+    assert actual.endswith(notes)
+    if layout == "active":
+        assert report["reader_rows"] == "updated" and "reader_guide_review" not in report
+        assert f"]({new_skill}/SKILL.md)".encode() in actual
+        assert f"Catalogue status `pass`. Recorded run IDs `{run}`.".encode() in actual
+        assert f"{unchanged_route}\r\n".encode() in actual
+        expected_install = "\r\n".join(install_lines).replace(OLD, NEW).encode()
+        assert expected_install in actual
+    else:
+        assert report["reader_rows"] == "review-format"
+        assert report["reader_guide_review"] == {
+            "path": "skills/README.md",
+            "skills": "missing",
+            "routes": "missing",
+            "install": "missing",
+        }
+        assert "skills/README.md" not in report["changed_paths"]
+        assert actual == original
 
 
 def test_json_host_preserves_layout_and_rejects_ambiguity(tmp_path):
