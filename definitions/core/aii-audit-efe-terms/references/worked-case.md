@@ -8,7 +8,10 @@ Disabling the information term reverses the winner. Flipping its sign yields a d
 >>> from fractions import Fraction as Q
 >>> terms = {"A": (Q(12, 10), Q(1, 10), Q(8, 10)), "B": (Q(7, 10), Q(1, 10), Q(1, 10))}
 >>> def scores(information_weight):
-...     return {name: cost + ambiguity - information_weight * info for name, (cost, ambiguity, info) in terms.items()}
+...     return {
+...         name: cost + ambiguity - information_weight * info
+...         for name, (cost, ambiguity, info) in terms.items()
+...     }
 >>> before, ablated, flipped = scores(1), scores(0), scores(-1)
 >>> (min(before, key=before.get), min(ablated, key=ablated.get), min(flipped, key=flipped.get))
 ('A', 'B', 'B')
