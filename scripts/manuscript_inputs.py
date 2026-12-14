@@ -13,7 +13,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from manuscript_plates import GNN_ROUTE, GNN_RUN, PLATES
-from manuscript_skill_inventory import inventory_markdown, pack_groups, pack_matrix, skill_inventory
+from manuscript_skill_inventory import (
+    inventory_markdown,
+    markdown_text,
+    pack_groups,
+    pack_matrix,
+    skill_inventory,
+)
 from visual_theme import RED
 from worked_visuals import FIXTURE, OBSERVATIONS, LessonFigures, load_lessons
 
@@ -37,6 +43,7 @@ TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
 SECTION = re.compile(r"^# .+ \{#(sec:[a-z-]+)(?: \.unnumbered)?\}$", re.MULTILINE)
 CITE = re.compile(r"@([a-zA-Z][a-zA-Z0-9_-]+)")
+SECTION_REF = re.compile(r"(?<![\w@])@(sec:[a-z-]+)(?![\w-])")
 HEX_DIGEST = re.compile(r"[a-f0-9]{64}")
 REPO_CATEGORIES = ("learn", "model", "apply", "audit", "maintain")
 REPO_STATES = ("active", "archived", "self")
@@ -242,6 +249,35 @@ def worked_case_values(runs: list[dict]) -> dict[str, str]:
     }
 
 
+def boundary_case_matrix(runs: list[dict]) -> str:
+    """Show the distinct GNN claims with the expectations and observations that bind them."""
+    cases = {
+        "gnn-dot-roundtrip-controls": "DOT structural fidelity",
+        "gnn-two-state-admission-controls": "Two-state admission planning",
+        "gnn-router-thermometer-controls": "Label-aligned belief routing",
+        "gnn-viz-beacon-trace-controls": "Offline trace review",
+    }
+    passing = {run["id"]: run for run in runs if run["status"] == "pass"}
+    if missing := cases.keys() - passing.keys():
+        raise ValueError(
+            f"boundary comparisons require passing checks: {', '.join(sorted(missing))}"
+        )
+
+    rows = [
+        "| Check | Declared expectation | Retained observation |",
+        "|:---|:---|:---|",
+    ]
+    for run_id, name in cases.items():
+        record = passing[run_id]
+        expected, observed = (
+            markdown_text(record[key]).replace("|", r"\|").replace("\n", " ")
+            for key in ("expected", "observed")
+        )
+        rows.append(f"| {name} | {expected} | {observed} |")
+    run_ids = ", ".join(f"`{run_id}`" for run_id in cases)
+    return "\n".join([*rows, "", f"Run IDs in row order are {run_ids}."])
+
+
 def load_manuscript() -> Manuscript:
     inputs = {
         file: file.read_bytes()
@@ -285,6 +321,7 @@ def load_manuscript() -> Manuscript:
         "PASS_COUNT": str(sum(run["status"] == "pass" for run in runs)),
         "EVIDENCED_SKILL_COUNT": str(len({run["skill_id"] for run in runs})),
         "RUN_SUMMARY": evidence_summary(runs, profiles, skills),
+        "GNN_CONTROL_MATRIX": boundary_case_matrix(runs),
         "SKILL_COUNT": str(len(skills)),
         "PACK_COUNT": str(len(pack_groups(skills))),
         "LINK_COLOR_HEX": RED[1:],
@@ -309,6 +346,7 @@ def load_manuscript() -> Manuscript:
     plates = [SOURCE / name for name in PLATES]
     labels = set()
     citations = set()
+    section_refs = set()
     contents = {}
     used = set()
 
@@ -334,7 +372,8 @@ def load_manuscript() -> Manuscript:
             if len(headings) != 1 or headings[0] in labels:
                 raise ValueError(f"{path.name} requires exactly one unique section label")
             labels.update(headings)
-            citations.update(CITE.findall(contents[path.name]))
+            section_refs.update(SECTION_REF.findall(contents[path.name]))
+            citations.update(CITE.findall(SECTION_REF.sub("", contents[path.name])))
         if path in plates:
             figure = PLATES[path.name]
             if not re.fullmatch(
@@ -348,6 +387,8 @@ def load_manuscript() -> Manuscript:
                 raise ValueError(
                     f"{path.name} requires one heading and one labeled {figure} figure"
                 )
+    if unresolved := section_refs - labels:
+        raise ValueError(f"unknown manuscript section links: {sorted(unresolved)}")
     if unused := values.keys() - used:
         raise ValueError(f"unused manuscript variables: {', '.join(sorted(unused))}")
     bibliography = re.findall(r"@\w+\{([^,\s]+),", contents["references.bib"])
