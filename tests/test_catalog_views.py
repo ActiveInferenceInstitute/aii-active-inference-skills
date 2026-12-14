@@ -106,3 +106,19 @@ def test_manuscript_and_explorer_share_contrast_and_keyboard_styles(monkeypatch)
         assert palette.HTML_PALETTE in page
         assert "text-decoration: underline" in page
         assert ":focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }" in page
+
+
+def test_unfiltered_workflow_links_include_packs_without_routes(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    projections = importlib.import_module("catalog_views")
+    explorer = importlib.import_module("build_skill_explorer")
+    view = projections.project(Catalog(ROOT / "src/aii_skills/data"), ROOT)
+    page = explorer.explorer_html(view, "test")
+    for pack in view.packs:
+        count = sum(s["pack"] == pack for s in view.skills)
+        noun = "workflow" if count == 1 else "workflows"
+        link = f'<a href="#pack-{pack}" data-pack="{pack}">{pack} · {count} {noun}</a>'
+        assert page.count(link) == 1
+        assert page.count(f'id="pack-{pack}"') == 1
+    assert 'href="#pack-cogsec-evidence"' in page
+    assert "cogsec-evidence · 3 workflows" in page

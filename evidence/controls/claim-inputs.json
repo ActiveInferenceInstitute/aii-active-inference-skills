@@ -1,0 +1,20 @@
+{
+  "equal_trials": [[9, 10], [8, 10], [10, 10]],
+  "unequal_trials": [[8, 10], [1, 2]],
+  "anchor": "run",
+  "notes": [
+    {"id": "run", "run": "R17", "fixture": "F2", "posterior": "0.80"},
+    {"id": "lab", "cites": "run", "posterior": "0.80"},
+    {"id": "review", "cites": "lab", "posterior": "0.80"},
+    {"id": "other", "run": "R18", "fixture": "F3", "posterior": "0.80"},
+    {"id": "copy", "cites": null, "posterior": "0.80"}
+  ],
+  "release": {
+    "pins": "synthetic-lock",
+    "seed": 0,
+    "inputs": "synthetic-table",
+    "command": "synthetic-command",
+    "held_out": {"environments": 2, "accuracy": "0.78", "baseline": "0.76"},
+    "threshold": null
+  }
+}
