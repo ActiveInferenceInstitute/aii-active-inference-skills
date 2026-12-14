@@ -24,6 +24,13 @@ EVIDENCE = ROOT / "evidence" / "runs.json"
 ROUTES = ROOT / "src/aii_skills/data/routes.json"
 SKILLS = ROOT / "src/aii_skills/data/skills.json"
 COVER = Path("assets/cover.png")
+MANUSCRIPT_LICENSES = {
+    "institute-apache-2.0.txt": ROOT / "LICENSE",
+    "institute-notice.txt": ROOT / "NOTICE",
+    "mathjax-newcm-notice.txt": SOURCE / "assets" / "mathjax-newcm-notice.txt",
+    "gust-font-license.txt": SOURCE / "assets" / "gust-font-license.txt",
+    "lppl-1.3c.txt": SOURCE / "assets" / "lppl-1.3c.txt",
+}
 PROJECT = ROOT / "pyproject.toml"
 TEMPLATE_VERSION = "5.0.0"
 TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
@@ -259,8 +266,7 @@ def load_manuscript() -> Manuscript:
     if not cover.startswith(bytes.fromhex("89504e470d0a1a0a")):
         raise ValueError("the manuscript cover must be a PNG")
     inputs[cover_path] = cover
-    for name in ("LICENSE", "NOTICE"):
-        path = ROOT / name
+    for path in MANUSCRIPT_LICENSES.values():
         inputs[path] = path.read_bytes()
     for record in repositories:
         if record.get("category") not in REPO_CATEGORIES or record.get("status") not in REPO_STATES:

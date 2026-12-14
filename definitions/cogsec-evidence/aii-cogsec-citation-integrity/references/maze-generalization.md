@@ -17,3 +17,7 @@ Revised wording: “The agent completed 27 of 30 trials across simulated mazes A
 If Table T1 A1 is missing and the conversation supplies only the bibliography, the citation identity may be resolvable while both support judgments become insufficient. Ask for the exact table, its observation model, and the held-out evaluation methods. Treat a passage about training success or a selectively quoted row as evidence for that smaller scope and request the trial counts needed for the stated percentage.
 
 If the table uses equal runs per maze, pooled and equal-weight maze success agree here. Recalculate from counts when denominators differ and state the estimator explicitly. Use “contradicted” for a conflicting applicable observation, such as supplied counts that establish a different rate for the same trials.
+
+## Check both aggregation rules
+
+In a separate synthetic table, one maze succeeds in 8 of 10 trials and another in 1 of 2. Pooling trials gives 9/12, or 75 percent. Giving each maze the same weight gives `(0.8 + 0.5)/2`, or 65 percent. Record which denominator the cited source declares before grading either number. Pause on a broader claim about unseen mazes until there is a matching observation.

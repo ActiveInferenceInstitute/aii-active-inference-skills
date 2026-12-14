@@ -148,7 +148,11 @@ def check_client(client: str, binary: str, project: Path, archives: tuple[Path, 
     project.mkdir()
     environment = {"PATH": os.environ["PATH"]}
     subprocess.run(["git", "init", "-q", str(project)], env=environment, check=True)
-    if client == "claude":
+    if client == "codex":
+        codex_config = project.parent / "codex-config"
+        codex_config.mkdir()
+        environment["CODEX_HOME"] = str(codex_config)
+    elif client == "claude":
         environment.update(
             {
                 "CLAUDE_CONFIG_DIR": str(project.parent / "claude-config"),

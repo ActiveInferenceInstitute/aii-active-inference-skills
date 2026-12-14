@@ -17,3 +17,7 @@ Read `repository_selection` before acting. Record the repository and snapshot re
 | Pending recovery | Inspect the recorded state and use the documented managed installer path for recovery. |
 
 For an authorized staged installation, repeat the reviewed command without `--dry-run`. Check the manifest's selected `SKILL.md`, reference and license hashes against the staged files. Count client discovery as a separate check. Existing unrelated skills can remain in the client directory.
+
+## When a destination contains local material
+
+Preview a second install over the same managed bundle and find one unchanged item, one proposed managed update, and any local skill that has no matching published ID. Compare their ownership and actual digests. If a managed reference was edited in place, stop before replacing it and document its path and difference. Record repository and skill IDs independently of the install folder.

@@ -38,5 +38,9 @@
   {"prompt":"Find a discounted flight and book a hotel","expect":[]},
   {"prompt":"Which sourdough starter should I feed today?","expect":[]},
   {"prompt":"qzxphantomtopicqzx","expect":[]},
-  {"prompt":"the and of a","expect":[]}
+  {"prompt":"the and of a","expect":[]},
+  {"prompt":"Check GNN connector DOT graph roundtrip fidelity L1 and its connector stage losses.","kind":"repositories","expect":["gnn-connector-dot-roundtrip"]},
+  {"prompt":"Qualify GNN execute native worker admission for two state bistable and inspect the PyMDP plan execution receipt.","kind":"repositories","expect":["gnn-execute-two-state-admission"]},
+  {"prompt":"Check the GNN router thermometer weighted belief routing, align probability labels, and verify deterministic deliveries.","kind":"repositories","expect":["gnn-router-weighted-beliefs"]},
+  {"prompt":"Review a GNN orchestrate structural trace, beacon trace report and GNN delivery lineage from a coordinator journal.","kind":"repositories","expect":["gnn-orchestrate-structural-trace","gnn-viz-structural-trace-report"]}
 ]

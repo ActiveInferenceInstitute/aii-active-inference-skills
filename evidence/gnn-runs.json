@@ -1,0 +1,89 @@
+{
+  "schema": "aii-evidence/v1",
+  "runs": [
+    {
+      "id": "gnn-dot-roundtrip-controls",
+      "skill_id": "aii-check-gnn-roundtrip-fidelity",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-connector/tree/b23441bad67923ffe88e8929321f59476eff71ab",
+      "revision": "b23441bad67923ffe88e8929321f59476eff71ab",
+      "command": "gnn-connector roundtrip dot.graph sample.dot; gnn-connector import dot.graph styled.dot --loss connector-style-loss.json; gnn-connector roundtrip dot.graph styled.dot; gnn-connector roundtrip dot.graph malformed.dot",
+      "fixture_sha256": "f9cb7e58f5013ce93c8d95a7f46b9c10cd9d24b3d7ca1635b441e935853dfe68",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-connector source CLI",
+      "expected": "The two-node baseline and styled twin pass L1. The import records style loss and a malformed graph fails.",
+      "observed": "Both structural comparisons report L1 with no differences. Import reported the loss of color. The malformed edge exited 1 with a parse diagnostic.",
+      "metrics": {
+        "level": "L1",
+        "baseline_exit": 0,
+        "style_exit": 0,
+        "style_loss": "color",
+        "malformed_exit": 1
+      }
+    },
+    {
+      "id": "gnn-two-state-admission-controls",
+      "skill_id": "aii-qualify-gnn-native-execution",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-execute/tree/3b26a3f93fe602fbca75062df69f22ed5569d2cc",
+      "revision": "3b26a3f93fe602fbca75062df69f22ed5569d2cc",
+      "command": "gnn-execute plan record.json --source model.md --catalog catalog.json --backend pymdp --observation 0; repeat for observation 1, out-of-range observation 2, and altered source bytes",
+      "fixture_sha256": "4c5d690755c1986c2a292648c5b44e3d0a80730d6a939855291c303ec2121798",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-execute source CLI",
+      "expected": "Two-state plans bind the exact exported model and expected posterior. Reject a mismatched source and out-of-range observation.",
+      "observed": "Both plans bound all three inputs. The planned posterior matched finite Bayes for each observation; each negative control exited 2. No worker was invoked.",
+      "metrics": {
+        "backend": "pymdp",
+        "observation_zero": [
+          0.8,
+          0.2
+        ],
+        "observation_one": [
+          0.2,
+          0.8
+        ],
+        "negative_exit": 2,
+        "runtime_scope": "planner only",
+        "models_revision": "07787fd681e856cdb6abaf07339103f81b7ae53c"
+      }
+    },
+    {
+      "id": "gnn-router-thermometer-controls",
+      "skill_id": "aii-check-gnn-belief-routing",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-router/tree/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
+      "revision": "41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0",
+      "command": "gnn-router validate examples/thermometers.json; gnn-router explain examples/thermometers.json --messages < examples/thermometer-messages.json; gnn-router route examples/thermometers.json < examples/thermometer-messages.json",
+      "fixture_sha256": "0565078775a60b0766c24f7ea550424dc576118584dc69ada991642e1aba9f8b",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-router source CLI",
+      "expected": "The destination receives a 3:1 mixture aligned to cold, warm with two contributors. Reordering an input preserves the belief and duplicate labels are rejected.",
+      "observed": "The mixture matched (0.75, 0.25), the two contributor IDs persisted through reorder, and exact replay matched the delivery digest. Duplicate labels exited 2.",
+      "metrics": {
+        "mixture": [
+          0.75,
+          0.25
+        ],
+        "contributors": 2,
+        "duplicate_label_exit": 2,
+        "delivery_id": "sha256:83a0f1ab8ee29c029bff39afb400fc657b5c5f2005ae0a9d732dd171f1deb91c"
+      }
+    },
+    {
+      "id": "gnn-viz-beacon-trace-controls",
+      "skill_id": "aii-review-gnn-structural-trace",
+      "status": "pass",
+      "source": "https://github.com/ActiveInferenceInstitute/gnn-viz/tree/e751f89d80c50beb675455053b910375d66f1868",
+      "revision": "e751f89d80c50beb675455053b910375d66f1868",
+      "command": "gnn-viz trace examples/beacon-trace.json --out build/beacon; repeat with a different run ID and invalid schema in fresh output paths",
+      "fixture_sha256": "be11f7f703cc220535dd508c9a2d2a8a9fba541e4beda78e601a955dbbd41c4d",
+      "runtime": "CPython 3.14.10, Darwin arm64, pinned gnn-viz source CLI",
+      "expected": "Raw fixture and report agree on four deliveries across three ticks, including input and output digests and contributor evidence IDs.",
+      "observed": "Verified four delivery rows across three ticks and all five artifact digests. Relabelling preserved counts and changed the bound input. Invalid schema exited 2. This checks the public visualizer fixture.",
+      "metrics": {
+        "deliveries": 4,
+        "ticks": 3,
+        "verified_artifacts": 5,
+        "invalid_schema_exit": 2
+      }
+    }
+  ]
+}
