@@ -648,9 +648,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "2e75a24e928d42e6921f322fd91fc8122e8e331270d8bb3e5f3c8b4672a731ba"
+        "references/worked-case.md": "21d4c7c310c02e7a1b361df5f4bc53b4db8a9a6ca9769b61fe461cbe651e62aa"
       },
-      "sha256": "2a3098e99317373c1c0c9954f944f3dccfb5acd9d8906133291f55c7b5944509",
+      "sha256": "9a1029ead77e9a5a3e4d0936d1da863bb2dd8d565610ad812b38cf35fa3ac0eb",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/aii-visualize/blob/ca218e3a2160955c3c9bd07b132f4b7ac8453231/README.md"
       ],
