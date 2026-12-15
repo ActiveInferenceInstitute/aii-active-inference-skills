@@ -68,15 +68,15 @@
         "audit expected-free-energy terms"
       ],
       "outputs": [
-        "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+        "Per-policy reconciliation with the documented score and all winners before and after a named ablation",
         "An explicit record of disabled, zero-valued and unavailable terms"
       ],
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "6ee24ce608a51a55cfc216273e7f5133b9e86ae0827bd612b3aa06d89473fbc7"
+        "references/worked-case.md": "783503498cf0b09504a18338b56f9f294df2196aee9e453bbf26078bdfd6f738"
       },
-      "sha256": "47c4288909cf7c36319e420009a2984930c9dacc7dc0b830026362112121bb40",
+      "sha256": "5d7db5123c20e60ddd5782b8b9a8820cb23e71a52b924fcf82c83f10eddfb118",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/docs/theory.md"
       ],
@@ -249,9 +249,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "bf04b47fe6adb035e2a92b64c2fe56420cad9f663c6489d0699270e5dc0f059b"
+        "references/worked-case.md": "db11588541559fd4959aa921ea9d45ca0d90e3b0d11e9fcf9efe7913e6b24b01"
       },
-      "sha256": "e1dfd5b8c811895ba07ad2bfd211ff0e3a9bfff88b3701f96663936cb73bb009",
+      "sha256": "af8ddb0aa47834ce91ff00b9cff390f279f43e3d2dd7189edc851a82caf812f0",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/policy_entanglement/blob/8a1147edb9c6481dc4e02cbc54bb0a46ada9b1ee/docs/CONCEPTS.md"
       ],
@@ -316,9 +316,9 @@
       "pack": "applications",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "3cef3f1368be92a37b108ede3ca3a6fee28913091db1efa79e1b6a78609767c5"
+        "references/worked-case.md": "234a46d3903804a065647522153d5f5f2219489dfb0a2ab07f842b563edf3488"
       },
-      "sha256": "6d68498253e271788e661f71e1388db6620cf7c139783f648c5fb9fe681eb5a6",
+      "sha256": "d979af0570b1afec2bc92983902bc8904f544036d5f6f8b99a69f2a74bde91e5",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active_fractal_rabbit/blob/66e7c42704c4edeccf9be2eac1ce1bc0bc029aa2/docs/guides/quickstart.md"
       ],
@@ -390,9 +390,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "14cd752fd3011fb9cb16acab6bf83bedbda4469c7003dfbfa991702c10f59466"
+        "references/worked-case.md": "4934820759d579b3620c35f03a65b3977f7836e59c68ed47ff6db5db9608d0bc"
       },
-      "sha256": "efad46daa8e759fd65bb356499140fd7ac95dc1a8912bdbbbb3297b90e3b5ae1",
+      "sha256": "95627cc67da891dede42ddac2573fe9cd21b7b1ec65631ff77bb281083df0b1f",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/tests/export/cascadia/smith_river_homing.geo-infer.json"
       ],
@@ -494,9 +494,9 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/thermometer-mixture.md": "1aaefe7430e7961ae3bd420dd7074241d520ec1095aeeba52b27d88f3f8e2e84"
+        "references/thermometer-mixture.md": "f4bd13ad13a1adc2a258501dde420be9d7c0fe9a726a4ccb8b09c0c6384cb57c"
       },
-      "sha256": "aa84c8c8a30746cc75d28cd7de68782d791b2d08ad3d8aa18993a0638f879286",
+      "sha256": "ce24426a4c0f869c9b356c1830ea8710fa2e3a8c9fbda4a9dbbd8b505ae2c480",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/gnn-router/blob/41ac8f1b6983fbe1f797afee4d5c1bf0d4cac2d0/README.md"
       ],
@@ -1105,9 +1105,9 @@
       "pack": "applications",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "7326dd1d2c69cf64581a4ad3d3d0778ea86aeb2103797800848cca99f8f0da8b"
+        "references/worked-case.md": "3686d656d0d1a1ac45ed61e2be756e0c465d36d9a778be1b27e69e162fec74a9"
       },
-      "sha256": "9464403647da962887f4439ad7de278cb6724c779e9c9c3745eb9fa7dc2534c7",
+      "sha256": "af2858ac93c9fcbc2b2dfb53c09d980629a30b60a01491643075efae54194eaf",
       "sources": [
         "https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/examples/01_reference_power.py"
       ],

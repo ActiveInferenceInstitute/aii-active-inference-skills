@@ -4,4 +4,4 @@ Plan a bounded active-inference power simulation and verify that the reported de
 
 **Expected output.** Replay plan and policy-wise decision counts with denominators and missingness.
 
-Use the [workflow](workflow.md) to carry out the check and the [worked case](references/worked-case.md) to check it on concrete inputs. The [manifest](skill.json) declares discovery terms and pins the source.
+Follow the [workflow](workflow.md) with the [pinned source](skill.json). Use the [worked case](references/worked-case.md) to check planned IDs and reject invalid outcomes before reporting a rate.

@@ -1,3 +1,3 @@
 # References for plan a seeded policy power replay
 
-Open the [worked case](worked-case.md) for expected and rejected outcomes. The core decision and stopping condition stay in the [workflow](../workflow.md).
+Use the [worked case](worked-case.md) to check planned IDs and reject invalid outcomes before reporting a rate. Return to the [workflow](../workflow.md) for the required checks.

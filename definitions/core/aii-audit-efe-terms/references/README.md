@@ -1,3 +1,3 @@
 # References for audit expected-free-energy terms
 
-Open the [worked case](worked-case.md) for expected and rejected outcomes. The core decision and stopping condition stay in the [workflow](../workflow.md).
+Use the [worked case](worked-case.md) to detect double counting and distinguish a tie, an unchanged ranking and a reversal. Return to the [workflow](../workflow.md) for the required checks.

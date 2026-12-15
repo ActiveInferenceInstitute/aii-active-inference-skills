@@ -7,3 +7,8 @@ The Python tests cover CLI behavior, skill authoring, provenance intake, managed
 [Claim controls](test_claim_controls.py) cover denominators, citation
 chains, conflicting copies and missing evaluation data. Try the
 [worked exercises](../evidence/controls/claims.md) before the replay.
+
+[Worked case tests](test_worked_skill_cases.py) exercise the Python
+examples in the authored reference modules and check coverage of the
+[procedure review](../definitions/procedure-review.md). The review also
+names controls for workflows that require other software or evidence.
