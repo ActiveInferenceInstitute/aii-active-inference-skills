@@ -1305,7 +1305,7 @@
       "path": "docs/theory.md",
       "category": "model",
       "task": "Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set.",
-      "expected": "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+      "expected": "Per-policy reconciliation with the documented score and all winners before and after a named ablation",
       "runtime": "local",
       "audiences": [
         "advanced",

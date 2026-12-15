@@ -1,3 +1,3 @@
 # References for audit finite policy coupling
 
-Open the [worked case](worked-case.md) for expected and rejected outcomes. The core decision and stopping condition stay in the [workflow](../workflow.md).
+Use the [worked case](worked-case.md) to distinguish product independence from equality after masking forbidden pairs. Return to the [workflow](../workflow.md) for the required checks.
