@@ -10,17 +10,17 @@ Calculate the prior predictive probability of a categorical observation and test
 
 ## Procedure
 
-1. Align prior and likelihood by state label. Multiply each prior entry by the cue likelihood under that state.
-2. Sum the joint masses to obtain the cue probability. Divide each joint mass by this probability to obtain the posterior.
-3. When comparing two calculations, compare cue probabilities before posterior coordinates. Record the cue, prior and model for each result.
+1. Align the prior and cue likelihoods by state label. Require finite, nonnegative probabilities, unit prior mass and one likelihood in [0, 1] per state. The likelihoods of one fixed cue need not sum to one across states.
+2. Multiply each prior mass by its cue likelihood. Sum the joint masses and report this marginal before dividing. For a positive total, normalize and check that the posterior sums to one.
+3. Compare cue probabilities as well as posterior coordinates. Record the cue, state order and prior. If priors differ, separate that change from the effect of changing the sensor.
 
 ## Stop condition
 
-Stop the posterior calculation if the cue probability is zero. Report the impossible observation under the declared model.
+Reject invalid probabilities or mismatched states before normalization. If the cue has zero probability, report an impossible observation and leave the posterior undefined.
 
 ## Worked case
 
-Use the [worked case](references/worked-case.md) to check a known input and see how the result changes under the negative control.
+Use the [worked case](references/worked-case.md) to separate a prior mismatch, malformed input and a cue impossible on the prior support.
 
 ## Inputs
 

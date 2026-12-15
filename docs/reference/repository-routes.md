@@ -198,7 +198,7 @@ Change a shaded-disc observation and compare the baseline and alternate posterio
 
 ### audit-efe-terms-worked-procedure
 
-Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set. **Expected output** — Per-policy reconciliation with the documented score and a ranking change under a named ablation
+Reconstruct a policy score from its signed expected-free-energy components and test an ablation without changing predictions or the action set. **Expected output** — Per-policy reconciliation with the documented score and all winners before and after a named ablation
 
 - **Access** — local. Duration unspecified.
 - **Skills** — [aii-audit-efe-terms](../../src/aii_skills/data/skills/aii-audit-efe-terms/SKILL.md).

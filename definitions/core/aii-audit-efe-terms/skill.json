@@ -13,7 +13,7 @@
     "Signed scoring equation and before-and-after component values"
   ],
   "outputs": [
-    "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+    "Per-policy reconciliation with the documented score and all winners before and after a named ablation",
     "An explicit record of disabled, zero-valued and unavailable terms"
   ],
   "sources": [

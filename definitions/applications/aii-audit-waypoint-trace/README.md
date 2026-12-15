@@ -4,4 +4,4 @@ Trace a synthetic waypoint result through its fixture observations, chosen actio
 
 **Expected output.** Event lineage with missing, repeated and out-of-order records identified.
 
-Use the [workflow](workflow.md) to carry out the check and the [worked case](references/worked-case.md) to check it on concrete inputs. The [manifest](skill.json) declares discovery terms and pins the source.
+Follow the [workflow](workflow.md) with the [pinned source](skill.json). Use the [worked case](references/worked-case.md) to detect duplicate events and an arrival unsupported by earlier actions.

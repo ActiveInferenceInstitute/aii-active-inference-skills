@@ -4,14 +4,14 @@ Reconstruct a policy score from its signed expected-free-energy components and t
 
 ## Procedure
 
-1. Identify the exact scorer, reduction convention and choice direction at the pinned revision. Locate alternatives that use a different outcome cost.
-2. Reconcile the terms on the frozen trace. Record whether each value enters the score, even if the value is zero.
-3. Disable one declared term while keeping predictions, preference values, policy prior and candidate actions fixed. Compare winners and retain ties.
+1. Record the pinned scorer, horizon, units, sign convention and choice rule. Distinguish a past variational term, a one-step expected cost and a policy-prior penalty. Name what each information term measures.
+2. Reconstruct each total from the signed components. A cost written as outcome risk plus conditional entropy can already include the information incentive. Check for a duplicated term before interpreting an ablation. Keep missing, disabled and enabled zero terms separate.
+3. Disable just the named component while holding predictions, preferences, priors and actions fixed. Return the before and after totals and every tied optimum. A ranking can stay unchanged. Report the comparison even when no winner changes.
 
 ## Stop condition
 
-Stop comparison if a scorer configuration changes the candidate set, predictions, objective or score units outside the declared intervention.
+Stop if a required term is missing or an undeclared change alters predictions, candidates, objective or units. Return the unresolved components and the comparisons still supported.
 
 ## Worked case
 
-Use the [worked case](references/worked-case.md) to check a known input and see how the result changes under the negative control.
+Use the [worked case](references/worked-case.md) to detect double counting and distinguish a tie, an unchanged ranking and a reversal.

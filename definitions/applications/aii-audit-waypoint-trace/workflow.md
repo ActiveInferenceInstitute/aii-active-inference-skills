@@ -4,14 +4,14 @@ Trace a synthetic waypoint result through its fixture observations, chosen actio
 
 ## Procedure
 
-1. Identify the fixture and the reported run in its manifest. Use the retained synthetic trace as the input.
-2. Walk events in recorded order. Key IDs by event kind, check each action's referenced observation occurred earlier, and verify the terminal condition against the run's target.
-3. Bind the conclusion to the checked trace and state sequence. List simulator or real-world evidence separately when it was supplied.
+1. Identify the fixture and reported run in the manifest. Record the required events, expected target and terminal rule for this fixture.
+2. Walk events in recorded order. Key IDs by kind. Reject repeated IDs, unknown events and actions that precede their referenced observations. Check the target and verify that no events follow the terminal one.
+3. Return the missing, repeated or misordered records. Bind any success claim to the checked trace and state sequence. Keep simulator and real-world evidence separate.
 
 ## Stop condition
 
-Stop the fixture claim when a record is missing, a link points forward, or a terminal event precedes an action claimed to lead to it.
+Stop the fixture claim when a required record is missing, repeated, malformed or out of order. A terminal label alone cannot establish a valid trace.
 
 ## Worked case
 
-Use the [worked case](references/worked-case.md) to check a known input and see how the result changes under the negative control.
+Use the [worked case](references/worked-case.md) to detect duplicate events and an arrival unsupported by earlier actions.

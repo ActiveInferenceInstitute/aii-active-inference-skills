@@ -204,7 +204,7 @@
       ],
       "category": "model",
       "evidence": [],
-      "expected": "Per-policy reconciliation with the documented score and a ranking change under a named ablation",
+      "expected": "Per-policy reconciliation with the documented score and all winners before and after a named ablation",
       "id": "audit-efe-terms-worked-procedure",
       "path": "docs/theory.md",
       "prerequisites": [
