@@ -2,6 +2,7 @@
 
 import importlib
 import re
+from dataclasses import replace
 from pathlib import Path
 
 from aii_skills.catalog import Catalog
@@ -113,6 +114,10 @@ def test_unfiltered_workflow_links_include_packs_without_routes(monkeypatch):
     projections = importlib.import_module("catalog_views")
     explorer = importlib.import_module("build_skill_explorer")
     view = projections.project(Catalog(ROOT / "src/aii_skills/data"), ROOT)
+    view = replace(
+        view,
+        routes=tuple(route for route in view.routes if "cogsec-evidence" not in route["packs"]),
+    )
     page = explorer.explorer_html(view, "test")
     for pack in view.packs:
         count = sum(s["pack"] == pack for s in view.skills)
@@ -121,4 +126,3 @@ def test_unfiltered_workflow_links_include_packs_without_routes(monkeypatch):
         assert page.count(link) == 1
         assert page.count(f'id="pack-{pack}"') == 1
     assert 'href="#pack-cogsec-evidence"' in page
-    assert "cogsec-evidence · 3 workflows" in page

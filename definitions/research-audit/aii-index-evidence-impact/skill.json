@@ -1,0 +1,22 @@
+{
+  "id": "aii-index-evidence-impact",
+  "title": "Index evidence change impact",
+  "description": "Identify the claims and derived artefacts that require review after a source changes, following declared necessary dependency links.",
+  "category": "audit",
+  "keywords": [
+    "index evidence change impact through necessary premises",
+    "index evidence change impact"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Versioned claim IDs, dependency types and the changed IDs",
+    "Pinned claim index input and its scope"
+  ],
+  "outputs": [
+    "Changed records and necessary dependents with review paths",
+    "A separate accounting for context citations and unresolved references"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md"
+  ]
+}

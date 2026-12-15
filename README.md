@@ -1,6 +1,6 @@
 # Active Inference Skills
 
-Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 31 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
+Find a public active inference workflow, install it in an agent project, and see what the available evidence supports. The Active Inference Institute maintains this library for learners, modelers, practitioners, and reviewers. Its offline catalog connects 43 portable skills to public repositories, prerequisites, and recorded checks. Use the [route index](docs/reference/repository-routes.md) to choose a procedure and the [skill and evidence index](docs/reference/catalog-evidence.md) to check what was observed.
 
 | What do you want to do? | Start here |
 | --- | --- |
@@ -13,22 +13,23 @@ Find a public active inference workflow, install it in an agent project, and see
 
 | Goal | Use | How to check |
 | --- | --- | --- |
-| Install the published CLI, bundles or paper | [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0) | Compare the download with the release checksums and run `aii-skills --version` |
+| Get the v0.4.0 CLI, bundles, manuscript or explorer | [v0.4.0 Zenodo edition](https://doi.org/10.5281/zenodo.25216384) | Compare the download with `SHA256SUMS` and the archive manifest |
+| Install the earlier GitHub release | [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0) | Compare the download with that release's checksums |
 | Try reference lookup, the offline explorer or repository-specific exports | [Current checkout](#work-from-source) | Run `uv run --locked aii-skills --version` at the repository root and record the Git commit |
 
 A checkout can be ahead of the published wheel. The [project metadata](pyproject.toml) identifies its version. Use the same CLI version for an export preview and the export itself. For an edited installation, compare against a fresh staging directory first.
 
 ## Install a release
 
-Use Python 3.14 or 3.15 and [uv](https://docs.astral.sh/uv/). Download the wheel from the [v0.2.0 release](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/tag/v0.2.0), compare its SHA-256 with `SHA256SUMS` from that release, and install it from the download directory.
+Use Python 3.14 or 3.15 and [uv](https://docs.astral.sh/uv/). Download the wheel from the [v0.4.0 Zenodo edition](https://doi.org/10.5281/zenodo.25216384), compare its SHA-256 with `SHA256SUMS` from that edition, and install it from the download directory.
 
 ```sh
-uv tool install ./aii_active_inference_skills-0.2.0-py3-none-any.whl
+uv tool install ./aii_active_inference_skills-0.4.0-py3-none-any.whl
 aii-skills --version
 aii-skills verify
 ```
 
-The same published release provides ZIPs that unpack directly into a client project. The reference lookup and explorer described on this page are preview features of this checkout. See the [installation and discovery guide](docs/guides/installation.md) for each path.
+The same edition provides ZIPs that unpack directly into a client project and a standalone explorer that opens offline. See the [installation and discovery guide](docs/guides/installation.md) for each path.
 
 ## Find and install a workflow
 
@@ -76,10 +77,10 @@ Filter routes by pack, runtime, and evidence status. Follow a route into its ski
 
 | Pack | Includes |
 | --- | --- |
-| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, modeling, artifact reproduction, compatibility, route evidence, and repository bundles. |
-| [`applications`](definitions/applications/README.md) | Seeded games, federated belief aggregation, and synthetic ecological control. |
-| [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublication provenance, and finite evolutionary models. |
-| [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, and source credibility. |
+| [`core`](definitions/core/README.md) | Learning paths, perception and policy exercises, GNN modeling, mathematical checks, and repository bundles. |
+| [`applications`](definitions/applications/README.md) | Seeded games, federated beliefs, ecological control, power replays, and waypoint trace audits. |
+| [`research-audit`](definitions/research-audit/README.md) | Field-study aggregates, nanopublications, finite evolutionary models, source pins, figures, and evidence impact. |
+| [`cogsec-evidence`](definitions/cogsec-evidence/README.md) | Citation integrity, claim provenance, source credibility, and version DOI verification. |
 
 Export with no pack flags to install core. Select additional packs with repeated flags such as `--pack core --pack applications`. Use `aii-skills list --pack applications` to browse one pack. Each portable workflow has an entry-point `SKILL.md` and applicable license files. The current source also supplies local `references/` modules for specific commands, cases, and examples.
 
@@ -89,7 +90,7 @@ Export with no pack flags to install core. Select additional packs with repeated
 
 A route identifies a relevant public procedure. A recorded check reports observations from a particular revision, input, and runtime. Read the supporting receipt before transferring a result to a new model, fixture, or environment. The [evidence guide](evidence/README.md) links to the ledger, replay instructions, and scope of recorded runs.
 
-The companion manuscript explains how the library connects tasks, skills, and evidence. Read the [published PDF](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills.pdf), download the [offline HTML bundle](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/releases/download/v0.2.0/active-inference-skills-manuscript.zip), or see the [current manuscript sources and render instructions](docs/manuscript/README.md).
+The companion manuscript explains how the library connects tasks, skills, and evidence. The [v0.4.0 Zenodo edition](https://doi.org/10.5281/zenodo.25216384) contains the tagged PDF, offline HTML bundle, and verified build assets. Use the [manuscript sources and render instructions](docs/manuscript/README.md) to rebuild it. The [concept DOI](https://doi.org/10.5281/zenodo.25216383) identifies the version family.
 
 ## Work from source
 

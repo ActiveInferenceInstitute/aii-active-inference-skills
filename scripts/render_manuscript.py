@@ -75,6 +75,39 @@ def author_details(settings: dict) -> PaperAuthor:
     return PaperAuthor(*(row[key] for key in keys))
 
 
+def archive_dois(settings: dict) -> dict[str, str]:
+    """Read the optional Template concept and edition identifiers."""
+    publication = settings.get("publication", {})
+    identifiers = {}
+    for key in ("doi", "version_doi"):
+        value = publication.get(key)
+        if value is not None and value != "":
+            if not isinstance(value, str) or not re.fullmatch(r"10\.5281/zenodo\.[1-9]\d*", value):
+                raise ValueError(f"publication.{key} requires a production Zenodo DOI")
+            identifiers[key] = value
+    if len(identifiers) == 2 and identifiers["doi"] == identifiers["version_doi"]:
+        raise ValueError("Zenodo concept and version DOIs must differ")
+    if record := publication.get("version_record"):
+        version_doi = identifiers.get("version_doi")
+        if (
+            not version_doi
+            or record != f"https://zenodo.org/records/{version_doi.rsplit('.', 1)[1]}"
+        ):
+            raise ValueError("the version record must identify the exact Zenodo edition")
+    return identifiers
+
+
+def archive_statement(identifiers: dict[str, str]) -> str:
+    links = [
+        f"- {label} [{identifiers[key]}](https://doi.org/{identifiers[key]})"
+        for key, label in (("version_doi", "This edition"), ("doi", "All editions"))
+        if key in identifiers
+    ]
+    if not links:
+        return ""
+    return "\n\n## Archive identifiers\n\n" + "\n".join(links) + "\n"
+
+
 def command_output(*command: str) -> str:
     return subprocess.check_output(command, text=True, stderr=subprocess.STDOUT, timeout=30).strip()
 
@@ -306,6 +339,7 @@ def verify_bundle(
     figures: dict[str, FigureDescription],
     cover_alt: str,
     author: PaperAuthor,
+    identifiers: dict[str, str],
 ) -> int:
     pypdf = importlib.import_module("pypdf")
     image = importlib.import_module("PIL.Image")
@@ -370,6 +404,18 @@ def verify_bundle(
     web = WebAssets(bundle)
     web.feed(html)
     web.close()
+    if identifiers:
+        doi_urls = {f"https://doi.org/{doi}" for doi in identifiers.values()}
+        pdf_links = set()
+        for page in pdf.pages:
+            for ref in page.get("/Annots", []):
+                action = ref.get_object().get("/A", {})
+                if uri := action.get("/URI"):
+                    pdf_links.add(uri)
+        if doi_urls - web.hrefs or doi_urls - pdf_links:
+            raise ValueError("PDF and HTML must link every configured archive DOI")
+        if "doi" in identifiers and identifiers["doi"] not in page_text[0]:
+            raise ValueError("the Zenodo concept DOI must appear on the PDF cover")
     for asset in ("runs.json", "skill-inventory.json"):
         if (
             f"../{asset}" not in web.hrefs
@@ -455,12 +501,15 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         stage = Path(work)
         sources = stage / "docs" / "manuscript"
         sources.mkdir(parents=True)
+        yaml = importlib.import_module("yaml")
+        settings = yaml.safe_load(manuscript.contents["config.yaml"])
+        identifiers = archive_dois(settings)
         for name, content in manuscript.contents.items():
+            if name == "05_reproduction.md":
+                content += archive_statement(identifiers)
             (sources / name).write_text(content, encoding="utf-8")
         (sources / COVER).parent.mkdir()
         (sources / COVER).write_bytes(manuscript.cover)
-        yaml = importlib.import_module("yaml")
-        settings = yaml.safe_load(manuscript.contents["config.yaml"])
         author = author_details(settings)
         if settings["metadata"].get("tagged_pdf") is not True:
             raise ValueError("enable Template's tagged PDF configuration")
@@ -506,7 +555,9 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         copy_bundle_licenses(bundle / "licenses", template_dir)
         for name, data in manuscript.json_assets.items():
             (bundle / name).write_bytes(data)
-        pages = verify_bundle(bundle, manuscript, figure_descriptions, cover_alt, author)
+        pages = verify_bundle(
+            bundle, manuscript, figure_descriptions, cover_alt, author, identifiers
+        )
         if source_state() != source or load_manuscript().inputs != manuscript.inputs:
             raise ValueError("manuscript source changed during rendering; build again")
         artifacts = {
@@ -526,6 +577,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
                     "orcid": author.orcid_url,
                 },
                 "source": source,
+                "publication": identifiers,
                 "template": {"version": TEMPLATE_VERSION, "commit": TEMPLATE_COMMIT},
                 "toolchain": {
                     "python": platform.python_version(),
@@ -571,7 +623,10 @@ def main() -> int:
         parser.error("rendering requires --template-dir")
     try:
         source = source_state() if not args.check else {}
-        manuscript = load_manuscript()
+        revision = source.get("revision")
+        manuscript = load_manuscript(
+            revision if isinstance(revision, str) and not source.get("dirty") else "main"
+        )
         if args.check:
             print(
                 f"Verified manuscript inputs for v{manuscript.version} and {len(manuscript.runs)} checks"

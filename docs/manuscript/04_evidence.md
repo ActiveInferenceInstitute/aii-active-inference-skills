@@ -55,3 +55,10 @@ Open \href{runs.json}{the complete run ledger} in the same artifact bundle for e
 The readiness run passes when it faithfully reports a blocking gate for the target. In the axis example, an intentionally changed transition action triggers a detectable mismatch. The three relevant propositions are the condition being tested, the expected response, and the observed result. A pass belongs to the comparison between expectation and observation.
 
 Catalogue tests check assembly, links and digests, deterministic routing, and exporter behavior. Domain checks exercise a specified upstream model or research workflow. Independent comparisons add another execution or recomputation with its own recorded method and uncertainty. Report these as separate forms of evidence so that a failure can be attributed to the part of the procedure it tests. The per-skill inventory in @sec:inventory shows where the ledger records a skill-owned check and where an eligible profile may supply a route-level evidence link.
+
+| Evidence item | Claim supported at that scope | Evidence needed for the next claim |
+|:---|:---|:---|
+| Parser acceptance and deliberate axis swap | The fixture parses. The stated filtering check can detect this action-order mismatch. | Additional schemas, independently generated tapes and explicit conventions for other solvers |
+| Card game replay | Recorded actions under one seed reproduce the terminal digest and payoff. | Matched deals and uncertainty for a policy comparison |
+| Field-transfer recomputation | The stated aggregate can be obtained from the admitted matrix. | Generation inputs and a new design to evaluate differences in transfer performance |
+| Homeward impact-index exercise | Under one declared graph, the changed evidence reaches the comparison and figure, and an unknown record is refused. | Independent adjudication of the scientific dependency choices and replay on other claim graphs |

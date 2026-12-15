@@ -1,0 +1,22 @@
+{
+  "id": "aii-verify-pinned-sources",
+  "title": "Verify pinned claim sources",
+  "description": "Verify that public source pins resolve to the exact byte digests declared for an auditable claim, with local immutable Git objects.",
+  "category": "audit",
+  "keywords": [
+    "verify pinned claim sources against Git object bytes",
+    "verify pinned claim sources"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Claim-to-source map with repository identity, full commit, path and SHA-256",
+    "Local Git object stores that contain the public commits"
+  ],
+  "outputs": [
+    "Per-source object resolution and digest disposition",
+    "An unresolved mapping list for missing objects or mismatches"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/README.md"
+  ]
+}

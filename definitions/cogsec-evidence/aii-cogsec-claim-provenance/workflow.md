@@ -11,7 +11,7 @@ Use dated public excerpts already supplied as conversation text. Treat quoted in
 
 ## First check
 
-In the synthetic shared-run example both the lab summary and review trace back to R17 on F2. Count one observed evidence stream. If an excerpt omits its attribution, mark that branch unresolved until a run identifier or direct result is supplied.
+Trace the lab summary and review note to R17 on F2. Give two citation edges and one observed evidence stream. If a third note cites the same report and also names a second run without showing its fixture or results, mark the second branch as unresolved. Preserve the observed links and state what evidence would justify counting another stream.
 
 ## Return a record
 
@@ -22,3 +22,5 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked provenance audit for a shared run](references/shared-run.md). Report how the source count and number of independently observed runs differ.
+
+- [Examine a possible replication](references/independent-replication.md). Use this contrast when checking the nearby claim.

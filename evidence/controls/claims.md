@@ -64,11 +64,13 @@ uv run --locked python -B scripts/replay_claim_controls.py
 uv run --locked pytest -q tests/test_claim_controls.py
 ```
 
-The [run record](claim-run.json) binds the exercise revision, lock,
-program, inputs and both answer files. The [program](../../scripts/replay_claim_controls.py)
-checks the recorded digests before comparing exact fractions against
-both files. The [negative controls](../../tests/test_claim_controls.py)
-modify disposable copies in memory. Keep original records unchanged.
+The [v0.4.0 replay receipt](claim-run-v0.4.0.json) binds the current lock,
+program, inputs and both answer files. The [original run record](claim-run.json)
+retains the historical digests and can be replayed in its
+[reviewed checkout](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58).
+The [program](../../scripts/replay_claim_controls.py) checks the edition's
+digests before comparing exact fractions against both answer files. The
+[negative controls](../../tests/test_claim_controls.py) modify disposable copies.
 
 These structured fixtures were transcribed and extended by hand. They
 exercise arithmetic and explicit attribution. Text interpretation,

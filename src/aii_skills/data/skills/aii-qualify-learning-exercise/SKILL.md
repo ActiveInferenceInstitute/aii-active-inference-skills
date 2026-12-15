@@ -18,7 +18,7 @@ Use this procedure for an authored exercise with a checkable skill objective. Br
 
 ## First check
 
-Use the independent Gaussian fixture. Hold the prior and observation fixed, then compute the mean and variance for each sensory precision. The checked means are `-1.0` and `-1.1875`. See the reference for the variances, acceptance tolerance and local replay. When a worksheet uses a different fixture, recalculate its key under that worksheet's assumptions.
+Recompute the synthetic Gaussian fixture and score an answer that gives the two expected means but claims the same width. Record the correct mean criterion alongside a failed uncertainty criterion. If the prompt requests standard deviation but the key gives variance, identify the mismatch before scoring any learner response. Use the documented precision and tolerance for the numerical checks.
 
 ## Choose a reference
 

@@ -12,6 +12,7 @@ PACKS = {
     "cogsec-evidence": "CogSec evidence",
 }
 OUTCOMES = ("pass", "fail", "unavailable")
+SKILLS_REPOSITORY = "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
 
 
 def skill_inventory(skills: list[dict], profiles: list[dict], runs: list[dict]) -> list[dict]:
@@ -26,6 +27,7 @@ def skill_inventory(skills: list[dict], profiles: list[dict], runs: list[dict]) 
                     "runtime": profile.get("runtime"),
                     "qualification": profile["qualification"],
                     "evidence": profile["evidence"],
+                    "source": profile["url"],
                 }
             )
     runs_by_skill: defaultdict[str, list[dict]] = defaultdict(list)
@@ -50,6 +52,7 @@ def skill_inventory(skills: list[dict], profiles: list[dict], runs: list[dict]) 
                 )
             },
             "references": sorted(skill.get("reference_sha256", {})),
+            "entrypoint": f"src/aii_skills/data/skills/{skill_id}/SKILL.md",
             "profiles": sorted(profiles_by_skill[skill_id], key=lambda profile: profile["id"]),
             "checks": sorted(runs_by_skill[skill_id], key=lambda run: run["id"]),
         }
@@ -86,7 +89,7 @@ def markdown_text(value: str) -> str:
     return re.sub(r"([\\`*_{}\[\]<>$])", r"\\\1", value)
 
 
-def inventory_markdown(inventory: list[dict]) -> str:
+def inventory_markdown(inventory: list[dict], source_revision: str = "main") -> str:
     """Show the same fields per skill in a page-breakable layout for PDF and HTML."""
     groups = []
     for _, label, rows in pack_groups(inventory):
@@ -104,16 +107,34 @@ def inventory_markdown(inventory: list[dict]) -> str:
                 if row["profiles"]
                 else "No associated task profile"
             )
+            owned = {run["id"] for run in row["checks"]}
+            examples = sorted(
+                row["profiles"],
+                key=lambda profile: (
+                    not any(run in owned for run in profile["evidence"]),
+                    profile["qualification"] != "pass",
+                    profile["id"],
+                ),
+            )[:2]
+            route_links = ", ".join(
+                f"[`{profile['id']}`]({profile['source']}) ({profile['qualification']})"
+                for profile in examples
+            )
+            run_ids = ", ".join(f"`{run['id']}`" for run in row["checks"][:2])
+            if run_ids:
+                checked += f" ({run_ids})"
+            entrypoint = f"{SKILLS_REPOSITORY}/blob/{source_revision}/{row['entrypoint']}"
             cards.append(f"### {markdown_text(row['title'])}")
             cards.append(
                 "\n".join(
                     (
-                        f"`{row['id']}`  ",
+                        f"[`{row['id']}`]({entrypoint})  ",
                         f"**Task.** {markdown_text(row['description'])}  ",
                         f"**Required inputs.** {inputs}.  ",
                         f"**Observable output.** {outputs}.  ",
                         f"**Declared skill prerequisites.** {prerequisites}.  ",
-                        f"**Profile evidence.** {profiles}.  ",
+                        f"**Profile evidence.** {profiles}."
+                        + (f" Examples: {route_links}.  " if route_links else "  "),
                         f"**References.** {len(row['references'])}. **Skill-owned checks.** {checked}.",
                     )
                 )

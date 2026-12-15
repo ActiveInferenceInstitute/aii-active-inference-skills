@@ -11,7 +11,7 @@ Evaluate a particular publication or artifact and a precise claim from the relev
 
 ## First check
 
-In the synthetic simulation release, the supplied metadata names pins, a seed, input conditions, and a command. Record those as transparency evidence. To assess the separate claim about accuracy on new environments, request the held-out split, measure, baseline, and resulting table.
+Return separate findings for the simulation release's documented setup and its claimed accuracy on new environments. The pins and command identify a procedure that can be inspected. A training score cannot establish the held-out result. If the release supplies a held-out score with no baseline, report the score within its stated scope and leave the comparative accuracy claim unresolved.
 
 ## Return a record
 
@@ -22,3 +22,5 @@ Adapted from [CogSec Evidence by the CogSecSkills contributors](https://github.c
 ## Choose a reference
 
 - [Worked credibility audit for a simulation release](references/simulation-release.md). Use separate records for source transparency and support for an evaluation claim.
+
+- [Judge a partial evaluation](references/partial-evaluation.md). Use this contrast when checking the nearby claim.

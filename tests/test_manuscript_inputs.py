@@ -64,6 +64,43 @@ def test_inventory_covers_every_skill_and_does_not_transfer_profile_evidence(mon
     assert not connected["evidence"]
     assert language["checks"] == [{"id": "ailm-public-quickstart", "status": "pass"}]
     assert "scripts/manuscript_skill_inventory.py" in manuscript.inputs
+    assert (
+        language["entrypoint"] == "src/aii_skills/data/skills/aii-inspect-language-trace/SKILL.md"
+    )
+    assert "/blob/" in connected["source"]
+    assert "`ailm-public-quickstart`" in manuscript.contents["07_skill_inventory.md"]
+
+
+def test_inventory_links_edition_source_when_rendering_a_clean_commit(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    inputs = importlib.import_module("manuscript_inputs")
+    revision = "c" * 40
+    manuscript = inputs.load_manuscript(revision)
+    inventory = json.loads(manuscript.json_assets["skill-inventory.json"])
+    text = manuscript.contents["07_skill_inventory.md"]
+    for skill in inventory["skills"]:
+        assert f"/blob/{revision}/{skill['entrypoint']})" in text
+
+
+def test_archive_identifiers_use_exact_https_links(monkeypatch):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    assert renderer.archive_statement(renderer.archive_dois({})) == ""
+    settings = {
+        "publication": {
+            "doi": "10.5281/zenodo.1",
+            "version_doi": "10.5281/zenodo.2",
+            "version_record": "https://zenodo.org/records/2",
+        }
+    }
+    statement = renderer.archive_statement(renderer.archive_dois(settings))
+    assert "This edition [10.5281/zenodo.2](https://doi.org/10.5281/zenodo.2)" in statement
+    assert "All editions [10.5281/zenodo.1](https://doi.org/10.5281/zenodo.1)" in statement
+    settings["publication"]["version_record"] = "https://zenodo.org/records/3"
+    with pytest.raises(ValueError, match="exact Zenodo edition"):
+        renderer.archive_dois(settings)
+    with pytest.raises(ValueError, match="production Zenodo DOI"):
+        renderer.archive_dois({"publication": {"version_doi": "10.5072/zenodo.2"}})
 
 
 def test_atlas_summarizes_catalog_growth_and_the_inventory_lists_every_skill(monkeypatch, tmp_path):

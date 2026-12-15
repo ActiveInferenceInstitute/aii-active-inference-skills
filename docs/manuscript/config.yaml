@@ -4,7 +4,7 @@ paper:
   version: "{{PACKAGE_VERSION}}"
   cover:
     image: assets/cover.png
-    alt: "Posterior curves, a model graph, a feedback loop, and an audit magnifier feed a stack of procedure cards. Their paths converge on a single evidence record."
+    alt: "A perception–action loop links environment, observation, belief updating, and policy evaluation. The selected action changes the environment. Below, skills connect a model specification to an action and belief trace and a scoped evidence record."
   frontmatter:
     - 00a_workflow.md
     - 00b_package.md
@@ -19,6 +19,9 @@ authors:
 
 publication:
   repository_url: "https://github.com/ActiveInferenceInstitute/aii-active-inference-skills"
+  doi: "10.5281/zenodo.25216383"
+  version_doi: "10.5281/zenodo.25216384"
+  version_record: "https://zenodo.org/records/25216384"
   transmission_bookends:
     enabled: false
 
@@ -45,7 +48,7 @@ rendering:
   section_breaks: false
   include_date: false
   figure_height_fraction: 0.61
-  front_matter_figure_height_fraction: 0.64
+  front_matter_figure_height_fraction: 0.72
 
 bibliography:
   fail_on_missing: true

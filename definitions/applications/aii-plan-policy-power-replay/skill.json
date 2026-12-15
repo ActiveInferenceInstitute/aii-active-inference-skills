@@ -1,0 +1,22 @@
+{
+  "id": "aii-plan-policy-power-replay",
+  "title": "Plan a seeded policy power replay",
+  "description": "Plan a bounded active-inference power simulation and verify that the reported decision rate uses the intended independent repetitions and success rule.",
+  "category": "apply",
+  "keywords": [
+    "plan a seeded policy power replay by trial denominator",
+    "plan a seeded policy power replay"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Study profile, policies, root seed, repetitions and fixed horizon",
+    "Predeclared success rule and one terminal report per repeat"
+  ],
+  "outputs": [
+    "Replay plan and policy-wise decision counts with denominators and missingness",
+    "A report of design changes that would invalidate the comparison"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/active_inference_power/blob/291d701449020475e95c704a82a17a44b6e448ea/examples/01_reference_power.py"
+  ]
+}
