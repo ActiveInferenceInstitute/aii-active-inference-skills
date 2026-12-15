@@ -4,7 +4,14 @@ The inventory enumerates every distributed skill. The fields are projected from 
 
 {{PACK_MATRIX}}
 
-The core pack covers common learning, modeling, software, and verification work. The application pack applies procedures to games, federated aggregation, and a bounded ecological control example. The research-audit pack decomposes checks for structured assertions, published aggregates, and finite-model calculations. The CogSec evidence pack supplies methods for judging textual support and tracing claims. These last methods can be useful with public excerpts even where a numerical reproduction is unavailable. The machine-readable inventory retains exact input and output fields, reference paths, known task profiles and their qualification, and the IDs of each skill's retained checks.
+| If you need to | Start with | Inspect before continuing |
+|:---|:---|:---|
+| Check a model declaration or estimate a belief | Core. Validate GNN, then select a perception, policy or comparison workflow. | Named arrays, declared axes and a check scoped to the selected operation |
+| Explain a simulated decision or aggregation | Applications. Replay the recorded game, control or federation scenario. | State or message chronology, accepted choices and the resulting state or aggregate |
+| Recompute a reported result | Research audit. Trace the claim, recover the fixture and select its audit. | Input identity, criterion, recomputed result and interpretation limits |
+| Judge what a source supports | CogSec evidence. Inspect the excerpt and trace related accounts. | Support verdicts, shared origins and unresolved scope changes |
+
+Each skill identifier links its executable instructions. Example routes link the reviewed destinations. The machine-readable inventory supplies every available profile and owned check, including those beyond the named examples. Keep the routing conditions attached when using a result from a shared profile.
 
 ```{=html}
 <p><a href="../skill-inventory.json">Download the skill inventory</a> to compare tasks, prerequisites, source links, route qualifications, and evidence records programmatically.</p>

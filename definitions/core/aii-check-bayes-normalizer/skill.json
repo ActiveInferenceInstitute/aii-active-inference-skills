@@ -1,0 +1,22 @@
+{
+  "id": "aii-check-bayes-normalizer",
+  "title": "Check a Bayes normalizer",
+  "description": "Calculate the prior predictive probability of a categorical observation and test whether matching posteriors conceal a change in evidence.",
+  "category": "model",
+  "keywords": [
+    "compare cue probability with a Bayes normalizer",
+    "check a bayes normalizer"
+  ],
+  "prerequisites": [],
+  "inputs": [
+    "Named states with a normalized prior",
+    "A named cue and its conditional likelihood in each state"
+  ],
+  "outputs": [
+    "Prior predictive cue probability and a posterior over the same ordered states",
+    "An impossible-cue or prior-mismatch diagnostic"
+  ],
+  "sources": [
+    "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/tests/export/cascadia/smith_river_homing.geo-infer.json"
+  ]
+}

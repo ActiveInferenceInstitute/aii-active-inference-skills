@@ -1,0 +1,21 @@
+{
+  "exercises_at": "361aff4d1507ee52c892addbc554a2541d0c5662",
+  "scope": "Offline replay of the same structured synthetic cases and answers on the v0.4.0 lock. No new empirical observations.",
+  "command": "uv run --offline --locked --python <version> python -B scripts/replay_claim_controls.py",
+  "runtime": [
+    "CPython 3.14.10",
+    "CPython 3.15.2"
+  ],
+  "host": "Darwin arm64",
+  "status": "matched",
+  "sha256": {
+    "definitions/cogsec-evidence/aii-cogsec-citation-integrity/references/maze-generalization.md": "603c53d997c4cfaa20ab90972ab3879c96748b4a88f3571bd71c9515413eb820",
+    "definitions/cogsec-evidence/aii-cogsec-claim-provenance/references/shared-run.md": "cc514c94d0b4219ad7deaf72851c98eb23a0b98487c4f222efadae59b0645357",
+    "definitions/cogsec-evidence/aii-cogsec-source-credibility/references/simulation-release.md": "ffe655cbccf08acc2c8690cb82cab754351b0cba5ac3bee772a4fa1a058f7e7a",
+    "evidence/controls/claim-expected.json": "098c255b60b194c65ff848a75e76236221034f8a9c4ecbe89a6112eec2ba8edd",
+    "evidence/controls/claim-inputs.json": "ae775cb3873ed1c47c947de87bb57e0df1c881c08c78bb706bf8496bea3df347",
+    "evidence/controls/claim-observed.json": "a152c5a704881e032c8a0af88635181e80fdb90bbb75bc308f67e4e4e9c02cef",
+    "scripts/replay_claim_controls.py": "c8163c0e88bdab52093786cb7c248eb561bd26a27ab10d380da8c24f48eb38ff",
+    "uv.lock": "683c6810b821da0c4eac963ae0d5120cd8d54f2772bc6a1ecbeeb368c188455c"
+  }
+}

@@ -117,7 +117,7 @@ def test_distinguish_an_unresolved_chain_and_a_changed_fixture(controls):
 
 def test_manifest_must_cover_all_inputs(controls, tmp_path, monkeypatch):
     monkeypatch.setattr(controls, "DATA", tmp_path)
-    (tmp_path / "claim-run.json").write_text('{"sha256":{}}')
+    (tmp_path / controls.RECEIPT).write_text('{"sha256":{}}')
     with pytest.raises(ValueError, match="incomplete digest"):
         controls.verify()
 

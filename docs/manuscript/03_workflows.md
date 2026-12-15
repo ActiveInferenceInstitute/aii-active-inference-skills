@@ -39,3 +39,26 @@ The prepared output consists of the two digests, the pair and stage counts, the 
 A manuscript says that a calculation was verified independently. In a constructed example, the supplied first excerpt states that one team checked a single fixture. A later excerpt quotes that statement and says the method works on any fixture. The `aii-cogsec-claim-provenance` output records two excerpts, one directly observed quotation link, and a scope change between them. A claim of independent verification would require another execution, comparison, or original data source. No such link appears in the supplied excerpts. The companion `aii-cogsec-citation-integrity` skill can mark the broad sentence as unsupported by the excerpts and propose narrower wording about the one observed check.
 
 This example is illustrative and is outside the retained run ledger. It demonstrates a review artifact rather than a measured evaluation of citation-auditing performance. The research-audit skill `aii-audit-nanopublications` applies a related distinction to structured data. A nanopublication can bind a small assertion to provenance and publication information [@groth2010nanopublication]. The retained catalogue check exercises that binding and recalculates a scoped citation-weighted score. It does not determine whether the assertion is true.
+
+## Follow a changed result through the Homeward claim index
+
+The [Homeward comparison](https://github.com/ActiveInferenceInstitute/aii-config/blob/ddd4deff759261422808647a03f7a43c109ec025/docs/conditioning.md) exhibits two sensor models with the same posterior for a fixed prior and cue. The prior places $3/4$ mass at sea and $1/4$ at the outlet. With cue likelihoods $(9/16,3/32)$, the predictive probability is $57/128$ and the posterior is $(18/19,1/19)$. Scaling both likelihoods by one third changes the predictive probability to $19/128$. Bayes' rule cancels that factor in the posterior. The cue's surprisal increases by $\log 3$ nats. This example lets a reviewer change the evidence result while retaining a location conclusion with its own derivation.
+
+The [pinned impact-index profile](https://github.com/ActiveInferenceInstitute/aii-evidence/blob/06f6617c8aff1a2fbf625a419daf0e8dd2398edb/README.md) uses `aii-trace-research-claim` to distinguish required premises from background citations. In the pinned checkout, after the frozen environment is available, run these offline commands. The second selects a deliberately absent record and should end with exit status 2 and empty standard output.
+
+```sh
+uv run --offline --frozen aii-evidence index examples/homeward.json \
+  --changed weak/evidence@1
+uv run --offline --frozen aii-evidence index examples/homeward.json \
+  --changed unknown/claim@1
+```
+
+| Record or control | Expected observation | Reason |
+|:---|:---|:---|
+| `weak/evidence@1` | Review | It is the selected change |
+| `comparison/surprisal@1` and `edition/figure@1` | Review | The comparison uses the changed probability and the figure uses the comparison |
+| `comparison/location@1` | Unflagged | Its derivation has separate required inputs |
+| `guide/definition@1` | Unflagged | Its relation to the changed result is a citation |
+| `unknown/claim@1` | Refused before producing an index | The selected record is absent from the input graph |
+
+The author replay used Python 3.11.18 and observed three review flags among nine records, six unflagged records, and the expected refusal. The input SHA-256 is `edcff5140a49b4fad30905674460e6afa8a3e25b73b0753edc53bf5365a8a097`. The full positive-result JSON written to standard output has SHA-256 `2b63df48d8f151da256a8af06077b701ab96e9e9cf38a2d57a584b2819bae1ff`. This is an illustrative replay of a reference profile, outside the ledger totals. It verifies the indexer's response to the recorded edges. A scientific review of the source and dependencies remains a separate step.

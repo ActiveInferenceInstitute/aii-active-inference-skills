@@ -72,9 +72,9 @@ class Plate:
         self.figure.subplots_adjust(left=0, right=1, top=1, bottom=0)
         self.axis.set(xlim=(0, 100), ylim=(0, 100))
         self.axis.set_axis_off()
-        self.text(3.5, 95, kicker.upper(), size=11, weight="bold", color=RED)
-        self.text(3.5, 89.5, title, size=23, weight="bold")
-        self.text(3.5, 81.5, premise, size=10.6, color=GRAY)
+        self.text(3.5, 96, kicker.upper(), size=12, weight="bold", color=RED)
+        self.text(3.5, 90, title, size=24, weight="bold")
+        self.text(3.5, 82, premise, size=11.4, color=GRAY)
         self.rule(3.5, 96.5, 77)
 
     def text(self, x, y, value, *, size=11.2, weight="normal", color=BLACK, **kwargs):
@@ -133,8 +133,8 @@ def _atlas(directory: Path, skills: list[dict]) -> FigureDescription:
         description = f"{label} contains {count} skills, {prerequisite_summary}."
         if example and any(skill["id"] == example[0] for skill in rows):
             _, task, output = example
-            plate.text(x, y - 19.0, task, size=12.1, weight="bold")
-            plate.text(x, y - 23.1, f"Output: {output}", size=10.5, color=GRAY)
+            plate.text(x, y - 19.0, task, size=13.1, weight="bold")
+            plate.text(x, y - 23.8, f"Output: {output}", size=11, color=GRAY)
             description += f" Example task: {task}. Output: {output}."
         elif omitted and index == 3:
             plate.text(x, y - 19.0, f"{len(omitted)} packs in this group", size=12.1, weight="bold")
@@ -187,9 +187,9 @@ def _workflow_node(
             xytext=(x + 0.8, y + 5.0),
             arrowprops={"arrowstyle": "-|>", "color": RED, "lw": 1.35, "mutation_scale": 11},
         )
-    plate.text(x, y, role.upper(), size=9.7, weight="bold", color=RED)
-    plate.text(x, y - 3.25, title, size=13, weight="bold")
-    plate.text(x, y - 7, detail, size=10.1, color=GRAY, linespacing=1.3)
+    plate.text(x, y, role.upper(), size=10.6, weight="bold", color=RED)
+    plate.text(x, y - 3.65, title, size=13.6, weight="bold")
+    plate.text(x, y - 7.7, detail, size=10.3, color=BLACK, linespacing=1.3)
 
 
 def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDescription:
@@ -221,7 +221,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
     plate = Plate(
         "Composing skills",
         "How prerequisites shape a workflow",
-        "Two declared dependency paths connect preparation to checks with different outputs.",
+        "Each skill prepares an artifact that the next step can inspect.",
     )
     plate.vertical(50, 73.5, 15)
     plate.text(3.5, 73.3, "MODEL INTEROPERABILITY", size=12.6, weight="bold")
@@ -233,7 +233,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         3.5,
         66.7,
-        "Required skill",
+        "Model → parser diagnostics",
         WORKFLOW_LABELS[parser],
         f"Check a discrete specification with a strict parser.\nRecorded fixture has {parser_metrics['variables']} variables and {parser_metrics['connections']} connections.",
     )
@@ -241,7 +241,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         3.5,
         49.2,
-        "Selected skill",
+        "Aligned tape → posterior trace",
         WORKFLOW_LABELS[comparison],
         "Align tensor axes and observations, then compare\nPyMDP and RxInfer with an analytic posterior.",
         prerequisite=True,
@@ -250,7 +250,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         3.5,
         31.7,
-        "Recorded comparison",
+        "Comparison → checked tolerance",
         f"{error:.1e} maximum backend difference",
         f"The action-axis swap yields at least {swap_bound:.4f} maximum\nerror against the expected trajectory in each backend.",
     )
@@ -259,7 +259,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         53,
         66.7,
-        "Required skill",
+        "Claim → evidence scope",
         WORKFLOW_LABELS[trace],
         "Identify a claim, its source and its scope.",
     )
@@ -267,7 +267,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         53,
         49.2,
-        "Required skill",
+        "Reference → verified fixture",
         WORKFLOW_LABELS[replay],
         "Recover the fixture and verify its identity.",
         prerequisite=True,
@@ -276,7 +276,7 @@ def _workflows(directory: Path, skills: list[dict], profiles: dict) -> FigureDes
         plate,
         53,
         31.7,
-        "Selected skill",
+        "Matrix → checked aggregate",
         WORKFLOW_LABELS[audit],
         f"The deposit contains {audit_metrics['unique_pairs']:,} ordered pairs, including\n{audit_metrics['diagonal_pairs']} diagonal pairs. Recomputed Pearson r = {correlation:.4f}.",
         prerequisite=True,
@@ -332,9 +332,9 @@ def _evidence(
         "A check, a skill, and a task route are different units in the catalog.",
     )
 
-    plate.text(3.5, 73.8, "CATALOG AND LEDGER", size=11.6, weight="bold")
+    plate.text(3.5, 73.8, "CATALOG AND LEDGER", size=12, weight="bold")
     for index, (label, numerator, denominator, interpretation) in enumerate(counts):
-        y = 67.3 - 8.5 * index
+        y = 67.3 - 7.2 * index
         plate.text(3.5, y + 1.1, label, size=12.1, weight="bold")
         plate.bar(31, y, 31, numerator / denominator)
         plate.text(
@@ -343,7 +343,7 @@ def _evidence(
         plate.text(78.6, y + 0.7, interpretation, size=9.65, color=GRAY)
     plate.text(
         3.5,
-        44.6,
+        48,
         f"Route statuses · {status_counts['pass']} pass · {status_counts['reference']} reference · "
         f"{status_counts['fail']} fail · {status_counts['unavailable']} unavailable",
         size=10.3,
@@ -359,43 +359,47 @@ def _evidence(
     positions = example["metrics"]["live_positions"]
     word = example["metrics"]["word"]
     connected_runs = connected["runs"]
-    plate.rule(3.5, 96.5, 39.3)
-    plate.text(3.5, 35.6, "ONE LANGUAGE-TRACE SKILL, TWO ROUTES", size=11.3, weight="bold")
+    plate.rule(3.5, 96.5, 44.8)
+    plate.text(3.5, 42.8, "ONE LANGUAGE-TRACE SKILL, TWO ROUTES", size=11.3, weight="bold")
 
-    plate.vertical(50, 31, 11.5)
-    plate.text(3.5, 29.4, "Offline phoneme prediction", size=13.4, weight="bold")
+    plate.vertical(50, 38, 23.5)
+    plate.text(3.5, 37.9, "Offline phoneme prediction", size=13.1, weight="bold")
     plate.text(
         3.5,
-        25.1,
+        33.3,
         f"Local runtime · {offline['qualification'].title()} qualification",
         size=10.6,
         color=RED,
     )
     plate.text(
         3.5,
-        20.6,
-        f"The recorded CPU run produced predictions\nat all {positions} positions in “{word}”.",
+        29,
+        f"Recorded CPU predictions at all {positions}\npositions in “{word}”.",
         size=10.75,
         color=GRAY,
         linespacing=1.25,
     )
-    plate.text(53, 29.4, "Connected language trace", size=13.4, weight="bold")
+    plate.text(53, 37.9, "Connected language trace", size=13.1, weight="bold")
     qualifier = connected["qualification"]
     plate.text(
-        53, 25.1, f"Connected runtime · {qualifier.title()} qualification", size=10.6, color=GRAY
+        53, 33.3, f"Connected runtime · {qualifier.title()} qualification", size=10.6, color=GRAY
     )
     connection_detail = (
         f"{len(connected_runs)} retained records link to this profile."
         if connected_runs
         else "This route specifies a trace procedure.\nIts profile has no retained receipt."
     )
-    plate.text(53, 20.6, connection_detail, size=10.75, color=GRAY, linespacing=1.25)
+    plate.text(53, 29, connection_detail, size=10.75, color=GRAY, linespacing=1.25)
 
-    plate.rule(3.5, 96.5, 9)
+    plate.rule(3.5, 96.5, 20.2)
+    plate.text(3.5, 17.5, "HOMEWARD EXERCISE · REFERENCE PROFILE", size=11.3, weight="bold")
+    plate.text(
+        3.5, 12.6, "Changed cue probability → surprisal comparison → figure", size=11.9, color=RED
+    )
     plate.text(
         3.5,
-        6.3,
-        "A passing receipt covers its recorded revision, fixture, command, and runtime.",
+        7.8,
+        "The separate location derivation and citation-only guide stay unflagged.",
         size=10,
         color=GRAY,
     )
@@ -406,7 +410,8 @@ def _evidence(
     )
     return {
         "alt_text": (
-            "Three denominators summarize coverage. Two language-trace routes have separate evidence."
+            "Three denominators summarize coverage. Two language-trace routes have separate "
+            "evidence. The Homeward example traces a change through two dependent records."
         ),
         "long_description": (
             f"{unit_summary} Of the task routes, {status_counts['pass']} have a passing "
@@ -417,7 +422,10 @@ def _evidence(
             f"{example['fixture_sha256']}. The fixed CPU run produced top phonemes at all "
             f"{positions} letter positions in {word}. The {connected['route_id']} profile "
             f"has a {qualifier} qualification and {len(connected_runs)} linked receipts. "
-            "Each qualifying result applies to its own recorded execution scope."
+            "Each qualifying result applies to its own recorded execution scope. "
+            "In the illustrative Homeward reference route, a changed cue probability flags "
+            "its own record, the surprisal comparison and the figure. The separate location "
+            "derivation and the citation-only guide stay unflagged."
         ),
     }
 

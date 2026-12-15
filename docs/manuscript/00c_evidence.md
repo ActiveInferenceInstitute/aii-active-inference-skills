@@ -1,3 +1,3 @@
 # What the evidence covers {-}
 
-![Counts distinguish retained checks, skills with a record, and route qualifications. The offline and connected language-trace routes illustrate why a receipt belongs to a specific route.](../figures/run-to-claim.png){#fig:run-to-claim}
+![Counts distinguish checks, skills with records, and qualified routes. The language-trace pair shows scope, and Homeward shows how a changed premise reaches a figure.](../figures/run-to-claim.png){#fig:run-to-claim}
