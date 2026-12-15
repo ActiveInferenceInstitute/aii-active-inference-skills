@@ -4,4 +4,4 @@ Check the independence baseline for a two-stream joint policy posterior by recon
 
 **Expected output.** Joint and marginal probabilities with a measured departure from the product of marginals.
 
-Use the [workflow](workflow.md) to carry out the check and the [worked case](references/worked-case.md) to check it on concrete inputs. The [manifest](skill.json) declares discovery terms and pins the source.
+Follow the [workflow](workflow.md) with the [pinned source](skill.json). Use the [worked case](references/worked-case.md) to distinguish product independence from equality after masking forbidden pairs.

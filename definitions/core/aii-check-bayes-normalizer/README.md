@@ -4,4 +4,4 @@ Calculate the prior predictive probability of a categorical observation and test
 
 **Expected output.** Prior predictive cue probability and a posterior over the same ordered states.
 
-Use the [workflow](workflow.md) to carry out the check and the [worked case](references/worked-case.md) to check it on concrete inputs. The [manifest](skill.json) declares discovery terms and pins the source.
+Follow the [workflow](workflow.md) with the [pinned source](skill.json). Use the [worked case](references/worked-case.md) to separate a prior mismatch, malformed input and a cue impossible on the prior support.
