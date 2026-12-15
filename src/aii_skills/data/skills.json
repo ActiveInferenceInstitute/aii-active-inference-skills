@@ -648,7 +648,7 @@
       "pack": "core",
       "prerequisites": [],
       "reference_sha256": {
-        "references/worked-case.md": "21d4c7c310c02e7a1b361df5f4bc53b4db8a9a6ca9769b61fe461cbe651e62aa"
+        "references/worked-case.md": "4ea7b0a69950ba3c777602e05e28a82729f4e233dd545925f0cb2223bac54c76"
       },
       "sha256": "9a1029ead77e9a5a3e4d0936d1da863bb2dd8d565610ad812b38cf35fa3ac0eb",
       "sources": [
