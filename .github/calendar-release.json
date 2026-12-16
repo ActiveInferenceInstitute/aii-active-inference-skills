@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+  "tag": "v2026.12.16",
+  "mode": "snapshot",
+  "anchors": [
+    "pyproject.toml",
+    "CITATION.cff",
+    "docs/reference/release.md",
+    "scripts/build_release.py"
+  ],
+  "rationale": "The calendar label identifies catalog source alongside the edition that binds the wheel, skill packs and manuscript to one DOI."
+}
