@@ -39,6 +39,10 @@ A failed planning run leaves the checkout untouched. If the host changes between
 
 Check `reader_rows` alongside the patch. The planner matches the skill table and the **Choose a workflow** list against the prior payload and selection. When both match, it derives titles, the first expected output, roles, URLs, runtime, qualification and recorded runs from the new export. A route can change from a documentary reference to a checked run while a second route stays documentary.
 
+For a bundle with [managed export evidence](../guides/installation.md#prepare-a-repository-specific-bundle), the preview also shows `evidence_history`. A new repository install records an empty `evidence` object in the install manifest if every route is documentary. A later refresh can record the first compatible run and update the receipt and generated guide rows without changing any skill files. Once the patch is applied, `export --status --repository` reports that association from the updated manifest.
+
+Changed reference bytes do not keep an earlier pass; the earlier result stays in the managed manifest at its original source revision. For an older bundle whose manifest has no `evidence` key, the planner does not reconstruct managed bindings from the selection receipt. Runs retired by a file change remain under `legacy_evidence` in the selection receipt with their original route, catalog revision, and host commit. They do not qualify the changed workflow.
+
 Generated workflow rows now use `Catalog status` to meet the language model project's spelling check. An exact prior block using `Catalogue status` upgrades on refresh. A mixed block or a locally annotated row stays in place for review. Compare run identifiers and commands with the pinned evidence when checking wording changes.
 
 - `updated` or `unchanged` means the two generated sections were recognized. Review the changed rows against the new receipt.
