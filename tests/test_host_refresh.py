@@ -6,6 +6,7 @@ import subprocess
 
 import pytest
 
+from aii_skills import cli
 from aii_skills.catalog import Catalog
 from aii_skills.export import export_skills, export_status
 from aii_skills.host_refresh import _publish_patch, plan_refresh
@@ -506,7 +507,18 @@ def test_unrelated_upgrade_preserves_the_original_receipts_replay(tmp_path):
     assert (root / slug / relative).read_bytes() == candidate.skill_references(slug)[relative]
 
 
-@pytest.mark.parametrize("case", ["pinned", "unavailable", "reassigned", "outside", "missing"])
+@pytest.mark.parametrize(
+    "case",
+    [
+        "pinned",
+        "unavailable",
+        "reassigned",
+        "reassigned-current",
+        "reassigned-exported",
+        "outside",
+        "missing",
+    ],
+)
 def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, case):
     repo = "ActiveInferenceInstitute/gnn-router"
     source = tmp_path / "source"
@@ -525,10 +537,12 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
         route["run_ids"] = ["card-replay" if case == "outside" else "retired"]
     write_json(receipt, prior)
     other = "aii-reproduce-artifact"
-    if case == "reassigned":
+    if case.startswith("reassigned"):
         runs = read_json(data / "runs.json")
         run = next(row for row in runs["runs"] if row["id"] == run_id)
-        other, run["skill_id"] = run["skill_id"], other
+        old_owner, run["skill_id"] = run["skill_id"], other
+        if case == "reassigned":
+            other = old_owner
         write_json(data / "runs.json", runs)
         catalog = Catalog(data)
     assert other in route["skills"]
@@ -541,10 +555,11 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
     skills, selection = catalog.repository_bundle(repo)
     args = catalog, "portable", root.parent, skills, validate_sources(catalog.data_dir)
     status = export_status(*args, selection=selection)
-    if case == "pinned":
+    if case in {"pinned", "reassigned-current", "reassigned-exported"}:
         assert {"skill_id": other, "status": "upgradable"} in status["entries"]
-        assert export_skills(*args, upgrade=True, selection=selection)["updated"] == 1
-        assert workflow.read_bytes() == catalog.skill_path(other).read_bytes()
+        if case != "reassigned-current":
+            assert export_skills(*args, upgrade=True, selection=selection)["updated"] == 1
+            assert workflow.read_bytes() == catalog.skill_path(other).read_bytes()
     else:
         assert {"skill_id": other, "status": "host-refresh"} in status["entries"]
         with pytest.raises(ValueError, match="host-refresh"):
@@ -552,15 +567,117 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
         assert digest(workflow) == manifest["skills"][other]["SKILL.md"]
     assert read_json(receipt) == prior
     assert "evidence" not in read_json(manifest_path)
-    if case == "reassigned":
+    if case.startswith("reassigned"):
         head = commit(host)
+        payload = workflow.read_bytes()
         _, patch = plan_refresh(
             catalog, host, root.relative_to(host).as_posix(), repo, head, commit(source)
         )
+        assert workflow.read_bytes() == payload
+        assert read_json(receipt) == prior
+        assert git(host, "diff", "--cached") == b""
         git(host, "apply", "--index", "-p2", "-", patch=patch)
         selection = read_json(receipt)
-        assert selection["legacy_evidence"][run_id]["route"] == route
+        assert selection["legacy_evidence"][run_id] == {
+            "host_commit": head,
+            "catalog_revision": revision,
+            "route": route,
+        }
         assert all(run_id not in row["run_ids"] for row in selection["routes"])
+        updated_route = next(
+            row for row in selection["routes"] if row["route_id"] == route["route_id"]
+        )
+        assert updated_route["qualification"] == "reference"
+        assert workflow.read_bytes() == catalog.skill_path(other).read_bytes()
+        assert "evidence" not in read_json(manifest_path)
+
+
+@pytest.mark.parametrize("changed_addition", [False, True], ids=["matching", "changed"])
+def test_refresh_reconciles_a_committed_export_addition(tmp_path, capsys, changed_addition):
+    added = "aii-reproduce-artifact"
+    prior_catalog = Catalog()
+    _, host, root, receipt, guide, _, _ = fixture(
+        tmp_path, "legacy", catalog=prior_catalog, new_route_skill=added
+    )
+    old_receipt = receipt.read_bytes()
+    manifest = root / ".aii-skills-install.json"
+    assert added not in read_json(manifest)["skills"]
+    args = [
+        "export",
+        "--target",
+        "portable",
+        "--out",
+        str(root.parent),
+        "--repository",
+        REPOSITORY,
+        "--upgrade",
+        "--json",
+    ]
+    assert cli.main(args) == 0
+    exported = json.loads(capsys.readouterr().out)
+    assert [row["skill_id"] for row in exported["entries"] if row["status"] == "new"] == [added]
+    assert not any(row["run_ids"] for row in exported["repository_selection"]["routes"])
+    assert receipt.read_bytes() == old_receipt
+    assert "evidence" not in read_json(manifest)
+    head = commit(host)
+
+    run = prior_catalog.show("cardference-kuhn-replay")["runs"][0]
+    slug = run["skill_id"]
+    relative = "references/cardference.md"
+    data = tmp_path / "next-catalog"
+    shutil.copytree(prior_catalog.data_dir, data)
+    metadata = read_json(data / "skills.json")
+    changed = {slug: relative}
+    if changed_addition:
+        changed[added] = "references/step-by-step.md"
+    for skill_id, name in changed.items():
+        file = data / "skills" / skill_id / name
+        file.write_bytes(file.read_bytes() + b"\nRevised reference.\n")
+        skill = next(row for row in metadata["skills"] if row["id"] == skill_id)
+        skill["reference_sha256"][name] = digest(file)
+    write_json(data / "skills.json", metadata)
+    candidate = Catalog(data)
+    skills, selection = candidate.repository_bundle(REPOSITORY)
+    sources = validate_sources(data)
+
+    before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    with pytest.raises(ValueError, match="host-refresh"):
+        export_skills(
+            candidate, "portable", root.parent, skills, sources, upgrade=True, selection=selection
+        )
+    if changed_addition:
+        with pytest.raises(ValueError, match=f"outside the public receipt separately: {added}"):
+            plan(candidate, host, root, head)
+    else:
+        report, patch = plan(candidate, host, root, head)
+        assert {host / path for path in report["changed_paths"]} == {
+            manifest,
+            receipt,
+            guide,
+            root / slug / relative,
+        }
+    assert before == {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    assert git(host, "diff", "--cached") == b""
+    if changed_addition:
+        return
+
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    result = read_json(receipt)
+    prior_route = next(
+        row for row in json.loads(old_receipt)["routes"] if run["id"] in row["run_ids"]
+    )
+    assert result["legacy_evidence"][run["id"]] == {
+        "catalog_revision": OLD,
+        "host_commit": head,
+        "route": prior_route,
+    }
+    assert all(
+        not row["run_ids"] and row["qualification"] == "reference" for row in result["routes"]
+    )
+    assert added in result["direct_skills"]
+    assert "evidence" not in read_json(manifest)
+    assert (root / slug / relative).read_bytes() == candidate.skill_references(slug)[relative]
+    assert f"]({added}/SKILL.md)" in guide.read_text()
 
 
 def test_changed_payload_with_intact_host_guides_requires_host_refresh(tmp_path):
