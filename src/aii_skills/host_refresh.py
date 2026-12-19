@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 from pathlib import Path, PurePosixPath
 
-from aii_skills.catalog import DIGEST, SKILL_ID, Catalog
+from aii_skills.catalog import Catalog
 from aii_skills.export import (
     _MANIFEST,
     _PENDING,
@@ -25,14 +25,23 @@ from aii_skills.export import (
 )
 from aii_skills.host_evidence import declaration, pin_preview
 from aii_skills.host_guides import guide_rows
+from aii_skills.host_receipts import (
+    _COMMIT,
+    _PUBLIC_RECEIPT,
+    _SOURCE,
+    _WRAPPED,
+    _guides,
+    _ids,
+    _legacy_evidence,
+    _legacy_run_skills,
+    _pinned_run_owners,
+    _public_selection,
+)
 from aii_skills.intake import validate_sources
 from aii_skills.routing import qualification
 
-_SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
 _SOURCE_URL = f"https://github.com/{_SOURCE}"
-_COMMIT = re.compile(r"[0-9a-f]{40}")
 _REPOSITORY = re.compile(r"[\w.-]+/[\w.-]+", re.ASCII)
-_GUIDES = {"README.md", "AGENTS.md", "references/README.md", "references/AGENTS.md"}
 
 
 def _git(checkout: Path, *args: str, patch: bytes | None = None, accepted=(0,)) -> bytes:
@@ -103,75 +112,10 @@ def _read_base(host: Path, path: str, tracked: dict[str, bytes]) -> bytes:
     return live
 
 
-def _ids(value: object) -> set[str]:
-    if not isinstance(value, list) or not all(
-        isinstance(slug, str) and SKILL_ID.fullmatch(slug) for slug in value
-    ):
-        raise ValueError("Invalid receipt skill IDs")
-    if len(set(value)) != len(value):
-        raise ValueError("Duplicate receipt skill IDs")
-    return set(value)
-
-
 def _flat(skills: dict) -> dict[str, str]:
     return {
         f"{slug}/{name}": digest for slug, files in skills.items() for name, digest in files.items()
     }
-
-
-def _guides(value: object, skills: dict) -> dict[str, dict]:
-    if not isinstance(value, dict):
-        raise ValueError("Invalid host guide inventory")  # noqa: TRY004
-    guides: dict[str, dict] = {}
-    for path, digest in value.items():
-        slug, _, name = path.partition("/")
-        if (
-            slug not in skills
-            or name not in _GUIDES
-            or name in skills[slug]
-            or not isinstance(digest, str)
-            or not DIGEST.fullmatch(digest)
-        ):
-            raise ValueError(f"Invalid separately hashed host guide: {path}")
-        guides.setdefault(slug, {})[name] = digest
-    for slug, files in guides.items():
-        for first, second in (
-            ("README.md", "AGENTS.md"),
-            ("references/README.md", "references/AGENTS.md"),
-        ):
-            if (first in files) != (second in files):
-                raise ValueError(f"Incomplete host guide pair: {slug}/{first}")
-    return guides
-
-
-def _public_selection(receipt: dict, repository: str, prior_ids: set[str]) -> str:
-    if receipt.get("schema") == "aii-host-skill-bundle/v1":
-        selection = receipt.get("selection")
-        source = receipt.get("skills_source")
-        if (
-            str(receipt.get("host_repository")).casefold() != repository.casefold()
-            or not _COMMIT.fullmatch(str(receipt.get("host_baseline")))
-            or not isinstance(source, dict)
-            or source.get("repository") != _SOURCE
-            or not isinstance(selection, dict)
-            or _ids(receipt.get("selected_ids")) != prior_ids
-        ):
-            raise ValueError("Public bundle receipt does not describe this checkout")
-        old_commit = source.get("commit", "")
-    elif "schema" not in receipt:
-        selection = receipt
-        old_commit = receipt.get("catalog_revision", "")
-    else:
-        raise ValueError("Unsupported public bundle receipt schema")
-    direct = _ids(selection.get("direct_skills"))
-    prerequisites = _ids(selection.get("prerequisite_skills"))
-    if (
-        str(selection.get("repository")).casefold() != repository.casefold()
-        or direct & prerequisites
-        or direct | prerequisites != prior_ids
-    ):
-        raise ValueError("Public repository selection differs from the managed manifest")
-    return old_commit
 
 
 def _selection(
@@ -193,8 +137,13 @@ def _selection(
             or not selected <= prior.keys()
         ):
             raise ValueError("Explicit-selection bundle receipt differs from the managed payload")
-        return catalog.selected([], sorted(selected)), {}, source.get("revision", "")
-    old_commit = _public_selection(receipt, repository, set(prior))
+        old_commit = source.get("revision", "")
+        if not isinstance(old_commit, str) or not _COMMIT.fullmatch(old_commit):
+            raise ValueError("Invalid prior catalog revision in the bundle receipt")
+        return catalog.selected([], sorted(selected)), {}, old_commit
+    _, old_commit, selected_ids = _public_selection(receipt, repository)
+    if selected_ids != prior.keys():
+        raise ValueError("Public repository selection differs from the managed manifest")
     skills, selection = catalog.repository_bundle(repository)
     return skills, selection, old_commit
 
@@ -209,7 +158,7 @@ def _review_legacy_selection(
     host_commit: str,
     old_commit: str,
 ) -> dict:
-    history = previous.get("legacy_evidence", {})
+    history = _legacy_evidence(previous)
     changed = (
         {slug for slug, files in manifest["skills"].items() if next_skills[slug] != files}
         if "evidence" not in manifest
@@ -223,16 +172,12 @@ def _review_legacy_selection(
         # The old receipt names the runs but not their full inputs. Keep its claims
         # at their original pins rather than constructing managed bindings from a new catalog.
         history = dict(history)
+        owners = _pinned_run_owners(catalog.data_dir, old_commit)
         for route in previous.get("routes", []):
             if changed.isdisjoint(route["skills"]):
                 continue
             for run_id in route["run_ids"]:
-                run = runs.get(run_id)
-                if (
-                    run is None
-                    or run["skill_id"] in changed
-                    or run["skill_id"] not in route["skills"]
-                ):
+                if not changed.isdisjoint(_legacy_run_skills(route, run_id, owners)):
                     history.setdefault(
                         run_id,
                         {
@@ -273,7 +218,7 @@ def _new_receipt(
             "managed_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
             "files": _flat(skills),
         }
-    elif receipt.get("schema") == "aii-host-skill-bundle/v1":
+    elif receipt.get("schema") == _WRAPPED:
         updated = {
             **receipt,
             "skills_source": {**receipt["skills_source"], "commit": catalog_commit},
@@ -382,7 +327,7 @@ def plan_refresh(
         raise ValueError(f"Recover the existing exporter transaction first: {pending}")
 
     private_receipt = relative.parent / "bundle-receipt.json"
-    public_receipt = relative / "repository-selection.json"
+    public_receipt = relative / _PUBLIC_RECEIPT
     public = (host / public_receipt).exists(follow_symlinks=False)
     private = (host / private_receipt).exists(follow_symlinks=False)
     if public == private:
@@ -415,8 +360,6 @@ def plan_refresh(
     selected, selection, old_commit = _selection(
         catalog, repository, receipt, private, manifest, prior
     )
-    if not isinstance(old_commit, str) or not _COMMIT.fullmatch(old_commit):
-        raise ValueError("Invalid prior catalog revision in the bundle receipt")
     guides = _guides(receipt.get("host_guides", {}), prior)
     before = {manifest_path: manifest, receipt_path: prior_receipt}
     owned = {*before, pin_path}
