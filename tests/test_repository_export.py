@@ -1,6 +1,8 @@
 """Test exact repository selection and route evidence through project exports."""
 
 import json
+import os
+import subprocess
 
 import pytest
 
@@ -19,6 +21,15 @@ def test_repository_export_installs_declared_workflows_and_scopes_evidence(capsy
         "activeinferenceinstitute/active_cardference",
     ]
     destination = tmp_path / ".agents/skills"
+    assert cli.main([*args, "--status"]) == 0
+    empty_status = json.loads(capsys.readouterr().out)
+    assert empty_status["evidence_history"] == {}
+    assert all(
+        not route["run_ids"] and route["qualification"] == "reference"
+        for route in empty_status["repository_selection"]["routes"]
+    )
+    assert not destination.exists()
+
     assert cli.main([*args, "--dry-run", "--json"]) == 0
     planned = json.loads(capsys.readouterr().out)
     assert not destination.exists()
@@ -58,6 +69,37 @@ def test_repository_export_installs_declared_workflows_and_scopes_evidence(capsy
     status = json.loads(capsys.readouterr().out)
     assert status["repository_selection"] == planned["repository_selection"]
     assert {row["status"] for row in status["entries"]} == {"unchanged"}
+
+
+def test_documentary_repository_export_records_an_empty_managed_history(capsys, tmp_path):
+    subprocess.run(
+        ["git", "init", "--quiet", "--template=", str(tmp_path)],
+        check=True,
+        env={
+            **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+            "GIT_CONFIG_GLOBAL": os.devnull,
+            "GIT_CONFIG_SYSTEM": os.devnull,
+        },
+    )
+    args = [
+        "export",
+        "--target",
+        "portable",
+        "--out",
+        str(tmp_path),
+        "--repository",
+        "ActiveInferenceInstitute/aii-publish",
+    ]
+    assert cli.main([*args, "--json"]) == 0
+    installed = json.loads(capsys.readouterr().out)
+    manifest = json.loads((tmp_path / "skills" / ".aii-skills-install.json").read_bytes())
+    assert manifest["evidence"] == {}
+    assert cli.main([*args, "--status"]) == 0
+    status = json.loads(capsys.readouterr().out)
+    routes = status["repository_selection"]["routes"]
+    assert routes and routes == installed["repository_selection"]["routes"]
+    assert all(route["qualification"] == "reference" and not route["run_ids"] for route in routes)
+    assert status["evidence_history"] == {}
 
 
 @pytest.mark.parametrize(

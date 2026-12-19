@@ -146,12 +146,16 @@ def test_reference_changes_block_managed_upgrades(project, tmp_path, damage):
         reference.parent.rename(target)
         reference.parent.symlink_to(target, target_is_directory=True)
 
+    catalog.references[_FIRST] = {_REFERENCE: b"new scientific reference"}
     receipt = (layout / _MANIFEST).read_bytes()
     assert export_status(*args)["entries"][0]["status"] == "modified"
     with pytest.raises(ValueError, match="modified"):
         export_skills(*args, upgrade=True)
     assert (layout / _MANIFEST).read_bytes() == receipt
+    assert not (layout / _PENDING).exists()
     assert (layout / _SECOND / "SKILL.md").read_text() == "old"
+    if damage == "edited":
+        assert reference.read_bytes() == b"user changes"
 
 
 @pytest.mark.parametrize(

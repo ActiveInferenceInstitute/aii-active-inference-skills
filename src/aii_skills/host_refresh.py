@@ -20,11 +20,13 @@ from aii_skills.export import (
     _matches,
     _read_json,
     _reject_symlinks,
+    _review_selection,
     export_skills,
 )
 from aii_skills.host_evidence import declaration, pin_preview
 from aii_skills.host_guides import guide_rows
 from aii_skills.intake import validate_sources
+from aii_skills.routing import qualification
 
 _SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
 _SOURCE_URL = f"https://github.com/{_SOURCE}"
@@ -195,6 +197,64 @@ def _selection(
     old_commit = _public_selection(receipt, repository, set(prior))
     skills, selection = catalog.repository_bundle(repository)
     return skills, selection, old_commit
+
+
+def _review_legacy_selection(
+    catalog: Catalog,
+    previous: dict,
+    selection: dict,
+    manifest: dict,
+    next_skills: dict,
+    *,
+    host_commit: str,
+    old_commit: str,
+) -> dict:
+    history = previous.get("legacy_evidence", {})
+    changed = (
+        {slug for slug, files in manifest["skills"].items() if next_skills[slug] != files}
+        if "evidence" not in manifest
+        else set()
+    )
+    if not changed and not history:
+        return selection
+
+    runs = {run["id"]: run for run in catalog.runs}
+    if changed:
+        # The old receipt names the runs but not their full inputs. Keep its claims
+        # at their original pins rather than constructing managed bindings from a new catalog.
+        history = dict(history)
+        for route in previous.get("routes", []):
+            if changed.isdisjoint(route["skills"]):
+                continue
+            for run_id in route["run_ids"]:
+                run = runs.get(run_id)
+                if (
+                    run is None
+                    or run["skill_id"] in changed
+                    or run["skill_id"] not in route["skills"]
+                ):
+                    history.setdefault(
+                        run_id,
+                        {
+                            "host_commit": host_commit,
+                            "catalog_revision": old_commit,
+                            "route": route,
+                        },
+                    )
+    if not history:
+        return selection
+
+    routes = []
+    for route in selection["routes"]:
+        compatible = [run_id for run_id in route["run_ids"] if run_id not in history]
+        routes.append(
+            {
+                **route,
+                "run_ids": compatible,
+                "qualification": qualification(runs[run_id]["status"] for run_id in compatible),
+            }
+        )
+    return {**selection, "routes": routes, "legacy_evidence": history}
 
 
 def _new_receipt(
@@ -400,6 +460,25 @@ def plan_refresh(
         next_install = _manifest(exported, "portable")
         assert next_install is not None
         next_skills = next_install["skills"]
+        if public:
+            selection = _review_legacy_selection(
+                catalog,
+                receipt.get("selection", receipt),
+                selection,
+                prior_manifest,
+                next_skills,
+                host_commit=host_commit,
+                old_commit=old_commit,
+            )
+        review = {}
+        # An empty history still marks an install as managed.
+        if "evidence" in prior_manifest:
+            next_install["evidence"] = prior_manifest["evidence"]
+            review = _review_selection(
+                catalog, selection or None, dict.fromkeys(next_skills, "unchanged"), next_install
+            )
+            selection = review.get("repository_selection", selection)
+            next_manifest = _json_bytes(next_install)
         after = {
             **{f"{bundle}/{path}": (exported / path).read_bytes() for path in _flat(next_skills)},
             manifest_path: next_manifest,
@@ -454,6 +533,7 @@ def plan_refresh(
         "changed_paths": changed,
         "host_pins": pins,
         "reader_rows": status,
+        **review,
         **({"reader_guide_review": {"path": guide_path, **guide_review}} if guide_review else {}),
     }, patch
 
