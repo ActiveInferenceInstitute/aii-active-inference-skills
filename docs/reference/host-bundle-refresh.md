@@ -31,6 +31,10 @@ Run the host’s native checks before proposing the change. Review the skill fil
 
 ## Resolve conflicts
 
+`export --status` marks a changed skill as `host-refresh` instead of counting it as a direct upgrade when its directory includes intact host guides or its previous run is held only in a legacy selection receipt. This applies to `--repository`, `--pack` and `--skill`. Use the host planner to preserve those guides and reconcile the original evidence.
+
+On a multi-skill route, the run belongs to the skill recorded in the host's **original catalog revision**, not a later use of its run ID. The planner and exporter read only local Git history. Without that revision (including when running from a wheel), a missing run or uncertain ownership protects the entire original route. Upgrading a different skill does not turn a legacy receipt into managed evidence.
+
 The planner stops at a missing or edited managed file, a changed host guide, an unexpected file inside a managed skill, an existing exporter transaction, a staged bundle edit, or a collision with a newly selected skill ID. Resolve the specific conflict in the host’s normal review workflow and rerun the preview from the resulting commit. Review any removal of a previously selected skill separately.
 
 A failed planning run leaves the checkout untouched. If the host changes between planning and staging, regenerate the patch from the newly reviewed base. The planner checks the Git patch against its worktree and index before saving it. Use the host’s normal Git recovery procedure if staging itself is interrupted.

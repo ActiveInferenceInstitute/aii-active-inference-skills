@@ -7,9 +7,19 @@ import json
 import os
 import re
 import tempfile
+from collections.abc import Collection
 from pathlib import Path
 
 from aii_skills.catalog import DIGEST, REFERENCE, SKILL_ID, Catalog
+from aii_skills.host_receipts import (
+    _PUBLIC_RECEIPT,
+    _WRAPPED,
+    _guides,
+    _legacy_evidence,
+    _legacy_run_skills,
+    _pinned_run_owners,
+    _public_selection,
+)
 from aii_skills.routing import qualification
 
 TARGETS = {
@@ -93,6 +103,52 @@ def _manifest(root: Path, target: str) -> dict | None:
     return _validate_manifest(_read_json(path), target)
 
 
+def _host_metadata(
+    catalog: Catalog,
+    root: Path,
+    target: str,
+    manifest: dict | None,
+    *,
+    inspect: bool = False,
+) -> tuple[dict, dict, set[str] | None]:
+    if target != "portable" or manifest is None:
+        return {}, {}, None
+    path = root / _PUBLIC_RECEIPT
+    if not path.exists(follow_symlinks=False):
+        return {}, {}, None
+
+    receipt = _read_json(path)
+    # Ownership belongs to the destination, independent of --repository, --pack or --skill.
+    wrapped = receipt.get("schema") == _WRAPPED
+    owner = receipt.get("host_repository" if wrapped else "repository")
+    if not isinstance(owner, str) or not owner.strip():
+        raise ValueError("Missing repository identity in the host receipt")
+    host_selection, revision, selected_ids = _public_selection(receipt, owner)
+    installed = manifest["skills"]
+    if not selected_ids <= installed.keys():
+        raise ValueError("Public repository selection differs from the managed manifest")
+    guides = {}
+    if inspect and wrapped and "host_guides" in receipt:
+        guides = _guides(receipt["host_guides"], {slug: installed[slug] for slug in selected_ids})
+    # Only host refresh can retire a selection's original run claims. The
+    # distinction between an empty managed history and no history matters.
+    legacy = None
+    if "evidence" not in manifest:
+        routes = host_selection.get("routes", [])
+        owners = (
+            _pinned_run_owners(catalog.data_dir, revision)
+            if any(route["run_ids"] and len(route["skills"]) > 1 for route in routes)
+            else {}
+        )
+        legacy = {
+            slug
+            for route in routes
+            for run_id in route["run_ids"]
+            for slug in _legacy_run_skills(route, run_id, owners)
+        }
+    return _legacy_evidence(host_selection), guides, legacy
+
+
 def _file_digest(path: Path) -> str:
     with path.open("rb") as handle:
         return hashlib.file_digest(handle, "sha256").hexdigest()
@@ -143,7 +199,13 @@ def _bundle(catalog: Catalog, skills: list[dict], sources: dict) -> dict[str, di
 
 
 def _prepare(
-    root: Path, target: str, content: dict, before: dict | None
+    root: Path,
+    target: str,
+    content: dict,
+    before: dict | None,
+    *,
+    guides: dict | None = None,
+    legacy: set[str] | None = None,
 ) -> tuple[dict, dict, dict]:
     managed = before["skills"] if before else {}
     after: dict = {"schema": _SCHEMA, "target": target, "skills": dict(managed)}
@@ -158,10 +220,15 @@ def _prepare(
         if path.is_symlink():
             status = "conflict"
         elif old is not None:
-            if not _matches(path, old):
+            expected = {**old, **guides[slug]} if guides and slug in guides else old
+            if not _matches(path, expected):
                 status = "modified" if path.exists() else "missing"
+            elif old == wanted:
+                status = "unchanged"
+            elif (guides and slug in guides) or (legacy and slug in legacy):
+                status = "host-refresh"
             else:
-                status = "unchanged" if old == wanted else "upgradable"
+                status = "upgradable"
         elif not path.exists():
             status = "new"
         else:
@@ -179,7 +246,13 @@ def _run_inputs(run: dict) -> str:
 
 
 def _review_selection(
-    catalog: Catalog, selection: dict | None, entries: dict, manifest: dict, *, propose: bool = True
+    catalog: Catalog,
+    selection: dict | None,
+    entries: dict,
+    manifest: dict,
+    *,
+    propose: bool = True,
+    retired: Collection[str] = (),
 ) -> dict:
     if selection is None:
         return {}
@@ -194,6 +267,8 @@ def _review_selection(
     for route in selection["routes"]:
         compatible = []
         for run_id in route["run_ids"]:
+            if run_id in retired:
+                continue
             run = runs[run_id]
             slug = run["skill_id"]
             if entries[slug] not in eligible_states:
@@ -396,10 +471,16 @@ def export_status(
     root = _destination(target, out)
     pending = _inspect_pending(root, target) is not None
     before = _manifest(root, target)
-    entries, _, _ = _prepare(root, target, _bundle(catalog, skills, sources), before)
+    # Inspection can verify host-owned guides without treating them as writable payload.
+    retired, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
+    entries, _, _ = _prepare(
+        root, target, _bundle(catalog, skills, sources), before, guides=guides, legacy=legacy
+    )
     return {
         **_report(root, target, entries, dry_run=True, pending=pending),
-        **_review_selection(catalog, selection, entries, before or {}, propose=False),
+        **_review_selection(
+            catalog, selection, entries, before or {}, propose=False, retired=retired
+        ),
     }
 
 
@@ -422,16 +503,18 @@ def export_skills(
             return export_status(catalog, target, out, skills, sources, selection=selection)
         _recover(root, target, journal)
     before = _manifest(root, target)
-    entries, changes, after = _prepare(root, target, content, before)
+    retired, _, legacy = _host_metadata(catalog, root, target, before)
+    entries, changes, after = _prepare(root, target, content, before, legacy=legacy)
     for slug, state in entries.items():
-        if state in {"conflict", "modified", "missing"}:
+        if state in {"conflict", "modified", "missing", "host-refresh"}:
             raise ValueError(f"Export collision at {root / slug}: {state}")
         if state == "upgradable" and not upgrade:
             raise ValueError(f"Export collision at {root / slug}: use --upgrade for managed files")
-    review = _review_selection(catalog, selection, entries, after)
+    review = _review_selection(
+        catalog, selection, entries, after, propose=legacy is None, retired=retired
+    )
     if not dry_run and (changes or _new_evidence(before, after)):
-        # Fresh repository installs own their evidence history even before the first run.
-        if before is None and selection is not None and "evidence" not in after:
-            after["evidence"] = {}
+        if selection is not None and legacy is None:
+            after.setdefault("evidence", {})
         _commit(root, target, before, after, changes)
     return {**_report(root, target, entries, dry_run=dry_run, pending=False), **review}
