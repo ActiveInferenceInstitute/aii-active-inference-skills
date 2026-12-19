@@ -135,11 +135,7 @@ def _host_metadata(
     legacy = None
     if "evidence" not in manifest:
         routes = host_selection.get("routes", [])
-        owners = (
-            _pinned_run_owners(catalog.data_dir, revision)
-            if any(route["run_ids"] and len(route["skills"]) > 1 for route in routes)
-            else {}
-        )
+        owners = _pinned_run_owners(catalog.data_dir, revision, routes)
         legacy = {
             slug
             for route in routes

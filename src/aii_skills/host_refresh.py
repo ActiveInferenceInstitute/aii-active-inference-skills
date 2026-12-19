@@ -120,7 +120,7 @@ def _flat(skills: dict) -> dict[str, str]:
 
 def _selection(
     catalog: Catalog, repository: str, receipt: dict, private: bool, manifest: bytes, prior: dict
-) -> tuple[list[dict], dict, str]:
+) -> tuple[list[dict], dict, str, set[str]]:
     if private:
         source = receipt.get("source")
         selected = _ids(receipt.get("selected_skills"))
@@ -140,12 +140,12 @@ def _selection(
         old_commit = source.get("revision", "")
         if not isinstance(old_commit, str) or not _COMMIT.fullmatch(old_commit):
             raise ValueError("Invalid prior catalog revision in the bundle receipt")
-        return catalog.selected([], sorted(selected)), {}, old_commit
+        return catalog.selected([], sorted(selected)), {}, old_commit, set()
     _, old_commit, selected_ids = _public_selection(receipt, repository)
-    if selected_ids != prior.keys():
+    if not selected_ids <= prior.keys():
         raise ValueError("Public repository selection differs from the managed manifest")
     skills, selection = catalog.repository_bundle(repository)
-    return skills, selection, old_commit
+    return skills, selection, old_commit, prior.keys() - selected_ids
 
 
 def _review_legacy_selection(
@@ -159,33 +159,35 @@ def _review_legacy_selection(
     old_commit: str,
 ) -> dict:
     history = _legacy_evidence(previous)
-    changed = (
-        {slug for slug, files in manifest["skills"].items() if next_skills[slug] != files}
+    prior_routes = (
+        [route for route in previous.get("routes", []) if route["run_ids"]]
         if "evidence" not in manifest
-        else set()
+        else []
     )
-    if not changed and not history:
+    if not prior_routes and not history:
         return selection
 
     runs = {run["id"]: run for run in catalog.runs}
-    if changed:
-        # The old receipt names the runs but not their full inputs. Keep its claims
-        # at their original pins rather than constructing managed bindings from a new catalog.
-        history = dict(history)
-        owners = _pinned_run_owners(catalog.data_dir, old_commit)
-        for route in previous.get("routes", []):
-            if changed.isdisjoint(route["skills"]):
-                continue
+    if prior_routes:
+        changed = {slug for slug, files in manifest["skills"].items() if next_skills[slug] != files}
+        owners = _pinned_run_owners(catalog.data_dir, old_commit, prior_routes)
+        retired = {}
+        for route in prior_routes:
             for run_id in route["run_ids"]:
-                if not changed.isdisjoint(_legacy_run_skills(route, run_id, owners)):
-                    history.setdefault(
-                        run_id,
-                        {
-                            "host_commit": host_commit,
-                            "catalog_revision": old_commit,
-                            "route": route,
-                        },
-                    )
+                if run_id in history or run_id in retired:
+                    continue
+                covered = _legacy_run_skills(route, run_id, owners)
+                run = runs.get(run_id)
+                if changed.isdisjoint(covered) and (run is None or run["skill_id"] in covered):
+                    continue
+                # A legacy claim cannot qualify a changed payload or a new run owner.
+                retired[run_id] = {
+                    "host_commit": host_commit,
+                    "catalog_revision": old_commit,
+                    "route": route,
+                }
+        if retired:
+            history = {**history, **retired}
     if not history:
         return selection
 
@@ -357,10 +359,12 @@ def plan_refresh(
     if prior_manifest is None or not prior_manifest["skills"]:
         raise ValueError("Expected a nonempty managed portable payload")
     prior = prior_manifest["skills"]
-    selected, selection, old_commit = _selection(
+    selected, selection, old_commit, unreceipted = _selection(
         catalog, repository, receipt, private, manifest, prior
     )
     guides = _guides(receipt.get("host_guides", {}), prior)
+    if not unreceipted.isdisjoint(guides):
+        raise ValueError("Host guides must belong to receipt-selected skills")
     before = {manifest_path: manifest, receipt_path: prior_receipt}
     owned = {*before, pin_path}
     if config:
@@ -381,11 +385,12 @@ def plan_refresh(
     selected_ids = {skill["id"] for skill in selected}
     if removed := prior.keys() - selected_ids:
         raise ValueError(f"Review managed skill removal separately: {', '.join(sorted(removed))}")
-    added = [skill for skill in selected if skill["id"] not in prior]
-    occupied = {path.name.casefold() for path in root.iterdir()}
-    for skill in added:
-        if skill["id"].casefold() in occupied:
-            raise ValueError(f"New skill collides with a local path: {root / skill['id']}")
+    added = selected_ids - prior.keys()
+    if added:
+        occupied = {path.name.casefold() for path in root.iterdir()}
+        for slug in sorted(added):
+            if slug.casefold() in occupied:
+                raise ValueError(f"New skill collides with a local path: {root / slug}")
     if (host / guide_path).exists(follow_symlinks=False):
         owned.add(guide_path)
     if _git(
@@ -403,6 +408,11 @@ def plan_refresh(
         next_install = _manifest(exported, "portable")
         assert next_install is not None
         next_skills = next_install["skills"]
+        # Adopt reviewed exports already in the manifest without authorizing changes to them.
+        if mismatched := sorted(slug for slug in unreceipted if prior[slug] != next_skills[slug]):
+            raise ValueError(
+                f"Upgrade skills outside the public receipt separately: {', '.join(mismatched)}"
+            )
         if public:
             selection = _review_legacy_selection(
                 catalog,
@@ -463,7 +473,11 @@ def plan_refresh(
                     old_commit,
                     catalog_commit,
                     f"{relative.name}/" if private else "",
-                    added,
+                    [
+                        skill
+                        for skill in selected
+                        if skill["id"] in added or skill["id"] in unreceipted
+                    ],
                 )
             )
         changed, patch = _review_patch(scratch, host, before, after)

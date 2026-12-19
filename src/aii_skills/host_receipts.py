@@ -84,9 +84,13 @@ def _public_selection(receipt: dict, repository: str) -> tuple[dict, str, set[st
     return selection, old_commit, selected_ids
 
 
-def _pinned_run_owners(data_dir: Path, revision: str) -> dict[str, str]:
-    """Read only the original catalog's local Git blob. Wheels have no such history."""
-    if data_dir.parts[-3:] != ("src", "aii_skills", "data") or not _COMMIT.fullmatch(revision):
+def _pinned_run_owners(data_dir: Path, revision: str, routes: list[dict]) -> dict[str, str]:
+    """Resolve multi-skill run ownership from the original local catalog when available."""
+    if (
+        not any(route["run_ids"] and len(route["skills"]) > 1 for route in routes)
+        or data_dir.parts[-3:] != ("src", "aii_skills", "data")
+        or not _COMMIT.fullmatch(revision)
+    ):
         return {}
     checkout = data_dir.parents[2]
     if not (checkout / ".git").exists():
