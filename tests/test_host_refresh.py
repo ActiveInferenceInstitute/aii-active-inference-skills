@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -67,6 +68,24 @@ def write_json(path, data):
 
 def read_json(path):
     return json.loads(path.read_bytes())
+
+
+def explicit_receipt(root, wanted, guides):
+    manifest_path = root / ".aii-skills-install.json"
+    skills = read_json(manifest_path)["skills"]
+    return {
+        "schema": "aii-private-supplement/v1",
+        "source": {"repository": SOURCE_URL, "revision": OLD},
+        "selected_skills": wanted,
+        "resolved_skills": sorted(skills),
+        "profile_qualification": "manual-public-procedure-selection",
+        "run_ids": [],
+        "managed_manifest_sha256": digest(manifest_path),
+        "files": {
+            f"{slug}/{name}": sha for slug, files in skills.items() for name, sha in files.items()
+        },
+        "host_guides": guides,
+    }
 
 
 def fixture(
@@ -167,21 +186,7 @@ def fixture(
         }
     elif kind == "explicit":
         receipt_path = parent / "bundle-receipt.json"
-        receipt = {
-            "schema": "aii-private-supplement/v1",
-            "source": {"repository": SOURCE_URL, "revision": OLD},
-            "selected_skills": wanted,
-            "resolved_skills": sorted(manifest["skills"]),
-            "profile_qualification": "manual-public-procedure-selection",
-            "run_ids": [],
-            "managed_manifest_sha256": digest(manifest_path),
-            "files": {
-                f"{slug}/{name}": sha
-                for slug, files in manifest["skills"].items()
-                for name, sha in files.items()
-            },
-            "host_guides": extra_guides,
-        }
+        receipt = explicit_receipt(root, wanted, extra_guides)
     else:
         receipt_path = root / "repository-selection.json"
         receipt = {**selection, "catalog_revision": OLD}
@@ -515,6 +520,7 @@ def test_unrelated_upgrade_preserves_the_original_receipts_replay(tmp_path):
         "reassigned",
         "reassigned-current",
         "reassigned-exported",
+        "reassigned-unavailable",
         "outside",
         "missing",
     ],
@@ -532,7 +538,8 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
     prior = read_json(receipt)
     run_id = "gnn-router-thermometer-controls"
     route = next(row for row in prior["routes"] if run_id in row["run_ids"])
-    prior["catalog_revision"] = OLD if case == "unavailable" else revision
+    unavailable = case in {"unavailable", "reassigned-unavailable"}
+    prior["catalog_revision"] = OLD if unavailable else revision
     if case in {"outside", "missing"}:
         route["run_ids"] = ["card-replay" if case == "outside" else "retired"]
     write_json(receipt, prior)
@@ -549,9 +556,10 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
     workflow = root / other / "SKILL.md"
     manifest_path = root / ".aii-skills-install.json"
     manifest = read_json(manifest_path)
-    workflow.write_bytes(workflow.read_bytes() + b"\nPrevious instructions.\n")
-    manifest["skills"][other]["SKILL.md"] = digest(workflow)
-    write_json(manifest_path, manifest)
+    if case != "reassigned-unavailable":
+        workflow.write_bytes(workflow.read_bytes() + b"\nPrevious instructions.\n")
+        manifest["skills"][other]["SKILL.md"] = digest(workflow)
+        write_json(manifest_path, manifest)
     skills, selection = catalog.repository_bundle(repo)
     args = catalog, "portable", root.parent, skills, validate_sources(catalog.data_dir)
     status = export_status(*args, selection=selection)
@@ -560,6 +568,8 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
         if case != "reassigned-current":
             assert export_skills(*args, upgrade=True, selection=selection)["updated"] == 1
             assert workflow.read_bytes() == catalog.skill_path(other).read_bytes()
+    elif case == "reassigned-unavailable":
+        assert {entry["status"] for entry in status["entries"]} == {"unchanged"}
     else:
         assert {"skill_id": other, "status": "host-refresh"} in status["entries"]
         with pytest.raises(ValueError, match="host-refresh"):
@@ -570,9 +580,14 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
     if case.startswith("reassigned"):
         head = commit(host)
         payload = workflow.read_bytes()
-        _, patch = plan_refresh(
+        report, patch = plan_refresh(
             catalog, host, root.relative_to(host).as_posix(), repo, head, commit(source)
         )
+        if case == "reassigned-unavailable":
+            assert set(report["changed_paths"]) == {
+                receipt.relative_to(host).as_posix(),
+                (root / "README.md").relative_to(host).as_posix(),
+            }
         assert workflow.read_bytes() == payload
         assert read_json(receipt) == prior
         assert git(host, "diff", "--cached") == b""
@@ -580,7 +595,7 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
         selection = read_json(receipt)
         assert selection["legacy_evidence"][run_id] == {
             "host_commit": head,
-            "catalog_revision": revision,
+            "catalog_revision": prior["catalog_revision"],
             "route": route,
         }
         assert all(run_id not in row["run_ids"] for row in selection["routes"])
@@ -590,6 +605,188 @@ def test_legacy_upgrade_respects_coverage_within_a_multi_skill_route(tmp_path, c
         assert updated_route["qualification"] == "reference"
         assert workflow.read_bytes() == catalog.skill_path(other).read_bytes()
         assert "evidence" not in read_json(manifest_path)
+
+
+_SHARED_REPO = "ActiveInferenceInstitute/gnn-router"
+_SHARED_RUN = "gnn-router-thermometer-controls"
+_OTHER_SKILL = "aii-reproduce-artifact"
+
+
+def shared_legacy_bundle(tmp_path, extra_skills):
+    source = tmp_path / "source"
+    data = source / "src/aii_skills/data"
+    shutil.copytree(Catalog().data_dir, data)
+    git(source, "init", "--quiet")
+    routes_path = data / "routes.json"
+    routes = read_json(routes_path)
+    multi = next(row for row in routes["routes"] if _SHARED_RUN in row["evidence"])
+    routes["routes"].append(
+        {
+            **multi,
+            "id": "shared-thermometer-check",
+            "skills": ["aii-check-gnn-belief-routing", *extra_skills],
+        }
+    )
+    write_json(routes_path, routes)
+    revision = commit(source)
+    catalog, host, root, receipt, _, _, head = fixture(
+        tmp_path, "legacy", repository=_SHARED_REPO, catalog=Catalog(data)
+    )
+    return catalog, source, host, root, receipt, head, revision
+
+
+def prior_other_workflow(root):
+    workflow = root / _OTHER_SKILL / "SKILL.md"
+    manifest_path = root / ".aii-skills-install.json"
+    manifest = read_json(manifest_path)
+    workflow.write_bytes(workflow.read_bytes() + b"\nPrevious instructions.\n")
+    manifest["skills"][_OTHER_SKILL]["SKILL.md"] = digest(workflow)
+    write_json(manifest_path, manifest)
+    return workflow, manifest_path
+
+
+@pytest.mark.parametrize(
+    "extra_skills", [[], ["aii-trace-research-claim"]], ids=["singleton", "overlapping-multi"]
+)
+def test_shared_legacy_run_keeps_owner_when_prior_route_intersection_is_exact(
+    tmp_path, extra_skills
+):
+    catalog, _, host, root, receipt, head, revision = shared_legacy_bundle(tmp_path, extra_skills)
+    prior = read_json(receipt)
+    assert prior["catalog_revision"] == OLD
+    qualified = {route["route_id"] for route in prior["routes"] if _SHARED_RUN in route["run_ids"]}
+    assert qualified == {"gnn-router-weighted-beliefs", "shared-thermometer-check"}
+
+    report, patch = plan_refresh(
+        catalog, host, root.relative_to(host).as_posix(), _SHARED_REPO, head, revision
+    )
+    assert set(report["changed_paths"]) == {
+        receipt.relative_to(host).as_posix(),
+        (root / "README.md").relative_to(host).as_posix(),
+    }
+    git(host, "apply", "--index", "-p2", "-", patch=patch)
+    assert read_json(receipt) == {**prior, "catalog_revision": revision}
+
+
+@pytest.mark.parametrize("case", ["removed", "unrouted", "ambiguous"])
+def test_retired_shared_run_preserves_all_routes_and_blocks_later_reuse(tmp_path, case):
+    extra = _OTHER_SKILL if case == "ambiguous" else "aii-trace-research-claim"
+    catalog, source, host, root, receipt, head, revision = shared_legacy_bundle(tmp_path, [extra])
+    prior = read_json(receipt)
+    original_routes = [route for route in prior["routes"] if _SHARED_RUN in route["run_ids"]]
+    data = catalog.data_dir
+    routes_path, runs_path = data / "routes.json", data / "runs.json"
+    routes, runs = read_json(routes_path), read_json(runs_path)
+    profiles = [route for route in routes["routes"] if _SHARED_RUN in route["evidence"]]
+    run = next(run for run in runs["runs"] if run["id"] == _SHARED_RUN)
+    if case != "ambiguous":
+        prior_other_workflow(root)
+        head = commit(host)
+        for profile in profiles:
+            profile["evidence"].remove(_SHARED_RUN)
+        write_json(routes_path, routes)
+        if case == "removed":
+            write_json(runs_path, {**runs, "runs": [row for row in runs["runs"] if row != run]})
+        revision = commit(source)
+
+    def refresh(head, revision):
+        current = Catalog(data)
+        _, patch = plan_refresh(
+            current, host, root.relative_to(host).as_posix(), _SHARED_REPO, head, revision
+        )
+        git(host, "apply", "--index", "-p2", "-", patch=patch)
+        return read_json(receipt)
+
+    retired = {"host_commit": head, "catalog_revision": OLD, "routes": original_routes}
+    first = refresh(head, revision)
+    assert first["legacy_evidence"] == {_SHARED_RUN: retired}
+    assert all(_SHARED_RUN not in route["run_ids"] for route in first["routes"])
+
+    run["skill_id"] = _OTHER_SKILL
+    for profile in profiles:
+        profile["evidence"] = [_SHARED_RUN] if profile["id"] == "gnn-router-weighted-beliefs" else []
+    write_json(runs_path, runs)
+    write_json(routes_path, routes)
+    later = refresh(commit(host), commit(source))
+    assert later["legacy_evidence"] == first["legacy_evidence"]
+    assert all(_SHARED_RUN not in route["run_ids"] for route in later["routes"])
+
+    if case == "ambiguous":
+        later["legacy_evidence"][_SHARED_RUN]["routes"] = [original_routes[0]] * 2
+        write_json(receipt, later)
+        with pytest.raises(ValueError, match="Invalid retired legacy route"):
+            export_status(
+                Catalog(data),
+                "portable",
+                root.parent,
+                catalog.selected([], [_OTHER_SKILL]),
+                validate_sources(data),
+            )
+
+
+@pytest.mark.parametrize("receipt_change", ["before-resume", "before-handoff"])
+def test_pending_upgrade_rechecks_changed_public_receipt(tmp_path, monkeypatch, receipt_change):
+    catalog, _, _, root, receipt, _, _ = shared_legacy_bundle(tmp_path, ["aii-trace-research-claim"])
+    workflow, manifest = prior_other_workflow(root)
+    payload_before, manifest_before = workflow.read_bytes(), manifest.read_bytes()
+    original_receipt = receipt.read_bytes()
+    restricted = read_json(receipt)
+    restricted["routes"] = [
+        route for route in restricted["routes"] if route["route_id"] != "shared-thermometer-check"
+    ]
+    args = (
+        catalog,
+        "portable",
+        root.parent,
+        catalog.selected([], [_OTHER_SKILL]),
+        validate_sources(catalog.data_dir),
+    )
+
+    replace = Path.replace
+
+    def interrupt_upgrade(path, target):
+        if path == workflow.parent:
+            raise OSError("staged before replacement")
+        return replace(path, target)
+
+    with monkeypatch.context() as blocked:
+        blocked.setattr(Path, "replace", interrupt_upgrade)
+        with pytest.raises(OSError, match="staged before replacement"):
+            export_skills(*args, upgrade=True)
+
+    pending = root / ".aii-skills-transaction"
+    journal = (pending / "journal.json").read_bytes()
+    assert workflow.read_bytes() == payload_before
+    if receipt_change == "before-resume":
+        write_json(receipt, restricted)
+    else:
+        rename = Path.rename
+
+        def restore_before_manifest(path, target):
+            renamed = rename(path, target)
+            if target == workflow.parent:
+                write_json(receipt, restricted)
+            return renamed
+
+        with monkeypatch.context() as changed:
+            changed.setattr(Path, "rename", restore_before_manifest)
+            with pytest.raises(ValueError, match=f"host-refresh.*{_OTHER_SKILL}"):
+                export_skills(*args, upgrade=True)
+        assert (pending / "previous" / _OTHER_SKILL / "SKILL.md").read_bytes() == payload_before
+
+    # Retrying never writes under the now-protected receipt, even after a partial installation.
+    before_retry = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    with pytest.raises(ValueError, match=f"host-refresh.*{_OTHER_SKILL}"):
+        export_skills(*args, upgrade=True)
+    assert {path: path.read_bytes() for path in root.rglob("*") if path.is_file()} == before_retry
+    assert manifest.read_bytes() == manifest_before
+    assert (pending / "journal.json").read_bytes() == journal
+
+    receipt.write_bytes(original_receipt)
+    export_skills(*args, upgrade=True)
+    assert not pending.exists()
+    assert workflow.read_bytes() == catalog.skill_path(_OTHER_SKILL).read_bytes()
+    assert receipt.read_bytes() == original_receipt
 
 
 @pytest.mark.parametrize("changed_addition", [False, True], ids=["matching", "changed"])
@@ -800,6 +997,96 @@ def test_documentary_repository_export_initializes_evidence_after_manual_install
     routes = report["repository_selection"]["routes"]
     assert {route["qualification"] for route in routes} == {"reference"}
     assert read_json(manifest)["evidence"] == {}
+
+
+@pytest.mark.parametrize("interference", ["none", "payload", "legacy", "explicit"])
+def test_documentary_export_promotes_unchanged_manual_install(tmp_path, monkeypatch, interference):
+    candidate = Catalog()
+    documentary = without_card_replay(candidate, tmp_path / "documentary")
+    out = tmp_path / "portable"
+    skills, selection = documentary.repository_bundle(REPOSITORY)
+    sources = validate_sources(documentary.data_dir)
+    manual = documentary.selected([], selection["direct_skills"])
+    export_skills(documentary, "portable", out, manual, sources)
+
+    root = out / "skills"
+    manifest = root / ".aii-skills-install.json"
+    before = manifest.read_bytes()
+    assert "evidence" not in json.loads(before)
+    args = documentary, "portable", out, skills, sources
+    export_skills(*args, selection=selection, dry_run=True)
+    assert manifest.read_bytes() == before
+    payload = {
+        path: path.read_bytes() for path in root.rglob("*") if path.is_file() and path != manifest
+    }
+
+    public = root / "repository-selection.json"
+    private = out / "bundle-receipt.json"
+    if interference == "explicit":
+        write_json(private, explicit_receipt(root, selection["direct_skills"], {}))
+        private_before = private.read_bytes()
+        for dry_run in (True, False):
+            with pytest.raises(ValueError, match="host-refresh.*manifest pin"):
+                export_skills(*args, selection=selection, dry_run=dry_run)
+        assert manifest.read_bytes() == before and private.read_bytes() == private_before
+        assert not export_status(*args, selection=selection)["pending_recovery"]
+        private.unlink()
+
+    replace = Path.replace
+
+    def interrupt_manifest(path, target):
+        if target == manifest:
+            raise OSError("interrupted manifest promotion")
+        return replace(path, target)
+
+    with monkeypatch.context() as blocked:
+        blocked.setattr(Path, "replace", interrupt_manifest)
+        with pytest.raises(OSError, match="interrupted manifest promotion"):
+            export_skills(*args, selection=selection)
+
+    assert manifest.read_bytes() == before
+    assert export_status(*args, selection=selection)["pending_recovery"]
+
+    if interference != "none":
+        if interference == "payload":
+            touched = root / skills[0]["id"] / "SKILL.md"
+            touched.write_bytes(payload[touched] + b"\nLocal edit.\n")
+            error = "collision during recovery"
+        elif interference == "legacy":
+            _, legacy = candidate.repository_bundle(REPOSITORY)
+            write_json(public, {**legacy, "catalog_revision": OLD})
+            touched, error = public, "host-refresh.*legacy claims"
+        else:
+            private.write_bytes(private_before)
+            touched, error = private, "host-refresh.*manifest pin"
+        installed_before = {path: path.read_bytes() for path in out.rglob("*") if path.is_file()}
+        with pytest.raises(ValueError, match=error):
+            export_skills(*args, selection=selection)
+        assert {
+            path: path.read_bytes() for path in out.rglob("*") if path.is_file()
+        } == installed_before
+        if interference == "payload":
+            touched.write_bytes(payload[touched])
+        else:
+            touched.unlink()
+
+    installed = export_skills(*args, selection=selection)
+    assert {entry["status"] for entry in installed["entries"]} == {"unchanged"}
+    assert read_json(manifest) == {**json.loads(before), "evidence": {}}
+    assert not export_status(*args, selection=selection)["pending_recovery"]
+    assert {path: path.read_bytes() for path in payload} == payload
+
+    write_json(public, {**installed["repository_selection"], "catalog_revision": OLD})
+    receipt_before = public.read_bytes()
+    skills, selection = candidate.repository_bundle(REPOSITORY)
+    args = candidate, "portable", out, skills, validate_sources(candidate.data_dir)
+    export_skills(*args, selection=selection)
+
+    run = candidate.show("cardference-kuhn-replay")["runs"][0]
+    binding = {"run": run, "files": json.loads(before)["skills"][run["skill_id"]]}
+    state = export_status(*args, selection=selection)
+    assert state["evidence_history"] == read_json(manifest)["evidence"] == {run["id"]: binding}
+    assert public.read_bytes() == receipt_before
 
 
 @pytest.mark.parametrize("kind", ["managed", "wrapped", "legacy"])

@@ -27,14 +27,15 @@ from aii_skills.host_evidence import declaration, pin_preview
 from aii_skills.host_guides import guide_rows
 from aii_skills.host_receipts import (
     _COMMIT,
+    _PRIVATE,
+    _PRIVATE_RECEIPT,
     _PUBLIC_RECEIPT,
     _SOURCE,
     _WRAPPED,
     _guides,
     _ids,
     _legacy_evidence,
-    _legacy_run_skills,
-    _pinned_run_owners,
+    _legacy_run_owners,
     _public_selection,
 )
 from aii_skills.intake import validate_sources
@@ -125,7 +126,7 @@ def _selection(
         source = receipt.get("source")
         selected = _ids(receipt.get("selected_skills"))
         if (
-            receipt.get("schema") != "aii-private-supplement/v1"
+            receipt.get("schema") != _PRIVATE
             or not isinstance(source, dict)
             or source.get("repository") != _SOURCE_URL
             or receipt.get("profile_qualification") != "manual-public-procedure-selection"
@@ -170,22 +171,26 @@ def _review_legacy_selection(
     runs = {run["id"]: run for run in catalog.runs}
     if prior_routes:
         changed = {slug for slug, files in manifest["skills"].items() if next_skills[slug] != files}
-        owners = _pinned_run_owners(catalog.data_dir, old_commit, prior_routes)
-        retired = {}
+        owners = _legacy_run_owners(catalog.data_dir, old_commit, prior_routes)
+        active = {run_id for route in selection["routes"] for run_id in route["run_ids"]}
+        claims: dict[str, list[dict]] = {}
         for route in prior_routes:
             for run_id in route["run_ids"]:
-                if run_id in history or run_id in retired:
-                    continue
-                covered = _legacy_run_skills(route, run_id, owners)
-                run = runs.get(run_id)
-                if changed.isdisjoint(covered) and (run is None or run["skill_id"] in covered):
-                    continue
-                # A legacy claim cannot qualify a changed payload or a new run owner.
-                retired[run_id] = {
-                    "host_commit": host_commit,
-                    "catalog_revision": old_commit,
-                    "route": route,
-                }
+                claims.setdefault(run_id, []).append(route)
+        retired = {}
+        for run_id, original_routes in claims.items():
+            if run_id in history:
+                continue
+            owner = owners.get(run_id)
+            if run_id in active and owner == runs[run_id]["skill_id"] and owner not in changed:
+                continue
+            # Preserve claims before they lose their last active occurrence or compatible owner.
+            record: dict = {"host_commit": host_commit, "catalog_revision": old_commit}
+            if len(original_routes) == 1:
+                record["route"] = original_routes[0]
+            else:
+                record["routes"] = original_routes
+            retired[run_id] = record
         if retired:
             history = {**history, **retired}
     if not history:
@@ -212,7 +217,7 @@ def _new_receipt(
     manifest: bytes,
     skills: dict,
 ) -> bytes:
-    if receipt.get("schema") == "aii-private-supplement/v1":
+    if receipt.get("schema") == _PRIVATE:
         updated = {
             **receipt,
             "source": {**receipt["source"], "revision": catalog_commit},
@@ -328,7 +333,7 @@ def plan_refresh(
     if pending.exists(follow_symlinks=False):
         raise ValueError(f"Recover the existing exporter transaction first: {pending}")
 
-    private_receipt = relative.parent / "bundle-receipt.json"
+    private_receipt = relative.parent / _PRIVATE_RECEIPT
     public_receipt = relative / _PUBLIC_RECEIPT
     public = (host / public_receipt).exists(follow_symlinks=False)
     private = (host / private_receipt).exists(follow_symlinks=False)

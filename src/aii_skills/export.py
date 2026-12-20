@@ -12,12 +12,14 @@ from pathlib import Path
 
 from aii_skills.catalog import DIGEST, REFERENCE, SKILL_ID, Catalog
 from aii_skills.host_receipts import (
+    _PRIVATE,
+    _PRIVATE_RECEIPT,
     _PUBLIC_RECEIPT,
     _WRAPPED,
     _guides,
     _legacy_evidence,
+    _legacy_run_owners,
     _legacy_run_skills,
-    _pinned_run_owners,
     _public_selection,
 )
 from aii_skills.routing import qualification
@@ -135,7 +137,7 @@ def _host_metadata(
     legacy = None
     if "evidence" not in manifest:
         routes = host_selection.get("routes", [])
-        owners = _pinned_run_owners(catalog.data_dir, revision, routes)
+        owners = _legacy_run_owners(catalog.data_dir, revision, routes)
         legacy = {
             slug
             for route in routes
@@ -307,11 +309,42 @@ def _review_selection(
 
 
 def _new_evidence(before: dict | None, after: dict) -> dict:
-    old = (before or {}).get("evidence", {})
+    old = (before or {}).get("evidence")
     new = after.get("evidence", {})
-    if any(new.get(run_id) != binding for run_id, binding in old.items()):
+    if old is None:
+        return new
+    if "evidence" not in after or any(new.get(run_id) != binding for run_id, binding in old.items()):
         raise ValueError("Pending export replaces recorded evidence")
     return {run_id: binding for run_id, binding in new.items() if run_id not in old}
+
+
+def _initializes_evidence(before: dict | None, after: dict) -> bool:
+    return "evidence" not in (before or {}) and "evidence" in after
+
+
+def _check_host_transaction(
+    catalog: Catalog,
+    root: Path,
+    target: str,
+    before: dict | None,
+    after: dict,
+    changed: Collection[str] = (),
+) -> None:
+    if target != "portable":
+        return
+    private = root.parent / _PRIVATE_RECEIPT
+    if private.exists(follow_symlinks=False) and _read_json(private).get("schema") == _PRIVATE:
+        raise ValueError(f"Use host-refresh to preserve the manifest pin in {private}")
+    public = root / _PUBLIC_RECEIPT
+    if not public.exists(follow_symlinks=False):
+        return
+    if before is None or _initializes_evidence(before, after):
+        raise ValueError(f"Use host-refresh to preserve the legacy claims in {public}")
+    if changed:
+        _, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
+        blocked = sorted(slug for slug in changed if slug in guides or (legacy and slug in legacy))
+        if blocked:
+            raise ValueError(f"Use host-refresh for receipt-owned skills: {', '.join(blocked)}")
 
 
 def _inspect_pending(root: Path, target: str) -> dict | None:
@@ -323,11 +356,13 @@ def _inspect_pending(root: Path, target: str) -> dict | None:
     before = journal.get("before")
     after = journal.get("after")
     changes = journal.get("changes")
+    promotion = journal.get("promotion", [])
     if (
         journal.get("schema") != "aii-skills-transaction/v1"
         or (before is not None and not isinstance(before, dict))
         or not isinstance(after, dict)
         or not isinstance(changes, list)
+        or not isinstance(promotion, list)
     ):
         raise ValueError(f"Invalid pending export: {pending}")
     if before is not None:
@@ -339,7 +374,12 @@ def _inspect_pending(root: Path, target: str) -> dict | None:
     if (
         sorted(changed) != changes
         or not old_skills.keys() <= after["skills"].keys()
-        or not (changes or evidence)
+        or not (changes or evidence or promotion)
+        or (promotion and not _initializes_evidence(before, after))
+        or any(
+            not isinstance(slug, str) or slug not in old_skills or slug in changed
+            for slug in promotion
+        )
         or any(
             after["skills"][binding["run"]["skill_id"]] != binding["files"]
             for binding in evidence.values()
@@ -349,7 +389,7 @@ def _inspect_pending(root: Path, target: str) -> dict | None:
     return journal
 
 
-def _recover(root: Path, target: str, journal: dict) -> None:
+def _recover(catalog: Catalog, root: Path, target: str, journal: dict) -> None:
     """Finish an interrupted install after checking both old and staged bytes."""
     pending = root / _PENDING
     before = journal["before"]
@@ -358,7 +398,9 @@ def _recover(root: Path, target: str, journal: dict) -> None:
     if _manifest(root, target) not in (before, after):
         raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
     changed = journal["changes"]
+    _check_host_transaction(catalog, root, target, before, after, changed)
     reviewed = {binding["run"]["skill_id"] for binding in _new_evidence(before, after).values()}
+    reviewed.update(journal.get("promotion", ()))
     for slug in sorted(reviewed.difference(changed)):
         if not _matches(root / slug, after["skills"][slug]):
             raise ValueError(f"Export collision during recovery at {root / slug}")
@@ -395,13 +437,14 @@ def _recover(root: Path, target: str, journal: dict) -> None:
         if path.exists() or path.is_symlink():
             raise ValueError(f"Export collision during recovery at {path}")
         staged.rename(path)
-    for slug in journal["changes"]:
+    for slug in changed:
         backup = pending / "previous" / slug
         old = old_skills.get(slug)
         if backup.exists() and (not old or not _matches(backup, old)):
             raise ValueError(f"Previous export changed during recovery: {backup}")
     if _manifest(root, target) not in (before, after):
         raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
+    _check_host_transaction(catalog, root, target, before, after, changed)
     with tempfile.TemporaryDirectory(prefix=".aii-skills-manifest-", dir=root) as directory:
         receipt = Path(directory) / "manifest.json"
         receipt.write_bytes(_json_bytes(after))
@@ -410,7 +453,15 @@ def _recover(root: Path, target: str, journal: dict) -> None:
         pending.replace(Path(directory) / "transaction")
 
 
-def _commit(root: Path, target: str, before: dict | None, after: dict, changes: dict) -> None:
+def _commit(
+    catalog: Catalog,
+    root: Path,
+    target: str,
+    before: dict | None,
+    after: dict,
+    changes: dict,
+    promotion: list[str],
+) -> None:
     root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".aii-skills-stage-", dir=root) as directory:
         stage = Path(directory) / "transaction"
@@ -429,9 +480,11 @@ def _commit(root: Path, target: str, before: dict | None, after: dict, changes: 
             "after": after,
             "changes": sorted(changes),
         }
+        if promotion:
+            journal["promotion"] = promotion
         (stage / "journal.json").write_bytes(_json_bytes(journal))
         stage.rename(root / _PENDING)
-    _recover(root, target, journal)
+    _recover(catalog, root, target, journal)
 
 
 def _destination(target: str, out: Path) -> Path:
@@ -497,7 +550,7 @@ def export_skills(
     if journal is not None:
         if dry_run:
             return export_status(catalog, target, out, skills, sources, selection=selection)
-        _recover(root, target, journal)
+        _recover(catalog, root, target, journal)
     before = _manifest(root, target)
     retired, _, legacy = _host_metadata(catalog, root, target, before)
     entries, changes, after = _prepare(root, target, content, before, legacy=legacy)
@@ -509,8 +562,16 @@ def export_skills(
     review = _review_selection(
         catalog, selection, entries, after, propose=legacy is None, retired=retired
     )
-    if not dry_run and (changes or _new_evidence(before, after)):
-        if selection is not None and legacy is None:
-            after.setdefault("evidence", {})
-        _commit(root, target, before, after, changes)
+    if selection is not None and legacy is None and (changes or "unchanged" in entries.values()):
+        after.setdefault("evidence", {})
+    if changes or (before or {}).get("evidence") != after.get("evidence"):
+        _check_host_transaction(catalog, root, target, before, after)
+        if not dry_run:
+            # A newly managed selection may rely on payload that is not staged or run-bound.
+            promotion = (
+                [slug for slug, state in entries.items() if state == "unchanged"]
+                if _initializes_evidence(before, after)
+                else []
+            )
+            _commit(catalog, root, target, before, after, changes, promotion)
     return {**_report(root, target, entries, dry_run=dry_run, pending=False), **review}
