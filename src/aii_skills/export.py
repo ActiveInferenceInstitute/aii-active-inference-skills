@@ -313,7 +313,9 @@ def _new_evidence(before: dict | None, after: dict) -> dict:
     new = after.get("evidence", {})
     if old is None:
         return new
-    if "evidence" not in after or any(new.get(run_id) != binding for run_id, binding in old.items()):
+    if "evidence" not in after or any(
+        new.get(run_id) != binding for run_id, binding in old.items()
+    ):
         raise ValueError("Pending export replaces recorded evidence")
     return {run_id: binding for run_id, binding in new.items() if run_id not in old}
 
