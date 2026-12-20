@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from aii_skills import cli
+from aii_skills import cli, export
 from aii_skills.catalog import Catalog
 from aii_skills.export import export_skills, export_status
 from aii_skills.host_refresh import _publish_patch, plan_refresh
@@ -762,7 +762,17 @@ def test_direct_upgrade_preserves_declared_manifest_pin(tmp_path):
     assert receipt.read_bytes() == before[receipt]
 
 
-@pytest.mark.parametrize("interruption", ["first-install", "second-backup", "manifest-pin"])
+@pytest.mark.parametrize(
+    "interruption",
+    [
+        "first-install",
+        "second-backup",
+        "malformed-route",
+        "manifest-pin",
+        "pin-at-backup",
+        "pin-at-commit",
+    ],
+)
 def test_recovery_honors_ownership_between_skill_writes(tmp_path, monkeypatch, interruption):
     second = "aii-trace-research-claim"
     catalog, _, host, root, receipt, _, _ = shared_legacy_bundle(tmp_path, [second])
@@ -782,37 +792,56 @@ def test_recovery_honors_ownership_between_skill_writes(tmp_path, monkeypatch, i
         catalog.selected([], [_OTHER_SKILL, second]),
         validate_sources(catalog.data_dir),
     )
-    rename, replace = Path.rename, Path.replace
+    rename, replace, load = Path.rename, Path.replace, export._read_json
+    phase = None
+
+    def read_receipt(path):
+        value = load(path)
+        if path == receipt and phase == interruption:
+            declare_host_pins(host, root, receipt)
+        return value
 
     def install(path, target):
+        nonlocal phase
         result = rename(path, target)
         if target == first.parent:
             if interruption == "manifest-pin":
                 declare_host_pins(host, root, receipt)
             elif interruption == "first-install":
                 write_json(receipt, restricted)
+        if target == protected.parent:
+            phase = "pin-at-commit"
         return result
 
     def back_up(path, target):
+        nonlocal phase
         result = replace(path, target)
-        if path == protected.parent and interruption == "second-backup":
-            write_json(receipt, restricted)
+        if path == protected.parent:
+            phase = "pin-at-backup"
+            if interruption == "second-backup":
+                write_json(receipt, restricted)
+            elif interruption == "malformed-route":
+                write_json(receipt, {**restricted, "routes": [{}]})
         return result
 
     with monkeypatch.context() as changed:
         changed.setattr(Path, "rename", install)
         changed.setattr(Path, "replace", back_up)
-        with pytest.raises(ValueError, match="host-refresh"):
+        changed.setattr(export, "_read_json", read_receipt)
+        error = (
+            "Invalid public receipt routes" if interruption == "malformed-route" else "host-refresh"
+        )
+        with pytest.raises(ValueError, match=error):
             export_skills(*args, upgrade=True)
     assert first.read_bytes() == catalog.skill_path(_OTHER_SKILL).read_bytes()
-    assert protected.read_bytes() == old
+    expected = catalog.skill_path(second).read_bytes() if interruption == "pin-at-commit" else old
+    assert protected.read_bytes() == expected
     assert manifest.read_bytes() == baseline
-    assert export_status(*args)["pending_recovery"]
-
-    if interruption == "manifest-pin":
+    if interruption in {"manifest-pin", "pin-at-backup", "pin-at-commit"}:
         (root / "refresh-pins.json").unlink()
     else:
         receipt.write_bytes(original)
+    assert export_status(*args)["pending_recovery"]
     export_skills(*args, upgrade=True)
     assert protected.read_bytes() == catalog.skill_path(second).read_bytes()
     assert not export_status(*args)["pending_recovery"]

@@ -349,18 +349,20 @@ def _check_host_transaction(
 ) -> None:
     if target != "portable":
         return
+    public = root / _PUBLIC_RECEIPT
+    if public.exists(follow_symlinks=False):
+        if before is None or _initializes_evidence(before, after):
+            raise ValueError(f"Use host-refresh to preserve the legacy claims in {public}")
+        if changed:
+            _, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
+            blocked = sorted(
+                slug for slug in changed if slug in guides or (legacy and slug in legacy)
+            )
+            if blocked:
+                raise ValueError(f"Use host-refresh for receipt-owned skills: {', '.join(blocked)}")
+    # Resolving legacy owners can involve Git. Read the pin after that work.
     if pin := _manifest_pin(root):
         raise ValueError(f"Use host-refresh to preserve the manifest pin in {pin}")
-    public = root / _PUBLIC_RECEIPT
-    if not public.exists(follow_symlinks=False):
-        return
-    if before is None or _initializes_evidence(before, after):
-        raise ValueError(f"Use host-refresh to preserve the legacy claims in {public}")
-    if changed:
-        _, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
-        blocked = sorted(slug for slug in changed if slug in guides or (legacy and slug in legacy))
-        if blocked:
-            raise ValueError(f"Use host-refresh for receipt-owned skills: {', '.join(blocked)}")
 
 
 def _inspect_pending(root: Path, target: str) -> dict | None:
