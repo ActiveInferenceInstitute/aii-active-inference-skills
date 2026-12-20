@@ -13,7 +13,9 @@ from aii_skills.catalog import DIGEST, SKILL_ID
 _SOURCE = "ActiveInferenceInstitute/aii-active-inference-skills"
 _COMMIT = re.compile(r"[0-9a-f]{40}")
 _PUBLIC_RECEIPT = "repository-selection.json"
+_PRIVATE_RECEIPT = "bundle-receipt.json"
 _WRAPPED = "aii-host-skill-bundle/v1"
+_PRIVATE = "aii-private-supplement/v1"
 _GUIDES = {"README.md", "AGENTS.md", "references/README.md", "references/AGENTS.md"}
 
 
@@ -140,10 +142,30 @@ def _pinned_run_owners(data_dir: Path, revision: str, routes: list[dict]) -> dic
     return owners
 
 
+def _legacy_run_owners(data_dir: Path, revision: str, routes: list[dict]) -> dict[str, str]:
+    """Resolve each claim from its pinned owner or the intersection of its prior routes."""
+    pinned = _pinned_run_owners(data_dir, revision, routes)
+    possible: dict[str, set[str]] = {}
+    for route in routes:
+        for run_id in route["run_ids"]:
+            if run_id in possible:
+                possible[run_id].intersection_update(route["skills"])
+            else:
+                possible[run_id] = set(route["skills"])
+    owners = {}
+    for run_id, skills in possible.items():
+        owner = pinned.get(run_id)
+        if owner is not None and owner in skills:
+            owners[run_id] = owner
+        elif owner is None and len(skills) == 1:
+            owners[run_id] = next(iter(skills))
+    return owners
+
+
 def _legacy_run_skills(route: dict, run_id: str, owners: dict[str, str]) -> list[str]:
-    """When the old catalog cannot identify the skill, protect the whole route."""
+    """When the prior claim cannot identify the skill, protect the whole route."""
     owner = owners.get(run_id)
-    if owner is not None and owner in route["skills"]:
+    if owner is not None:
         return [owner]
     return route["skills"]
 
@@ -152,4 +174,29 @@ def _legacy_evidence(selection: dict) -> dict:
     history = selection.get("legacy_evidence", {})
     if not isinstance(history, dict):
         raise ValueError("Invalid retired legacy evidence in the bundle receipt")  # noqa: TRY004
+    for run_id, claim in history.items():
+        if (
+            not isinstance(claim, dict)
+            or not isinstance(revision := claim.get("catalog_revision"), str)
+            or not _COMMIT.fullmatch(revision)
+            or not isinstance(host_commit := claim.get("host_commit"), str)
+            or not _COMMIT.fullmatch(host_commit)
+            or ("route" in claim) == ("routes" in claim)
+        ):
+            raise ValueError(f"Invalid retired legacy claim: {run_id}")
+        routes = [claim["route"]] if "route" in claim else claim["routes"]
+        if not isinstance(routes, list) or len(routes) < (1 if "route" in claim else 2):
+            raise ValueError(f"Invalid retired legacy routes: {run_id}")
+        seen = set()
+        for route in routes:
+            if (
+                not isinstance(route, dict)
+                or not isinstance(route_id := route.get("route_id"), str)
+                or not route_id
+                or route_id in seen
+                or not isinstance(route.get("run_ids"), list)
+                or run_id not in route["run_ids"]
+            ):
+                raise ValueError(f"Invalid retired legacy route: {run_id}")
+            seen.add(route_id)
     return history
