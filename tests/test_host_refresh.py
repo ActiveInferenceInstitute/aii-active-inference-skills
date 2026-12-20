@@ -704,7 +704,9 @@ def test_retired_shared_run_preserves_all_routes_and_blocks_later_reuse(tmp_path
 
     run["skill_id"] = _OTHER_SKILL
     for profile in profiles:
-        profile["evidence"] = [_SHARED_RUN] if profile["id"] == "gnn-router-weighted-beliefs" else []
+        profile["evidence"] = (
+            [_SHARED_RUN] if profile["id"] == "gnn-router-weighted-beliefs" else []
+        )
     write_json(runs_path, runs)
     write_json(routes_path, routes)
     later = refresh(commit(host), commit(source))
@@ -726,7 +728,9 @@ def test_retired_shared_run_preserves_all_routes_and_blocks_later_reuse(tmp_path
 
 @pytest.mark.parametrize("receipt_change", ["before-resume", "before-handoff"])
 def test_pending_upgrade_rechecks_changed_public_receipt(tmp_path, monkeypatch, receipt_change):
-    catalog, _, _, root, receipt, _, _ = shared_legacy_bundle(tmp_path, ["aii-trace-research-claim"])
+    catalog, _, _, root, receipt, _, _ = shared_legacy_bundle(
+        tmp_path, ["aii-trace-research-claim"]
+    )
     workflow, manifest = prior_other_workflow(root)
     payload_before, manifest_before = workflow.read_bytes(), manifest.read_bytes()
     original_receipt = receipt.read_bytes()
