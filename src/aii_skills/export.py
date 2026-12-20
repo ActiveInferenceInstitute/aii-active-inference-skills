@@ -11,6 +11,7 @@ from collections.abc import Collection
 from pathlib import Path
 
 from aii_skills.catalog import DIGEST, REFERENCE, SKILL_ID, Catalog
+from aii_skills.host_evidence import declaration
 from aii_skills.host_receipts import (
     _PRIVATE,
     _PRIVATE_RECEIPT,
@@ -324,6 +325,20 @@ def _initializes_evidence(before: dict | None, after: dict) -> bool:
     return "evidence" not in (before or {}) and "evidence" in after
 
 
+def _manifest_pin(root: Path) -> Path | None:
+    private = root.parent / _PRIVATE_RECEIPT
+    if private.exists(follow_symlinks=False) and _read_json(private).get("schema") == _PRIVATE:
+        return private
+    pins = root / "refresh-pins.json"
+    if pins.exists(follow_symlinks=False):
+        _reject_symlinks(pins)
+        if not pins.is_file():
+            raise ValueError(f"Invalid host pin declaration: {pins}")
+        if "manifest" in declaration(pins.read_bytes())["fields"]:
+            return pins
+    return None
+
+
 def _check_host_transaction(
     catalog: Catalog,
     root: Path,
@@ -334,9 +349,8 @@ def _check_host_transaction(
 ) -> None:
     if target != "portable":
         return
-    private = root.parent / _PRIVATE_RECEIPT
-    if private.exists(follow_symlinks=False) and _read_json(private).get("schema") == _PRIVATE:
-        raise ValueError(f"Use host-refresh to preserve the manifest pin in {private}")
+    if pin := _manifest_pin(root):
+        raise ValueError(f"Use host-refresh to preserve the manifest pin in {pin}")
     public = root / _PUBLIC_RECEIPT
     if not public.exists(follow_symlinks=False):
         return
@@ -428,16 +442,23 @@ def _recover(catalog: Catalog, root: Path, target: str, journal: dict) -> None:
             raise ValueError(f"Previous export differs from its recorded hashes: {backup}")
         remaining.append((path, backup, staged, old))
     for path, backup, staged, old in remaining:
-        if path.exists() or path.is_symlink():
+        # An earlier handoff can change the host's receipt or pin declaration.
+        replacing = path.exists() or path.is_symlink()
+        if replacing:
             if not old or not _matches(path, old):
                 raise ValueError(f"Export collision during recovery at {path}")
+            _check_host_transaction(catalog, root, target, before, after, (path.name,))
             path.replace(backup)
-            if not _matches(backup, old):
-                if not path.exists() and not path.is_symlink():
-                    backup.rename(path)
+        try:
+            if old and not _matches(backup, old):
                 raise ValueError(f"Previous export changed during recovery: {backup}")
-        if path.exists() or path.is_symlink():
-            raise ValueError(f"Export collision during recovery at {path}")
+            if path.exists() or path.is_symlink():
+                raise ValueError(f"Export collision during recovery at {path}")
+            _check_host_transaction(catalog, root, target, before, after, (path.name,))
+        except OSError, ValueError:
+            if replacing and not path.exists(follow_symlinks=False):
+                backup.rename(path)
+            raise
         staged.rename(path)
     for slug in changed:
         backup = pending / "previous" / slug
@@ -446,10 +467,10 @@ def _recover(catalog: Catalog, root: Path, target: str, journal: dict) -> None:
             raise ValueError(f"Previous export changed during recovery: {backup}")
     if _manifest(root, target) not in (before, after):
         raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
-    _check_host_transaction(catalog, root, target, before, after, changed)
     with tempfile.TemporaryDirectory(prefix=".aii-skills-manifest-", dir=root) as directory:
         receipt = Path(directory) / "manifest.json"
         receipt.write_bytes(_json_bytes(after))
+        _check_host_transaction(catalog, root, target, before, after, changed)
         receipt.replace(root / _MANIFEST)
     with tempfile.TemporaryDirectory(prefix=".aii-skills-complete-", dir=root) as directory:
         pending.replace(Path(directory) / "transaction")
@@ -524,9 +545,11 @@ def export_status(
     before = _manifest(root, target)
     # Inspection can verify host-owned guides without treating them as writable payload.
     retired, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
-    entries, _, _ = _prepare(
+    entries, changes, _ = _prepare(
         root, target, _bundle(catalog, skills, sources), before, guides=guides, legacy=legacy
     )
+    if changes and target == "portable" and _manifest_pin(root):
+        entries.update(dict.fromkeys(changes, "host-refresh"))
     return {
         **_report(root, target, entries, dry_run=True, pending=pending),
         **_review_selection(

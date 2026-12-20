@@ -358,8 +358,7 @@ def test_patch_conflicts_and_publication_failure_are_recoverable(tmp_path, monke
     assert git(host, "diff", "--cached") == b""
 
 
-def pinned_fixture(tmp_path):
-    catalog, host, root, receipt, _guide, _slug, _ = fixture(tmp_path, "wrapped")
+def declare_host_pins(host, root, receipt):
     validator = host / "check.py"
     validator.write_text(
         f'SELECTION_SHA256 = "{digest(receipt)}"\n'
@@ -377,6 +376,12 @@ def pinned_fixture(tmp_path):
             "command": ["python", "check.py"],
         },
     )
+    return config, validator
+
+
+def pinned_fixture(tmp_path):
+    catalog, host, root, receipt, _guide, _slug, _ = fixture(tmp_path, "wrapped")
+    config, validator = declare_host_pins(host, root, receipt)
     return catalog, host, root, receipt, config, validator
 
 
@@ -635,12 +640,12 @@ def shared_legacy_bundle(tmp_path, extra_skills):
     return catalog, source, host, root, receipt, head, revision
 
 
-def prior_other_workflow(root):
-    workflow = root / _OTHER_SKILL / "SKILL.md"
+def prior_other_workflow(root, slug=_OTHER_SKILL):
+    workflow = root / slug / "SKILL.md"
     manifest_path = root / ".aii-skills-install.json"
     manifest = read_json(manifest_path)
     workflow.write_bytes(workflow.read_bytes() + b"\nPrevious instructions.\n")
-    manifest["skills"][_OTHER_SKILL]["SKILL.md"] = digest(workflow)
+    manifest["skills"][slug]["SKILL.md"] = digest(workflow)
     write_json(manifest_path, manifest)
     return workflow, manifest_path
 
@@ -724,6 +729,93 @@ def test_retired_shared_run_preserves_all_routes_and_blocks_later_reuse(tmp_path
                 catalog.selected([], [_OTHER_SKILL]),
                 validate_sources(data),
             )
+
+
+def test_direct_upgrade_preserves_declared_manifest_pin(tmp_path):
+    catalog, _, host, root, receipt, _, _ = shared_legacy_bundle(
+        tmp_path, ["aii-trace-research-claim"]
+    )
+    workflow, manifest = prior_other_workflow(root)
+    config, validator = declare_host_pins(host, root, receipt)
+    args = (
+        catalog,
+        "portable",
+        root.parent,
+        catalog.selected([], [_OTHER_SKILL]),
+        validate_sources(catalog.data_dir),
+    )
+    before = {p: p.read_bytes() for p in (workflow, manifest, validator, receipt)}
+    assert {"skill_id": _OTHER_SKILL, "status": "host-refresh"} in export_status(*args)["entries"]
+    for dry_run in (True, False):
+        with pytest.raises(ValueError, match="host-refresh.*manifest pin"):
+            export_skills(*args, upgrade=True, dry_run=dry_run)
+    assert all(path.read_bytes() == content for path, content in before.items())
+    assert not (root / ".aii-skills-transaction").exists()
+
+    # A receipt-only declaration does not pin the installation manifest.
+    pins = read_json(config)
+    del pins["fields"]["manifest"]
+    write_json(config, pins)
+    export_skills(*args, upgrade=True)
+    assert manifest.read_bytes() != before[manifest]
+    assert workflow.read_bytes() == catalog.skill_path(_OTHER_SKILL).read_bytes()
+    assert receipt.read_bytes() == before[receipt]
+
+
+@pytest.mark.parametrize("interruption", ["first-install", "second-backup", "manifest-pin"])
+def test_recovery_honors_ownership_between_skill_writes(tmp_path, monkeypatch, interruption):
+    second = "aii-trace-research-claim"
+    catalog, _, host, root, receipt, _, _ = shared_legacy_bundle(tmp_path, [second])
+    first, manifest = prior_other_workflow(root)
+    protected, _ = prior_other_workflow(root, second)
+    old = protected.read_bytes()
+    baseline = manifest.read_bytes()
+    original = receipt.read_bytes()
+    restricted = read_json(receipt)
+    restricted["routes"] = [
+        route for route in restricted["routes"] if route["route_id"] == "shared-thermometer-check"
+    ]
+    args = (
+        catalog,
+        "portable",
+        root.parent,
+        catalog.selected([], [_OTHER_SKILL, second]),
+        validate_sources(catalog.data_dir),
+    )
+    rename, replace = Path.rename, Path.replace
+
+    def install(path, target):
+        result = rename(path, target)
+        if target == first.parent:
+            if interruption == "manifest-pin":
+                declare_host_pins(host, root, receipt)
+            elif interruption == "first-install":
+                write_json(receipt, restricted)
+        return result
+
+    def back_up(path, target):
+        result = replace(path, target)
+        if path == protected.parent and interruption == "second-backup":
+            write_json(receipt, restricted)
+        return result
+
+    with monkeypatch.context() as changed:
+        changed.setattr(Path, "rename", install)
+        changed.setattr(Path, "replace", back_up)
+        with pytest.raises(ValueError, match="host-refresh"):
+            export_skills(*args, upgrade=True)
+    assert first.read_bytes() == catalog.skill_path(_OTHER_SKILL).read_bytes()
+    assert protected.read_bytes() == old
+    assert manifest.read_bytes() == baseline
+    assert export_status(*args)["pending_recovery"]
+
+    if interruption == "manifest-pin":
+        (root / "refresh-pins.json").unlink()
+    else:
+        receipt.write_bytes(original)
+    export_skills(*args, upgrade=True)
+    assert protected.read_bytes() == catalog.skill_path(second).read_bytes()
+    assert not export_status(*args)["pending_recovery"]
 
 
 @pytest.mark.parametrize("receipt_change", ["before-resume", "before-handoff"])
