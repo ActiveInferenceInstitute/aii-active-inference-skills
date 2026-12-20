@@ -83,6 +83,15 @@ def _public_selection(receipt: dict, repository: str) -> tuple[dict, str, set[st
         raise ValueError("Inconsistent public repository selection")
     if not isinstance(old_commit, str) or not _COMMIT.fullmatch(old_commit):
         raise ValueError("Invalid prior catalog revision in the bundle receipt")
+    routes = selection.get("routes", [])
+    if not isinstance(routes, list) or any(
+        not isinstance(route, dict)
+        or not isinstance(run_ids := route.get("run_ids"), list)
+        or not all(isinstance(run, str) and run for run in run_ids)
+        or (run_ids and not _ids(route.get("skills")))
+        for route in routes
+    ):
+        raise ValueError("Invalid public receipt routes")
     return selection, old_commit, selected_ids
 
 
