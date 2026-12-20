@@ -31,6 +31,14 @@ Run the host’s native checks before proposing the change. Review the skill fil
 
 ## Resolve conflicts
 
+`export --status` marks a changed skill as `host-refresh` instead of counting it as a direct upgrade when its directory includes intact host guides or its previous run is held only in a legacy selection receipt. This applies to `--repository`, `--pack` and `--skill`. Use the host planner to preserve those guides and reconcile the original evidence.
+
+Use the host planner when `refresh-pins.json` declares a `manifest` field or an explicit-selection `skills/` bundle has a sibling `bundle-receipt.json`. A direct export cannot change a pinned install manifest, even if no skill files would change. A receipt-only pin does not block changes that leave the receipt intact. If a receipt or pin is restored during an interrupted export, recovery checks ownership before replacing each remaining skill and the manifest. Review the pending transaction in the host's normal recovery procedure before planning a refresh.
+
+On a multi-skill route, the run belongs to the skill recorded in the host's **original catalog revision**, not a later use of its run ID. The planner and exporter read only local Git history. Without that revision (including when running from a wheel), a shared run can still identify its owner when exactly one skill appears on every prior route that lists it. Otherwise the whole route is protected, and a current run with the same ID does not establish ownership. Upgrading a different skill does not turn a legacy receipt into managed evidence.
+
+If an earlier public export added a skill to the tracked manifest but not the selection receipt, the planner can reconcile the receipt when that skill is still selected and its tracked files match the current catalog exactly. Upgrade any differing skill outside the receipt separately before planning. The host planner does not overwrite such a skill.
+
 The planner stops at a missing or edited managed file, a changed host guide, an unexpected file inside a managed skill, an existing exporter transaction, a staged bundle edit, or a collision with a newly selected skill ID. Resolve the specific conflict in the host’s normal review workflow and rerun the preview from the resulting commit. Review any removal of a previously selected skill separately.
 
 A failed planning run leaves the checkout untouched. If the host changes between planning and staging, regenerate the patch from the newly reviewed base. The planner checks the Git patch against its worktree and index before saving it. Use the host’s normal Git recovery procedure if staging itself is interrupted.
@@ -38,6 +46,10 @@ A failed planning run leaves the checkout untouched. If the host changes between
 ## Review workflow evidence in the reader guide
 
 Check `reader_rows` alongside the patch. The planner matches the skill table and the **Choose a workflow** list against the prior payload and selection. When both match, it derives titles, the first expected output, roles, URLs, runtime, qualification and recorded runs from the new export. A route can change from a documentary reference to a checked run while a second route stays documentary.
+
+For a bundle with [managed export evidence](../guides/installation.md#prepare-a-repository-specific-bundle), the preview also shows `evidence_history`. A new repository install records an empty `evidence` object in the install manifest if every route is documentary. A later refresh can record the first compatible run and update the receipt and generated guide rows without changing any skill files. Once the patch is applied, `export --status --repository` reports that association from the updated manifest.
+
+Changed reference bytes do not keep an earlier pass; the earlier result stays in the managed manifest at its original source revision. For an older bundle whose manifest has no `evidence` key, the planner does not reconstruct managed bindings from the selection receipt. If covered files change, the run no longer appears on any selected route, or its owner is different or unconfirmed, the original claim remains under `legacy_evidence` with every original route, catalog revision, and host commit. A retired run ID does not qualify the current workflow, even if a later catalog reuses it.
 
 Generated workflow rows now use `Catalog status` to meet the language model project's spelling check. An exact prior block using `Catalogue status` upgrades on refresh. A mixed block or a locally annotated row stays in place for review. Compare run identifiers and commands with the pinned evidence when checking wording changes.
 

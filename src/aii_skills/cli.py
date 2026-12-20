@@ -259,7 +259,9 @@ def main(argv: list[str] | None = None) -> int:
             if args.status:
                 from aii_skills.export import export_status
 
-                result = export_status(catalog, args.target, args.out, selected, sources)
+                result = export_status(
+                    catalog, args.target, args.out, selected, sources, selection=selection
+                )
             else:
                 result = export_skills(
                     catalog,
@@ -269,9 +271,8 @@ def main(argv: list[str] | None = None) -> int:
                     sources,
                     dry_run=args.dry_run,
                     upgrade=args.upgrade,
+                    selection=selection,
                 )
-            if selection is not None:
-                result["repository_selection"] = selection
             if args.status or args.json:
                 _json(result)
             else:
