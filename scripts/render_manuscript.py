@@ -24,13 +24,17 @@ from urllib.parse import unquote, urlsplit
 from manuscript_figures import draw_figures, write_json
 from manuscript_inputs import (
     COVER,
+    FIGURE_PATH,
+    HTML_DOWNLOADS,
     MANUSCRIPT_LICENSES,
     ROOT,
+    SECTION,
     TEMPLATE_COMMIT,
     TEMPLATE_VERSION,
     TOKEN,
     Manuscript,
     digest,
+    is_rendered_section,
     load_manuscript,
 )
 from manuscript_plates import PLATES, FigureDescription
@@ -38,6 +42,27 @@ from visual_theme import HTML_PALETTE, RED
 
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
+FIGURE_IMAGE = re.compile(rf"!\[[^\n]*?\]\(({FIGURE_PATH.pattern})\)")
+# Skip quoted attributes before the href so a title can mention a file literally.
+ANCHOR_PATH = re.compile(
+    r"""(<a\b(?:[^"'<>]|"[^"]*"|'[^']*')*?\shref\s*=\s*["'])([^"'?#]+)""", re.IGNORECASE
+)
+VOID_ELEMENTS = {
+    "area",
+    "base",
+    "br",
+    "col",
+    "embed",
+    "hr",
+    "img",
+    "input",
+    "link",
+    "meta",
+    "param",
+    "source",
+    "track",
+    "wbr",
+}
 PANDOC_POLYFILL = re.compile(
     r'(?m)^[ \t]*<script src="https://polyfill\.io/v3/polyfill\.min\.js\?features=es6">'
     r"</script>\n?"
@@ -133,32 +158,143 @@ class WebAssets(HTMLParser):
         self.root = root
         self.ids: list[str] = []
         self.hrefs: set[str] = set()
+        self.anchor: str | None = None
+        self.section: str | None = None
+        self.parents: list[str | None] = []
+        self.downloads: dict[str, list[str | None]] = {name: [] for name in HTML_DOWNLOADS}
+        self.download: tuple[str, str | None] | None = None
+        self.has_label = False
+        self.inactive: list[str] = []
+        self.figure: str | None = None
+        self.figure_images: set[tuple[str | None, str]] = set()
         self.images: dict[str, str] = {}
         self.text: list[str] = []
         self.author: str | None = None
 
     def handle_data(self, data: str) -> None:
         self.text.append(data)
+        if self.download and not self.inactive and data.strip():
+            self.has_label = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.inactive and tag == self.inactive[-1]:
+            self.inactive.pop()
+        if tag == "a":
+            if self.download:
+                asset, section = self.download
+                if not self.has_label:
+                    raise ValueError(f"HTML download needs a visible label: {asset}")
+                self.downloads[asset].append(section)
+                self.download = None
+            self.anchor = None
+        elif tag == "figure":
+            self.figure = None
+        elif tag == "section" and self.parents:
+            self.section = self.parents.pop()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        # Track hidden ancestors so an inert link cannot satisfy a download requirement.
+        if tag not in VOID_ELEMENTS and (
+            tag in {"template", "noscript", "textarea", "title", "script", "style"}
+            or "hidden" in attributes
+            or "inert" in attributes
+            or (self.inactive and self.inactive[-1] == tag)
+        ):
+            self.inactive.append(tag)
+        if tag == "base" and "href" in attributes:
+            raise ValueError("HTML base href would redirect the offline manuscript links")
+        if tag in {"h1", "section", "figure"} and sum(key == "id" for key, _ in attrs) > 1:
+            raise ValueError(f"HTML {tag} has duplicate id attributes")
+        if tag == "section":
+            self.parents.append(self.section)
+        if tag == "figure":
+            self.figure = attributes.get("id")
         if identifier := attributes.get("id"):
             self.ids.append(identifier)
-        if tag == "a" and (href := attributes.get("href")):
-            self.hrefs.add(href)
+            if tag in {"h1", "section"} and identifier.startswith("sec:") and not self.inactive:
+                self.section = identifier
+        if tag == "a":
+            if self.download:
+                raise ValueError("HTML download contains a nested anchor")
+            if sum(key == "href" for key, _ in attrs) > 1:
+                raise ValueError("HTML anchor has duplicate href attributes")
+            self.anchor = attributes.get("href")
+            if self.anchor:
+                self.hrefs.add(self.anchor)
         if tag == "meta" and attributes.get("name") == "author":
             self.author = attributes.get("content")
         if tag == "img" and (source := attributes.get("src")):
+            if FIGURE_PATH.fullmatch(source) and self.anchor != source:
+                raise ValueError(f"HTML figure needs its own full-size link: {source}")
+            self.figure_images.add((self.figure, source))
             self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
-            if value is None or (key != "src" and (tag, key) != ("link", "href")):
+            anchor = (tag, key) == ("a", "href")
+            if value is None or (key != "src" and (tag, key) != ("link", "href") and not anchor):
                 continue
             resource = urlsplit(value)
-            target = (self.root / "web" / unquote(resource.path)).resolve()
-            if resource.scheme or resource.netloc or not target.is_relative_to(self.root):
+            path = unquote(resource.path)
+            if anchor and (asset := Path(path).name) in self.downloads:
+                if (
+                    self.inactive
+                    or resource.scheme
+                    or resource.netloc
+                    or resource.path != f"../{asset}"
+                ):
+                    raise ValueError(f"HTML needs an active local download: {value}")
+                if value == f"../{asset}":
+                    self.download = (asset, self.section)
+                    self.has_label = False
+            if (
+                anchor
+                and resource.scheme != "file"
+                and (resource.scheme or resource.netloc or not resource.path)
+            ):
+                continue
+            if resource.scheme or resource.netloc or Path(path).is_absolute():
                 raise ValueError(f"HTML references a nonlocal asset: {value}")
-            if not target.is_file():
+            target = (self.root / "web" / path).resolve()
+            if not target.is_relative_to(self.root):
+                raise ValueError(f"HTML references a nonlocal asset: {value}")
+            if path.endswith(("/", "/.", "/..")) or not target.is_file():
                 raise ValueError(f"HTML references a missing asset: {value}")
+
+
+def verify_staged_links(
+    bundle: Path, manuscript: Manuscript, figure_names: set[str]
+) -> tuple[str, WebAssets]:
+    """Match authored figures to the generator and the actual offline page."""
+    authored = {
+        url
+        for name, content in manuscript.contents.items()
+        if is_rendered_section(name)
+        for url in FIGURE_IMAGE.findall(content)
+    }
+    generated = {f"../figures/{name}.png" for name in figure_names}
+    if not authored:
+        raise ValueError("no authored manuscript figures")
+    if authored != generated:
+        raise ValueError(f"generated and authored figures differ: {sorted(authored ^ generated)}")
+    html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
+    web = WebAssets(bundle)
+    web.feed(html)
+    web.close()
+    if web.download:
+        raise ValueError(f"HTML download anchor was not closed: {web.download[0]}")
+    for url in sorted(authored):
+        if (f"fig:{Path(url).stem}", url) not in web.figure_images:
+            raise ValueError(f"HTML is missing the image in its authored figure: {url}")
+    for asset, section in HTML_DOWNLOADS.items():
+        if (
+            web.downloads[asset] != [section]
+            or any((bundle / "web").rglob(asset))
+            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
+        ):
+            raise ValueError(
+                f"the manuscript HTML must link the complete local {asset} in {section}"
+            )
+    return html, web
 
 
 def publication_html_theme(html: str) -> str:
@@ -216,8 +352,40 @@ def resolve_dynamic_fonts(rendered: str) -> str:
     return rendered.replace(setting, f"dynamicPrefix: new URL({path}, document.baseURI).href")
 
 
+def relocate_download_links(text: str, paths: dict[str, str]) -> str:
+    """Change just the path in a download anchor, preserving queries and fragments."""
+    return ANCHOR_PATH.sub(lambda m: m[1] + paths.get(m[2], m[2]), text)
+
+
+def stage_web_downloads(web: Path, manuscript: Manuscript) -> dict[str, str]:
+    """Template keeps downloads local only when they exist under its web directory."""
+    web.mkdir(parents=True)
+    sections = {
+        label: text
+        for name, text in manuscript.contents.items()
+        if is_rendered_section(name)
+        for label in SECTION.findall(text)
+    }
+    paths = {f"../{name}": name for name in HTML_DOWNLOADS}
+    for asset, section in HTML_DOWNLOADS.items():
+        if f'href="../{asset}"' not in sections.get(section, ""):
+            raise ValueError(f"missing authored download for {asset} in {section}")
+        (web / asset).write_bytes(manuscript.json_assets[asset])
+    return {
+        name: relocate_download_links(text, paths) if is_rendered_section(name) else text
+        for name, text in manuscript.contents.items()
+    }
+
+
+def restore_bundle_downloads(web: Path, html: str) -> str:
+    """Move the files that Template checked to their shared PDF and HTML location."""
+    for name in HTML_DOWNLOADS:
+        (web / name).rename(web.parent / name)
+    return relocate_download_links(html, {name: f"../{name}" for name in HTML_DOWNLOADS})
+
+
 def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
-    """Check Template's local MathJax checksum and enable direct file opening."""
+    """Verify MathJax and prepare the local script, downloads and author links."""
 
     def local_script(match: re.Match[str]) -> str:
         script = (html.parent / match["path"]).read_bytes()
@@ -233,6 +401,7 @@ def prepare_offline_html(html: Path, author: PaperAuthor) -> None:
     if substitutions != 1:
         raise ValueError("could not verify the one local MathJax resource")
     rendered = resolve_dynamic_fonts(rendered)
+    rendered = restore_bundle_downloads(html.parent, rendered)
     heading = f'<p class="author">{escape(author.name)}</p>'
     if rendered.count(heading) != 1:
         raise ValueError("could not identify the Template HTML author block")
@@ -400,10 +569,7 @@ def verify_bundle(
         raise ValueError("the language trace figure must appear before the references")
     pdf_text = " ".join(page_text)
 
-    html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
-    web = WebAssets(bundle)
-    web.feed(html)
-    web.close()
+    html, web = verify_staged_links(bundle, manuscript, set(figures))
     if identifiers:
         doi_urls = {f"https://doi.org/{doi}" for doi in identifiers.values()}
         pdf_links = set()
@@ -416,12 +582,6 @@ def verify_bundle(
             raise ValueError("PDF and HTML must link every configured archive DOI")
         if "doi" in identifiers and identifiers["doi"] not in page_text[0]:
             raise ValueError("the Zenodo concept DOI must appear on the PDF cover")
-    for asset in ("runs.json", "skill-inventory.json"):
-        if (
-            f"../{asset}" not in web.hrefs
-            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
-        ):
-            raise ValueError(f"the manuscript HTML must link the complete local {asset}")
     ordered = (
         "paper-cover",
         "paper-frontmatter-1",
@@ -504,7 +664,8 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         yaml = importlib.import_module("yaml")
         settings = yaml.safe_load(manuscript.contents["config.yaml"])
         identifiers = archive_dois(settings)
-        for name, content in manuscript.contents.items():
+        web = stage / "output" / "web"
+        for name, content in stage_web_downloads(web, manuscript).items():
             if name == "05_reproduction.md":
                 content += archive_statement(identifiers)
             (sources / name).write_text(content, encoding="utf-8")
@@ -531,17 +692,13 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
             output_dir=str(stage / "output"),
             figures_dir=str(figures),
             pdf_dir=str(stage / "output" / "pdf"),
-            web_dir=str(stage / "output" / "web"),
+            web_dir=str(web),
             template_dir=str(template_dir / "infrastructure" / "rendering" / "templates"),
             web_asset_mode="local",
             enable_slides=False,
         )
         manager = rendering.RenderManager(config, manuscript_dir=sources, figures_dir=figures)
-        sections = [
-            sources / name
-            for name in manuscript.contents
-            if name in PLATES or re.match(r"^\d\d_", name)
-        ]
+        sections = [sources / name for name in manuscript.contents if is_rendered_section(name)]
         pdf_path = manager.render_combined_pdf(sections, sources, "active-inference-skills")
         web_path = manager.render_combined_web(sections, sources, "active-inference-skills")
         bundle = Path(publication) / "bundle"
@@ -554,7 +711,8 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
         shutil.copytree(figures, bundle / "figures")
         copy_bundle_licenses(bundle / "licenses", template_dir)
         for name, data in manuscript.json_assets.items():
-            (bundle / name).write_bytes(data)
+            if name not in HTML_DOWNLOADS:
+                (bundle / name).write_bytes(data)
         pages = verify_bundle(
             bundle, manuscript, figure_descriptions, cover_alt, author, identifiers
         )
