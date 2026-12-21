@@ -24,6 +24,8 @@ from urllib.parse import unquote, urlsplit
 from manuscript_figures import draw_figures, write_json
 from manuscript_inputs import (
     COVER,
+    FIGURE_PATH,
+    HTML_DOWNLOADS,
     MANUSCRIPT_LICENSES,
     ROOT,
     TEMPLATE_COMMIT,
@@ -31,6 +33,7 @@ from manuscript_inputs import (
     TOKEN,
     Manuscript,
     digest,
+    is_rendered_section,
     load_manuscript,
 )
 from manuscript_plates import PLATES, FigureDescription
@@ -38,6 +41,7 @@ from visual_theme import HTML_PALETTE, RED
 
 OUTPUT = ROOT / "dist" / "manuscript"
 PDF_COMPILER = "lualatex"
+FIGURE_IMAGE = re.compile(rf"!\[[^\n]*?\]\(({FIGURE_PATH.pattern})\)")
 PANDOC_POLYFILL = re.compile(
     r'(?m)^[ \t]*<script src="https://polyfill\.io/v3/polyfill\.min\.js\?features=es6">'
     r"</script>\n?"
@@ -133,6 +137,7 @@ class WebAssets(HTMLParser):
         self.root = root
         self.ids: list[str] = []
         self.hrefs: set[str] = set()
+        self.anchor: str | None = None
         self.images: dict[str, str] = {}
         self.text: list[str] = []
         self.author: str | None = None
@@ -140,25 +145,66 @@ class WebAssets(HTMLParser):
     def handle_data(self, data: str) -> None:
         self.text.append(data)
 
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self.anchor = None
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
         if identifier := attributes.get("id"):
             self.ids.append(identifier)
-        if tag == "a" and (href := attributes.get("href")):
-            self.hrefs.add(href)
+        if tag == "a":
+            self.anchor = attributes.get("href")
+            if self.anchor:
+                self.hrefs.add(self.anchor)
         if tag == "meta" and attributes.get("name") == "author":
             self.author = attributes.get("content")
         if tag == "img" and (source := attributes.get("src")):
+            if FIGURE_PATH.fullmatch(source) and self.anchor != source:
+                raise ValueError(f"HTML figure needs its own full-size link: {source}")
             self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
-            if value is None or (key != "src" and (tag, key) != ("link", "href")):
+            anchor = (tag, key) == ("a", "href")
+            if value is None or (key != "src" and (tag, key) != ("link", "href") and not anchor):
                 continue
             resource = urlsplit(value)
+            if anchor and (resource.scheme or resource.netloc or not resource.path):
+                continue
             target = (self.root / "web" / unquote(resource.path)).resolve()
             if resource.scheme or resource.netloc or not target.is_relative_to(self.root):
                 raise ValueError(f"HTML references a nonlocal asset: {value}")
             if not target.is_file():
                 raise ValueError(f"HTML references a missing asset: {value}")
+
+
+def verify_staged_links(
+    bundle: Path, manuscript: Manuscript, figure_names: set[str]
+) -> tuple[str, WebAssets]:
+    """Match authored figures to the generator and the actual offline page."""
+    authored = {
+        url
+        for name, content in manuscript.contents.items()
+        if is_rendered_section(name)
+        for url in FIGURE_IMAGE.findall(content)
+    }
+    generated = {f"../figures/{name}.png" for name in figure_names}
+    if not authored:
+        raise ValueError("no authored manuscript figures")
+    if authored != generated:
+        raise ValueError(f"generated and authored figures differ: {sorted(authored ^ generated)}")
+    html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
+    web = WebAssets(bundle)
+    web.feed(html)
+    web.close()
+    if missing := authored - web.images.keys():
+        raise ValueError(f"HTML is missing authored figures: {sorted(missing)}")
+    for asset in HTML_DOWNLOADS:
+        if (
+            f"../{asset}" not in web.hrefs
+            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
+        ):
+            raise ValueError(f"the manuscript HTML must link the complete local {asset}")
+    return html, web
 
 
 def publication_html_theme(html: str) -> str:
@@ -400,10 +446,7 @@ def verify_bundle(
         raise ValueError("the language trace figure must appear before the references")
     pdf_text = " ".join(page_text)
 
-    html = (bundle / "web" / "index.html").read_text(encoding="utf-8")
-    web = WebAssets(bundle)
-    web.feed(html)
-    web.close()
+    html, web = verify_staged_links(bundle, manuscript, set(figures))
     if identifiers:
         doi_urls = {f"https://doi.org/{doi}" for doi in identifiers.values()}
         pdf_links = set()
@@ -416,12 +459,6 @@ def verify_bundle(
             raise ValueError("PDF and HTML must link every configured archive DOI")
         if "doi" in identifiers and identifiers["doi"] not in page_text[0]:
             raise ValueError("the Zenodo concept DOI must appear on the PDF cover")
-    for asset in ("runs.json", "skill-inventory.json"):
-        if (
-            f"../{asset}" not in web.hrefs
-            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
-        ):
-            raise ValueError(f"the manuscript HTML must link the complete local {asset}")
     ordered = (
         "paper-cover",
         "paper-frontmatter-1",
@@ -537,11 +574,7 @@ def build(manuscript: Manuscript, template_dir: Path, source: dict[str, str | bo
             enable_slides=False,
         )
         manager = rendering.RenderManager(config, manuscript_dir=sources, figures_dir=figures)
-        sections = [
-            sources / name
-            for name in manuscript.contents
-            if name in PLATES or re.match(r"^\d\d_", name)
-        ]
+        sections = [sources / name for name in manuscript.contents if is_rendered_section(name)]
         pdf_path = manager.render_combined_pdf(sections, sources, "active-inference-skills")
         web_path = manager.render_combined_web(sections, sources, "active-inference-skills")
         bundle = Path(publication) / "bundle"
