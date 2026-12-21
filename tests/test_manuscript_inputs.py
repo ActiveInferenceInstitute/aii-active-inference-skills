@@ -354,30 +354,46 @@ def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch,
         '<a href="../runs.json/d/..">Parent directory</a>',
         '<a href="file:///private/ledger.json">Local file</a>',
         '<base href="https://example.invalid/">',
+        '<base href="https://example.invalid/" href="">',
     ):
         with pytest.raises(ValueError, match="HTML"):
             check(invalid + html)
     for asset in ("runs.json", "skill-inventory.json"):
         link = f'<a href="../{asset}">Download</a>'
-        (web / "copies").mkdir(exist_ok=True)
-        (web / "copies" / asset).write_bytes(manuscript.json_assets[asset])
+        check(html.replace(link, link.replace("Download", "<em>Download</em>")))
+        section = renderer.HTML_DOWNLOADS[asset]
+        for tag in ("section", "h1"):
+            with pytest.raises(ValueError, match="duplicate id"):
+                check(
+                    html.replace(f'<section id="{section}">', f'<{tag} id="wrong" id="{section}">')
+                )
         for invalid in (
             link + link,
             link + f'<a href="https://example.org/{asset}">Wrong source</a>',
-            link + f'<a href="copies/{asset}">Wrong directory</a>',
             link.replace("<a ", '<a href="https://example.org/" '),
             link.replace("<a ", "<a hidden "),
+            link.replace("Download", "") + "Download",
+            link.replace("Download", "") + '<a href="https://example.org/">Download</a>',
+            link.replace("Download", " &nbsp; "),
+            link.replace("Download", "<span hidden>Download</span>"),
+            link.replace("Download", "<script>Download</script>"),
+            link.replace("Download", '<a href="#">Nested</a>'),
+            link.removesuffix("</a>"),
             f"<div inert>{link}</div>",
             f"<template>{link}</template>",
             f"<!-- {link} -->",
         ):
             with pytest.raises(ValueError, match="HTML"):
                 check(html.replace(link, invalid))
-        (web / "copies" / asset).unlink()
-        (web / asset).write_bytes(manuscript.json_assets[asset])
-        with pytest.raises(ValueError, match=asset):
+        (web / "copies").mkdir(exist_ok=True)
+        for copy in (web / asset, web / "copies" / asset):
+            copy.write_bytes(manuscript.json_assets[asset])
+            with pytest.raises(ValueError, match="active local download"):
+                check(html + f'<a href="{copy.relative_to(web)}">Wrong directory</a>')
+            with pytest.raises(ValueError, match=asset):
+                check()
+            copy.unlink()
             check()
-        (web / asset).unlink()
         with pytest.raises(ValueError, match=asset):
             check(html.replace(f'href="../{asset}"', ""))
         (bundle / asset).unlink()
