@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -10,14 +11,16 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from manuscript_inputs import FIGURE_PATH, HTML_DOWNLOADS, is_rendered_section
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = Path("src/aii_skills/data/skills")
 GUIDES = {"README.md", "AGENTS.md"}
 UPSTREAM = Path("src/aii_skills/data/upstream")
 MANUSCRIPT = Path("docs/manuscript")
-MANUSCRIPT_FIGURE = re.compile(r"\.\./figures/[a-z0-9]+(?:-[a-z0-9]+)*\.png")
+MANUSCRIPT_DOWNLOADS = {f"../{name}" for name in HTML_DOWNLOADS}
 SOURCE_DIRS = {".aii", "definitions", "docs", "evidence", "scripts", "src", "tests"}
-LINK = re.compile(r"\[[^\]\n]+\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
+LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 HTML_ID = re.compile(r"""\b(?:id|name)=['"]([^'"]+)['"]""")
@@ -26,8 +29,12 @@ HEADING_ID = re.compile(r"\s+\{#([^}]+)\}$")
 
 def indexed_paths(root: Path) -> set[Path]:
     if (root / ".git").exists():
+        # A caller in another worktree may have exported its own index or repository.
+        env = os.environ.copy()
+        for key in ("GIT_DIR", "GIT_COMMON_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
+            env.pop(key, None)
         raw = subprocess.check_output(
-            ["git", "ls-files", "--cached", "--full-name", "-z"], cwd=root
+            ["git", "ls-files", "--cached", "--full-name", "-z"], cwd=root, env=env
         )
         return {Path(name.decode()) for name in raw.split(b"\0") if name}
     if not (root / "PKG-INFO").is_file():
@@ -94,20 +101,18 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
             url = urlsplit(destination)
             if url.scheme or url.netloc:
                 continue
-            # Template stages these confined assets outside the markup directory.
-            # Its source and bundle checks verify that each referenced asset exists.
+            # Only pages actually passed to Template can use its staged assets.
             if (
                 source.parent == MANUSCRIPT
-                and source.name not in GUIDES
-                and (
-                    MANUSCRIPT_FIGURE.fullmatch(url.path)
-                    or url.path in {"../runs.json", "../skill-inventory.json"}
-                )
+                and is_rendered_section(source.name)
+                and (FIGURE_PATH.fullmatch(destination) or destination in MANUSCRIPT_DOWNLOADS)
             ):
                 continue
-            local = (
-                (root / source.parent / unquote(url.path)).resolve() if url.path else root / source
+            # A generated symlink to a tracked file is still absent from a fresh checkout.
+            requested = (
+                Path(os.path.normpath(source.parent / unquote(url.path))) if url.path else source
             )
+            local = (root / requested).resolve()
             if not local.is_relative_to(root):
                 issues.append(f"{source}: escapes checkout: {destination}")
                 continue
@@ -116,7 +121,9 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
                 not target.is_relative_to(skill) or target.name in GUIDES or target not in paths
             ):
                 issues.append(f"{source}: link outside the installed skill payload: {destination}")
-            elif (target not in paths and target not in directories) or not local.exists():
+            elif (requested not in paths and requested not in directories) or not (
+                (target in paths and local.is_file()) or (target in directories and local.is_dir())
+            ):
                 issues.append(f"{source}: missing checkout target: {destination}")
             elif url.fragment:
                 page = local / "README.md" if local.is_dir() else local
@@ -128,8 +135,9 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
 
 
 def verify(root: Path) -> tuple[int, list[str]]:
+    root = root.resolve()
     paths = indexed_paths(root)
-    directories = {parent for path in paths for parent in path.parents}
+    directories = {Path(".")} | {parent for path in paths for parent in path.parents}
     issues = []
     for directory in sorted(directories):
         for name in sorted(GUIDES):

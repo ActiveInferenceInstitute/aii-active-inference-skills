@@ -1,7 +1,9 @@
 """Exercise the offline destinations and link checking against the source catalog."""
 
 import importlib
+import os
 import re
+import subprocess
 from dataclasses import replace
 from pathlib import Path
 
@@ -58,6 +60,71 @@ def test_maintained_guide_links_are_checked(monkeypatch, tmp_path):
     guide.write_text("## A worked case\n[Jump](#a-worked-case)\n", encoding="utf-8")
     _, issues = checker.verify(tmp_path)
     assert issues == []
+
+
+def test_only_rendered_sections_defer_staged_links(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    checker = importlib.import_module("check_repository_docs")
+    plates = importlib.import_module("manuscript_plates").PLATES
+    for key in list(os.environ):
+        if key.startswith("GIT_"):
+            monkeypatch.delenv(key)
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
+    monkeypatch.setenv("GIT_CONFIG_SYSTEM", os.devnull)
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+
+    docs = tmp_path / "docs"
+    manuscript = docs / "manuscript"
+    figures = docs / "figures"
+    for directory in (tmp_path, docs, manuscript, figures):
+        directory.mkdir(exist_ok=True)
+        for guide in ("README.md", "AGENTS.md"):
+            (directory / guide).touch()
+    for plate, name in plates.items():
+        (manuscript / plate).write_text(f"![plate](../figures/{name}.png)\n", encoding="utf-8")
+    links = "![](../figures/plot.png)\n[checks](../runs.json)\n"
+    (manuscript / "04_evidence.md").write_text(links, encoding="utf-8")
+    pages = ("AGENTS.md", "README.md", "notes.md", "preamble.md")
+    for page in pages:
+        (manuscript / page).write_text(links, encoding="utf-8")
+    targets = ("../figures/plot.png", "../runs.json")
+    missing = [
+        f"docs/manuscript/{page}: missing checkout target: {target}"
+        for page in pages
+        for target in targets
+    ]
+
+    # An unpacked sdist has the shipped files but no Git index.
+    (tmp_path / "PKG-INFO").touch()
+    assert checker.verify(tmp_path)[1] == missing
+    for target in targets:
+        (manuscript / target).touch()
+    assert checker.verify(tmp_path)[1] == []
+    git("init", "--quiet", "--template=")
+    assert checker.verify(tmp_path)[1] == [
+        "AGENTS.md: missing folder guide",
+        "README.md: missing folder guide",
+    ]
+    git("add", ".")
+    assert checker.verify(tmp_path)[1] == []
+    git("rm", "--cached", "--quiet", "docs/figures/plot.png", "docs/runs.json")
+    assert checker.verify(tmp_path)[1] == missing
+    with monkeypatch.context() as caller:
+        caller.setenv("GIT_INDEX_FILE", str(tmp_path / "other-index"))
+        assert checker.verify(tmp_path)[1] == missing
+    plot = figures / "plot.png"
+    plot.unlink()
+    plot.symlink_to("README.md")
+    assert checker.verify(tmp_path)[1] == missing
+    plot.unlink()
+    plot.touch()
+    git("add", ".")
+    for target in targets:
+        (manuscript / target).unlink()
+    plot.mkdir()  # Keep the pathname present with the wrong file type.
+    assert checker.verify(tmp_path)[1] == missing
 
 
 def test_missing_fixture_for_unavailable_record_is_visible(monkeypatch):

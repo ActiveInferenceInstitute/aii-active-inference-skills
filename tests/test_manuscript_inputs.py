@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib
 import json
+import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -224,6 +226,74 @@ def test_offline_mathjax_loads_dynamic_fonts_from_the_document(monkeypatch):
     for invalid in ("", prefix + prefix, prefix.replace("assets/", "https://example.org/")):
         with pytest.raises(ValueError, match="dynamic"):
             renderer.resolve_dynamic_fonts(invalid)
+
+
+def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    manuscript = renderer.load_manuscript()
+    names = [
+        name
+        for source in manuscript.contents.values()
+        for name in re.findall(r"\{#fig:([\w-]+)", source)
+    ]
+    assert names and set(renderer.PLATES.values()) < set(names)
+    bundle = tmp_path.resolve() / "bundle"
+    web = bundle / "web"
+    web.mkdir(parents=True)
+    (bundle / "figures").mkdir()
+    markup = []
+    for name in names:
+        url = f"../figures/{name}.png"
+        (web / url).write_bytes(name.encode())
+        markup.append(f'<a href="{url}"><img src="{url}" alt="{name}"></a>')
+    for asset in ("runs.json", "skill-inventory.json"):
+        (bundle / asset).write_bytes(manuscript.json_assets[asset])
+        markup.append(f'<a href="../{asset}">Download</a>')
+    html = "\n".join(markup)
+    index = web / "index.html"
+
+    def check(page=html):
+        index.write_text(page, encoding="utf-8")
+        renderer.verify_staged_links(bundle, manuscript, set(names))
+
+    with pytest.raises(FileNotFoundError, match="index.html"):
+        renderer.verify_staged_links(bundle, manuscript, set(names))
+    check()
+    for name in names:
+        url = f"../figures/{name}.png"
+        image = web / url
+        held = image.rename(tmp_path / image.name)
+        with pytest.raises(ValueError, match=re.escape(f"missing asset: {url}")):
+            check()
+        held.rename(image)
+        check()
+        with pytest.raises(ValueError, match=re.escape(url)):
+            check(html.replace(f'src="{url}"', ""))
+        with pytest.raises(ValueError, match=re.escape(url)):
+            check(html.replace(f'href="{url}"', ""))
+
+    # The set of hrefs is unchanged when two full-size links are exchanged.
+    first, second = (f'href="../figures/{name}.png"' for name in names[:2])
+    swapped = html.replace(first, "SWAP").replace(second, first).replace("SWAP", second)
+    with pytest.raises(ValueError, match="full-size"):
+        check(swapped)
+    check()
+    with pytest.raises(ValueError, match="authored"):
+        renderer.verify_staged_links(bundle, manuscript, set(names[1:]))
+    with pytest.raises(ValueError, match="no authored"):
+        renderer.verify_staged_links(bundle, replace(manuscript, contents={}), set())
+    for asset in ("runs.json", "skill-inventory.json"):
+        with pytest.raises(ValueError, match=asset):
+            check(html.replace(f'href="../{asset}"', ""))
+        (bundle / asset).unlink()
+        with pytest.raises(ValueError, match=asset):
+            check()
+        (bundle / asset).write_bytes(b"wrong edition")
+        with pytest.raises(ValueError, match=asset):
+            check()
+        (bundle / asset).write_bytes(manuscript.json_assets[asset])
+    check()
 
 
 def test_pdf_requires_all_plate_and_body_tags_below_one_document(monkeypatch):

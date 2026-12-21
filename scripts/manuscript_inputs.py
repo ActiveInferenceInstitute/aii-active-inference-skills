@@ -41,6 +41,9 @@ PROJECT = ROOT / "pyproject.toml"
 TEMPLATE_VERSION = "5.0.0"
 TEMPLATE_COMMIT = "e932a5d2a4f5c75f354352b43e54039eac9f63cf"
 TOKEN = re.compile(r"\{\{([^{}\n]+)\}\}")
+NUMBERED_SECTION = re.compile(r"\d\d_.*\.md")
+FIGURE_PATH = re.compile(r"\.\./figures/[a-z0-9]+(?:-[a-z0-9]+)*\.png")
+HTML_DOWNLOADS = ("runs.json", "skill-inventory.json")
 SECTION = re.compile(r"^# .+ \{#(sec:[a-z-]+)(?: \.unnumbered)?\}$", re.MULTILINE)
 CITE = re.compile(r"@([a-zA-Z][a-zA-Z0-9_-]+)")
 SECTION_REF = re.compile(r"(?<![\w@])@(sec:[a-z-]+)(?![\w-])")
@@ -66,6 +69,11 @@ class Manuscript:
     json_assets: dict[str, bytes]
     version: str
     inputs: dict[str, str]
+
+
+def is_rendered_section(name: str) -> bool:
+    """Template receives the configured plates and numbered Markdown sections."""
+    return name in PLATES or NUMBERED_SECTION.fullmatch(name) is not None
 
 
 def digest(data: bytes) -> str:
@@ -334,7 +342,7 @@ def load_manuscript(source_revision: str = "main") -> Manuscript:
         **worked_case_values(runs),
     }
 
-    sections = sorted(path for path in SOURCE.glob("*.md") if re.match(r"^\d\d_", path.name))
+    sections = sorted(path for path in SOURCE.glob("*.md") if NUMBERED_SECTION.fullmatch(path.name))
     if (
         len(sections) < 2
         or sections[0].name != "00_abstract.md"
