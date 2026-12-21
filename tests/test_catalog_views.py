@@ -141,6 +141,7 @@ def test_guide_links_distinguish_visible_html_examples_and_directory_urls(monkey
     (tmp_path / target).write_text("# Overview\n", encoding="utf-8")
     (tmp_path / source).write_text(
         "[Directory](docs/)\n[File](docs/guide.md/)\n"
+        "[Also a directory](docs/guide.md/folder/..)\n"
         "<a\n href='docs/guide.md#overview'>Guide</a>\n"
         '<img alt="example" src="docs/missing.png">\n'
         '<a href="file:///local/guide.md">Local copy</a>\n'
@@ -153,9 +154,26 @@ def test_guide_links_distinguish_visible_html_examples_and_directory_urls(monkey
     )
     assert checker.links_in(tmp_path, source, {source, target}, {target.parent}) == [
         "README.md: missing checkout target: docs/guide.md/",
+        "README.md: missing checkout target: docs/guide.md/folder/..",
         "README.md: missing checkout target: docs/missing.png",
         "README.md: machine-local file URL: file:///local/guide.md",
     ]
+
+
+def test_guide_code_spans_respect_escapes_and_block_boundaries(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    checker = importlib.import_module("check_repository_docs")
+    guide = tmp_path / "README.md"
+    guide.write_text(
+        "Type \\` before [ledger](../runs.json) and \\` after.\n\n"
+        "One unmatched ` delimiter.\n\n[visible](other.md)\n\nAnother ` delimiter.\n\n"
+        "\\[literal](example.md) and \\\\[visible](even.md)\n\n"
+        "A ``multiline ` example\n[ignored](example.md)`` within one paragraph.\n\n"
+        "An unmatched ` before a fence\n```text\n[ignored](example.md)\n```\n"
+        "[after](after.md) and another ` delimiter.\n",
+        encoding="utf-8",
+    )
+    assert checker.destinations(guide) == ["../runs.json", "other.md", "even.md", "after.md"]
 
 
 def test_missing_fixture_for_unavailable_record_is_visible(monkeypatch):

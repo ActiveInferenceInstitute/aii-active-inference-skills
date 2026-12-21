@@ -199,7 +199,7 @@ class WebAssets(HTMLParser):
             target = (self.root / "web" / path).resolve()
             if not target.is_relative_to(self.root):
                 raise ValueError(f"HTML references a nonlocal asset: {value}")
-            if path.endswith(("/", "/.")) or not target.is_file():
+            if path.endswith(("/", "/.", "/..")) or not target.is_file():
                 raise ValueError(f"HTML references a missing asset: {value}")
 
 

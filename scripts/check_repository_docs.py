@@ -23,7 +23,14 @@ MANUSCRIPT_DOWNLOADS = {f"../{name}" for name in HTML_DOWNLOADS}
 SOURCE_DIRS = {".aii", "definitions", "docs", "evidence", "scripts", "src", "tests"}
 LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
-CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", re.DOTALL)
+# Consume escapes and comments before interpreting the next delimiter. A code
+# span can cross a soft line break, but cannot close in another paragraph.
+LITERAL = re.compile(
+    r"\\[\\`<\[]"
+    r"|<!--.*?(?:-->|\Z)"
+    r"|(?<!`)(`+)(?!`)(?:[^\n]|\n(?![ \t]*\n))*?(?<!`)\1(?!`)",
+    re.DOTALL,
+)
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 HTML_ID = re.compile(r"""\b(?:id|name)=['"]([^'"]+)['"]""")
 HEADING_ID = re.compile(r"\s+\{#([^}]+)\}$")
@@ -61,6 +68,9 @@ def content_lines(path: Path) -> list[str]:
                 fence = ""
         elif match:
             fence = match[1]
+            lines.append("")  # Preserve the block boundary when dropping fenced examples.
+        elif HEADING.fullmatch(line):
+            lines.extend(("", line, ""))
         else:
             lines.append(line)
     return lines
@@ -108,10 +118,9 @@ class HTMLLinks(HTMLParser):
 
 
 def destinations(path: Path) -> list[str]:
-    text = CODE_SPAN.sub("", "\n".join(content_lines(path)))
-    text = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.DOTALL)
+    text = LITERAL.sub(" ", "\n".join(content_lines(path)))
     html = HTMLLinks()
-    html.feed(text.replace(r"\<", "&lt;"))
+    html.feed(text)
     html.close()
     return [match[1] or match[2] for match in LINK.finditer(text)] + html.links
 
@@ -146,7 +155,7 @@ def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path])
         ):
             issues.append(f"{source}: link outside the installed skill payload: {destination}")
         elif (requested not in paths and requested not in directories) or not (
-            (target in paths and not path.endswith(("/", "/.")) and local.is_file())
+            (target in paths and not path.endswith(("/", "/.", "/..")) and local.is_file())
             or (target in directories and local.is_dir())
         ):
             issues.append(f"{source}: missing checkout target: {destination}")
