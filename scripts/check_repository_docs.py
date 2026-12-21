@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -22,6 +23,7 @@ MANUSCRIPT_DOWNLOADS = {f"../{name}" for name in HTML_DOWNLOADS}
 SOURCE_DIRS = {".aii", "definitions", "docs", "evidence", "scripts", "src", "tests"}
 LINK = re.compile(r"\[[^\]\n]*\]\(\s*(?:<([^<>\n]+)>|([^\s)]+))(?:\s+\"[^\"\n]*\")?\s*\)")
 FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", re.DOTALL)
 HEADING = re.compile(r"^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 HTML_ID = re.compile(r"""\b(?:id|name)=['"]([^'"]+)['"]""")
 HEADING_ID = re.compile(r"\s+\{#([^}]+)\}$")
@@ -92,45 +94,68 @@ def installed_skill_root(path: Path) -> Path | None:
     return SKILLS / parts[0]
 
 
+class HTMLLinks(HTMLParser):
+    """Collect active anchors and images embedded in a Markdown page."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        for key, value in attrs:
+            if value and (tag, key) in {("a", "href"), ("img", "src")}:
+                self.links.append(value)
+
+
+def destinations(path: Path) -> list[str]:
+    text = CODE_SPAN.sub("", "\n".join(content_lines(path)))
+    text = re.sub(r"<!--.*?(?:-->|\Z)", "", text, flags=re.DOTALL)
+    html = HTMLLinks()
+    html.feed(text.replace(r"\<", "&lt;"))
+    html.close()
+    return [match[1] or match[2] for match in LINK.finditer(text)] + html.links
+
+
 def links_in(root: Path, source: Path, paths: set[Path], directories: set[Path]) -> list[str]:
     issues = []
     skill = installed_skill_root(source)
-    for line in content_lines(root / source):
-        for match in LINK.finditer(line):
-            destination = match[1] or match[2]
-            url = urlsplit(destination)
-            if url.scheme or url.netloc:
-                continue
-            # Only pages actually passed to Template can use its staged assets.
-            if (
-                source.parent == MANUSCRIPT
-                and is_rendered_section(source.name)
-                and (FIGURE_PATH.fullmatch(destination) or destination in MANUSCRIPT_DOWNLOADS)
+    for destination in destinations(root / source):
+        url = urlsplit(destination)
+        if url.scheme == "file":
+            issues.append(f"{source}: machine-local file URL: {destination}")
+            continue
+        if url.scheme or url.netloc:
+            continue
+        # Only pages actually passed to Template can use its staged assets.
+        if (
+            source.parent == MANUSCRIPT
+            and is_rendered_section(source.name)
+            and (FIGURE_PATH.fullmatch(url.path) or url.path in MANUSCRIPT_DOWNLOADS)
+        ):
+            continue
+        # A generated symlink to a tracked file is still absent from a fresh checkout.
+        path = unquote(url.path)
+        requested = Path(os.path.normpath(source.parent / path)) if path else source
+        local = (root / requested).resolve()
+        if not local.is_relative_to(root):
+            issues.append(f"{source}: escapes checkout: {destination}")
+            continue
+        target = local.relative_to(root)
+        if skill is not None and (
+            not target.is_relative_to(skill) or target.name in GUIDES or target not in paths
+        ):
+            issues.append(f"{source}: link outside the installed skill payload: {destination}")
+        elif (requested not in paths and requested not in directories) or not (
+            (target in paths and not path.endswith(("/", "/.")) and local.is_file())
+            or (target in directories and local.is_dir())
+        ):
+            issues.append(f"{source}: missing checkout target: {destination}")
+        elif url.fragment:
+            page = local / "README.md" if local.is_dir() else local
+            if page.suffix.lower() == ".md" and (
+                not page.is_file() or unquote(url.fragment) not in anchors(page)
             ):
-                continue
-            # A generated symlink to a tracked file is still absent from a fresh checkout.
-            requested = (
-                Path(os.path.normpath(source.parent / unquote(url.path))) if url.path else source
-            )
-            local = (root / requested).resolve()
-            if not local.is_relative_to(root):
-                issues.append(f"{source}: escapes checkout: {destination}")
-                continue
-            target = local.relative_to(root)
-            if skill is not None and (
-                not target.is_relative_to(skill) or target.name in GUIDES or target not in paths
-            ):
-                issues.append(f"{source}: link outside the installed skill payload: {destination}")
-            elif (requested not in paths and requested not in directories) or not (
-                (target in paths and local.is_file()) or (target in directories and local.is_dir())
-            ):
-                issues.append(f"{source}: missing checkout target: {destination}")
-            elif url.fragment:
-                page = local / "README.md" if local.is_dir() else local
-                if page.suffix.lower() == ".md" and (
-                    not page.is_file() or unquote(url.fragment) not in anchors(page)
-                ):
-                    issues.append(f"{source}: missing heading: {destination}")
+                issues.append(f"{source}: missing heading: {destination}")
     return issues
 
 

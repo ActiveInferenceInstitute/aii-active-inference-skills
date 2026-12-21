@@ -243,13 +243,23 @@ def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch,
     web.mkdir(parents=True)
     (bundle / "figures").mkdir()
     markup = []
+    pairs = {}
     for name in names:
         url = f"../figures/{name}.png"
         (web / url).write_bytes(name.encode())
-        markup.append(f'<a href="{url}"><img src="{url}" alt="{name}"></a>')
-    for asset in ("runs.json", "skill-inventory.json"):
+        pairs[name] = f'<a href="{url}"><img src="{url}" alt="{name}"></a>'
+        markup.append(f'<figure id="fig:{name}">{pairs[name]}</figure>')
+    for asset, section in (("runs.json", "evidence"), ("skill-inventory.json", "inventory")):
         (bundle / asset).write_bytes(manuscript.json_assets[asset])
-        markup.append(f'<a href="../{asset}">Download</a>')
+        markup.append(f'<section id="sec:{section}"><a href="../{asset}">Download</a></section>')
+    markup.extend(
+        [
+            '<a href="../runs.json?download=1">Save</a>',
+            '<a href="https://example.org/">Reference</a>',
+            '<a href="mailto:author@example.org">Email</a>',
+            '<a href="#section">Section</a>',
+        ]
+    )
     html = "\n".join(markup)
     index = web / "index.html"
 
@@ -273,16 +283,31 @@ def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch,
         with pytest.raises(ValueError, match=re.escape(url)):
             check(html.replace(f'href="{url}"', ""))
 
-    # The set of hrefs is unchanged when two full-size links are exchanged.
+    def swap(first, second):
+        return html.replace(first, "SWAP").replace(second, first).replace("SWAP", second)
+
+    # Swapping two links or complete pairs leaves the URL sets unchanged.
     first, second = (f'href="../figures/{name}.png"' for name in names[:2])
-    swapped = html.replace(first, "SWAP").replace(second, first).replace("SWAP", second)
     with pytest.raises(ValueError, match="full-size"):
-        check(swapped)
+        check(swap(first, second))
+    with pytest.raises(ValueError, match="authored figure"):
+        check(swap(pairs["repository-coverage"], pairs["language-trace"]))
+    with pytest.raises(ValueError, match="sec:evidence"):
+        check(swap("../runs.json", "../skill-inventory.json"))
+    with pytest.raises(ValueError, match="sec:evidence"):
+        check(html.replace('href="../runs.json"', "") + '<a href="../runs.json">Moved</a>')
     check()
     with pytest.raises(ValueError, match="authored"):
         renderer.verify_staged_links(bundle, manuscript, set(names[1:]))
     with pytest.raises(ValueError, match="no authored"):
         renderer.verify_staged_links(bundle, replace(manuscript, contents={}), set())
+    for invalid in (
+        '<a href="../runs.json/">Directory</a>',
+        '<a href="file:///private/ledger.json">Local file</a>',
+        '<base href="https://example.invalid/">',
+    ):
+        with pytest.raises(ValueError, match="HTML"):
+            check(invalid + html)
     for asset in ("runs.json", "skill-inventory.json"):
         with pytest.raises(ValueError, match=asset):
             check(html.replace(f'href="../{asset}"', ""))
