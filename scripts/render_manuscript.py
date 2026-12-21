@@ -138,6 +138,11 @@ class WebAssets(HTMLParser):
         self.ids: list[str] = []
         self.hrefs: set[str] = set()
         self.anchor: str | None = None
+        self.section: str | None = None
+        self.parents: list[str | None] = []
+        self.section_links: set[tuple[str | None, str]] = set()
+        self.figure: str | None = None
+        self.figure_images: set[tuple[str | None, str]] = set()
         self.images: dict[str, str] = {}
         self.text: list[str] = []
         self.author: str | None = None
@@ -148,32 +153,53 @@ class WebAssets(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "a":
             self.anchor = None
+        elif tag == "figure":
+            self.figure = None
+        elif tag == "section" and self.parents:
+            self.section = self.parents.pop()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if tag == "base" and attributes.get("href"):
+            raise ValueError("HTML base href would redirect the offline manuscript links")
+        if tag == "section":
+            self.parents.append(self.section)
+        if tag == "figure":
+            self.figure = attributes.get("id")
         if identifier := attributes.get("id"):
             self.ids.append(identifier)
+            if identifier.startswith("sec:"):
+                self.section = identifier
         if tag == "a":
             self.anchor = attributes.get("href")
             if self.anchor:
                 self.hrefs.add(self.anchor)
+                self.section_links.add((self.section, self.anchor))
         if tag == "meta" and attributes.get("name") == "author":
             self.author = attributes.get("content")
         if tag == "img" and (source := attributes.get("src")):
             if FIGURE_PATH.fullmatch(source) and self.anchor != source:
                 raise ValueError(f"HTML figure needs its own full-size link: {source}")
+            self.figure_images.add((self.figure, source))
             self.images[source] = attributes.get("alt") or ""
         for key, value in attrs:
             anchor = (tag, key) == ("a", "href")
             if value is None or (key != "src" and (tag, key) != ("link", "href") and not anchor):
                 continue
             resource = urlsplit(value)
-            if anchor and (resource.scheme or resource.netloc or not resource.path):
+            if (
+                anchor
+                and resource.scheme != "file"
+                and (resource.scheme or resource.netloc or not resource.path)
+            ):
                 continue
-            target = (self.root / "web" / unquote(resource.path)).resolve()
-            if resource.scheme or resource.netloc or not target.is_relative_to(self.root):
+            path = unquote(resource.path)
+            if resource.scheme or resource.netloc or Path(path).is_absolute():
                 raise ValueError(f"HTML references a nonlocal asset: {value}")
-            if not target.is_file():
+            target = (self.root / "web" / path).resolve()
+            if not target.is_relative_to(self.root):
+                raise ValueError(f"HTML references a nonlocal asset: {value}")
+            if path.endswith(("/", "/.")) or not target.is_file():
                 raise ValueError(f"HTML references a missing asset: {value}")
 
 
@@ -196,14 +222,16 @@ def verify_staged_links(
     web = WebAssets(bundle)
     web.feed(html)
     web.close()
-    if missing := authored - web.images.keys():
-        raise ValueError(f"HTML is missing authored figures: {sorted(missing)}")
-    for asset in HTML_DOWNLOADS:
-        if (
-            f"../{asset}" not in web.hrefs
-            or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
-        ):
-            raise ValueError(f"the manuscript HTML must link the complete local {asset}")
+    for url in sorted(authored):
+        if (f"fig:{Path(url).stem}", url) not in web.figure_images:
+            raise ValueError(f"HTML is missing the image in its authored figure: {url}")
+    for asset, section in HTML_DOWNLOADS.items():
+        if (section, f"../{asset}") not in web.section_links or (
+            bundle / asset
+        ).read_bytes() != manuscript.json_assets[asset]:
+            raise ValueError(
+                f"the manuscript HTML must link the complete local {asset} in {section}"
+            )
     return html, web
 
 

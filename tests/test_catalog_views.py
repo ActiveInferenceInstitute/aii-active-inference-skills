@@ -85,10 +85,15 @@ def test_only_rendered_sections_defer_staged_links(monkeypatch, tmp_path):
     for plate, name in plates.items():
         (manuscript / plate).write_text(f"![plate](../figures/{name}.png)\n", encoding="utf-8")
     links = "![](../figures/plot.png)\n[checks](../runs.json)\n"
-    (manuscript / "04_evidence.md").write_text(links, encoding="utf-8")
+    downloads = "[plot](../figures/plot.png?download=1)\n[checks](../runs.json?download=1)\n"
+    (manuscript / "04_evidence.md").write_text(links + downloads, encoding="utf-8")
     pages = ("AGENTS.md", "README.md", "notes.md", "preamble.md")
     for page in pages:
         (manuscript / page).write_text(links, encoding="utf-8")
+    (manuscript / "README.md").write_text(
+        '<img src="../figures/plot.png">\n<a href="../runs.json">Open the ledger</a>\n',
+        encoding="utf-8",
+    )
     targets = ("../figures/plot.png", "../runs.json")
     missing = [
         f"docs/manuscript/{page}: missing checkout target: {target}"
@@ -125,6 +130,32 @@ def test_only_rendered_sections_defer_staged_links(monkeypatch, tmp_path):
         (manuscript / target).unlink()
     plot.mkdir()  # Keep the pathname present with the wrong file type.
     assert checker.verify(tmp_path)[1] == missing
+
+
+def test_guide_links_distinguish_visible_html_examples_and_directory_urls(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    checker = importlib.import_module("check_repository_docs")
+    source = Path("README.md")
+    target = Path("docs/guide.md")
+    (tmp_path / target.parent).mkdir()
+    (tmp_path / target).write_text("# Overview\n", encoding="utf-8")
+    (tmp_path / source).write_text(
+        "[Directory](docs/)\n[File](docs/guide.md/)\n"
+        "<a\n href='docs/guide.md#overview'>Guide</a>\n"
+        '<img alt="example" src="docs/missing.png">\n'
+        '<a href="file:///local/guide.md">Local copy</a>\n'
+        '<a href="https://example.org/">External</a>\n'
+        '<!-- <img src="comment.png"> -->\n'
+        "`![](literal.png)` and <!-- ![](comment.png) -->\n"
+        '`<img src="literal.png">` and ``<a href="literal.md">``\n'
+        '```html\n<a href="example.md">Example</a>\n```\n',
+        encoding="utf-8",
+    )
+    assert checker.links_in(tmp_path, source, {source, target}, {target.parent}) == [
+        "README.md: missing checkout target: docs/guide.md/",
+        "README.md: missing checkout target: docs/missing.png",
+        "README.md: machine-local file URL: file:///local/guide.md",
+    ]
 
 
 def test_missing_fixture_for_unavailable_record_is_visible(monkeypatch):
