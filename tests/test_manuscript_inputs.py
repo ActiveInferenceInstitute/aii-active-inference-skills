@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib
 import json
+import re
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -224,6 +226,184 @@ def test_offline_mathjax_loads_dynamic_fonts_from_the_document(monkeypatch):
     for invalid in ("", prefix + prefix, prefix.replace("assets/", "https://example.org/")):
         with pytest.raises(ValueError, match="dynamic"):
             renderer.resolve_dynamic_fonts(invalid)
+
+
+def test_template_downloads_round_trip_the_authored_links(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    manuscript = renderer.load_manuscript()
+    sources = manuscript.contents.copy()
+    web = tmp_path / "web"
+    staged = renderer.stage_web_downloads(web, manuscript)
+    assert manuscript.contents == sources
+    for asset, section in renderer.HTML_DOWNLOADS.items():
+        chapter = next(name for name, text in sources.items() if f"{{#{section}}}" in text)
+        href = f'href="../{asset}"'
+        local = f'href="{asset}"'
+        assert href in sources[chapter]
+        assert staged[chapter] == sources[chapter].replace(href, local)
+        assert (web / asset).read_bytes() == manuscript.json_assets[asset]
+        assert (
+            renderer.relocate_download_links(
+                f'<a title="See {asset}" href="../{asset}?download=1#records">Save</a>',
+                {f"../{asset}": asset},
+            )
+            == f'<a title="See {asset}" href="{asset}?download=1#records">Save</a>'
+        )
+        broken = {**sources, chapter: sources[chapter].replace(href, local)}
+        with pytest.raises(ValueError, match=asset):
+            renderer.stage_web_downloads(
+                tmp_path / "bad" / asset, replace(manuscript, contents=broken)
+            )
+
+    page = (
+        '<title>Active Inference Skills</title><img src="../figures/example.png">'
+        '<a href="runs.json">Ledger</a><a href="skill-inventory.json">Inventory</a>'
+        '<a title="runs.json" href="runs.json?download=1#records">Save</a>'
+        '<a href="https://doi.org/10.5281/zenodo.1">Archive</a>'
+    )
+    final = renderer.restore_bundle_downloads(web, page)
+    assert final == page.replace('href="runs.json', 'href="../runs.json').replace(
+        'href="skill-inventory.json', 'href="../skill-inventory.json'
+    )
+    for asset in renderer.HTML_DOWNLOADS:
+        assert not (web / asset).exists()
+        assert (tmp_path / asset).read_bytes() == manuscript.json_assets[asset]
+        incomplete = tmp_path / "incomplete" / asset / "web"
+        renderer.stage_web_downloads(incomplete, manuscript)
+        (incomplete / asset).unlink()
+        with pytest.raises(FileNotFoundError, match=asset):
+            renderer.restore_bundle_downloads(incomplete, page)
+
+
+def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    manuscript = renderer.load_manuscript()
+    names = [
+        name
+        for source in manuscript.contents.values()
+        for name in re.findall(r"\{#fig:([\w-]+)", source)
+    ]
+    assert names and set(renderer.PLATES.values()) < set(names)
+    bundle = tmp_path.resolve() / "bundle"
+    web = bundle / "web"
+    web.mkdir(parents=True)
+    (bundle / "figures").mkdir()
+    markup = []
+    pairs = {}
+    for name in names:
+        url = f"../figures/{name}.png"
+        (web / url).write_bytes(name.encode())
+        pairs[name] = f'<a href="{url}"><img src="{url}" alt="{name}"></a>'
+        markup.append(f'<figure id="fig:{name}">{pairs[name]}</figure>')
+    for asset, section in (("runs.json", "evidence"), ("skill-inventory.json", "inventory")):
+        (bundle / asset).write_bytes(manuscript.json_assets[asset])
+        markup.append(f'<section id="sec:{section}"><a href="../{asset}">Download</a></section>')
+    markup.extend(
+        [
+            '<a href="../runs.json?download=1">Save</a>',
+            '<a href="https://example.org/">Reference</a>',
+            '<a href="mailto:author@example.org">Email</a>',
+            '<a href="#section">Section</a>',
+        ]
+    )
+    html = "\n".join(markup)
+    index = web / "index.html"
+
+    def check(page=html):
+        index.write_text(page, encoding="utf-8")
+        renderer.verify_staged_links(bundle, manuscript, set(names))
+
+    with pytest.raises(FileNotFoundError, match="index.html"):
+        renderer.verify_staged_links(bundle, manuscript, set(names))
+    check()
+    for name in names:
+        url = f"../figures/{name}.png"
+        image = web / url
+        held = image.rename(tmp_path / image.name)
+        with pytest.raises(ValueError, match=re.escape(f"missing asset: {url}")):
+            check()
+        held.rename(image)
+        check()
+        with pytest.raises(ValueError, match=re.escape(url)):
+            check(html.replace(f'src="{url}"', ""))
+        with pytest.raises(ValueError, match=re.escape(url)):
+            check(html.replace(f'href="{url}"', ""))
+
+    def swap(first, second):
+        return html.replace(first, "SWAP").replace(second, first).replace("SWAP", second)
+
+    # Swapping two links or complete pairs leaves the URL sets unchanged.
+    first, second = (f'href="../figures/{name}.png"' for name in names[:2])
+    with pytest.raises(ValueError, match="full-size"):
+        check(swap(first, second))
+    with pytest.raises(ValueError, match="authored figure"):
+        check(swap(pairs["repository-coverage"], pairs["language-trace"]))
+    with pytest.raises(ValueError, match="sec:evidence"):
+        check(swap("../runs.json", "../skill-inventory.json"))
+    with pytest.raises(ValueError, match="sec:evidence"):
+        check(html.replace('href="../runs.json"', "") + '<a href="../runs.json">Moved</a>')
+    check()
+    with pytest.raises(ValueError, match="authored"):
+        renderer.verify_staged_links(bundle, manuscript, set(names[1:]))
+    with pytest.raises(ValueError, match="no authored"):
+        renderer.verify_staged_links(bundle, replace(manuscript, contents={}), set())
+    for invalid in (
+        '<a href="../runs.json/">Directory</a>',
+        '<a href="../runs.json/d/..">Parent directory</a>',
+        '<a href="file:///private/ledger.json">Local file</a>',
+        '<base href="https://example.invalid/">',
+        '<base href="https://example.invalid/" href="">',
+    ):
+        with pytest.raises(ValueError, match="HTML"):
+            check(invalid + html)
+    for asset in ("runs.json", "skill-inventory.json"):
+        link = f'<a href="../{asset}">Download</a>'
+        check(html.replace(link, link.replace("Download", "<em>Download</em>")))
+        section = renderer.HTML_DOWNLOADS[asset]
+        for tag in ("section", "h1"):
+            with pytest.raises(ValueError, match="duplicate id"):
+                check(
+                    html.replace(f'<section id="{section}">', f'<{tag} id="wrong" id="{section}">')
+                )
+        for invalid in (
+            link + link,
+            link + f'<a href="https://example.org/{asset}">Wrong source</a>',
+            link.replace("<a ", '<a href="https://example.org/" '),
+            link.replace("<a ", "<a hidden "),
+            link.replace("Download", "") + "Download",
+            link.replace("Download", "") + '<a href="https://example.org/">Download</a>',
+            link.replace("Download", " &nbsp; "),
+            link.replace("Download", "<span hidden>Download</span>"),
+            link.replace("Download", "<script>Download</script>"),
+            link.replace("Download", '<a href="#">Nested</a>'),
+            link.removesuffix("</a>"),
+            f"<div inert>{link}</div>",
+            f"<template>{link}</template>",
+            f"<!-- {link} -->",
+        ):
+            with pytest.raises(ValueError, match="HTML"):
+                check(html.replace(link, invalid))
+        (web / "copies").mkdir(exist_ok=True)
+        for copy in (web / asset, web / "copies" / asset):
+            copy.write_bytes(manuscript.json_assets[asset])
+            with pytest.raises(ValueError, match="active local download"):
+                check(html + f'<a href="{copy.relative_to(web)}">Wrong directory</a>')
+            with pytest.raises(ValueError, match=asset):
+                check()
+            copy.unlink()
+            check()
+        with pytest.raises(ValueError, match=asset):
+            check(html.replace(f'href="../{asset}"', ""))
+        (bundle / asset).unlink()
+        with pytest.raises(ValueError, match=asset):
+            check()
+        (bundle / asset).write_bytes(b"wrong edition")
+        with pytest.raises(ValueError, match=asset):
+            check()
+        (bundle / asset).write_bytes(manuscript.json_assets[asset])
+    check()
 
 
 def test_pdf_requires_all_plate_and_body_tags_below_one_document(monkeypatch):
