@@ -162,6 +162,8 @@ class WebAssets(HTMLParser):
         self.section: str | None = None
         self.parents: list[str | None] = []
         self.downloads: dict[str, list[str | None]] = {name: [] for name in HTML_DOWNLOADS}
+        self.download: tuple[str, str | None] | None = None
+        self.has_label = False
         self.inactive: list[str] = []
         self.figure: str | None = None
         self.figure_images: set[tuple[str | None, str]] = set()
@@ -171,11 +173,19 @@ class WebAssets(HTMLParser):
 
     def handle_data(self, data: str) -> None:
         self.text.append(data)
+        if self.download and not self.inactive and data.strip():
+            self.has_label = True
 
     def handle_endtag(self, tag: str) -> None:
         if self.inactive and tag == self.inactive[-1]:
             self.inactive.pop()
         if tag == "a":
+            if self.download:
+                asset, section = self.download
+                if not self.has_label:
+                    raise ValueError(f"HTML download needs a visible label: {asset}")
+                self.downloads[asset].append(section)
+                self.download = None
             self.anchor = None
         elif tag == "figure":
             self.figure = None
@@ -186,14 +196,16 @@ class WebAssets(HTMLParser):
         attributes = dict(attrs)
         # Track hidden ancestors so an inert link cannot satisfy a download requirement.
         if tag not in VOID_ELEMENTS and (
-            tag in {"template", "noscript", "textarea", "title"}
+            tag in {"template", "noscript", "textarea", "title", "script", "style"}
             or "hidden" in attributes
             or "inert" in attributes
             or (self.inactive and self.inactive[-1] == tag)
         ):
             self.inactive.append(tag)
-        if tag == "base" and attributes.get("href"):
+        if tag == "base" and "href" in attributes:
             raise ValueError("HTML base href would redirect the offline manuscript links")
+        if tag in {"h1", "section", "figure"} and sum(key == "id" for key, _ in attrs) > 1:
+            raise ValueError(f"HTML {tag} has duplicate id attributes")
         if tag == "section":
             self.parents.append(self.section)
         if tag == "figure":
@@ -203,6 +215,8 @@ class WebAssets(HTMLParser):
             if tag in {"h1", "section"} and identifier.startswith("sec:") and not self.inactive:
                 self.section = identifier
         if tag == "a":
+            if self.download:
+                raise ValueError("HTML download contains a nested anchor")
             if sum(key == "href" for key, _ in attrs) > 1:
                 raise ValueError("HTML anchor has duplicate href attributes")
             self.anchor = attributes.get("href")
@@ -230,7 +244,8 @@ class WebAssets(HTMLParser):
                 ):
                     raise ValueError(f"HTML needs an active local download: {value}")
                 if value == f"../{asset}":
-                    self.downloads[asset].append(self.section)
+                    self.download = (asset, self.section)
+                    self.has_label = False
             if (
                 anchor
                 and resource.scheme != "file"
@@ -265,13 +280,15 @@ def verify_staged_links(
     web = WebAssets(bundle)
     web.feed(html)
     web.close()
+    if web.download:
+        raise ValueError(f"HTML download anchor was not closed: {web.download[0]}")
     for url in sorted(authored):
         if (f"fig:{Path(url).stem}", url) not in web.figure_images:
             raise ValueError(f"HTML is missing the image in its authored figure: {url}")
     for asset, section in HTML_DOWNLOADS.items():
         if (
             web.downloads[asset] != [section]
-            or (bundle / "web" / asset).exists()
+            or any((bundle / "web").rglob(asset))
             or (bundle / asset).read_bytes() != manuscript.json_assets[asset]
         ):
             raise ValueError(
