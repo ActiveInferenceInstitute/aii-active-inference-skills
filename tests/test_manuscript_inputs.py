@@ -303,6 +303,7 @@ def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch,
         renderer.verify_staged_links(bundle, replace(manuscript, contents={}), set())
     for invalid in (
         '<a href="../runs.json/">Directory</a>',
+        '<a href="../runs.json/d/..">Parent directory</a>',
         '<a href="file:///private/ledger.json">Local file</a>',
         '<base href="https://example.invalid/">',
     ):
