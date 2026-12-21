@@ -228,6 +228,54 @@ def test_offline_mathjax_loads_dynamic_fonts_from_the_document(monkeypatch):
             renderer.resolve_dynamic_fonts(invalid)
 
 
+def test_template_downloads_round_trip_the_authored_links(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    renderer = importlib.import_module("render_manuscript")
+    manuscript = renderer.load_manuscript()
+    sources = manuscript.contents.copy()
+    web = tmp_path / "web"
+    staged = renderer.stage_web_downloads(web, manuscript)
+    assert manuscript.contents == sources
+    for asset, section in renderer.HTML_DOWNLOADS.items():
+        chapter = next(name for name, text in sources.items() if f"{{#{section}}}" in text)
+        href = f'href="../{asset}"'
+        local = f'href="{asset}"'
+        assert href in sources[chapter]
+        assert staged[chapter] == sources[chapter].replace(href, local)
+        assert (web / asset).read_bytes() == manuscript.json_assets[asset]
+        assert (
+            renderer.relocate_download_links(
+                f'<a title="See {asset}" href="../{asset}?download=1#records">Save</a>',
+                {f"../{asset}": asset},
+            )
+            == f'<a title="See {asset}" href="{asset}?download=1#records">Save</a>'
+        )
+        broken = {**sources, chapter: sources[chapter].replace(href, local)}
+        with pytest.raises(ValueError, match=asset):
+            renderer.stage_web_downloads(
+                tmp_path / "bad" / asset, replace(manuscript, contents=broken)
+            )
+
+    page = (
+        '<title>Active Inference Skills</title><img src="../figures/example.png">'
+        '<a href="runs.json">Ledger</a><a href="skill-inventory.json">Inventory</a>'
+        '<a title="runs.json" href="runs.json?download=1#records">Save</a>'
+        '<a href="https://doi.org/10.5281/zenodo.1">Archive</a>'
+    )
+    final = renderer.restore_bundle_downloads(web, page)
+    assert final == page.replace('href="runs.json', 'href="../runs.json').replace(
+        'href="skill-inventory.json', 'href="../skill-inventory.json'
+    )
+    for asset in renderer.HTML_DOWNLOADS:
+        assert not (web / asset).exists()
+        assert (tmp_path / asset).read_bytes() == manuscript.json_assets[asset]
+        incomplete = tmp_path / "incomplete" / asset / "web"
+        renderer.stage_web_downloads(incomplete, manuscript)
+        (incomplete / asset).unlink()
+        with pytest.raises(FileNotFoundError, match=asset):
+            renderer.restore_bundle_downloads(incomplete, page)
+
+
 def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch, tmp_path):
     monkeypatch.syspath_prepend(str(SCRIPTS))
     renderer = importlib.import_module("render_manuscript")
@@ -310,6 +358,26 @@ def test_staged_figures_and_downloads_require_their_files_and_links(monkeypatch,
         with pytest.raises(ValueError, match="HTML"):
             check(invalid + html)
     for asset in ("runs.json", "skill-inventory.json"):
+        link = f'<a href="../{asset}">Download</a>'
+        (web / "copies").mkdir(exist_ok=True)
+        (web / "copies" / asset).write_bytes(manuscript.json_assets[asset])
+        for invalid in (
+            link + link,
+            link + f'<a href="https://example.org/{asset}">Wrong source</a>',
+            link + f'<a href="copies/{asset}">Wrong directory</a>',
+            link.replace("<a ", '<a href="https://example.org/" '),
+            link.replace("<a ", "<a hidden "),
+            f"<div inert>{link}</div>",
+            f"<template>{link}</template>",
+            f"<!-- {link} -->",
+        ):
+            with pytest.raises(ValueError, match="HTML"):
+                check(html.replace(link, invalid))
+        (web / "copies" / asset).unlink()
+        (web / asset).write_bytes(manuscript.json_assets[asset])
+        with pytest.raises(ValueError, match=asset):
+            check()
+        (web / asset).unlink()
         with pytest.raises(ValueError, match=asset):
             check(html.replace(f'href="../{asset}"', ""))
         (bundle / asset).unlink()
