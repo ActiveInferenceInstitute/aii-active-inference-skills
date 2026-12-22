@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1.dev0 (unreleased)
+
+- Preserved repository evidence across host ownership changes and rechecked manifest pins at each skill handoff.
+- Validated staged guide targets and restored-route links, including full-size figures and escaped Markdown delimiters.
+- Reassessed skill evidence after a managed upgrade and reconciled unchanged added exports.
+- Pointed the Symposium route at its current commit and recorded the calendar release snapshot.
+- Bumped ruff from 0.17.6 to 0.17.7.
+
 ## 0.4.0
 
 - Added 12 focused workflows across the four packs and revised the existing 31. Each procedure connects a declared input, an output the reader can inspect, and a worked decision with a stop condition.
