@@ -26,7 +26,7 @@ The game profile and score are historical observations from the [game run record
 
 The Institute’s [GNN export](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/e84e9d83830a208d5ce20198702f80db3361c5c1) and the [Meta-Analysis project](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/tree/65088ea45924297694ff65d5e838540fdd381d27) supply the numerical model and provenance records. See the [GNN license](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e84e9d83830a208d5ce20198702f80db3361c5c1/LICENSE) and [Meta-Analysis attribution terms](https://github.com/ActiveInferenceInstitute/act_inf_metaanalysis/blob/65088ea45924297694ff65d5e838540fdd381d27/LICENSE). Only derived comparisons, counts and identifiers are retained here. Rights in the underlying papers remain separate.
 
-[The December 20 replay](run-2026-12-20.json) binds the updated lock to the tested commands, runtimes and input digests. The [v0.4.0 execution record](run-v0.4.0.json) and [earlier record](run.json) remain available for their original revisions.
+[The December 22 replay](run-2026-12-22.json) binds the updated lock to the tested commands, runtimes and input digests. The [v0.4.0 execution record](run-v0.4.0.json) and [earlier record](run.json) remain available for their original revisions.
 
 ## When does a second report add evidence?
 
