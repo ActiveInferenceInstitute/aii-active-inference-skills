@@ -1,9 +1,8 @@
 {
-  "replayed_on": "2026-12-20",
-  "lock_source_revision": "edccb57b467c5889270a60a56f129a63fdb9b1ac",
+  "replayed_on": "2026-12-22",
+  "lock_source_revision": "6c1f85df5f12a088b048590da04e190440f5c2b4",
   "runtime": [
-    "CPython 3.14.10",
-    "CPython 3.15.2"
+    "CPython 3.14.10"
   ],
   "host": "Darwin arm64",
   "status": "matched",
@@ -11,13 +10,13 @@
   "scope": "Repeat the four fixture-bound comparisons using the pinned public Git objects and updated development lock.",
   "expected": "evidence/controls/expected.json",
   "observed": "evidence/controls/observed.json",
-  "git": "git version 2.54.0 (Apple Git-157)",
+  "git": "git version 2.98.0",
   "local_sha256": {
     "evidence/application-v02/chess-decision.json": "b5ce62124e01b44240d6048fb9d847e355f6c465f7cc15736a3eab8f8e43d32c",
     "evidence/controls/expected.json": "f359e6b42125e546bdf8633d45e7f684e84581cdc2cd5b4dbefa7af5d9dcea51",
     "evidence/controls/observed.json": "8dec3904e137ee83f3d3def09dbb1e20a90c59c5aeff3292c6e1c73429d9f306",
     "scripts/replay_controls.py": "86816d57ade3a88fdad805a35d2f7f24c4f88adbc8cefdd4d637660dc507c070",
-    "uv.lock": "cfc9f4f2da9141a08e6a4c97b06bf5b0686832d5b2f006022ae59a1bf8941ed9"
+    "uv.lock": "df6305c787f6de66907a653856ef7505dd6acf55f110478fb206645a9b6cf271"
   },
   "upstream": [
     {
