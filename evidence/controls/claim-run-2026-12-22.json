@@ -1,9 +1,8 @@
 {
-  "replayed_on": "2026-12-20",
-  "lock_source_revision": "edccb57b467c5889270a60a56f129a63fdb9b1ac",
+  "replayed_on": "2026-12-22",
+  "lock_source_revision": "6c1f85df5f12a088b048590da04e190440f5c2b4",
   "runtime": [
-    "CPython 3.14.10",
-    "CPython 3.15.2"
+    "CPython 3.14.10"
   ],
   "host": "Darwin arm64",
   "status": "matched",
@@ -16,7 +15,8 @@
     "evidence/controls/claim-expected.json": "098c255b60b194c65ff848a75e76236221034f8a9c4ecbe89a6112eec2ba8edd",
     "evidence/controls/claim-inputs.json": "ae775cb3873ed1c47c947de87bb57e0df1c881c08c78bb706bf8496bea3df347",
     "evidence/controls/claim-observed.json": "a152c5a704881e032c8a0af88635181e80fdb90bbb75bc308f67e4e4e9c02cef",
-    "scripts/replay_claim_controls.py": "a7be326dfb7693f3539d2f912632a687f1ef4cdeb7ce751566028cc936bb56e1",
-    "uv.lock": "cfc9f4f2da9141a08e6a4c97b06bf5b0686832d5b2f006022ae59a1bf8941ed9"
-  }
+    "scripts/replay_claim_controls.py": "5ad0244f2c5680b3fdc17c09d2e0cfa379c3725d6b4a700cbd5d8da2371beb9e",
+    "uv.lock": "df6305c787f6de66907a653856ef7505dd6acf55f110478fb206645a9b6cf271"
+  },
+  "git": "git version 2.98.0"
 }

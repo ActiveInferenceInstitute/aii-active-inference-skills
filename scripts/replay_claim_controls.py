@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "evidence/controls"
-RECEIPT = "claim-run-2026-12-20.json"
+RECEIPT = "claim-run-2026-12-22.json"
 INPUTS = {
     "scripts/replay_claim_controls.py",
     "evidence/controls/claim-inputs.json",
