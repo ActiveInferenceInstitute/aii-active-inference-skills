@@ -1326,7 +1326,7 @@ Find the guide for validating a planned public program update. **Expected output
 - **Skills** — [aii-check-readiness](../../src/aii_skills/data/skills/aii-check-readiness/SKILL.md).
 - **Evidence** — Reference only.
 - **Requirements** — Browser or Git checkout.
-- [Pinned source](https://github.com/ActiveInferenceInstitute/Symposium/blob/fed947059b807a11e273d84ba184cf8ed462e199/docs/guides/README.md)
+- [Pinned source](https://github.com/ActiveInferenceInstitute/Symposium/blob/2350a3735b77b0d1de35408a613ed45ee989aea3/docs/guides/README.md)
 
 <a id="route-repo-970712065"></a>
 
