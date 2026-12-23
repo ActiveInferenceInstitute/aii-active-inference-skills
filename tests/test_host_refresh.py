@@ -1393,7 +1393,7 @@ def test_refresh_preserves_crlf_gnn_reader_guides(tmp_path, host_name, new_skill
         "skills_source=/path/to/aii-active-inference-skills",
         "project=/path/to/agent-project",
         f'test "$(git -C "$skills_source" rev-parse HEAD)" = "{OLD}" && \\',
-        'PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \\',
+        'PYTHONPATH="$skills_source/src" python3 -m aii_skills export \\',
         f'  --target codex --out "$project" --repository {repo} --dry-run',
         "```",
     ]
