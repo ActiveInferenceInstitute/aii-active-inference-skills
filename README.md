@@ -44,6 +44,8 @@ aii-skills export --target codex --out ./model-project --skill aii-validate-gnn
 
 The export includes the skill's required prerequisites. Open or restart the agent in `model-project` to discover it. From the project, ask the agent to validate the model and explain the parser result. The skill points to the upstream validator and records what its checks cover.
 
+Export refuses a destination with any symlinked component. On macOS pass the resolved path, for example `/private/tmp/...` rather than `/tmp/...`.
+
 | Target | Discovery directory |
 | --- | --- |
 | `codex` | `.agents/skills/` |
