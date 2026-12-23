@@ -312,6 +312,8 @@ def _review_selection(
 def _new_evidence(before: dict | None, after: dict) -> dict:
     old = (before or {}).get("evidence")
     new = after.get("evidence", {})
+    if not isinstance(new, dict):
+        raise ValueError("Invalid evidence in the pending export")
     if old is None:
         return new
     if "evidence" not in after or any(
