@@ -19,6 +19,15 @@ def test_repository_export_installs_declared_workflows_and_scopes_evidence(capsy
         "activeinferenceinstitute/active_cardference",
     ]
     destination = tmp_path / ".agents/skills"
+    assert cli.main([*args, "--status"]) == 0
+    empty_status = json.loads(capsys.readouterr().out)
+    assert empty_status["evidence_history"] == {}
+    assert all(
+        not route["run_ids"] and route["qualification"] == "reference"
+        for route in empty_status["repository_selection"]["routes"]
+    )
+    assert not destination.exists()
+
     assert cli.main([*args, "--dry-run", "--json"]) == 0
     planned = json.loads(capsys.readouterr().out)
     assert not destination.exists()

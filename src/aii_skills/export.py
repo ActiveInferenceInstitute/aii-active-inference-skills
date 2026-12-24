@@ -10,6 +10,7 @@ import tempfile
 from pathlib import Path
 
 from aii_skills.catalog import DIGEST, REFERENCE, SKILL_ID, Catalog
+from aii_skills.routing import qualification
 
 TARGETS = {
     "portable": Path("skills"),
@@ -56,6 +57,18 @@ def _valid_files(files: object) -> bool:
     )
 
 
+def _valid_evidence(evidence: object, skills: dict) -> bool:
+    return isinstance(evidence, dict) and all(
+        isinstance(binding, dict)
+        and isinstance(run := binding.get("run"), dict)
+        and run.get("id") == run_id
+        and isinstance(slug := run.get("skill_id"), str)
+        and slug in skills
+        and _valid_files(binding.get("files"))
+        for run_id, binding in evidence.items()
+    )
+
+
 def _validate_manifest(manifest: dict, target: str) -> dict:
     skills = manifest.get("skills")
     if (
@@ -66,6 +79,7 @@ def _validate_manifest(manifest: dict, target: str) -> dict:
             not SKILL_ID.fullmatch(slug) or len(slug) > 64 or not _valid_files(files)
             for slug, files in skills.items()
         )
+        or not _valid_evidence(manifest.get("evidence", {}), skills)
     ):
         raise ValueError(f"Invalid managed install manifest for {target}")
     return manifest
@@ -133,6 +147,8 @@ def _prepare(
 ) -> tuple[dict, dict, dict]:
     managed = before["skills"] if before else {}
     after: dict = {"schema": _SCHEMA, "target": target, "skills": dict(managed)}
+    if before and "evidence" in before:
+        after["evidence"] = before["evidence"]
     entries = {}
     changes = {}
     for slug, files in content.items():
@@ -157,6 +173,76 @@ def _prepare(
     return entries, changes, after
 
 
+def _run_inputs(run: dict) -> str:
+    fields = ("skill_id", "source", "revision", "command", "runtime", "fixture_sha256")
+    return json.dumps([run.get(field) for field in fields], sort_keys=True)
+
+
+def _review_selection(
+    catalog: Catalog, selection: dict | None, entries: dict, manifest: dict, *, propose: bool = True
+) -> dict:
+    if selection is None:
+        return {}
+
+    # A catalog run is an observation, not a fresh validation of the exported files.
+    runs = {run["id"]: run for run in catalog.runs}
+    recorded = manifest.get("evidence", {})
+    history = dict(recorded) if propose else recorded
+    eligible_states = {"new", "unchanged", "upgradable"} if propose else {"unchanged"}
+    inputs: dict | None = None
+    routes = []
+    for route in selection["routes"]:
+        compatible = []
+        for run_id in route["run_ids"]:
+            run = runs[run_id]
+            slug = run["skill_id"]
+            if entries[slug] not in eligible_states:
+                continue
+            files = manifest["skills"][slug]
+            prior = history.get(run_id)
+            if prior is not None:
+                if prior["run"] != run or prior["files"] != files:
+                    continue
+            elif propose:
+                if inputs is None:
+                    inputs = {
+                        _run_inputs(prior["run"]): prior["files"] for prior in history.values()
+                    }
+                reviewed_files = inputs.get(_run_inputs(run))
+                if reviewed_files is not None and reviewed_files != files:
+                    continue
+                history[run_id] = {"run": run, "files": files}
+            else:
+                continue
+            compatible.append(run_id)
+        routes.append(
+            {
+                **route,
+                "run_ids": compatible,
+                "qualification": qualification(runs[run_id]["status"] for run_id in compatible),
+            }
+        )
+
+    if propose and history:
+        manifest["evidence"] = history
+    return {
+        "repository_selection": {**selection, "routes": routes},
+        "evidence_history": {
+            run_id: binding
+            for run_id, binding in history.items()
+            if binding["run"]["skill_id"] in entries
+        },
+    }
+
+
+def _new_evidence(before: dict | None, after: dict) -> dict:
+    old = (before or {}).get("evidence", {})
+    new = after.get("evidence", {})
+    if any(new.get(run_id) != binding for run_id, binding in old.items()):
+        raise ValueError("Pending export replaces recorded evidence")
+    return {run_id: binding for run_id, binding in new.items() if run_id not in old}
+
+
 def _inspect_pending(root: Path, target: str) -> dict | None:
     pending = root / _PENDING
     _reject_symlinks(pending)
@@ -171,7 +257,6 @@ def _inspect_pending(root: Path, target: str) -> dict | None:
         or (before is not None and not isinstance(before, dict))
         or not isinstance(after, dict)
         or not isinstance(changes, list)
-        or not changes
     ):
         raise ValueError(f"Invalid pending export: {pending}")
     if before is not None:
@@ -179,10 +264,15 @@ def _inspect_pending(root: Path, target: str) -> dict | None:
     _validate_manifest(after, target)
     old_skills = before["skills"] if before else {}
     changed = {slug for slug, files in after["skills"].items() if old_skills.get(slug) != files}
+    evidence = _new_evidence(before, after)
     if (
-        any(not isinstance(slug, str) for slug in changes)
-        or sorted(changed) != changes
+        sorted(changed) != changes
         or not old_skills.keys() <= after["skills"].keys()
+        or not (changes or evidence)
+        or any(
+            after["skills"][binding["run"]["skill_id"]] != binding["files"]
+            for binding in evidence.values()
+        )
     ):
         raise ValueError(f"Invalid pending export changes: {pending}")
     return journal
@@ -196,8 +286,13 @@ def _recover(root: Path, target: str, journal: dict) -> None:
     old_skills = before["skills"] if before else {}
     if _manifest(root, target) not in (before, after):
         raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
+    changed = journal["changes"]
+    reviewed = {binding["run"]["skill_id"] for binding in _new_evidence(before, after).values()}
+    for slug in sorted(reviewed.difference(changed)):
+        if not _matches(root / slug, after["skills"][slug]):
+            raise ValueError(f"Export collision during recovery at {root / slug}")
     remaining = []
-    for slug in journal["changes"]:
+    for slug in changed:
         path = root / slug
         backup = pending / "previous" / slug
         staged = pending / "next" / slug
@@ -289,14 +384,23 @@ def _report(root: Path, target: str, entries: dict, *, dry_run: bool, pending: b
 
 
 def export_status(
-    catalog: Catalog, target: str, out: Path, skills: list[dict], sources: dict
+    catalog: Catalog,
+    target: str,
+    out: Path,
+    skills: list[dict],
+    sources: dict,
+    *,
+    selection: dict | None = None,
 ) -> dict:
     """Inspect selected skill installations without changing the destination."""
     root = _destination(target, out)
     pending = _inspect_pending(root, target) is not None
     before = _manifest(root, target)
     entries, _, _ = _prepare(root, target, _bundle(catalog, skills, sources), before)
-    return _report(root, target, entries, dry_run=True, pending=pending)
+    return {
+        **_report(root, target, entries, dry_run=True, pending=pending),
+        **_review_selection(catalog, selection, entries, before or {}, propose=False),
+    }
 
 
 def export_skills(
@@ -308,13 +412,14 @@ def export_skills(
     *,
     dry_run: bool = False,
     upgrade: bool = False,
+    selection: dict | None = None,
 ) -> dict:
     root = _destination(target, out)
     content = _bundle(catalog, skills, sources)
     journal = _inspect_pending(root, target)
     if journal is not None:
         if dry_run:
-            return export_status(catalog, target, out, skills, sources)
+            return export_status(catalog, target, out, skills, sources, selection=selection)
         _recover(root, target, journal)
     before = _manifest(root, target)
     entries, changes, after = _prepare(root, target, content, before)
@@ -323,6 +428,7 @@ def export_skills(
             raise ValueError(f"Export collision at {root / slug}: {state}")
         if state == "upgradable" and not upgrade:
             raise ValueError(f"Export collision at {root / slug}: use --upgrade for managed files")
-    if not dry_run and changes:
+    review = _review_selection(catalog, selection, entries, after)
+    if not dry_run and (changes or _new_evidence(before, after)):
         _commit(root, target, before, after, changes)
-    return _report(root, target, entries, dry_run=dry_run, pending=False)
+    return {**_report(root, target, entries, dry_run=dry_run, pending=False), **review}
