@@ -176,7 +176,10 @@ def _legacy_run_skills(route: dict, run_id: str, owners: dict[str, str]) -> list
     owner = owners.get(run_id)
     if owner is not None:
         return [owner]
-    return route["skills"]
+    skills = route.get("skills")
+    if not isinstance(skills, list) or not all(isinstance(skill, str) for skill in skills):
+        raise ValueError("Invalid skills in a host route")
+    return skills
 
 
 def _legacy_evidence(selection: dict) -> dict:
