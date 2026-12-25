@@ -63,3 +63,4 @@ tasks:
 docs:
   - README.md
   - AGENTS.md
+  - docs/README.md

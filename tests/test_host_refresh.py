@@ -1089,6 +1089,27 @@ def test_refresh_records_first_run_without_changing_payload(tmp_path, layout, ma
             candidate, "portable", root.parent, skills, sources, selection=selection
         )
 
+    if layout == "wrapped":
+        run = candidate.show("cardference-kuhn-replay")["runs"][0]
+        guided = run["skill_id"]
+        assert f"{guided}/README.md" in data["host_guides"]
+        assert {"skill_id": guided, "status": "unchanged"} in status()["entries"]
+        for dry_run in (True, False):
+            with pytest.raises(ValueError, match=rf"host-refresh.*{guided}"):
+                export_skills(
+                    candidate,
+                    "portable",
+                    root.parent,
+                    skills,
+                    sources,
+                    selection=selection,
+                    dry_run=dry_run,
+                )
+            assert not status()["pending_recovery"]
+            assert manifest_path.read_bytes() == before
+            assert receipt.read_bytes() == receipt_before
+            assert all(digest(root / path) == sha for path, sha in data["host_guides"].items())
+
     preview, patch = plan(candidate, host, root, head)
     assert preview["reader_rows"] == "updated"
     assert manifest_path.read_bytes() == before

@@ -321,6 +321,10 @@ def _new_evidence(before: dict | None, after: dict) -> dict:
     return {run_id: binding for run_id, binding in new.items() if run_id not in old}
 
 
+def _new_evidence_skills(before: dict | None, after: dict) -> set[str]:
+    return {binding["run"]["skill_id"] for binding in _new_evidence(before, after).values()}
+
+
 def _initializes_evidence(before: dict | None, after: dict) -> bool:
     return "evidence" not in (before or {}) and "evidence" in after
 
@@ -345,7 +349,7 @@ def _check_host_transaction(
     target: str,
     before: dict | None,
     after: dict,
-    changed: Collection[str] = (),
+    affected: Collection[str],
 ) -> None:
     if target != "portable":
         return
@@ -353,10 +357,10 @@ def _check_host_transaction(
     if public.exists(follow_symlinks=False):
         if before is None or _initializes_evidence(before, after):
             raise ValueError(f"Use host-refresh to preserve the legacy claims in {public}")
-        if changed:
+        if affected:
             _, guides, legacy = _host_metadata(catalog, root, target, before)
             blocked = sorted(
-                slug for slug in changed if slug in guides or (legacy and slug in legacy)
+                slug for slug in affected if slug in guides or (legacy and slug in legacy)
             )
             if blocked:
                 raise ValueError(f"Use host-refresh for receipt-owned skills: {', '.join(blocked)}")
@@ -416,9 +420,10 @@ def _recover(catalog: Catalog, root: Path, target: str, journal: dict) -> None:
     if _manifest(root, target) not in (before, after):
         raise ValueError(f"Install manifest changed during export: {root / _MANIFEST}")
     changed = journal["changes"]
-    _check_host_transaction(catalog, root, target, before, after, changed)
-    reviewed = {binding["run"]["skill_id"] for binding in _new_evidence(before, after).values()}
+    reviewed = _new_evidence_skills(before, after)
     reviewed.update(journal.get("promotion", ()))
+    affected = reviewed.union(changed)
+    _check_host_transaction(catalog, root, target, before, after, affected)
     for slug in sorted(reviewed.difference(changed)):
         if not _matches(root / slug, after["skills"][slug]):
             raise ValueError(f"Export collision during recovery at {root / slug}")
@@ -472,7 +477,7 @@ def _recover(catalog: Catalog, root: Path, target: str, journal: dict) -> None:
     with tempfile.TemporaryDirectory(prefix=".aii-skills-manifest-", dir=root) as directory:
         receipt = Path(directory) / "manifest.json"
         receipt.write_bytes(_json_bytes(after))
-        _check_host_transaction(catalog, root, target, before, after, changed)
+        _check_host_transaction(catalog, root, target, before, after, affected)
         receipt.replace(root / _MANIFEST)
     with tempfile.TemporaryDirectory(prefix=".aii-skills-complete-", dir=root) as directory:
         pending.replace(Path(directory) / "transaction")
@@ -591,7 +596,10 @@ def export_skills(
     if selection is not None and legacy is None and (changes or "unchanged" in entries.values()):
         after.setdefault("evidence", {})
     if changes or (before or {}).get("evidence") != after.get("evidence"):
-        _check_host_transaction(catalog, root, target, before, after)
+        # Recovery verifies newly bound payload even when no skill files are staged.
+        affected = _new_evidence_skills(before, after)
+        affected.update(changes)
+        _check_host_transaction(catalog, root, target, before, after, affected)
         if not dry_run:
             # A newly managed selection may rely on payload that is not staged or run-bound.
             promotion = (
