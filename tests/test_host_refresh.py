@@ -10,7 +10,7 @@ import pytest
 from aii_skills import cli, export
 from aii_skills.catalog import Catalog
 from aii_skills.export import export_skills, export_status
-from aii_skills.host_refresh import _publish_patch, plan_refresh
+from aii_skills.host_refresh import _git, _publish_patch, plan_refresh
 from aii_skills.intake import validate_sources
 
 REPOSITORY = "ActiveInferenceInstitute/Active_Cardference"
@@ -327,6 +327,22 @@ def test_traversal_and_git_metadata_paths_are_rejected(tmp_path, bundle):
     head = commit(host)
     with pytest.raises(ValueError, match="Invalid checkout-relative bundle path"):
         plan_refresh(Catalog(), host, bundle, REPOSITORY, head, NEW)
+
+
+def test_git_invocations_are_bounded_and_isolated(tmp_path, monkeypatch):
+    seen = {}
+
+    def timeout(*args, **kwargs):
+        seen.update(kwargs)
+        raise subprocess.TimeoutExpired(args[0], kwargs["timeout"])
+
+    monkeypatch.setattr(subprocess, "run", timeout)
+    with pytest.raises(ValueError, match="timed out"):
+        _git(tmp_path, "ls-tree")
+    assert isinstance(seen["timeout"], (int, float)) and seen["timeout"] > 0
+    assert seen["stdin"] is subprocess.DEVNULL
+    assert seen["env"]["GIT_ALLOW_PROTOCOL"] == ""
+    assert seen["env"]["GIT_NO_LAZY_FETCH"] == "1"
 
 
 def test_patch_conflicts_and_publication_failure_are_recoverable(tmp_path, monkeypatch):
@@ -1010,7 +1026,7 @@ def test_changed_payload_with_intact_host_guides_requires_host_refresh(tmp_path)
     assert {"skill_id": slug, "status": "host-refresh"} in state["entries"]
     assert state["updated"] == 0
     for dry_run in (True, False):
-        with pytest.raises(ValueError, match="modified"):
+        with pytest.raises(ValueError, match="host-refresh"):
             export_skills(*args, upgrade=True, dry_run=dry_run, selection=selection)
     guides = read_json(receipt)["host_guides"]
     _, patch = plan(catalog, host, root, head)
@@ -1018,6 +1034,19 @@ def test_changed_payload_with_intact_host_guides_requires_host_refresh(tmp_path)
     assert all(digest(root / path) == checksum for path, checksum in guides.items())
     state = export_status(*args, selection=selection)
     assert {"skill_id": slug, "status": "unchanged"} in state["entries"]
+
+
+def test_wrapped_export_with_host_guides_is_a_noop(tmp_path):
+    catalog, _, root, _, _, _, _ = fixture(tmp_path, "wrapped", catalog=Catalog())
+    skills, selection = catalog.repository_bundle(REPOSITORY)
+    args = catalog, "portable", root.parent, skills, validate_sources(catalog.data_dir)
+    before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
+    expected = {skill["id"]: "unchanged" for skill in skills}
+    status = export_status(*args, selection=selection)
+    assert {entry["skill_id"]: entry["status"] for entry in status["entries"]} == expected
+    report = export_skills(*args, selection=selection)
+    assert {entry["skill_id"]: entry["status"] for entry in report["entries"]} == expected
+    assert before == {path: path.read_bytes() for path in root.rglob("*") if path.is_file()}
 
 
 @pytest.mark.parametrize(

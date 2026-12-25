@@ -111,8 +111,6 @@ def _host_metadata(
     root: Path,
     target: str,
     manifest: dict | None,
-    *,
-    inspect: bool = False,
 ) -> tuple[dict, dict, set[str] | None]:
     if target != "portable" or manifest is None:
         return {}, {}, None
@@ -131,7 +129,7 @@ def _host_metadata(
     if not selected_ids <= installed.keys():
         raise ValueError("Public repository selection differs from the managed manifest")
     guides = {}
-    if inspect and wrapped and "host_guides" in receipt:
+    if wrapped and "host_guides" in receipt:
         guides = _guides(receipt["host_guides"], {slug: installed[slug] for slug in selected_ids})
     # Only host refresh can retire a selection's original run claims. The
     # distinction between an empty managed history and no history matters.
@@ -356,7 +354,7 @@ def _check_host_transaction(
         if before is None or _initializes_evidence(before, after):
             raise ValueError(f"Use host-refresh to preserve the legacy claims in {public}")
         if changed:
-            _, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
+            _, guides, legacy = _host_metadata(catalog, root, target, before)
             blocked = sorted(
                 slug for slug in changed if slug in guides or (legacy and slug in legacy)
             )
@@ -547,8 +545,7 @@ def export_status(
     root = _destination(target, out)
     pending = _inspect_pending(root, target) is not None
     before = _manifest(root, target)
-    # Inspection can verify host-owned guides without treating them as writable payload.
-    retired, guides, legacy = _host_metadata(catalog, root, target, before, inspect=True)
+    retired, guides, legacy = _host_metadata(catalog, root, target, before)
     entries, changes, _ = _prepare(
         root, target, _bundle(catalog, skills, sources), before, guides=guides, legacy=legacy
     )
@@ -581,8 +578,8 @@ def export_skills(
             return export_status(catalog, target, out, skills, sources, selection=selection)
         _recover(catalog, root, target, journal)
     before = _manifest(root, target)
-    retired, _, legacy = _host_metadata(catalog, root, target, before)
-    entries, changes, after = _prepare(root, target, content, before, legacy=legacy)
+    retired, guides, legacy = _host_metadata(catalog, root, target, before)
+    entries, changes, after = _prepare(root, target, content, before, guides=guides, legacy=legacy)
     for slug, state in entries.items():
         if state in {"conflict", "modified", "missing", "host-refresh"}:
             raise ValueError(f"Export collision at {root / slug}: {state}")
