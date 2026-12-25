@@ -1,7 +1,7 @@
 schema: aii-sidecar/v1
 meta:
   sidecar_version: 1.3.0
-  updated: '2026-12-11'
+  updated: '2026-12-24'
 repo:
   name: aii-active-inference-skills
   slug: aii-active-inference-skills
@@ -63,4 +63,3 @@ tasks:
 docs:
   - README.md
   - AGENTS.md
-  - docs/README.md
