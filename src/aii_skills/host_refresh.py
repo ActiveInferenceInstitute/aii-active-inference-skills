@@ -43,17 +43,38 @@ from aii_skills.routing import qualification
 
 _SOURCE_URL = f"https://github.com/{_SOURCE}"
 _REPOSITORY = re.compile(r"[\w.-]+/[\w.-]+", re.ASCII)
+_GIT_TIMEOUT_S = 5.0
 
 
 def _git(checkout: Path, *args: str, patch: bytes | None = None, accepted=(0,)) -> bytes:
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    result = subprocess.run(
-        ["git", "-C", str(checkout), *args],
-        input=patch,
-        capture_output=True,
-        env={**env, "GIT_OPTIONAL_LOCKS": "0"},
-        check=False,
-    )
+    env = {
+        **{key: value for key, value in os.environ.items() if not key.startswith("GIT_")},
+        "GIT_ALLOW_PROTOCOL": "",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+    }
+    command = ["git", "-C", str(checkout), *args]
+    try:
+        if patch is None:
+            result = subprocess.run(
+                command,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                env=env,
+                timeout=_GIT_TIMEOUT_S,
+                check=False,
+            )
+        else:
+            result = subprocess.run(
+                command,
+                input=patch,
+                capture_output=True,
+                env=env,
+                timeout=_GIT_TIMEOUT_S,
+                check=False,
+            )
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f"Git {args[0]} timed out after {_GIT_TIMEOUT_S:g}s") from exc
     if result.returncode not in accepted:
         raise ValueError(f"Git {args[0]} failed: {result.stderr.decode(errors='replace').strip()}")
     return result.stdout
