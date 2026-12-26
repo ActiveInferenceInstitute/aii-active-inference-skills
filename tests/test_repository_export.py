@@ -100,15 +100,19 @@ def test_discovered_cardference_task_exports_its_reference_to_codex(capsys, tmp_
 
     destination = tmp_path / ".agents/skills"
     receipt = json.loads((destination / ".aii-skills-install.json").read_bytes())
-    digest = hashlib.sha256((destination / skill_id / reference).read_bytes()).hexdigest()
+    source = Catalog().skill_references(skill_id)[reference]
+    assert (destination / skill_id / reference).read_bytes() == source
+    digest = hashlib.sha256(source).hexdigest()
     assert receipt["skills"][skill_id][reference] == digest
 
     # This is the retained replay associated with the installed reference, not a new run.
+    replay = next(run for run in discovered["runs"] if run["id"] == run_id)
+    assert replay["skill_id"] == skill_id
+    assert replay["revision"] == discovered["revision"]
     assert run_id in exported["run_ids"]
     assert exported["qualification"] == "pass"
     binding = receipt["evidence"][run_id]
-    assert binding["run"]["skill_id"] == skill_id
-    assert binding["run"]["revision"] == discovered["revision"]
+    assert binding["run"] == replay
     assert binding["files"][reference] == digest
 
 
