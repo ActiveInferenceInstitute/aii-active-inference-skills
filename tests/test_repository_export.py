@@ -1,5 +1,6 @@
 """Test exact repository selection and route evidence through project exports."""
 
+import hashlib
 import json
 import os
 import subprocess
@@ -69,6 +70,50 @@ def test_repository_export_installs_declared_workflows_and_scopes_evidence(capsy
     status = json.loads(capsys.readouterr().out)
     assert status["repository_selection"] == planned["repository_selection"]
     assert {row["status"] for row in status["entries"]} == {"unchanged"}
+
+
+def test_discovered_cardference_task_exports_its_reference_to_codex(capsys, tmp_path):
+    route_id = "cardference-kuhn-replay"
+    skill_id = "aii-audit-game-decisions"
+    run_id = "card-replay"
+    reference = "references/cardference.md"
+    query = ["route", "seeded card replay", "--kind", "repositories", "--runtime", "local"]
+
+    def routes_within(minutes):
+        assert cli.main([*query, "--minutes", str(minutes), "--json"]) == 0
+        return {row["match"]["route_id"]: row for row in json.loads(capsys.readouterr().out)}
+
+    assert route_id not in routes_within(24)
+    result = routes_within(25)[route_id]
+    assert result["type"] == "repository"
+    discovered = result["match"]
+    repository = discovered["repository"]
+    assert repository == "ActiveInferenceInstitute/Active_Cardference"
+
+    export = ["export", "--target", "codex", "--out", str(tmp_path)]
+    assert cli.main([*export, "--repository", repository.lower(), "--json"]) == 0
+    selection = json.loads(capsys.readouterr().out)["repository_selection"]
+    assert selection["repository"] == repository
+    exported = {row["route_id"]: row for row in selection["routes"]}[route_id]
+    assert exported["revision"] == discovered["revision"]
+    assert skill_id in exported["skills"]
+
+    destination = tmp_path / ".agents/skills"
+    receipt = json.loads((destination / ".aii-skills-install.json").read_bytes())
+    source = Catalog().skill_references(skill_id)[reference]
+    assert (destination / skill_id / reference).read_bytes() == source
+    digest = hashlib.sha256(source).hexdigest()
+    assert receipt["skills"][skill_id][reference] == digest
+
+    # This is the retained replay associated with the installed reference, not a new run.
+    replay = next(run for run in discovered["runs"] if run["id"] == run_id)
+    assert replay["skill_id"] == skill_id
+    assert replay["revision"] == discovered["revision"]
+    assert run_id in exported["run_ids"]
+    assert exported["qualification"] == "pass"
+    binding = receipt["evidence"][run_id]
+    assert binding["run"] == replay
+    assert binding["files"][reference] == digest
 
 
 def test_documentary_repository_export_records_an_empty_managed_history(capsys, tmp_path):

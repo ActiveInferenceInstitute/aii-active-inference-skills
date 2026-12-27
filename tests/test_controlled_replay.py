@@ -108,14 +108,26 @@ def test_observed_results_and_run_record_are_bound_to_local_inputs(controls):
     import json
     from hashlib import sha256
 
-    record = json.loads((ROOT / "evidence/controls/run-2026-12-22.json").read_bytes())
+    load = importlib.import_module("replay_claim_controls").load
+    record = load(ROOT / "evidence/controls/run-2026-12-27.json")
+    expected_key = "evidence/controls/expected.json"
+    observed_key = "evidence/controls/observed.json"
+    assert record["expected"] == expected_key == controls.REPORT.relative_to(ROOT).as_posix()
+    assert record["observed"] == observed_key
+    assert set(record["local_sha256"]) == {
+        "evidence/application-v02/chess-decision.json",
+        expected_key,
+        observed_key,
+        "scripts/replay_controls.py",
+        "uv.lock",
+    }
     for path, digest in record["local_sha256"].items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
     assert record["upstream"] == [
         {"repo": name, "revision": commit, "path": path, "sha256": digest}
         for name, commit, path, digest in (controls.MODEL, controls.SCORER, controls.PAPERS)
     ]
-    observed = json.loads((ROOT / record["observed"]).read_bytes())
+    observed = json.loads((ROOT / observed_key).read_bytes())
     controls.compare(observed, json.loads(controls.REPORT.read_bytes()))
     controls.compare(controls.game(), observed["game"])
     controls.compare(controls.transfer(), observed["learning"])

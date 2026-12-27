@@ -64,8 +64,9 @@ uv run --locked python -B scripts/replay_claim_controls.py
 uv run --locked pytest -q tests/test_claim_controls.py
 ```
 
-The [December 22 replay receipt](claim-run-2026-12-22.json) binds the updated lock,
-program, inputs and both answer files. The [original run record](claim-run.json)
+The [December 27 replay receipt](claim-run-2026-12-27.json) binds the current lock,
+program, inputs and both answer files. The [December 22 receipt](claim-run-2026-12-22.json)
+retains the previous lock and checker digests. The [original run record](claim-run.json)
 retains the historical digests and can be replayed in its
 [reviewed checkout](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/457569ea302bb8e776fa773e4202cda7a6b93f58).
 The [program](../../scripts/replay_claim_controls.py) checks the edition's
