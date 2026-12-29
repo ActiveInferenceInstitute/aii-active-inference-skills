@@ -15,6 +15,7 @@ Run these entry points from the repository root.
 | [replay_claim_controls.py](replay_claim_controls.py) | Replay [citation, attribution and evaluation exercises](../evidence/controls/claims.md) using only local synthetic data. |
 
 In the offline explorer, use the workflow links below the filters to open
-a pack directly. The evidence review pack has three workflows and no
-repository routes. [Try its exercises](../evidence/controls/claims.md)
-from this checkout.
+a pack directly. The [evidence review pack](../definitions/cogsec-evidence/README.md)
+has four workflows. Its [version DOI task](../docs/reference/release.md)
+uses this repository to show how to verify a release and its file manifest.
+[Try the evidence exercises](../evidence/controls/claims.md) from this checkout.
